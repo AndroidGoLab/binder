@@ -183,7 +183,8 @@ func (s *GnssNavigationMessageListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnGnssNavigationMessageReceived(ctx, _arg_event)
+		var _err error
+		_err = s.Impl.OnGnssNavigationMessageReceived(ctx, _arg_event)
 		return nil, _err
 	case TransactionIGnssNavigationMessageListenerOnStatusChanged:
 		_arg_status, _err := _data.ReadInt32()

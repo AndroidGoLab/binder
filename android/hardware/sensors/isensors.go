@@ -850,7 +850,8 @@ func (s *SensorsStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_rate := ISensorsRateLevel(_raw_rate)
-		_result, _err := s.Impl.ConfigDirectReport(ctx, _arg_sensorHandle, _arg_channelHandle, _arg_rate)
+		var _result int32
+		_result, _err = s.Impl.ConfigDirectReport(ctx, _arg_sensorHandle, _arg_channelHandle, _arg_rate)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -873,7 +874,9 @@ func (s *SensorsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISensorsGetSensorsList:
-		_result, _err := s.Impl.GetSensorsList(ctx)
+		var _result []SensorInfo
+		var _err error
+		_result, _err = s.Impl.GetSensorsList(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -925,7 +928,8 @@ func (s *SensorsStub) OnTransaction(
 				_arg_sensorsCallback = NewSensorsCallbackProxy(_sensorsCallbackBinder)
 			}
 		}
-		_err := s.Impl.Initialize(ctx, _arg_eventQueueDescriptor, _arg_wakeLockDescriptor, _arg_sensorsCallback)
+		var _err error
+		_err = s.Impl.Initialize(ctx, _arg_eventQueueDescriptor, _arg_wakeLockDescriptor, _arg_sensorsCallback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -958,7 +962,8 @@ func (s *SensorsStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.InjectSensorData(ctx, _arg_event)
+		var _err error
+		_err = s.Impl.InjectSensorData(ctx, _arg_event)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -979,7 +984,9 @@ func (s *SensorsStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.RegisterDirectChannel(ctx, _arg_mem)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.RegisterDirectChannel(ctx, _arg_mem)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

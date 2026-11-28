@@ -189,7 +189,9 @@ func (s *ComposerStub) OnTransaction(
 
 	switch code {
 	case TransactionIComposerCreateClient:
-		_result, _err := s.Impl.CreateClient(ctx)
+		var _result IComposerClient
+		var _err error
+		_result, _err = s.Impl.CreateClient(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -213,7 +215,9 @@ func (s *ComposerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIComposerGetCapabilities:
-		_result, _err := s.Impl.GetCapabilities(ctx)
+		var _result []Capability
+		var _err error
+		_result, _err = s.Impl.GetCapabilities(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

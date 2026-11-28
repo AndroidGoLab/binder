@@ -31,9 +31,9 @@ const (
 
 type ITranscodingClient interface {
 	AsBinder() binder.IBinder
-	SubmitRequest(ctx context.Context, request TranscodingRequestParcel, session *TranscodingSessionParcel) (bool, error)
+	SubmitRequest(ctx context.Context, request TranscodingRequestParcel) (bool, TranscodingSessionParcel, error)
 	CancelSession(ctx context.Context, sessionId int32) (bool, error)
-	GetSessionWithId(ctx context.Context, sessionId int32, session *TranscodingSessionParcel) (bool, error)
+	GetSessionWithId(ctx context.Context, sessionId int32) (bool, TranscodingSessionParcel, error)
 	AddClientUid(ctx context.Context, sessionId int32, clientUid int32) (bool, error)
 	GetClientUids(ctx context.Context, sessionId int32) ([]int32, error)
 	Unregister(ctx context.Context) error
@@ -58,11 +58,7 @@ var _ ITranscodingClient = (*TranscodingClientProxy)(nil)
 func (p *TranscodingClientProxy) SubmitRequest(
 	ctx context.Context,
 	request TranscodingRequestParcel,
-	session *TranscodingSessionParcel,
-) (_result bool, _err error) {
-	if session == nil {
-		return _result, fmt.Errorf("%s: nil session destination", DescriptorITranscodingClient+"."+MethodITranscodingClientSubmitRequest)
-	}
+) (_result bool, _outSession TranscodingSessionParcel, _err error) {
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -79,7 +75,7 @@ func (p *TranscodingClientProxy) SubmitRequest(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _result, _outSession, _err
 		}
 	} else {
 		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
@@ -87,12 +83,12 @@ func (p *TranscodingClientProxy) SubmitRequest(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITranscodingClient+"."+MethodITranscodingClientSubmitRequest, _di, _err)
+					return _result, _outSession, fmt.Errorf("%s: device parameter %d: %w", DescriptorITranscodingClient+"."+MethodITranscodingClientSubmitRequest, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := request.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _result, _outSession, _err
 				}
 			case 1:
 			}
@@ -101,7 +97,7 @@ func (p *TranscodingClientProxy) SubmitRequest(
 
 	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITranscodingClient, MethodITranscodingClientSubmitRequest)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITranscodingClient, MethodITranscodingClientSubmitRequest, _err)
+		return _result, _outSession, fmt.Errorf("resolving %s.%s: %w", DescriptorITranscodingClient, MethodITranscodingClientSubmitRequest, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
@@ -114,29 +110,29 @@ func (p *TranscodingClientProxy) SubmitRequest(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _result, _outSession, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITranscodingClient+"."+MethodITranscodingClientSubmitRequest)
+		return _result, _outSession, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITranscodingClient+"."+MethodITranscodingClientSubmitRequest)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _result, _outSession, _err
 	}
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
-		return _result, _err
+		return _result, _outSession, _err
 	}
 	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _result, _outSession, _err
 			}
 			if _nullInd != 0 {
-				if _err = (*session).UnmarshalParcel(_reply); _err != nil {
-					return _result, _err
+				if _err = _outSession.UnmarshalParcel(_reply); _err != nil {
+					return _result, _outSession, _err
 				}
 			}
 		}
@@ -147,11 +143,11 @@ func (p *TranscodingClientProxy) SubmitRequest(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _result, _err
+						return _result, _outSession, _err
 					}
 					if _nullInd != 0 {
-						if _err = (*session).UnmarshalParcel(_reply); _err != nil {
-							return _result, _err
+						if _err = _outSession.UnmarshalParcel(_reply); _err != nil {
+							return _result, _outSession, _err
 						}
 					}
 				}
@@ -159,7 +155,7 @@ func (p *TranscodingClientProxy) SubmitRequest(
 		}
 	}
 
-	return _result, nil
+	return _result, _outSession, nil
 }
 
 func (p *TranscodingClientProxy) CancelSession(
@@ -230,11 +226,7 @@ func (p *TranscodingClientProxy) CancelSession(
 func (p *TranscodingClientProxy) GetSessionWithId(
 	ctx context.Context,
 	sessionId int32,
-	session *TranscodingSessionParcel,
-) (_result bool, _err error) {
-	if session == nil {
-		return _result, fmt.Errorf("%s: nil session destination", DescriptorITranscodingClient+"."+MethodITranscodingClientGetSessionWithId)
-	}
+) (_result bool, _outSession TranscodingSessionParcel, _err error) {
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -256,7 +248,7 @@ func (p *TranscodingClientProxy) GetSessionWithId(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITranscodingClient+"."+MethodITranscodingClientGetSessionWithId, _di, _err)
+					return _result, _outSession, fmt.Errorf("%s: device parameter %d: %w", DescriptorITranscodingClient+"."+MethodITranscodingClientGetSessionWithId, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(sessionId)
@@ -267,7 +259,7 @@ func (p *TranscodingClientProxy) GetSessionWithId(
 
 	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITranscodingClient, MethodITranscodingClientGetSessionWithId)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITranscodingClient, MethodITranscodingClientGetSessionWithId, _err)
+		return _result, _outSession, fmt.Errorf("resolving %s.%s: %w", DescriptorITranscodingClient, MethodITranscodingClientGetSessionWithId, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
@@ -280,29 +272,29 @@ func (p *TranscodingClientProxy) GetSessionWithId(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _result, _outSession, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITranscodingClient+"."+MethodITranscodingClientGetSessionWithId)
+		return _result, _outSession, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITranscodingClient+"."+MethodITranscodingClientGetSessionWithId)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _result, _outSession, _err
 	}
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
-		return _result, _err
+		return _result, _outSession, _err
 	}
 	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _result, _outSession, _err
 			}
 			if _nullInd != 0 {
-				if _err = (*session).UnmarshalParcel(_reply); _err != nil {
-					return _result, _err
+				if _err = _outSession.UnmarshalParcel(_reply); _err != nil {
+					return _result, _outSession, _err
 				}
 			}
 		}
@@ -313,11 +305,11 @@ func (p *TranscodingClientProxy) GetSessionWithId(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _result, _err
+						return _result, _outSession, _err
 					}
 					if _nullInd != 0 {
-						if _err = (*session).UnmarshalParcel(_reply); _err != nil {
-							return _result, _err
+						if _err = _outSession.UnmarshalParcel(_reply); _err != nil {
+							return _result, _outSession, _err
 						}
 					}
 				}
@@ -325,7 +317,7 @@ func (p *TranscodingClientProxy) GetSessionWithId(
 		}
 	}
 
-	return _result, nil
+	return _result, _outSession, nil
 }
 
 func (p *TranscodingClientProxy) AddClientUid(
@@ -551,8 +543,10 @@ func (s *TranscodingClientStub) OnTransaction(
 				}
 			}
 		}
+		var _result bool
 		var _arg_session TranscodingSessionParcel
-		_result, _err := s.Impl.SubmitRequest(ctx, _arg_request, &_arg_session)
+		var _err error
+		_result, _arg_session, _err = s.Impl.SubmitRequest(ctx, _arg_request)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -570,7 +564,8 @@ func (s *TranscodingClientStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CancelSession(ctx, _arg_sessionId)
+		var _result bool
+		_result, _err = s.Impl.CancelSession(ctx, _arg_sessionId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -584,8 +579,9 @@ func (s *TranscodingClientStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		var _result bool
 		var _arg_session TranscodingSessionParcel
-		_result, _err := s.Impl.GetSessionWithId(ctx, _arg_sessionId, &_arg_session)
+		_result, _arg_session, _err = s.Impl.GetSessionWithId(ctx, _arg_sessionId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -607,7 +603,8 @@ func (s *TranscodingClientStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.AddClientUid(ctx, _arg_sessionId, _arg_clientUid)
+		var _result bool
+		_result, _err = s.Impl.AddClientUid(ctx, _arg_sessionId, _arg_clientUid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -621,7 +618,8 @@ func (s *TranscodingClientStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetClientUids(ctx, _arg_sessionId)
+		var _result []int32
+		_result, _err = s.Impl.GetClientUids(ctx, _arg_sessionId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -636,7 +634,8 @@ func (s *TranscodingClientStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionITranscodingClientUnregister:
-		_err := s.Impl.Unregister(ctx)
+		var _err error
+		_err = s.Impl.Unregister(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -653,9 +652,9 @@ func (s *TranscodingClientStub) OnTransaction(
 // provide to NewTranscodingClientStub. It contains only the business methods,
 // without AsBinder (which is provided by the stub itself).
 type ITranscodingClientServer interface {
-	SubmitRequest(ctx context.Context, request TranscodingRequestParcel, session *TranscodingSessionParcel) (bool, error)
+	SubmitRequest(ctx context.Context, request TranscodingRequestParcel) (bool, TranscodingSessionParcel, error)
 	CancelSession(ctx context.Context, sessionId int32) (bool, error)
-	GetSessionWithId(ctx context.Context, sessionId int32, session *TranscodingSessionParcel) (bool, error)
+	GetSessionWithId(ctx context.Context, sessionId int32) (bool, TranscodingSessionParcel, error)
 	AddClientUid(ctx context.Context, sessionId int32, clientUid int32) (bool, error)
 	GetClientUids(ctx context.Context, sessionId int32) ([]int32, error)
 	Unregister(ctx context.Context) error
@@ -673,9 +672,8 @@ func (w *transcodingClientStubWrapper) AsBinder() binder.IBinder {
 func (w *transcodingClientStubWrapper) SubmitRequest(
 	ctx context.Context,
 	request TranscodingRequestParcel,
-	session *TranscodingSessionParcel,
-) (bool, error) {
-	return w.impl.SubmitRequest(ctx, request, session)
+) (bool, TranscodingSessionParcel, error) {
+	return w.impl.SubmitRequest(ctx, request)
 }
 
 func (w *transcodingClientStubWrapper) CancelSession(
@@ -688,9 +686,8 @@ func (w *transcodingClientStubWrapper) CancelSession(
 func (w *transcodingClientStubWrapper) GetSessionWithId(
 	ctx context.Context,
 	sessionId int32,
-	session *TranscodingSessionParcel,
-) (bool, error) {
-	return w.impl.GetSessionWithId(ctx, sessionId, session)
+) (bool, TranscodingSessionParcel, error) {
+	return w.impl.GetSessionWithId(ctx, sessionId)
 }
 
 func (w *transcodingClientStubWrapper) AddClientUid(

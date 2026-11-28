@@ -443,7 +443,8 @@ func (s *SoundTriggerDetectionServiceStub) OnTransaction(
 				_arg_client = NewSoundTriggerDetectionServiceClientProxy(_clientBinder)
 			}
 		}
-		_err := s.Impl.SetClient(ctx, _arg_uuid, _arg_params, _arg_client)
+		var _err error
+		_err = s.Impl.SetClient(ctx, _arg_uuid, _arg_params, _arg_client)
 		return nil, _err
 	case TransactionISoundTriggerDetectionServiceRemoveClient:
 		var _arg_uuid os.ParcelUuid
@@ -458,7 +459,8 @@ func (s *SoundTriggerDetectionServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.RemoveClient(ctx, _arg_uuid)
+		var _err error
+		_err = s.Impl.RemoveClient(ctx, _arg_uuid)
 		return nil, _err
 	case TransactionISoundTriggerDetectionServiceOnGenericRecognitionEvent:
 		var _arg_uuid os.ParcelUuid

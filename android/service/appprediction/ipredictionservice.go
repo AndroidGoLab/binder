@@ -715,7 +715,8 @@ func (s *PredictionServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnCreatePredictionSession(ctx, _arg_context_, _arg_sessionId)
+		var _err error
+		_err = s.Impl.OnCreatePredictionSession(ctx, _arg_context_, _arg_sessionId)
 		return nil, _err
 	case TransactionIPredictionServiceNotifyAppTargetEvent:
 		var _arg_sessionId prediction.AppPredictionSessionId
@@ -742,7 +743,8 @@ func (s *PredictionServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.NotifyAppTargetEvent(ctx, _arg_sessionId, _arg_event)
+		var _err error
+		_err = s.Impl.NotifyAppTargetEvent(ctx, _arg_sessionId, _arg_event)
 		return nil, _err
 	case TransactionIPredictionServiceNotifyLaunchLocationShown:
 		var _arg_sessionId prediction.AppPredictionSessionId
@@ -810,7 +812,8 @@ func (s *PredictionServiceStub) OnTransaction(
 				_arg_callback = prediction.NewPredictionCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.SortAppTargets(ctx, _arg_sessionId, _arg_targets, _arg_callback)
+		var _err error
+		_err = s.Impl.SortAppTargets(ctx, _arg_sessionId, _arg_targets, _arg_callback)
 		return nil, _err
 	case TransactionIPredictionServiceRegisterPredictionUpdates:
 		var _arg_sessionId prediction.AppPredictionSessionId
@@ -835,7 +838,8 @@ func (s *PredictionServiceStub) OnTransaction(
 				_arg_callback = prediction.NewPredictionCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.RegisterPredictionUpdates(ctx, _arg_sessionId, _arg_callback)
+		var _err error
+		_err = s.Impl.RegisterPredictionUpdates(ctx, _arg_sessionId, _arg_callback)
 		return nil, _err
 	case TransactionIPredictionServiceUnregisterPredictionUpdates:
 		var _arg_sessionId prediction.AppPredictionSessionId
@@ -860,7 +864,8 @@ func (s *PredictionServiceStub) OnTransaction(
 				_arg_callback = prediction.NewPredictionCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.UnregisterPredictionUpdates(ctx, _arg_sessionId, _arg_callback)
+		var _err error
+		_err = s.Impl.UnregisterPredictionUpdates(ctx, _arg_sessionId, _arg_callback)
 		return nil, _err
 	case TransactionIPredictionServiceRequestPredictionUpdate:
 		var _arg_sessionId prediction.AppPredictionSessionId
@@ -875,7 +880,8 @@ func (s *PredictionServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.RequestPredictionUpdate(ctx, _arg_sessionId)
+		var _err error
+		_err = s.Impl.RequestPredictionUpdate(ctx, _arg_sessionId)
 		return nil, _err
 	case TransactionIPredictionServiceOnDestroyPredictionSession:
 		var _arg_sessionId prediction.AppPredictionSessionId
@@ -890,7 +896,8 @@ func (s *PredictionServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnDestroyPredictionSession(ctx, _arg_sessionId)
+		var _err error
+		_err = s.Impl.OnDestroyPredictionSession(ctx, _arg_sessionId)
 		return nil, _err
 	case TransactionIPredictionServiceRequestServiceFeatures:
 		var _arg_sessionId prediction.AppPredictionSessionId
@@ -915,7 +922,8 @@ func (s *PredictionServiceStub) OnTransaction(
 				_arg_callback = os.NewRemoteCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.RequestServiceFeatures(ctx, _arg_sessionId, _arg_callback)
+		var _err error
+		_err = s.Impl.RequestServiceFeatures(ctx, _arg_sessionId, _arg_callback)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

@@ -4397,7 +4397,8 @@ func (s *StatusBarStub) OnTransaction(
 		_err = s.Impl.Disable(ctx, _arg_displayId, _arg_state1, _arg_state2)
 		return nil, _err
 	case TransactionIStatusBarAnimateExpandNotificationsPanel:
-		_err := s.Impl.AnimateExpandNotificationsPanel(ctx)
+		var _err error
+		_err = s.Impl.AnimateExpandNotificationsPanel(ctx)
 		return nil, _err
 	case TransactionIStatusBarAnimateExpandSettingsPanel:
 		_arg_subPanel, _err := _data.ReadString16()
@@ -4407,10 +4408,12 @@ func (s *StatusBarStub) OnTransaction(
 		_err = s.Impl.AnimateExpandSettingsPanel(ctx, _arg_subPanel)
 		return nil, _err
 	case TransactionIStatusBarAnimateCollapsePanels:
-		_err := s.Impl.AnimateCollapsePanels(ctx)
+		var _err error
+		_err = s.Impl.AnimateCollapsePanels(ctx)
 		return nil, _err
 	case TransactionIStatusBarTogglePanel:
-		_err := s.Impl.TogglePanel(ctx)
+		var _err error
+		_err = s.Impl.TogglePanel(ctx)
 		return nil, _err
 	case TransactionIStatusBarShowWirelessChargingAnimation:
 		_arg_batteryLevel, _err := _data.ReadInt32()
@@ -4480,19 +4483,24 @@ func (s *StatusBarStub) OnTransaction(
 		_err = s.Impl.HideRecentApps(ctx, _arg_triggeredFromAltTab, _arg_triggeredFromHomeKey)
 		return nil, _err
 	case TransactionIStatusBarToggleRecentApps:
-		_err := s.Impl.ToggleRecentApps(ctx)
+		var _err error
+		_err = s.Impl.ToggleRecentApps(ctx)
 		return nil, _err
 	case TransactionIStatusBarToggleTaskbar:
-		_err := s.Impl.ToggleTaskbar(ctx)
+		var _err error
+		_err = s.Impl.ToggleTaskbar(ctx)
 		return nil, _err
 	case TransactionIStatusBarToggleSplitScreen:
-		_err := s.Impl.ToggleSplitScreen(ctx)
+		var _err error
+		_err = s.Impl.ToggleSplitScreen(ctx)
 		return nil, _err
 	case TransactionIStatusBarPreloadRecentApps:
-		_err := s.Impl.PreloadRecentApps(ctx)
+		var _err error
+		_err = s.Impl.PreloadRecentApps(ctx)
 		return nil, _err
 	case TransactionIStatusBarCancelPreloadRecentApps:
-		_err := s.Impl.CancelPreloadRecentApps(ctx)
+		var _err error
+		_err = s.Impl.CancelPreloadRecentApps(ctx)
 		return nil, _err
 	case TransactionIStatusBarShowScreenPinningRequest:
 		_arg_taskId, _err := _data.ReadInt32()
@@ -4502,7 +4510,8 @@ func (s *StatusBarStub) OnTransaction(
 		_err = s.Impl.ShowScreenPinningRequest(ctx, _arg_taskId)
 		return nil, _err
 	case TransactionIStatusBarConfirmImmersivePrompt:
-		_err := s.Impl.ConfirmImmersivePrompt(ctx)
+		var _err error
+		_err = s.Impl.ConfirmImmersivePrompt(ctx)
 		return nil, _err
 	case TransactionIStatusBarImmersiveModeChanged:
 		_arg_rootDisplayAreaId, _err := _data.ReadInt32()
@@ -4516,7 +4525,8 @@ func (s *StatusBarStub) OnTransaction(
 		_err = s.Impl.ImmersiveModeChanged(ctx, _arg_rootDisplayAreaId, _arg_isImmersiveMode)
 		return nil, _err
 	case TransactionIStatusBarDismissKeyboardShortcutsMenu:
-		_err := s.Impl.DismissKeyboardShortcutsMenu(ctx)
+		var _err error
+		_err = s.Impl.DismissKeyboardShortcutsMenu(ctx)
 		return nil, _err
 	case TransactionIStatusBarToggleKeyboardShortcutsMenu:
 		_arg_deviceId, _err := _data.ReadInt32()
@@ -4562,7 +4572,8 @@ func (s *StatusBarStub) OnTransaction(
 		_err = s.Impl.AppTransitionFinished(ctx, _arg_displayId)
 		return nil, _err
 	case TransactionIStatusBarShowAssistDisclosure:
-		_err := s.Impl.ShowAssistDisclosure(ctx)
+		var _err error
+		_err = s.Impl.ShowAssistDisclosure(ctx)
 		return nil, _err
 	case TransactionIStatusBarStartAssist:
 		var _arg_args os.Bundle
@@ -4577,7 +4588,8 @@ func (s *StatusBarStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.StartAssist(ctx, _arg_args)
+		var _err error
+		_err = s.Impl.StartAssist(ctx, _arg_args)
 		return nil, _err
 	case TransactionIStatusBarOnCameraLaunchGestureDetected:
 		_arg_source, _err := _data.ReadInt32()
@@ -4587,13 +4599,16 @@ func (s *StatusBarStub) OnTransaction(
 		_err = s.Impl.OnCameraLaunchGestureDetected(ctx, _arg_source)
 		return nil, _err
 	case TransactionIStatusBarOnEmergencyActionLaunchGestureDetected:
-		_err := s.Impl.OnEmergencyActionLaunchGestureDetected(ctx)
+		var _err error
+		_err = s.Impl.OnEmergencyActionLaunchGestureDetected(ctx)
 		return nil, _err
 	case TransactionIStatusBarShowPictureInPictureMenu:
-		_err := s.Impl.ShowPictureInPictureMenu(ctx)
+		var _err error
+		_err = s.Impl.ShowPictureInPictureMenu(ctx)
 		return nil, _err
 	case TransactionIStatusBarShowGlobalActionsMenu:
-		_err := s.Impl.ShowGlobalActionsMenu(ctx)
+		var _err error
+		_err = s.Impl.ShowGlobalActionsMenu(ctx)
 		return nil, _err
 	case TransactionIStatusBarOnProposedRotationChanged:
 		_arg_rotation, _err := _data.ReadInt32()
@@ -4626,7 +4641,8 @@ func (s *StatusBarStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.AddQsTile(ctx, _arg_tile)
+		var _err error
+		_err = s.Impl.AddQsTile(ctx, _arg_tile)
 		return nil, _err
 	case TransactionIStatusBarAddQsTileToFrontOrEnd:
 		var _arg_tile content.ComponentName
@@ -4660,7 +4676,8 @@ func (s *StatusBarStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.RemQsTile(ctx, _arg_tile)
+		var _err error
+		_err = s.Impl.RemQsTile(ctx, _arg_tile)
 		return nil, _err
 	case TransactionIStatusBarSetQsTiles:
 		var _arg_tiles []string
@@ -4682,7 +4699,8 @@ func (s *StatusBarStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetQsTiles(ctx, _arg_tiles)
+		var _err error
+		_err = s.Impl.SetQsTiles(ctx, _arg_tiles)
 		return nil, _err
 	case TransactionIStatusBarClickQsTile:
 		var _arg_tile content.ComponentName
@@ -4697,7 +4715,8 @@ func (s *StatusBarStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ClickQsTile(ctx, _arg_tile)
+		var _err error
+		_err = s.Impl.ClickQsTile(ctx, _arg_tile)
 		return nil, _err
 	case TransactionIStatusBarHandleSystemKey:
 		var _arg_key view.KeyEvent
@@ -4712,7 +4731,8 @@ func (s *StatusBarStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.HandleSystemKey(ctx, _arg_key)
+		var _err error
+		_err = s.Impl.HandleSystemKey(ctx, _arg_key)
 		return nil, _err
 	case TransactionIStatusBarShowPinningEnterExitToast:
 		_arg_entering, _err := _data.ReadBool()
@@ -4722,7 +4742,8 @@ func (s *StatusBarStub) OnTransaction(
 		_err = s.Impl.ShowPinningEnterExitToast(ctx, _arg_entering)
 		return nil, _err
 	case TransactionIStatusBarShowPinningEscapeToast:
-		_err := s.Impl.ShowPinningEscapeToast(ctx)
+		var _err error
+		_err = s.Impl.ShowPinningEscapeToast(ctx)
 		return nil, _err
 	case TransactionIStatusBarShowShutdownUi:
 		_arg_isReboot, _err := _data.ReadBool()
@@ -4852,7 +4873,8 @@ func (s *StatusBarStub) OnTransaction(
 				_arg_listener = biometrics.NewBiometricContextListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.SetBiometicContextListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.SetBiometicContextListener(ctx, _arg_listener)
 		return nil, _err
 	case TransactionIStatusBarSetUdfpsRefreshRateCallback:
 		var _arg_callback fingerprint.IUdfpsRefreshRateRequestCallback
@@ -4865,7 +4887,8 @@ func (s *StatusBarStub) OnTransaction(
 				_arg_callback = fingerprint.NewUdfpsRefreshRateRequestCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.SetUdfpsRefreshRateCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.SetUdfpsRefreshRateCallback(ctx, _arg_callback)
 		return nil, _err
 	case TransactionIStatusBarOnDisplayReady:
 		_arg_displayId, _err := _data.ReadInt32()
@@ -4983,7 +5006,8 @@ func (s *StatusBarStub) OnTransaction(
 		_err = s.Impl.AbortTransient(ctx, _arg_displayId, _arg_types)
 		return nil, _err
 	case TransactionIStatusBarShowInattentiveSleepWarning:
-		_err := s.Impl.ShowInattentiveSleepWarning(ctx)
+		var _err error
+		_err = s.Impl.ShowInattentiveSleepWarning(ctx)
 		return nil, _err
 	case TransactionIStatusBarDismissInattentiveSleepWarning:
 		_arg_animated, _err := _data.ReadBool()
@@ -5057,10 +5081,12 @@ func (s *StatusBarStub) OnTransaction(
 		_err = s.Impl.HideToast(ctx, _arg_packageName, _arg_token)
 		return nil, _err
 	case TransactionIStatusBarStartTracing:
-		_err := s.Impl.StartTracing(ctx)
+		var _err error
+		_err = s.Impl.StartTracing(ctx)
 		return nil, _err
 	case TransactionIStatusBarStopTracing:
-		_err := s.Impl.StopTracing(ctx)
+		var _err error
+		_err = s.Impl.StopTracing(ctx)
 		return nil, _err
 	case TransactionIStatusBarSuppressAmbientDisplay:
 		_arg_suppress, _err := _data.ReadBool()
@@ -5114,7 +5140,8 @@ func (s *StatusBarStub) OnTransaction(
 		_err = s.Impl.SetNavigationBarLumaSamplingEnabled(ctx, _arg_displayId, _arg_enable)
 		return nil, _err
 	case TransactionIStatusBarRunGcForTest:
-		_err := s.Impl.RunGcForTest(ctx)
+		var _err error
+		_err = s.Impl.RunGcForTest(ctx)
 		return nil, _err
 	case TransactionIStatusBarRequestTileServiceListeningState:
 		var _arg_componentName content.ComponentName
@@ -5129,7 +5156,8 @@ func (s *StatusBarStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.RequestTileServiceListeningState(ctx, _arg_componentName)
+		var _err error
+		_err = s.Impl.RequestTileServiceListeningState(ctx, _arg_componentName)
 		return nil, _err
 	case TransactionIStatusBarRequestAddTile:
 		if _, _err := _data.ReadInt32(); _err != nil {
@@ -5261,7 +5289,8 @@ func (s *StatusBarStub) OnTransaction(
 				_arg_provider = media.NewNearbyMediaDevicesProviderProxy(_providerBinder)
 			}
 		}
-		_err := s.Impl.RegisterNearbyMediaDevicesProvider(ctx, _arg_provider)
+		var _err error
+		_err = s.Impl.RegisterNearbyMediaDevicesProvider(ctx, _arg_provider)
 		return nil, _err
 	case TransactionIStatusBarUnregisterNearbyMediaDevicesProvider:
 		var _arg_provider media.INearbyMediaDevicesProvider
@@ -5274,7 +5303,8 @@ func (s *StatusBarStub) OnTransaction(
 				_arg_provider = media.NewNearbyMediaDevicesProviderProxy(_providerBinder)
 			}
 		}
-		_err := s.Impl.UnregisterNearbyMediaDevicesProvider(ctx, _arg_provider)
+		var _err error
+		_err = s.Impl.UnregisterNearbyMediaDevicesProvider(ctx, _arg_provider)
 		return nil, _err
 	case TransactionIStatusBarDumpProto:
 		var _arg_args []string

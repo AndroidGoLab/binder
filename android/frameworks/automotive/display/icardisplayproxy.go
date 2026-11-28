@@ -468,7 +468,9 @@ func (s *CarDisplayProxyStub) OnTransaction(
 
 	switch code {
 	case TransactionICarDisplayProxyGetDisplayIdList:
-		_result, _err := s.Impl.GetDisplayIdList(ctx)
+		var _result []int64
+		var _err error
+		_result, _err = s.Impl.GetDisplayIdList(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -487,7 +489,8 @@ func (s *CarDisplayProxyStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetDisplayInfo(ctx, _arg_id)
+		var _result DisplayDesc
+		_result, _err = s.Impl.GetDisplayInfo(ctx, _arg_id)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -504,7 +507,8 @@ func (s *CarDisplayProxyStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetHGraphicBufferProducer(ctx, _arg_id)
+		var _result common.NativeHandle
+		_result, _err = s.Impl.GetHGraphicBufferProducer(ctx, _arg_id)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -547,7 +551,8 @@ func (s *CarDisplayProxyStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetSurface(ctx, _arg_id)
+		var _result view.Surface
+		_result, _err = s.Impl.GetSurface(ctx, _arg_id)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

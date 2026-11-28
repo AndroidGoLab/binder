@@ -390,7 +390,8 @@ func (s *GatekeeperStub) OnTransaction(
 
 	switch code {
 	case TransactionIGatekeeperDeleteAllUsers:
-		_err := s.Impl.DeleteAllUsers(ctx)
+		var _err error
+		_err = s.Impl.DeleteAllUsers(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -440,7 +441,8 @@ func (s *GatekeeperStub) OnTransaction(
 			}
 			_arg_desiredPassword = _bytes
 		}
-		_result, _err := s.Impl.Enroll(ctx, _arg_uid, _arg_currentPasswordHandle, _arg_currentPassword, _arg_desiredPassword)
+		var _result GatekeeperEnrollResponse
+		_result, _err = s.Impl.Enroll(ctx, _arg_uid, _arg_currentPasswordHandle, _arg_currentPassword, _arg_desiredPassword)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -477,7 +479,8 @@ func (s *GatekeeperStub) OnTransaction(
 			}
 			_arg_providedPassword = _bytes
 		}
-		_result, _err := s.Impl.Verify(ctx, _arg_uid, _arg_challenge, _arg_enrolledPasswordHandle, _arg_providedPassword)
+		var _result GatekeeperVerifyResponse
+		_result, _err = s.Impl.Verify(ctx, _arg_uid, _arg_challenge, _arg_enrolledPasswordHandle, _arg_providedPassword)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

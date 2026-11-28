@@ -189,7 +189,8 @@ func (s *GnssVisibilityControlCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.NfwNotifyCb(ctx, _arg_notification)
+		var _err error
+		_err = s.Impl.NfwNotifyCb(ctx, _arg_notification)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -198,7 +199,9 @@ func (s *GnssVisibilityControlCallbackStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIGnssVisibilityControlCallbackIsInEmergencySession:
-		_result, _err := s.Impl.IsInEmergencySession(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsInEmergencySession(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

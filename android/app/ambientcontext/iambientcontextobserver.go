@@ -209,7 +209,8 @@ func (s *AmbientContextObserverStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnEvents(ctx, _arg_events)
+		var _err error
+		_err = s.Impl.OnEvents(ctx, _arg_events)
 		return nil, _err
 	case TransactionIAmbientContextObserverOnRegistrationComplete:
 		_arg_statusCode, _err := _data.ReadInt32()

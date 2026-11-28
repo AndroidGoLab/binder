@@ -253,7 +253,8 @@ func (s *DeviceStateManagerCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnDeviceStateInfoChanged(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.OnDeviceStateInfoChanged(ctx, _arg_info)
 		return nil, _err
 	case TransactionIDeviceStateManagerCallbackOnRequestActive:
 		var _arg_token binder.IBinder
@@ -264,7 +265,8 @@ func (s *DeviceStateManagerCallbackStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_err := s.Impl.OnRequestActive(ctx, _arg_token)
+		var _err error
+		_err = s.Impl.OnRequestActive(ctx, _arg_token)
 		return nil, _err
 	case TransactionIDeviceStateManagerCallbackOnRequestCanceled:
 		var _arg_token binder.IBinder
@@ -275,7 +277,8 @@ func (s *DeviceStateManagerCallbackStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_err := s.Impl.OnRequestCanceled(ctx, _arg_token)
+		var _err error
+		_err = s.Impl.OnRequestCanceled(ctx, _arg_token)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

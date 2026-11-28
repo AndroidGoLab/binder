@@ -126,7 +126,9 @@ func (s *AppTransitionAnimationSpecsFutureStub) OnTransaction(
 
 	switch code {
 	case TransactionIAppTransitionAnimationSpecsFutureGet:
-		_result, _err := s.Impl.Get(ctx)
+		var _result []AppTransitionAnimationSpec
+		var _err error
+		_result, _err = s.Impl.Get(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

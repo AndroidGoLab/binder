@@ -621,7 +621,9 @@ func (s *AugmentedAutofillManagerClientStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetViewCoordinates(ctx, _arg_id)
+		var _result graphics.Rect
+		var _err error
+		_result, _err = s.Impl.GetViewCoordinates(ctx, _arg_id)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -646,7 +648,9 @@ func (s *AugmentedAutofillManagerClientStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetViewNodeParcelable(ctx, _arg_id)
+		var _result assist.AssistStructureViewNodeParcelable
+		var _err error
+		_result, _err = s.Impl.GetViewNodeParcelable(ctx, _arg_id)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -832,7 +836,8 @@ func (s *AugmentedAutofillManagerClientStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.RequestAutofill(ctx, _arg_sessionId, _arg_id)
+		var _result bool
+		_result, _err = s.Impl.RequestAutofill(ctx, _arg_sessionId, _arg_id)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

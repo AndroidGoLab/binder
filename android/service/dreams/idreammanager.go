@@ -1247,7 +1247,8 @@ func (s *DreamManagerStub) OnTransaction(
 
 	switch code {
 	case TransactionIDreamManagerDream:
-		_err := s.Impl.Dream(ctx)
+		var _err error
+		_err = s.Impl.Dream(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1256,7 +1257,8 @@ func (s *DreamManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDreamManagerAwaken:
-		_err := s.Impl.Awaken(ctx)
+		var _err error
+		_err = s.Impl.Awaken(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1289,7 +1291,8 @@ func (s *DreamManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetDreamComponents(ctx, _arg_componentNames)
+		var _err error
+		_err = s.Impl.SetDreamComponents(ctx, _arg_componentNames)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1298,7 +1301,9 @@ func (s *DreamManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDreamManagerGetDreamComponents:
-		_result, _err := s.Impl.GetDreamComponents(ctx)
+		var _result []content.ComponentName
+		var _err error
+		_result, _err = s.Impl.GetDreamComponents(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1321,7 +1326,9 @@ func (s *DreamManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetDefaultDreamComponentForUser(ctx)
+		var _result content.ComponentName
+		var _err error
+		_result, _err = s.Impl.GetDefaultDreamComponentForUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1349,7 +1356,8 @@ func (s *DreamManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.TestDream(ctx, _arg_componentName)
+		var _err error
+		_err = s.Impl.TestDream(ctx, _arg_componentName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1358,7 +1366,9 @@ func (s *DreamManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDreamManagerIsDreaming:
-		_result, _err := s.Impl.IsDreaming(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsDreaming(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1368,7 +1378,9 @@ func (s *DreamManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIDreamManagerIsDreamingOrInPreview:
-		_result, _err := s.Impl.IsDreamingOrInPreview(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsDreamingOrInPreview(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1456,7 +1468,8 @@ func (s *DreamManagerStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_err := s.Impl.StopDozing(ctx, _arg_token)
+		var _err error
+		_err = s.Impl.StopDozing(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1493,7 +1506,9 @@ func (s *DreamManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetDreamComponentsForUser(ctx)
+		var _result []content.ComponentName
+		var _err error
+		_result, _err = s.Impl.GetDreamComponentsForUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1540,7 +1555,8 @@ func (s *DreamManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetDreamComponentsForUser(ctx, _arg_componentNames)
+		var _err error
+		_err = s.Impl.SetDreamComponentsForUser(ctx, _arg_componentNames)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1561,7 +1577,8 @@ func (s *DreamManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetSystemDreamComponent(ctx, _arg_componentName)
+		var _err error
+		_err = s.Impl.SetSystemDreamComponent(ctx, _arg_componentName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1582,7 +1599,8 @@ func (s *DreamManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.RegisterDreamOverlayService(ctx, _arg_componentName)
+		var _err error
+		_err = s.Impl.RegisterDreamOverlayService(ctx, _arg_componentName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1603,7 +1621,8 @@ func (s *DreamManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.StartDreamActivity(ctx, _arg_intent)
+		var _err error
+		_err = s.Impl.StartDreamActivity(ctx, _arg_intent)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

@@ -251,7 +251,8 @@ func (s *MuteAwaitConnectionCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.DispatchOnMutedUntilConnection(ctx, _arg_device, _arg_mutedUsages)
+		var _err error
+		_err = s.Impl.DispatchOnMutedUntilConnection(ctx, _arg_device, _arg_mutedUsages)
 		return nil, _err
 	case TransactionIMuteAwaitConnectionCallbackDispatchOnUnmutedEvent:
 		_arg_event, _err := _data.ReadInt32()

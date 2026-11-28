@@ -131,7 +131,8 @@ func (s *HdmiInputChangeListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnChanged(ctx, _arg_device)
+		var _err error
+		_err = s.Impl.OnChanged(ctx, _arg_device)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

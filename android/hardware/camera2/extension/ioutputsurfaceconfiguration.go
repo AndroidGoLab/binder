@@ -269,7 +269,9 @@ func (s *OutputSurfaceConfigurationStub) OnTransaction(
 
 	switch code {
 	case TransactionIOutputSurfaceConfigurationGetPreviewOutputSurface:
-		_result, _err := s.Impl.GetPreviewOutputSurface(ctx)
+		var _result OutputSurface
+		var _err error
+		_result, _err = s.Impl.GetPreviewOutputSurface(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -282,7 +284,9 @@ func (s *OutputSurfaceConfigurationStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIOutputSurfaceConfigurationGetImageCaptureOutputSurface:
-		_result, _err := s.Impl.GetImageCaptureOutputSurface(ctx)
+		var _result OutputSurface
+		var _err error
+		_result, _err = s.Impl.GetImageCaptureOutputSurface(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -295,7 +299,9 @@ func (s *OutputSurfaceConfigurationStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIOutputSurfaceConfigurationGetImageAnalysisOutputSurface:
-		_result, _err := s.Impl.GetImageAnalysisOutputSurface(ctx)
+		var _result OutputSurface
+		var _err error
+		_result, _err = s.Impl.GetImageAnalysisOutputSurface(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -308,7 +314,9 @@ func (s *OutputSurfaceConfigurationStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIOutputSurfaceConfigurationGetPostviewOutputSurface:
-		_result, _err := s.Impl.GetPostviewOutputSurface(ctx)
+		var _result OutputSurface
+		var _err error
+		_result, _err = s.Impl.GetPostviewOutputSurface(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

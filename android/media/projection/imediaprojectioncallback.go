@@ -201,7 +201,8 @@ func (s *MediaProjectionCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIMediaProjectionCallbackOnStop:
-		_err := s.Impl.OnStop(ctx)
+		var _err error
+		_err = s.Impl.OnStop(ctx)
 		return nil, _err
 	case TransactionIMediaProjectionCallbackOnCapturedContentResize:
 		_arg_width, _err := _data.ReadInt32()

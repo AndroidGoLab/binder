@@ -154,7 +154,8 @@ func (s *PacProxyInstalledListenerStub) OnTransaction(
 				return nil, fmt.Errorf("android.net.ProxyInfo _arg_proxy: %w", parcel.ErrIncompleteCodec)
 			}
 		}
-		_err := s.Impl.OnPacProxyInstalled(ctx, _arg_network, _arg_proxy)
+		var _err error
+		_err = s.Impl.OnPacProxyInstalled(ctx, _arg_network, _arg_proxy)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

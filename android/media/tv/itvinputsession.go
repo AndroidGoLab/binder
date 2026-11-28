@@ -2018,7 +2018,8 @@ func (s *TvInputSessionStub) OnTransaction(
 
 	switch code {
 	case TransactionITvInputSessionRelease:
-		_err := s.Impl.Release(ctx)
+		var _err error
+		_err = s.Impl.Release(ctx)
 		return nil, _err
 	case TransactionITvInputSessionSetMain:
 		_arg_isMain, _err := _data.ReadBool()
@@ -2040,7 +2041,8 @@ func (s *TvInputSessionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetSurface(ctx, _arg_surface)
+		var _err error
+		_err = s.Impl.SetSurface(ctx, _arg_surface)
 		return nil, _err
 	case TransactionITvInputSessionDispatchSurfaceChanged:
 		_arg_format, _err := _data.ReadInt32()
@@ -2089,7 +2091,8 @@ func (s *TvInputSessionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.Tune(ctx, _arg_channelUri, _arg_params)
+		var _err error
+		_err = s.Impl.Tune(ctx, _arg_channelUri, _arg_params)
 		return nil, _err
 	case TransactionITvInputSessionSetCaptionEnabled:
 		_arg_enabled, _err := _data.ReadBool()
@@ -2167,7 +2170,8 @@ func (s *TvInputSessionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.CreateOverlayView(ctx, _arg_windowToken, _arg_frame)
+		var _err error
+		_err = s.Impl.CreateOverlayView(ctx, _arg_windowToken, _arg_frame)
 		return nil, _err
 	case TransactionITvInputSessionRelayoutOverlayView:
 		var _arg_frame graphics.Rect
@@ -2182,10 +2186,12 @@ func (s *TvInputSessionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.RelayoutOverlayView(ctx, _arg_frame)
+		var _err error
+		_err = s.Impl.RelayoutOverlayView(ctx, _arg_frame)
 		return nil, _err
 	case TransactionITvInputSessionRemoveOverlayView:
-		_err := s.Impl.RemoveOverlayView(ctx)
+		var _err error
+		_err = s.Impl.RemoveOverlayView(ctx)
 		return nil, _err
 	case TransactionITvInputSessionUnblockContent:
 		_arg_unblockedRating, _err := _data.ReadString16()
@@ -2207,13 +2213,16 @@ func (s *TvInputSessionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.TimeShiftPlay(ctx, _arg_recordedProgramUri)
+		var _err error
+		_err = s.Impl.TimeShiftPlay(ctx, _arg_recordedProgramUri)
 		return nil, _err
 	case TransactionITvInputSessionTimeShiftPause:
-		_err := s.Impl.TimeShiftPause(ctx)
+		var _err error
+		_err = s.Impl.TimeShiftPause(ctx)
 		return nil, _err
 	case TransactionITvInputSessionTimeShiftResume:
-		_err := s.Impl.TimeShiftResume(ctx)
+		var _err error
+		_err = s.Impl.TimeShiftResume(ctx)
 		return nil, _err
 	case TransactionITvInputSessionTimeShiftSeekTo:
 		_arg_timeMs, _err := _data.ReadInt64()
@@ -2235,7 +2244,8 @@ func (s *TvInputSessionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.TimeShiftSetPlaybackParams(ctx, _arg_params)
+		var _err error
+		_err = s.Impl.TimeShiftSetPlaybackParams(ctx, _arg_params)
 		return nil, _err
 	case TransactionITvInputSessionTimeShiftSetMode:
 		_arg_mode, _err := _data.ReadInt32()
@@ -2252,7 +2262,8 @@ func (s *TvInputSessionStub) OnTransaction(
 		_err = s.Impl.TimeShiftEnablePositionTracking(ctx, _arg_enable)
 		return nil, _err
 	case TransactionITvInputSessionResumePlayback:
-		_err := s.Impl.ResumePlayback(ctx)
+		var _err error
+		_err = s.Impl.ResumePlayback(ctx)
 		return nil, _err
 	case TransactionITvInputSessionStopPlayback:
 		_arg_mode, _err := _data.ReadInt32()
@@ -2286,10 +2297,12 @@ func (s *TvInputSessionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.StartRecording(ctx, _arg_programUri, _arg_params)
+		var _err error
+		_err = s.Impl.StartRecording(ctx, _arg_programUri, _arg_params)
 		return nil, _err
 	case TransactionITvInputSessionStopRecording:
-		_err := s.Impl.StopRecording(ctx)
+		var _err error
+		_err = s.Impl.StopRecording(ctx)
 		return nil, _err
 	case TransactionITvInputSessionPauseRecording:
 		var _arg_params os.Bundle
@@ -2304,7 +2317,8 @@ func (s *TvInputSessionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.PauseRecording(ctx, _arg_params)
+		var _err error
+		_err = s.Impl.PauseRecording(ctx, _arg_params)
 		return nil, _err
 	case TransactionITvInputSessionResumeRecording:
 		var _arg_params os.Bundle
@@ -2319,7 +2333,8 @@ func (s *TvInputSessionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ResumeRecording(ctx, _arg_params)
+		var _err error
+		_err = s.Impl.ResumeRecording(ctx, _arg_params)
 		return nil, _err
 	case TransactionITvInputSessionRequestBroadcastInfo:
 		var _arg_request BroadcastInfoRequest
@@ -2334,7 +2349,8 @@ func (s *TvInputSessionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.RequestBroadcastInfo(ctx, _arg_request)
+		var _err error
+		_err = s.Impl.RequestBroadcastInfo(ctx, _arg_request)
 		return nil, _err
 	case TransactionITvInputSessionRemoveBroadcastInfo:
 		_arg_id, _err := _data.ReadInt32()
@@ -2356,7 +2372,8 @@ func (s *TvInputSessionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.RequestAd(ctx, _arg_request)
+		var _err error
+		_err = s.Impl.RequestAd(ctx, _arg_request)
 		return nil, _err
 	case TransactionITvInputSessionNotifyAdBufferReady:
 		var _arg_buffer AdBuffer
@@ -2371,7 +2388,8 @@ func (s *TvInputSessionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.NotifyAdBufferReady(ctx, _arg_buffer)
+		var _err error
+		_err = s.Impl.NotifyAdBufferReady(ctx, _arg_buffer)
 		return nil, _err
 	case TransactionITvInputSessionNotifyTvMessage:
 		_arg_type_, _err := _data.ReadInt32()

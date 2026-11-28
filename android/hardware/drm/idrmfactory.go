@@ -327,7 +327,8 @@ func (s *DrmFactoryStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CreateDrmPlugin(ctx, _arg_uuid, _arg_appPackageName)
+		var _result IDrmPlugin
+		_result, _err = s.Impl.CreateDrmPlugin(ctx, _arg_uuid, _arg_appPackageName)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -371,7 +372,9 @@ func (s *DrmFactoryStub) OnTransaction(
 			}
 			_arg_initData = _bytes
 		}
-		_result, _err := s.Impl.CreateCryptoPlugin(ctx, _arg_uuid, _arg_initData)
+		var _result ICryptoPlugin
+		var _err error
+		_result, _err = s.Impl.CreateCryptoPlugin(ctx, _arg_uuid, _arg_initData)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -395,7 +398,9 @@ func (s *DrmFactoryStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIDrmFactoryGetSupportedCryptoSchemes:
-		_result, _err := s.Impl.GetSupportedCryptoSchemes(ctx)
+		var _result CryptoSchemes
+		var _err error
+		_result, _err = s.Impl.GetSupportedCryptoSchemes(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

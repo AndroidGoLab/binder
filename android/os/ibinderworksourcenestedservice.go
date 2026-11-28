@@ -206,7 +206,8 @@ func (s *BinderWorkSourceNestedServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.NestedCallWithWorkSourceToSet(ctx, _arg_uidToBlame)
+		var _result []int32
+		_result, _err = s.Impl.NestedCallWithWorkSourceToSet(ctx, _arg_uidToBlame)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -223,7 +224,9 @@ func (s *BinderWorkSourceNestedServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIBinderWorkSourceNestedServiceNestedCall:
-		_result, _err := s.Impl.NestedCall(ctx)
+		var _result []int32
+		var _err error
+		_result, _err = s.Impl.NestedCall(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

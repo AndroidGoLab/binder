@@ -1428,7 +1428,8 @@ func (s *UiAutomationConnectionStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIUiAutomationConnectionDisconnect:
-		_err := s.Impl.Disconnect(ctx)
+		var _err error
+		_err = s.Impl.Disconnect(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1457,7 +1458,8 @@ func (s *UiAutomationConnectionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.InjectInputEvent(ctx, _arg_event, _arg_sync, _arg_waitForAnimations)
+		var _result bool
+		_result, _err = s.Impl.InjectInputEvent(ctx, _arg_event, _arg_sync, _arg_waitForAnimations)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1479,7 +1481,8 @@ func (s *UiAutomationConnectionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.InjectInputEventToInputFilter(ctx, _arg_event)
+		var _err error
+		_err = s.Impl.InjectInputEventToInputFilter(ctx, _arg_event)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1505,7 +1508,8 @@ func (s *UiAutomationConnectionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetRotation(ctx, _arg_rotation)
+		var _result bool
+		_result, _err = s.Impl.SetRotation(ctx, _arg_rotation)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1539,7 +1543,9 @@ func (s *UiAutomationConnectionStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.TakeScreenshot(ctx, _arg_crop, _arg_listener)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.TakeScreenshot(ctx, _arg_crop, _arg_listener)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1573,7 +1579,9 @@ func (s *UiAutomationConnectionStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.TakeSurfaceControlScreenshot(ctx, _arg_surfaceControl, _arg_listener)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.TakeSurfaceControlScreenshot(ctx, _arg_surfaceControl, _arg_listener)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1587,7 +1595,8 @@ func (s *UiAutomationConnectionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ClearWindowContentFrameStats(ctx, _arg_windowId)
+		var _result bool
+		_result, _err = s.Impl.ClearWindowContentFrameStats(ctx, _arg_windowId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1601,7 +1610,8 @@ func (s *UiAutomationConnectionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetWindowContentFrameStats(ctx, _arg_windowId)
+		var _result view.WindowContentFrameStats
+		_result, _err = s.Impl.GetWindowContentFrameStats(ctx, _arg_windowId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1614,7 +1624,8 @@ func (s *UiAutomationConnectionStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIUiAutomationConnectionClearWindowAnimationFrameStats:
-		_err := s.Impl.ClearWindowAnimationFrameStats(ctx)
+		var _err error
+		_err = s.Impl.ClearWindowAnimationFrameStats(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1623,7 +1634,9 @@ func (s *UiAutomationConnectionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIUiAutomationConnectionGetWindowAnimationFrameStats:
-		_result, _err := s.Impl.GetWindowAnimationFrameStats(ctx)
+		var _result view.WindowAnimationFrameStats
+		var _err error
+		_result, _err = s.Impl.GetWindowAnimationFrameStats(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1729,7 +1742,8 @@ func (s *UiAutomationConnectionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIUiAutomationConnectionDropShellPermissionIdentity:
-		_err := s.Impl.DropShellPermissionIdentity(ctx)
+		var _err error
+		_err = s.Impl.DropShellPermissionIdentity(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1738,7 +1752,8 @@ func (s *UiAutomationConnectionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIUiAutomationConnectionShutdown:
-		_err := s.Impl.Shutdown(ctx)
+		var _err error
+		_err = s.Impl.Shutdown(ctx)
 		return nil, _err
 	case TransactionIUiAutomationConnectionExecuteShellCommandWithStderr:
 		_arg_command, _err := _data.ReadString16()
@@ -1766,7 +1781,9 @@ func (s *UiAutomationConnectionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIUiAutomationConnectionGetAdoptedShellPermissions:
-		_result, _err := s.Impl.GetAdoptedShellPermissions(ctx)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.GetAdoptedShellPermissions(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

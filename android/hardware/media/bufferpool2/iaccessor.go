@@ -161,7 +161,9 @@ func (s *AccessorStub) OnTransaction(
 				_arg_observer = NewObserverProxy(_observerBinder)
 			}
 		}
-		_result, _err := s.Impl.Connect(ctx, _arg_observer)
+		var _result IAccessorConnectionInfo
+		var _err error
+		_result, _err = s.Impl.Connect(ctx, _arg_observer)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

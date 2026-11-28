@@ -211,7 +211,8 @@ func (s *TvInputCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.Notify(ctx, _arg_event)
+		var _err error
+		_err = s.Impl.Notify(ctx, _arg_event)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -232,7 +233,8 @@ func (s *TvInputCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.NotifyTvMessageEvent(ctx, _arg_event)
+		var _err error
+		_err = s.Impl.NotifyTvMessageEvent(ctx, _arg_event)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

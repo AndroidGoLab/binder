@@ -169,7 +169,8 @@ func (s *IrisServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.RegisterAuthenticators(ctx, _arg_hidlSensors)
+		var _err error
+		_err = s.Impl.RegisterAuthenticators(ctx, _arg_hidlSensors)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

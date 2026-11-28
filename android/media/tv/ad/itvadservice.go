@@ -340,7 +340,8 @@ func (s *TvAdServiceStub) OnTransaction(
 				_arg_callback = NewTvAdServiceCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.RegisterCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.RegisterCallback(ctx, _arg_callback)
 		return nil, _err
 	case TransactionITvAdServiceUnregisterCallback:
 		var _arg_callback ITvAdServiceCallback
@@ -353,7 +354,8 @@ func (s *TvAdServiceStub) OnTransaction(
 				_arg_callback = NewTvAdServiceCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.UnregisterCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.UnregisterCallback(ctx, _arg_callback)
 		return nil, _err
 	case TransactionITvAdServiceCreateSession:
 		var _arg_channel view.InputChannel
@@ -401,7 +403,8 @@ func (s *TvAdServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SendAppLinkCommand(ctx, _arg_command)
+		var _err error
+		_err = s.Impl.SendAppLinkCommand(ctx, _arg_command)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

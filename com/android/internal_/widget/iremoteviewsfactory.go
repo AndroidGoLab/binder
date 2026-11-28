@@ -632,7 +632,8 @@ func (s *RemoteViewsFactoryStub) OnTransaction(
 
 	switch code {
 	case TransactionIRemoteViewsFactoryOnDataSetChanged:
-		_err := s.Impl.OnDataSetChanged(ctx)
+		var _err error
+		_err = s.Impl.OnDataSetChanged(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -641,7 +642,8 @@ func (s *RemoteViewsFactoryStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIRemoteViewsFactoryOnDataSetChangedAsync:
-		_err := s.Impl.OnDataSetChangedAsync(ctx)
+		var _err error
+		_err = s.Impl.OnDataSetChangedAsync(ctx)
 		return nil, _err
 	case TransactionIRemoteViewsFactoryOnDestroy:
 		var _arg_intent content.Intent
@@ -656,10 +658,13 @@ func (s *RemoteViewsFactoryStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnDestroy(ctx, _arg_intent)
+		var _err error
+		_err = s.Impl.OnDestroy(ctx, _arg_intent)
 		return nil, _err
 	case TransactionIRemoteViewsFactoryGetCount:
-		_result, _err := s.Impl.GetCount(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetCount(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -673,7 +678,8 @@ func (s *RemoteViewsFactoryStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetViewAt(ctx, _arg_position)
+		var _result androidWidget.RemoteViews
+		_result, _err = s.Impl.GetViewAt(ctx, _arg_position)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -686,7 +692,9 @@ func (s *RemoteViewsFactoryStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIRemoteViewsFactoryGetLoadingView:
-		_result, _err := s.Impl.GetLoadingView(ctx)
+		var _result androidWidget.RemoteViews
+		var _err error
+		_result, _err = s.Impl.GetLoadingView(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -699,7 +707,9 @@ func (s *RemoteViewsFactoryStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIRemoteViewsFactoryGetViewTypeCount:
-		_result, _err := s.Impl.GetViewTypeCount(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetViewTypeCount(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -713,7 +723,8 @@ func (s *RemoteViewsFactoryStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetItemId(ctx, _arg_position)
+		var _result int64
+		_result, _err = s.Impl.GetItemId(ctx, _arg_position)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -723,7 +734,9 @@ func (s *RemoteViewsFactoryStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIRemoteViewsFactoryHasStableIds:
-		_result, _err := s.Impl.HasStableIds(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.HasStableIds(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -733,7 +746,9 @@ func (s *RemoteViewsFactoryStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIRemoteViewsFactoryIsCreated:
-		_result, _err := s.Impl.IsCreated(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsCreated(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -743,7 +758,9 @@ func (s *RemoteViewsFactoryStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIRemoteViewsFactoryGetRemoteCollectionItems:
-		_result, _err := s.Impl.GetRemoteCollectionItems(ctx)
+		var _result androidWidget.RemoteViewsRemoteCollectionItems
+		var _err error
+		_result, _err = s.Impl.GetRemoteCollectionItems(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

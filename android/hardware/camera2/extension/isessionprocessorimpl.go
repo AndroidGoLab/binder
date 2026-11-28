@@ -931,7 +931,8 @@ func (s *SessionProcessorImplStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.InitSession(ctx, _arg_token, _arg_cameraId, _arg_charsMap, _arg_previewSurface, _arg_imageCaptureSurface, _arg_postviewSurface)
+		var _result CameraSessionConfig
+		_result, _err = s.Impl.InitSession(ctx, _arg_token, _arg_cameraId, _arg_charsMap, _arg_previewSurface, _arg_imageCaptureSurface, _arg_postviewSurface)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -964,7 +965,8 @@ func (s *SessionProcessorImplStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_err := s.Impl.DeInitSession(ctx, _arg_token)
+		var _err error
+		_err = s.Impl.DeInitSession(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1020,7 +1022,8 @@ func (s *SessionProcessorImplStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionProcessorImplOnCaptureSessionEnd:
-		_err := s.Impl.OnCaptureSessionEnd(ctx)
+		var _err error
+		_err = s.Impl.OnCaptureSessionEnd(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1039,7 +1042,9 @@ func (s *SessionProcessorImplStub) OnTransaction(
 				_arg_callback = NewCaptureCallbackProxy(_callbackBinder)
 			}
 		}
-		_result, _err := s.Impl.StartRepeating(ctx, _arg_callback)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.StartRepeating(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1061,7 +1066,8 @@ func (s *SessionProcessorImplStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionProcessorImplStopRepeating:
-		_err := s.Impl.StopRepeating(ctx)
+		var _err error
+		_err = s.Impl.StopRepeating(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1084,7 +1090,8 @@ func (s *SessionProcessorImplStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.StartCapture(ctx, _arg_callback, _arg_isPostviewRequested)
+		var _result int32
+		_result, _err = s.Impl.StartCapture(ctx, _arg_callback, _arg_isPostviewRequested)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1118,7 +1125,8 @@ func (s *SessionProcessorImplStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetParameters(ctx, _arg_captureRequest)
+		var _err error
+		_err = s.Impl.SetParameters(ctx, _arg_captureRequest)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1149,7 +1157,9 @@ func (s *SessionProcessorImplStub) OnTransaction(
 				_arg_callback = NewCaptureCallbackProxy(_callbackBinder)
 			}
 		}
-		_result, _err := s.Impl.StartTrigger(ctx, _arg_captureRequest, _arg_callback)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.StartTrigger(ctx, _arg_captureRequest, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1171,7 +1181,9 @@ func (s *SessionProcessorImplStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionProcessorImplGetRealtimeCaptureLatency:
-		_result, _err := s.Impl.GetRealtimeCaptureLatency(ctx)
+		var _result LatencyPair
+		var _err error
+		_result, _err = s.Impl.GetRealtimeCaptureLatency(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

@@ -410,7 +410,8 @@ func (s *JobServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.StartJob(ctx, _arg_jobParams)
+		var _err error
+		_err = s.Impl.StartJob(ctx, _arg_jobParams)
 		return nil, _err
 	case TransactionIJobServiceStopJob:
 		var _arg_jobParams JobParameters
@@ -425,7 +426,8 @@ func (s *JobServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.StopJob(ctx, _arg_jobParams)
+		var _err error
+		_err = s.Impl.StopJob(ctx, _arg_jobParams)
 		return nil, _err
 	case TransactionIJobServiceOnNetworkChanged:
 		var _arg_jobParams JobParameters
@@ -440,7 +442,8 @@ func (s *JobServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnNetworkChanged(ctx, _arg_jobParams)
+		var _err error
+		_err = s.Impl.OnNetworkChanged(ctx, _arg_jobParams)
 		return nil, _err
 	case TransactionIJobServiceGetTransferredDownloadBytes:
 		var _arg_jobParams JobParameters
@@ -467,7 +470,8 @@ func (s *JobServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.GetTransferredDownloadBytes(ctx, _arg_jobParams, _arg_jobWorkItem)
+		var _err error
+		_err = s.Impl.GetTransferredDownloadBytes(ctx, _arg_jobParams, _arg_jobWorkItem)
 		return nil, _err
 	case TransactionIJobServiceGetTransferredUploadBytes:
 		var _arg_jobParams JobParameters
@@ -494,7 +498,8 @@ func (s *JobServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.GetTransferredUploadBytes(ctx, _arg_jobParams, _arg_jobWorkItem)
+		var _err error
+		_err = s.Impl.GetTransferredUploadBytes(ctx, _arg_jobParams, _arg_jobWorkItem)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

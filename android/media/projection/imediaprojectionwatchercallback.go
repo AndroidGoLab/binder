@@ -272,7 +272,8 @@ func (s *MediaProjectionWatcherCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnStart(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.OnStart(ctx, _arg_info)
 		return nil, _err
 	case TransactionIMediaProjectionWatcherCallbackOnStop:
 		var _arg_info MediaProjectionInfo
@@ -287,7 +288,8 @@ func (s *MediaProjectionWatcherCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnStop(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.OnStop(ctx, _arg_info)
 		return nil, _err
 	case TransactionIMediaProjectionWatcherCallbackOnRecordingSessionSet:
 		var _arg_info MediaProjectionInfo
@@ -315,7 +317,8 @@ func (s *MediaProjectionWatcherCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnRecordingSessionSet(ctx, _arg_info, _arg_session)
+		var _err error
+		_err = s.Impl.OnRecordingSessionSet(ctx, _arg_info, _arg_session)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

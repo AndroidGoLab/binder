@@ -146,7 +146,8 @@ func (s *VoiceActionCheckCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnComplete(ctx, _arg_voiceActions)
+		var _err error
+		_err = s.Impl.OnComplete(ctx, _arg_voiceActions)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

@@ -92,7 +92,8 @@ func (s *RecommendationsChangeListenerStub) OnTransaction(
 
 	switch code {
 	case TransactionIRecommendationsChangeListenerOnRecommendationsChanged:
-		_err := s.Impl.OnRecommendationsChanged(ctx)
+		var _err error
+		_err = s.Impl.OnRecommendationsChanged(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

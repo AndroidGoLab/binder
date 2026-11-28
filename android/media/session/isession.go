@@ -1343,7 +1343,9 @@ func (s *SessionStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionGetController:
-		_result, _err := s.Impl.GetController(ctx)
+		var _result ISessionController
+		var _err error
+		_result, _err = s.Impl.GetController(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1405,7 +1407,8 @@ func (s *SessionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetMediaButtonReceiver(ctx, _arg_mbr)
+		var _err error
+		_err = s.Impl.SetMediaButtonReceiver(ctx, _arg_mbr)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1438,7 +1441,8 @@ func (s *SessionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetMediaButtonBroadcastReceiver(ctx, _arg_broadcastReceiver)
+		var _err error
+		_err = s.Impl.SetMediaButtonBroadcastReceiver(ctx, _arg_broadcastReceiver)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1459,7 +1463,8 @@ func (s *SessionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetLaunchPendingIntent(ctx, _arg_pi)
+		var _err error
+		_err = s.Impl.SetLaunchPendingIntent(ctx, _arg_pi)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1480,7 +1485,8 @@ func (s *SessionStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionDestroySession:
-		_err := s.Impl.DestroySession(ctx)
+		var _err error
+		_err = s.Impl.DestroySession(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1530,7 +1536,8 @@ func (s *SessionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetPlaybackState(ctx, _arg_state)
+		var _err error
+		_err = s.Impl.SetPlaybackState(ctx, _arg_state)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1551,7 +1558,8 @@ func (s *SessionStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionResetQueue:
-		_err := s.Impl.ResetQueue(ctx)
+		var _err error
+		_err = s.Impl.ResetQueue(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1560,7 +1568,9 @@ func (s *SessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISessionGetBinderForSetQueue:
-		_result, _err := s.Impl.GetBinderForSetQueue(ctx)
+		var _result binder.IBinder
+		var _err error
+		_result, _err = s.Impl.GetBinderForSetQueue(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1621,7 +1631,8 @@ func (s *SessionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetExtras(ctx, _arg_extras)
+		var _err error
+		_err = s.Impl.SetExtras(ctx, _arg_extras)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1667,7 +1678,8 @@ func (s *SessionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetPlaybackToLocal(ctx, _arg_attributes)
+		var _err error
+		_err = s.Impl.SetPlaybackToLocal(ctx, _arg_attributes)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

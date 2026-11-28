@@ -449,7 +449,7 @@ func newCmdComAndroidImsInternalUceOptionsIOptionsService_AddListener() *cobra.C
 
 			var flagOptionsServiceListenerHdl common.UceLong
 
-			result, err := svcProxy.AddListener(ctx, flagOptionsServiceHandle, flagOptionsListener, &flagOptionsServiceListenerHdl)
+			result, flagOptionsServiceListenerHdl, err := svcProxy.AddListener(ctx, flagOptionsServiceHandle, flagOptionsListener, flagOptionsServiceListenerHdl)
 			if err != nil {
 				return fmt.Errorf("com.android.ims.internal.uce.options.IOptionsService.AddListener: %w", err)
 			}

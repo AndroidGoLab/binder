@@ -473,7 +473,8 @@ func (s *RecentTasksStub) OnTransaction(
 				_arg_listener = NewRecentTasksListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.RegisterRecentTasksListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.RegisterRecentTasksListener(ctx, _arg_listener)
 		return nil, _err
 	case TransactionIRecentTasksUnregisterRecentTasksListener:
 		var _arg_listener IRecentTasksListener
@@ -486,7 +487,8 @@ func (s *RecentTasksStub) OnTransaction(
 				_arg_listener = NewRecentTasksListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.UnregisterRecentTasksListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.UnregisterRecentTasksListener(ctx, _arg_listener)
 		return nil, _err
 	case TransactionIRecentTasksGetRecentTasks:
 		_arg_maxNum, _err := _data.ReadInt32()
@@ -500,7 +502,8 @@ func (s *RecentTasksStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetRecentTasks(ctx, _arg_maxNum, _arg_flags)
+		var _result []util.GroupedRecentTaskInfo
+		_result, _err = s.Impl.GetRecentTasks(ctx, _arg_maxNum, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -521,7 +524,8 @@ func (s *RecentTasksStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetRunningTasks(ctx, _arg_maxNum)
+		var _result []app.ActivityManagerRunningTaskInfo
+		_result, _err = s.Impl.GetRunningTasks(ctx, _arg_maxNum)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -597,7 +601,8 @@ func (s *RecentTasksStub) OnTransaction(
 				_arg_listener = view.NewRecentsAnimationRunnerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.StartRecentsTransition(ctx, _arg_intent, _arg_fillIn, _arg_options, _arg_appThread, _arg_listener)
+		var _err error
+		_err = s.Impl.StartRecentsTransition(ctx, _arg_intent, _arg_fillIn, _arg_options, _arg_appThread, _arg_listener)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

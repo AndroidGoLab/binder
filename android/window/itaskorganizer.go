@@ -595,7 +595,8 @@ func (s *TaskOrganizerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.AddStartingWindow(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.AddStartingWindow(ctx, _arg_info)
 		return nil, _err
 	case TransactionITaskOrganizerRemoveStartingWindow:
 		var _arg_removalInfo StartingWindowRemovalInfo
@@ -610,7 +611,8 @@ func (s *TaskOrganizerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.RemoveStartingWindow(ctx, _arg_removalInfo)
+		var _err error
+		_err = s.Impl.RemoveStartingWindow(ctx, _arg_removalInfo)
 		return nil, _err
 	case TransactionITaskOrganizerCopySplashScreenView:
 		_arg_taskId, _err := _data.ReadInt32()
@@ -651,7 +653,8 @@ func (s *TaskOrganizerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnTaskAppeared(ctx, _arg_taskInfo, _arg_leash)
+		var _err error
+		_err = s.Impl.OnTaskAppeared(ctx, _arg_taskInfo, _arg_leash)
 		return nil, _err
 	case TransactionITaskOrganizerOnTaskVanished:
 		var _arg_taskInfo types.ActivityManagerRunningTaskInfo
@@ -666,7 +669,8 @@ func (s *TaskOrganizerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnTaskVanished(ctx, _arg_taskInfo)
+		var _err error
+		_err = s.Impl.OnTaskVanished(ctx, _arg_taskInfo)
 		return nil, _err
 	case TransactionITaskOrganizerOnTaskInfoChanged:
 		var _arg_taskInfo types.ActivityManagerRunningTaskInfo
@@ -681,7 +685,8 @@ func (s *TaskOrganizerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnTaskInfoChanged(ctx, _arg_taskInfo)
+		var _err error
+		_err = s.Impl.OnTaskInfoChanged(ctx, _arg_taskInfo)
 		return nil, _err
 	case TransactionITaskOrganizerOnBackPressedOnTaskRoot:
 		var _arg_taskInfo types.ActivityManagerRunningTaskInfo
@@ -696,7 +701,8 @@ func (s *TaskOrganizerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnBackPressedOnTaskRoot(ctx, _arg_taskInfo)
+		var _err error
+		_err = s.Impl.OnBackPressedOnTaskRoot(ctx, _arg_taskInfo)
 		return nil, _err
 	case TransactionITaskOrganizerOnImeDrawnOnTask:
 		_arg_taskId, _err := _data.ReadInt32()

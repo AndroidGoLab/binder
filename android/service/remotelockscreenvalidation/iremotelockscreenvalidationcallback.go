@@ -184,7 +184,8 @@ func (s *RemoteLockscreenValidationCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnSuccess(ctx, _arg_result)
+		var _err error
+		_err = s.Impl.OnSuccess(ctx, _arg_result)
 		return nil, _err
 	case TransactionIRemoteLockscreenValidationCallbackOnFailure:
 		_arg_message, _err := _data.ReadString16()

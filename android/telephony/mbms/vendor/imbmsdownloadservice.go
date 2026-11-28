@@ -1252,7 +1252,8 @@ func (s *MbmsDownloadServiceStub) OnTransaction(
 				_arg_listener = mbms.NewMbmsDownloadSessionCallbackProxy(_listenerBinder)
 			}
 		}
-		_result, _err := s.Impl.Initialize(ctx, _arg_subId, _arg_listener)
+		var _result int32
+		_result, _err = s.Impl.Initialize(ctx, _arg_subId, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1297,7 +1298,8 @@ func (s *MbmsDownloadServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.RequestUpdateFileServices(ctx, _arg_subId, _arg_serviceClasses)
+		var _result int32
+		_result, _err = s.Impl.RequestUpdateFileServices(ctx, _arg_subId, _arg_serviceClasses)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1315,7 +1317,8 @@ func (s *MbmsDownloadServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetTempFileRootDirectory(ctx, _arg_subId, _arg_rootDirectoryPath)
+		var _result int32
+		_result, _err = s.Impl.SetTempFileRootDirectory(ctx, _arg_subId, _arg_rootDirectoryPath)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1337,7 +1340,8 @@ func (s *MbmsDownloadServiceStub) OnTransaction(
 			}
 			_arg_contents = _bytes
 		}
-		_result, _err := s.Impl.AddServiceAnnouncement(ctx, _arg_subId, _arg_contents)
+		var _result int32
+		_result, _err = s.Impl.AddServiceAnnouncement(ctx, _arg_subId, _arg_contents)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1359,7 +1363,9 @@ func (s *MbmsDownloadServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.Download(ctx, _arg_downloadRequest)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.Download(ctx, _arg_downloadRequest)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1391,7 +1397,9 @@ func (s *MbmsDownloadServiceStub) OnTransaction(
 				_arg_listener = mbms.NewDownloadStatusListenerProxy(_listenerBinder)
 			}
 		}
-		_result, _err := s.Impl.AddStatusListener(ctx, _arg_downloadRequest, _arg_listener)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.AddStatusListener(ctx, _arg_downloadRequest, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1435,7 +1443,9 @@ func (s *MbmsDownloadServiceStub) OnTransaction(
 				_arg_listener = mbms.NewDownloadStatusListenerProxy(_listenerBinder)
 			}
 		}
-		_result, _err := s.Impl.RemoveStatusListener(ctx, _arg_downloadRequest, _arg_listener)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.RemoveStatusListener(ctx, _arg_downloadRequest, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1479,7 +1489,9 @@ func (s *MbmsDownloadServiceStub) OnTransaction(
 				_arg_listener = mbms.NewDownloadProgressListenerProxy(_listenerBinder)
 			}
 		}
-		_result, _err := s.Impl.AddProgressListener(ctx, _arg_downloadRequest, _arg_listener)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.AddProgressListener(ctx, _arg_downloadRequest, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1523,7 +1535,9 @@ func (s *MbmsDownloadServiceStub) OnTransaction(
 				_arg_listener = mbms.NewDownloadProgressListenerProxy(_listenerBinder)
 			}
 		}
-		_result, _err := s.Impl.RemoveProgressListener(ctx, _arg_downloadRequest, _arg_listener)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.RemoveProgressListener(ctx, _arg_downloadRequest, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1549,7 +1563,8 @@ func (s *MbmsDownloadServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ListPendingDownloads(ctx, _arg_subscriptionId)
+		var _result []mbms.DownloadRequest
+		_result, _err = s.Impl.ListPendingDownloads(ctx, _arg_subscriptionId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1581,7 +1596,9 @@ func (s *MbmsDownloadServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.CancelDownload(ctx, _arg_downloadRequest)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.CancelDownload(ctx, _arg_downloadRequest)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1615,7 +1632,9 @@ func (s *MbmsDownloadServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.RequestDownloadState(ctx, _arg_downloadRequest, _arg_fileInfo)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.RequestDownloadState(ctx, _arg_downloadRequest, _arg_fileInfo)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1649,7 +1668,9 @@ func (s *MbmsDownloadServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.ResetDownloadKnowledge(ctx, _arg_downloadRequest)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.ResetDownloadKnowledge(ctx, _arg_downloadRequest)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

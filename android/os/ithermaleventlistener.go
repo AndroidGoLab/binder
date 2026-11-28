@@ -131,7 +131,8 @@ func (s *ThermalEventListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.NotifyThrottling(ctx, _arg_temperature)
+		var _err error
+		_err = s.Impl.NotifyThrottling(ctx, _arg_temperature)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

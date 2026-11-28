@@ -667,7 +667,8 @@ func (s *VoiceInteractionSessionStub) OnTransaction(
 		_err = s.Impl.Show(ctx, _arg_sessionArgs, _arg_flags, _arg_showCallback)
 		return nil, _err
 	case TransactionIVoiceInteractionSessionHide:
-		_err := s.Impl.Hide(ctx)
+		var _err error
+		_err = s.Impl.Hide(ctx)
 		return nil, _err
 	case TransactionIVoiceInteractionSessionHandleAssist:
 		_arg_taskId, _err := _data.ReadInt32()
@@ -741,7 +742,8 @@ func (s *VoiceInteractionSessionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.HandleScreenshot(ctx, _arg_screenshot)
+		var _err error
+		_err = s.Impl.HandleScreenshot(ctx, _arg_screenshot)
 		return nil, _err
 	case TransactionIVoiceInteractionSessionTaskStarted:
 		var _arg_intent androidContent.Intent
@@ -782,13 +784,16 @@ func (s *VoiceInteractionSessionStub) OnTransaction(
 		_err = s.Impl.TaskFinished(ctx, _arg_intent, _arg_taskId)
 		return nil, _err
 	case TransactionIVoiceInteractionSessionCloseSystemDialogs:
-		_err := s.Impl.CloseSystemDialogs(ctx)
+		var _err error
+		_err = s.Impl.CloseSystemDialogs(ctx)
 		return nil, _err
 	case TransactionIVoiceInteractionSessionOnLockscreenShown:
-		_err := s.Impl.OnLockscreenShown(ctx)
+		var _err error
+		_err = s.Impl.OnLockscreenShown(ctx)
 		return nil, _err
 	case TransactionIVoiceInteractionSessionDestroy:
-		_err := s.Impl.Destroy(ctx)
+		var _err error
+		_err = s.Impl.Destroy(ctx)
 		return nil, _err
 	case TransactionIVoiceInteractionSessionNotifyVisibleActivityInfoChanged:
 		var _arg_visibleActivityInfo VisibleActivityInfo

@@ -330,7 +330,8 @@ func (s *HardwarePropertiesManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetDeviceTemperatures(ctx, _arg_type_, _arg_source)
+		var _result []float32
+		_result, _err = s.Impl.GetDeviceTemperatures(ctx, _arg_type_, _arg_source)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -350,7 +351,9 @@ func (s *HardwarePropertiesManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetCpuUsages(ctx)
+		var _result []CpuUsageInfo
+		var _err error
+		_result, _err = s.Impl.GetCpuUsages(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -373,7 +376,9 @@ func (s *HardwarePropertiesManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetFanSpeeds(ctx)
+		var _result []float32
+		var _err error
+		_result, _err = s.Impl.GetFanSpeeds(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

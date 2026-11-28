@@ -149,7 +149,8 @@ func (s *MidiDeviceOpenCallbackStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_err := s.Impl.OnDeviceOpened(ctx, _arg_server, _arg_token)
+		var _err error
+		_err = s.Impl.OnDeviceOpened(ctx, _arg_server, _arg_token)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

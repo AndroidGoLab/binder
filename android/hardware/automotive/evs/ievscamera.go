@@ -1251,7 +1251,8 @@ func (s *EvsCameraStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.DoneWithFrame(ctx, _arg_buffer)
+		var _err error
+		_err = s.Impl.DoneWithFrame(ctx, _arg_buffer)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1270,7 +1271,8 @@ func (s *EvsCameraStub) OnTransaction(
 				_arg_display = NewEvsDisplayProxy(_displayBinder)
 			}
 		}
-		_err := s.Impl.ForcePrimaryClient(ctx, _arg_display)
+		var _err error
+		_err = s.Impl.ForcePrimaryClient(ctx, _arg_display)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1291,7 +1293,9 @@ func (s *EvsCameraStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIEvsCameraGetCameraInfo:
-		_result, _err := s.Impl.GetCameraInfo(ctx)
+		var _result CameraDesc
+		var _err error
+		_result, _err = s.Impl.GetCameraInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1308,7 +1312,8 @@ func (s *EvsCameraStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetExtendedInfo(ctx, _arg_opaqueIdentifier)
+		var _result []byte
+		_result, _err = s.Impl.GetExtendedInfo(ctx, _arg_opaqueIdentifier)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1327,7 +1332,8 @@ func (s *EvsCameraStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_id := CameraParam(_raw_id)
-		_result, _err := s.Impl.GetIntParameter(ctx, _arg_id)
+		var _result []int32
+		_result, _err = s.Impl.GetIntParameter(ctx, _arg_id)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1347,7 +1353,8 @@ func (s *EvsCameraStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_id := CameraParam(_raw_id)
-		_result, _err := s.Impl.GetIntParameterRange(ctx, _arg_id)
+		var _result ParameterRange
+		_result, _err = s.Impl.GetIntParameterRange(ctx, _arg_id)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1360,7 +1367,9 @@ func (s *EvsCameraStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIEvsCameraGetParameterList:
-		_result, _err := s.Impl.GetParameterList(ctx)
+		var _result []CameraParam
+		var _err error
+		_result, _err = s.Impl.GetParameterList(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1379,7 +1388,8 @@ func (s *EvsCameraStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetPhysicalCameraInfo(ctx, _arg_deviceId)
+		var _result CameraDesc
+		_result, _err = s.Impl.GetPhysicalCameraInfo(ctx, _arg_deviceId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1416,7 +1426,9 @@ func (s *EvsCameraStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.ImportExternalBuffers(ctx, _arg_buffers)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.ImportExternalBuffers(ctx, _arg_buffers)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1426,7 +1438,8 @@ func (s *EvsCameraStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIEvsCameraPauseVideoStream:
-		_err := s.Impl.PauseVideoStream(ctx)
+		var _err error
+		_err = s.Impl.PauseVideoStream(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1435,7 +1448,8 @@ func (s *EvsCameraStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIEvsCameraResumeVideoStream:
-		_err := s.Impl.ResumeVideoStream(ctx)
+		var _err error
+		_err = s.Impl.ResumeVideoStream(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1474,7 +1488,8 @@ func (s *EvsCameraStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetIntParameter(ctx, _arg_id, _arg_value)
+		var _result []int32
+		_result, _err = s.Impl.SetIntParameter(ctx, _arg_id, _arg_value)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1489,7 +1504,8 @@ func (s *EvsCameraStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIEvsCameraSetPrimaryClient:
-		_err := s.Impl.SetPrimaryClient(ctx)
+		var _err error
+		_err = s.Impl.SetPrimaryClient(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1521,7 +1537,8 @@ func (s *EvsCameraStub) OnTransaction(
 				_arg_receiver = NewEvsCameraStreamProxy(_receiverBinder)
 			}
 		}
-		_err := s.Impl.StartVideoStream(ctx, _arg_receiver)
+		var _err error
+		_err = s.Impl.StartVideoStream(ctx, _arg_receiver)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1542,7 +1559,8 @@ func (s *EvsCameraStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIEvsCameraStopVideoStream:
-		_err := s.Impl.StopVideoStream(ctx)
+		var _err error
+		_err = s.Impl.StopVideoStream(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1551,7 +1569,8 @@ func (s *EvsCameraStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIEvsCameraUnsetPrimaryClient:
-		_err := s.Impl.UnsetPrimaryClient(ctx)
+		var _err error
+		_err = s.Impl.UnsetPrimaryClient(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

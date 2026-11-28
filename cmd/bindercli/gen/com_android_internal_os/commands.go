@@ -14,7 +14,6 @@ import (
 	"github.com/AndroidGoLab/binder/cmd/bindercli/output"
 	"github.com/spf13/cobra"
 
-	"github.com/AndroidGoLab/binder/android/os/types"
 	os2 "github.com/AndroidGoLab/binder/com/android/internal_/os"
 )
 
@@ -23,7 +22,6 @@ func Register(root *cobra.Command) {
 	root.AddCommand(newCmdComAndroidInternalOsIBinaryTransparencyService())
 	root.AddCommand(newCmdComAndroidInternalOsIDropBoxManagerService())
 	root.AddCommand(newCmdComAndroidInternalOsIParcelFileDescriptorFactory())
-	root.AddCommand(newCmdComAndroidInternalOsIResultReceiver())
 	root.AddCommand(newCmdComAndroidInternalOsIShellCallback())
 }
 
@@ -36,8 +34,6 @@ func newCmdComAndroidInternalOsIBinaryTransparencyService() *cobra.Command {
 	cmd.AddCommand(newCmdComAndroidInternalOsIBinaryTransparencyService_GetSignedImageInfo())
 	cmd.AddCommand(newCmdComAndroidInternalOsIBinaryTransparencyService_RecordMeasurementsForAllPackages())
 	cmd.AddCommand(newCmdComAndroidInternalOsIBinaryTransparencyService_CollectAllApexInfo())
-	cmd.AddCommand(newCmdComAndroidInternalOsIBinaryTransparencyService_CollectAllUpdatedPreloadInfo())
-	cmd.AddCommand(newCmdComAndroidInternalOsIBinaryTransparencyService_CollectAllSilentInstalledMbaInfo())
 
 	return cmd
 }
@@ -174,96 +170,6 @@ func newCmdComAndroidInternalOsIBinaryTransparencyService_CollectAllApexInfo() *
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().Bool("includeTestOnly", false, "includeTestOnly (bool)")
 	_ = cmd.MarkFlagRequired("includeTestOnly")
-
-	return cmd
-}
-
-func newCmdComAndroidInternalOsIBinaryTransparencyService_CollectAllUpdatedPreloadInfo() *cobra.Command {
-	cmd := &cobra.Command{
-		Use:   "collect-all-updated-preload-info",
-		Short: "Call CollectAllUpdatedPreloadInfo(packagesToSkip Bundle) -> []IBinaryTransparencyServiceAppInfo",
-		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := cmd.Context()
-
-			conn, err := conn.Open(ctx, cmd)
-			if err != nil {
-				return err
-			}
-			defer conn.Close(ctx)
-
-			serviceName, _ := cmd.Flags().GetString("service-name")
-			var svc binder.IBinder
-			if serviceName != "" {
-				svc, err = conn.GetService(ctx, serviceName)
-			} else {
-				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.os.IBinaryTransparencyService")
-			}
-			if err != nil {
-				return err
-			}
-
-			svcProxy := os2.NewBinaryTransparencyServiceProxy(svc)
-
-			var flagPackagesToSkip types.Bundle
-
-			result, err := svcProxy.CollectAllUpdatedPreloadInfo(ctx, flagPackagesToSkip)
-			if err != nil {
-				return fmt.Errorf("com.android.internal.os.IBinaryTransparencyService.CollectAllUpdatedPreloadInfo: %w", err)
-			}
-
-			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("result", result)
-			return nil
-		},
-	}
-
-	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
-
-	return cmd
-}
-
-func newCmdComAndroidInternalOsIBinaryTransparencyService_CollectAllSilentInstalledMbaInfo() *cobra.Command {
-	cmd := &cobra.Command{
-		Use:   "collect-all-silent-installed-mba-info",
-		Short: "Call CollectAllSilentInstalledMbaInfo(packagesToSkip Bundle) -> []IBinaryTransparencyServiceAppInfo",
-		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := cmd.Context()
-
-			conn, err := conn.Open(ctx, cmd)
-			if err != nil {
-				return err
-			}
-			defer conn.Close(ctx)
-
-			serviceName, _ := cmd.Flags().GetString("service-name")
-			var svc binder.IBinder
-			if serviceName != "" {
-				svc, err = conn.GetService(ctx, serviceName)
-			} else {
-				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.os.IBinaryTransparencyService")
-			}
-			if err != nil {
-				return err
-			}
-
-			svcProxy := os2.NewBinaryTransparencyServiceProxy(svc)
-
-			var flagPackagesToSkip types.Bundle
-
-			result, err := svcProxy.CollectAllSilentInstalledMbaInfo(ctx, flagPackagesToSkip)
-			if err != nil {
-				return fmt.Errorf("com.android.internal.os.IBinaryTransparencyService.CollectAllSilentInstalledMbaInfo: %w", err)
-			}
-
-			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("result", result)
-			return nil
-		},
-	}
-
-	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 
 	return cmd
 }
@@ -657,69 +563,6 @@ func newCmdComAndroidInternalOsIParcelFileDescriptorFactory_Open() *cobra.Comman
 	_ = cmd.MarkFlagRequired("name")
 	cmd.Flags().Int32("mode", 0, "mode (int32)")
 	_ = cmd.MarkFlagRequired("mode")
-
-	return cmd
-}
-
-func newCmdComAndroidInternalOsIResultReceiver() *cobra.Command {
-	cmd := &cobra.Command{
-		Use:   "com.android.internal.os.IResultReceiver",
-		Short: "com.android.internal.os.IResultReceiver methods",
-	}
-
-	cmd.AddCommand(newCmdComAndroidInternalOsIResultReceiver_Send())
-
-	return cmd
-}
-
-func newCmdComAndroidInternalOsIResultReceiver_Send() *cobra.Command {
-	cmd := &cobra.Command{
-		Use:   "send",
-		Short: "Call Send(resultCode int32, resultData Bundle)",
-		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := cmd.Context()
-
-			conn, err := conn.Open(ctx, cmd)
-			if err != nil {
-				return err
-			}
-			defer conn.Close(ctx)
-
-			serviceName, _ := cmd.Flags().GetString("service-name")
-			var svc binder.IBinder
-			if serviceName != "" {
-				svc, err = conn.GetService(ctx, serviceName)
-			} else {
-				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.os.IResultReceiver")
-			}
-			if err != nil {
-				return err
-			}
-
-			svcProxy := os2.NewResultReceiverProxy(svc)
-
-			flagResultCode, err := cmd.Flags().GetInt32("resultCode")
-			if err != nil {
-				return fmt.Errorf("reading flag resultCode: %w", err)
-			}
-
-			var flagResultData types.Bundle
-
-			err = svcProxy.Send(ctx, flagResultCode, flagResultData)
-			if err != nil {
-				return fmt.Errorf("com.android.internal.os.IResultReceiver.Send: %w", err)
-			}
-
-			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("status", "ok")
-			return nil
-		},
-	}
-
-	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
-	cmd.Flags().Int32("resultCode", 0, "resultCode (int32)")
-	_ = cmd.MarkFlagRequired("resultCode")
 
 	return cmd
 }

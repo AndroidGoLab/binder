@@ -208,7 +208,8 @@ func (s *NfcClientCallbackStub) OnTransaction(
 			}
 			_arg_data = _bytes
 		}
-		_err := s.Impl.SendData(ctx, _arg_data)
+		var _err error
+		_err = s.Impl.SendData(ctx, _arg_data)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

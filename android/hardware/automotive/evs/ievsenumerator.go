@@ -1087,7 +1087,8 @@ func (s *EvsEnumeratorStub) OnTransaction(
 				_arg_carCamera = NewEvsCameraProxy(_carCameraBinder)
 			}
 		}
-		_err := s.Impl.CloseCamera(ctx, _arg_carCamera)
+		var _err error
+		_err = s.Impl.CloseCamera(ctx, _arg_carCamera)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1118,7 +1119,8 @@ func (s *EvsEnumeratorStub) OnTransaction(
 				_arg_display = NewEvsDisplayProxy(_displayBinder)
 			}
 		}
-		_err := s.Impl.CloseDisplay(ctx, _arg_display)
+		var _err error
+		_err = s.Impl.CloseDisplay(ctx, _arg_display)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1149,7 +1151,8 @@ func (s *EvsEnumeratorStub) OnTransaction(
 				_arg_evsUltrasonicsArray = NewEvsUltrasonicsArrayProxy(_evsUltrasonicsArrayBinder)
 			}
 		}
-		_err := s.Impl.CloseUltrasonicsArray(ctx, _arg_evsUltrasonicsArray)
+		var _err error
+		_err = s.Impl.CloseUltrasonicsArray(ctx, _arg_evsUltrasonicsArray)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1170,7 +1173,9 @@ func (s *EvsEnumeratorStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIEvsEnumeratorGetCameraList:
-		_result, _err := s.Impl.GetCameraList(ctx)
+		var _result []CameraDesc
+		var _err error
+		_result, _err = s.Impl.GetCameraList(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1188,7 +1193,9 @@ func (s *EvsEnumeratorStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIEvsEnumeratorGetDisplayIdList:
-		_result, _err := s.Impl.GetDisplayIdList(ctx)
+		var _result []byte
+		var _err error
+		_result, _err = s.Impl.GetDisplayIdList(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1202,7 +1209,9 @@ func (s *EvsEnumeratorStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIEvsEnumeratorGetDisplayState:
-		_result, _err := s.Impl.GetDisplayState(ctx)
+		var _result DisplayState
+		var _err error
+		_result, _err = s.Impl.GetDisplayState(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1224,7 +1233,9 @@ func (s *EvsEnumeratorStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetStreamList(ctx, _arg_description)
+		var _result []Stream
+		var _err error
+		_result, _err = s.Impl.GetStreamList(ctx, _arg_description)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1242,7 +1253,9 @@ func (s *EvsEnumeratorStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIEvsEnumeratorGetUltrasonicsArrayList:
-		_result, _err := s.Impl.GetUltrasonicsArrayList(ctx)
+		var _result []UltrasonicsArrayDesc
+		var _err error
+		_result, _err = s.Impl.GetUltrasonicsArrayList(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1260,7 +1273,9 @@ func (s *EvsEnumeratorStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIEvsEnumeratorIsHardware:
-		_result, _err := s.Impl.IsHardware(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsHardware(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1286,7 +1301,8 @@ func (s *EvsEnumeratorStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.OpenCamera(ctx, _arg_cameraId, _arg_streamCfg)
+		var _result IEvsCamera
+		_result, _err = s.Impl.OpenCamera(ctx, _arg_cameraId, _arg_streamCfg)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1314,7 +1330,8 @@ func (s *EvsEnumeratorStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.OpenDisplay(ctx, _arg_id)
+		var _result IEvsDisplay
+		_result, _err = s.Impl.OpenDisplay(ctx, _arg_id)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1342,7 +1359,8 @@ func (s *EvsEnumeratorStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.OpenUltrasonicsArray(ctx, _arg_ultrasonicsArrayId)
+		var _result IEvsUltrasonicsArray
+		_result, _err = s.Impl.OpenUltrasonicsArray(ctx, _arg_ultrasonicsArrayId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1376,7 +1394,8 @@ func (s *EvsEnumeratorStub) OnTransaction(
 				_arg_callback = NewEvsEnumeratorStatusCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.RegisterStatusCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.RegisterStatusCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1401,7 +1420,8 @@ func (s *EvsEnumeratorStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetDisplayStateById(ctx, _arg_id)
+		var _result DisplayState
+		_result, _err = s.Impl.GetDisplayStateById(ctx, _arg_id)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

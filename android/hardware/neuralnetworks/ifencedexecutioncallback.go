@@ -21,7 +21,7 @@ const (
 
 type IFencedExecutionCallback interface {
 	AsBinder() binder.IBinder
-	GetExecutionInfo(ctx context.Context, timingLaunched *Timing, timingFenced *Timing) (ErrorStatus, error)
+	GetExecutionInfo(ctx context.Context) (ErrorStatus, Timing, Timing, error)
 }
 
 type FencedExecutionCallbackProxy struct {
@@ -42,15 +42,7 @@ var _ IFencedExecutionCallback = (*FencedExecutionCallbackProxy)(nil)
 
 func (p *FencedExecutionCallbackProxy) GetExecutionInfo(
 	ctx context.Context,
-	timingLaunched *Timing,
-	timingFenced *Timing,
-) (_result ErrorStatus, _err error) {
-	if timingLaunched == nil {
-		return _result, fmt.Errorf("%s: nil timingLaunched destination", DescriptorIFencedExecutionCallback+"."+MethodIFencedExecutionCallbackGetExecutionInfo)
-	}
-	if timingFenced == nil {
-		return _result, fmt.Errorf("%s: nil timingFenced destination", DescriptorIFencedExecutionCallback+"."+MethodIFencedExecutionCallbackGetExecutionInfo)
-	}
+) (_result ErrorStatus, _outTimingLaunched Timing, _outTimingFenced Timing, _err error) {
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -71,7 +63,7 @@ func (p *FencedExecutionCallbackProxy) GetExecutionInfo(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIFencedExecutionCallback+"."+MethodIFencedExecutionCallbackGetExecutionInfo, _di, _err)
+					return _result, _outTimingLaunched, _outTimingFenced, fmt.Errorf("%s: device parameter %d: %w", DescriptorIFencedExecutionCallback+"."+MethodIFencedExecutionCallbackGetExecutionInfo, _di, _err)
 				}
 			case 0:
 			case 1:
@@ -81,7 +73,7 @@ func (p *FencedExecutionCallbackProxy) GetExecutionInfo(
 
 	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIFencedExecutionCallback, MethodIFencedExecutionCallbackGetExecutionInfo, TransactionIFencedExecutionCallbackGetExecutionInfo)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFencedExecutionCallback, MethodIFencedExecutionCallbackGetExecutionInfo, _err)
+		return _result, _outTimingLaunched, _outTimingFenced, fmt.Errorf("resolving %s.%s: %w", DescriptorIFencedExecutionCallback, MethodIFencedExecutionCallbackGetExecutionInfo, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
@@ -94,41 +86,41 @@ func (p *FencedExecutionCallbackProxy) GetExecutionInfo(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _result, _outTimingLaunched, _outTimingFenced, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIFencedExecutionCallback+"."+MethodIFencedExecutionCallbackGetExecutionInfo)
+		return _result, _outTimingLaunched, _outTimingFenced, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIFencedExecutionCallback+"."+MethodIFencedExecutionCallbackGetExecutionInfo)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _result, _outTimingLaunched, _outTimingFenced, _err
 	}
 
 	_raw, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _result, _outTimingLaunched, _outTimingFenced, _err
 	}
 	_result = ErrorStatus(_raw)
 	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _result, _outTimingLaunched, _outTimingFenced, _err
 			}
 			if _nullInd != 0 {
-				if _err = (*timingLaunched).UnmarshalParcel(_reply); _err != nil {
-					return _result, _err
+				if _err = _outTimingLaunched.UnmarshalParcel(_reply); _err != nil {
+					return _result, _outTimingLaunched, _outTimingFenced, _err
 				}
 			}
 		}
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _result, _outTimingLaunched, _outTimingFenced, _err
 			}
 			if _nullInd != 0 {
-				if _err = (*timingFenced).UnmarshalParcel(_reply); _err != nil {
-					return _result, _err
+				if _err = _outTimingFenced.UnmarshalParcel(_reply); _err != nil {
+					return _result, _outTimingLaunched, _outTimingFenced, _err
 				}
 			}
 		}
@@ -139,11 +131,11 @@ func (p *FencedExecutionCallbackProxy) GetExecutionInfo(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _result, _err
+						return _result, _outTimingLaunched, _outTimingFenced, _err
 					}
 					if _nullInd != 0 {
-						if _err = (*timingLaunched).UnmarshalParcel(_reply); _err != nil {
-							return _result, _err
+						if _err = _outTimingLaunched.UnmarshalParcel(_reply); _err != nil {
+							return _result, _outTimingLaunched, _outTimingFenced, _err
 						}
 					}
 				}
@@ -151,11 +143,11 @@ func (p *FencedExecutionCallbackProxy) GetExecutionInfo(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _result, _err
+						return _result, _outTimingLaunched, _outTimingFenced, _err
 					}
 					if _nullInd != 0 {
-						if _err = (*timingFenced).UnmarshalParcel(_reply); _err != nil {
-							return _result, _err
+						if _err = _outTimingFenced.UnmarshalParcel(_reply); _err != nil {
+							return _result, _outTimingLaunched, _outTimingFenced, _err
 						}
 					}
 				}
@@ -163,7 +155,7 @@ func (p *FencedExecutionCallbackProxy) GetExecutionInfo(
 		}
 	}
 
-	return _result, nil
+	return _result, _outTimingLaunched, _outTimingFenced, nil
 }
 
 // FencedExecutionCallbackStub dispatches incoming binder transactions
@@ -190,9 +182,11 @@ func (s *FencedExecutionCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIFencedExecutionCallbackGetExecutionInfo:
+		var _result ErrorStatus
 		var _arg_timingLaunched Timing
 		var _arg_timingFenced Timing
-		_result, _err := s.Impl.GetExecutionInfo(ctx, &_arg_timingLaunched, &_arg_timingFenced)
+		var _err error
+		_result, _arg_timingLaunched, _arg_timingFenced, _err = s.Impl.GetExecutionInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -218,7 +212,7 @@ func (s *FencedExecutionCallbackStub) OnTransaction(
 // provide to NewFencedExecutionCallbackStub. It contains only the business methods,
 // without AsBinder (which is provided by the stub itself).
 type IFencedExecutionCallbackServer interface {
-	GetExecutionInfo(ctx context.Context, timingLaunched *Timing, timingFenced *Timing) (ErrorStatus, error)
+	GetExecutionInfo(ctx context.Context) (ErrorStatus, Timing, Timing, error)
 }
 
 type fencedExecutionCallbackStubWrapper struct {
@@ -232,10 +226,8 @@ func (w *fencedExecutionCallbackStubWrapper) AsBinder() binder.IBinder {
 
 func (w *fencedExecutionCallbackStubWrapper) GetExecutionInfo(
 	ctx context.Context,
-	timingLaunched *Timing,
-	timingFenced *Timing,
-) (ErrorStatus, error) {
-	return w.impl.GetExecutionInfo(ctx, timingLaunched, timingFenced)
+) (ErrorStatus, Timing, Timing, error) {
+	return w.impl.GetExecutionInfo(ctx)
 }
 
 var _ IFencedExecutionCallback = (*fencedExecutionCallbackStubWrapper)(nil)

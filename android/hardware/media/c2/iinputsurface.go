@@ -265,7 +265,9 @@ func (s *InputSurfaceStub) OnTransaction(
 
 	switch code {
 	case TransactionIInputSurfaceGetSurface:
-		_result, _err := s.Impl.GetSurface(ctx)
+		var _result view.Surface
+		var _err error
+		_result, _err = s.Impl.GetSurface(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -278,7 +280,9 @@ func (s *InputSurfaceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIInputSurfaceGetConfigurable:
-		_result, _err := s.Impl.GetConfigurable(ctx)
+		var _result IConfigurable
+		var _err error
+		_result, _err = s.Impl.GetConfigurable(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -312,7 +316,9 @@ func (s *InputSurfaceStub) OnTransaction(
 				_arg_sink = NewInputSinkProxy(_sinkBinder)
 			}
 		}
-		_result, _err := s.Impl.Connect(ctx, _arg_sink)
+		var _result IInputSurfaceConnection
+		var _err error
+		_result, _err = s.Impl.Connect(ctx, _arg_sink)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

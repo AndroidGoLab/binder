@@ -685,7 +685,9 @@ func (s *TimeZoneDetectorServiceStub) OnTransaction(
 
 	switch code {
 	case TransactionITimeZoneDetectorServiceGetCapabilitiesAndConfig:
-		_result, _err := s.Impl.GetCapabilitiesAndConfig(ctx)
+		var _result time.TimeZoneCapabilitiesAndConfig
+		var _err error
+		_result, _err = s.Impl.GetCapabilitiesAndConfig(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -708,7 +710,8 @@ func (s *TimeZoneDetectorServiceStub) OnTransaction(
 				_arg_listener = time.NewTimeZoneDetectorListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.AddListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.AddListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -739,7 +742,8 @@ func (s *TimeZoneDetectorServiceStub) OnTransaction(
 				_arg_listener = time.NewTimeZoneDetectorListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.RemoveListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.RemoveListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -772,7 +776,9 @@ func (s *TimeZoneDetectorServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.UpdateConfiguration(ctx, _arg_configuration)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.UpdateConfiguration(ctx, _arg_configuration)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -782,7 +788,9 @@ func (s *TimeZoneDetectorServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionITimeZoneDetectorServiceGetTimeZoneState:
-		_result, _err := s.Impl.GetTimeZoneState(ctx)
+		var _result time.TimeZoneState
+		var _err error
+		_result, _err = s.Impl.GetTimeZoneState(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -799,7 +807,8 @@ func (s *TimeZoneDetectorServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ConfirmTimeZone(ctx, _arg_timeZoneId)
+		var _result bool
+		_result, _err = s.Impl.ConfirmTimeZone(ctx, _arg_timeZoneId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -821,7 +830,9 @@ func (s *TimeZoneDetectorServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.SetManualTimeZone(ctx, _arg_timeZoneSuggestion)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.SetManualTimeZone(ctx, _arg_timeZoneSuggestion)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -843,7 +854,9 @@ func (s *TimeZoneDetectorServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.SuggestManualTimeZone(ctx, _arg_timeZoneSuggestion)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.SuggestManualTimeZone(ctx, _arg_timeZoneSuggestion)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -865,7 +878,8 @@ func (s *TimeZoneDetectorServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SuggestTelephonyTimeZone(ctx, _arg_timeZoneSuggestion)
+		var _err error
+		_err = s.Impl.SuggestTelephonyTimeZone(ctx, _arg_timeZoneSuggestion)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

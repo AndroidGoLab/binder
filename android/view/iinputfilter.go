@@ -226,10 +226,12 @@ func (s *InputFilterStub) OnTransaction(
 				_arg_host = NewInputFilterHostProxy(_hostBinder)
 			}
 		}
-		_err := s.Impl.Install(ctx, _arg_host)
+		var _err error
+		_err = s.Impl.Install(ctx, _arg_host)
 		return nil, _err
 	case TransactionIInputFilterUninstall:
-		_err := s.Impl.Uninstall(ctx)
+		var _err error
+		_err = s.Impl.Uninstall(ctx)
 		return nil, _err
 	case TransactionIInputFilterFilterInputEvent:
 		var _arg_event InputEvent

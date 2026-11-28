@@ -327,7 +327,9 @@ func (s *CanControllerStub) OnTransaction(
 
 	switch code {
 	case TransactionICanControllerGetSupportedInterfaceTypes:
-		_result, _err := s.Impl.GetSupportedInterfaceTypes(ctx)
+		var _result []InterfaceType
+		var _err error
+		_result, _err = s.Impl.GetSupportedInterfaceTypes(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -346,7 +348,8 @@ func (s *CanControllerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetInterfaceName(ctx, _arg_busName)
+		var _result string
+		_result, _err = s.Impl.GetInterfaceName(ctx, _arg_busName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -368,7 +371,9 @@ func (s *CanControllerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.UpBus(ctx, _arg_config)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.UpBus(ctx, _arg_config)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

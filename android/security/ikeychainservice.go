@@ -2025,7 +2025,8 @@ func (s *KeyChainServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.RequestPrivateKey(ctx, _arg_alias)
+		var _result string
+		_result, _err = s.Impl.RequestPrivateKey(ctx, _arg_alias)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2039,7 +2040,8 @@ func (s *KeyChainServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetCertificate(ctx, _arg_alias)
+		var _result []byte
+		_result, _err = s.Impl.GetCertificate(ctx, _arg_alias)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2053,7 +2055,8 @@ func (s *KeyChainServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetCaCertificates(ctx, _arg_alias)
+		var _result []byte
+		_result, _err = s.Impl.GetCaCertificates(ctx, _arg_alias)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2067,7 +2070,8 @@ func (s *KeyChainServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsUserSelectable(ctx, _arg_alias)
+		var _result bool
+		_result, _err = s.Impl.IsUserSelectable(ctx, _arg_alias)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2110,7 +2114,8 @@ func (s *KeyChainServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GenerateKeyPair(ctx, _arg_algorithm, _arg_spec)
+		var _result int32
+		_result, _err = s.Impl.GenerateKeyPair(ctx, _arg_algorithm, _arg_spec)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2140,7 +2145,8 @@ func (s *KeyChainServiceStub) OnTransaction(
 			}
 			_arg_certChain = _bytes
 		}
-		_result, _err := s.Impl.SetKeyPairCertificate(ctx, _arg_alias, _arg_userCert, _arg_certChain)
+		var _result bool
+		_result, _err = s.Impl.SetKeyPairCertificate(ctx, _arg_alias, _arg_userCert, _arg_certChain)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2158,7 +2164,9 @@ func (s *KeyChainServiceStub) OnTransaction(
 			}
 			_arg_caCertificate = _bytes
 		}
-		_result, _err := s.Impl.InstallCaCertificate(ctx, _arg_caCertificate)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.InstallCaCertificate(ctx, _arg_caCertificate)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2200,7 +2208,8 @@ func (s *KeyChainServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.InstallKeyPair(ctx, _arg_privateKey, _arg_userCert, _arg_certChain, _arg_alias, _arg_uid)
+		var _result bool
+		_result, _err = s.Impl.InstallKeyPair(ctx, _arg_privateKey, _arg_userCert, _arg_certChain, _arg_alias, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2214,7 +2223,8 @@ func (s *KeyChainServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.RemoveKeyPair(ctx, _arg_alias)
+		var _result bool
+		_result, _err = s.Impl.RemoveKeyPair(ctx, _arg_alias)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2228,7 +2238,8 @@ func (s *KeyChainServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ContainsKeyPair(ctx, _arg_alias)
+		var _result bool
+		_result, _err = s.Impl.ContainsKeyPair(ctx, _arg_alias)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2242,7 +2253,8 @@ func (s *KeyChainServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetGrants(ctx, _arg_alias)
+		var _result []int32
+		_result, _err = s.Impl.GetGrants(ctx, _arg_alias)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2263,7 +2275,8 @@ func (s *KeyChainServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.DeleteCaCertificate(ctx, _arg_alias)
+		var _result bool
+		_result, _err = s.Impl.DeleteCaCertificate(ctx, _arg_alias)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2273,7 +2286,9 @@ func (s *KeyChainServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIKeyChainServiceReset:
-		_result, _err := s.Impl.Reset(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.Reset(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2283,7 +2298,9 @@ func (s *KeyChainServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIKeyChainServiceGetUserCaAliases:
-		_result, _err := s.Impl.GetUserCaAliases(ctx)
+		var _result pm.StringParceledListSlice
+		var _err error
+		_result, _err = s.Impl.GetUserCaAliases(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2296,7 +2313,9 @@ func (s *KeyChainServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIKeyChainServiceGetSystemCaAliases:
-		_result, _err := s.Impl.GetSystemCaAliases(ctx)
+		var _result pm.StringParceledListSlice
+		var _err error
+		_result, _err = s.Impl.GetSystemCaAliases(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2313,7 +2332,8 @@ func (s *KeyChainServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ContainsCaAlias(ctx, _arg_alias)
+		var _result bool
+		_result, _err = s.Impl.ContainsCaAlias(ctx, _arg_alias)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2331,7 +2351,8 @@ func (s *KeyChainServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetEncodedCaCertificate(ctx, _arg_alias, _arg_includeDeletedSystem)
+		var _result []byte
+		_result, _err = s.Impl.GetEncodedCaCertificate(ctx, _arg_alias, _arg_includeDeletedSystem)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2349,7 +2370,8 @@ func (s *KeyChainServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetCaCertificateChainAliases(ctx, _arg_rootAlias, _arg_includeDeletedSystem)
+		var _result []string
+		_result, _err = s.Impl.GetCaCertificateChainAliases(ctx, _arg_rootAlias, _arg_includeDeletedSystem)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2391,7 +2413,9 @@ func (s *KeyChainServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIKeyChainServiceHasCredentialManagementApp:
-		_result, _err := s.Impl.HasCredentialManagementApp(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.HasCredentialManagementApp(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2401,7 +2425,9 @@ func (s *KeyChainServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIKeyChainServiceGetCredentialManagementAppPackageName:
-		_result, _err := s.Impl.GetCredentialManagementAppPackageName(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetCredentialManagementAppPackageName(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2411,7 +2437,9 @@ func (s *KeyChainServiceStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIKeyChainServiceGetCredentialManagementAppPolicy:
-		_result, _err := s.Impl.GetCredentialManagementAppPolicy(ctx)
+		var _result AppUriAuthenticationPolicy
+		var _err error
+		_result, _err = s.Impl.GetCredentialManagementAppPolicy(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2440,7 +2468,8 @@ func (s *KeyChainServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetPredefinedAliasForPackageAndUri(ctx, _arg_packageName, _arg_uri)
+		var _result string
+		_result, _err = s.Impl.GetPredefinedAliasForPackageAndUri(ctx, _arg_packageName, _arg_uri)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2462,7 +2491,8 @@ func (s *KeyChainServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIKeyChainServiceRemoveCredentialManagementApp:
-		_err := s.Impl.RemoveCredentialManagementApp(ctx)
+		var _err error
+		_err = s.Impl.RemoveCredentialManagementApp(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2475,7 +2505,8 @@ func (s *KeyChainServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsCredentialManagementApp(ctx, _arg_packageName)
+		var _result bool
+		_result, _err = s.Impl.IsCredentialManagementApp(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2497,7 +2528,8 @@ func (s *KeyChainServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetGrant(ctx, _arg_uid, _arg_alias, _arg_value)
+		var _result bool
+		_result, _err = s.Impl.SetGrant(ctx, _arg_uid, _arg_alias, _arg_value)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2515,7 +2547,8 @@ func (s *KeyChainServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.HasGrant(ctx, _arg_uid, _arg_alias)
+		var _result bool
+		_result, _err = s.Impl.HasGrant(ctx, _arg_uid, _arg_alias)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2529,7 +2562,8 @@ func (s *KeyChainServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetWifiKeyGrantAsUser(ctx, _arg_alias)
+		var _result string
+		_result, _err = s.Impl.GetWifiKeyGrantAsUser(ctx, _arg_alias)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

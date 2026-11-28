@@ -149,7 +149,8 @@ func (s *ClearCredentialStateCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIClearCredentialStateCallbackOnSuccess:
-		_err := s.Impl.OnSuccess(ctx)
+		var _err error
+		_err = s.Impl.OnSuccess(ctx)
 		return nil, _err
 	case TransactionIClearCredentialStateCallbackOnError:
 		_arg_errorType, _err := _data.ReadString16()

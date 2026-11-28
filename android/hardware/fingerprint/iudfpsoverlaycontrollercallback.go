@@ -92,7 +92,8 @@ func (s *UdfpsOverlayControllerCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIUdfpsOverlayControllerCallbackOnUserCanceled:
-		_err := s.Impl.OnUserCanceled(ctx)
+		var _err error
+		_err = s.Impl.OnUserCanceled(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

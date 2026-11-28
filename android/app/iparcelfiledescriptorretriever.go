@@ -108,7 +108,9 @@ func (s *ParcelFileDescriptorRetrieverStub) OnTransaction(
 
 	switch code {
 	case TransactionIParcelFileDescriptorRetrieverGetPfd:
-		_result, _err := s.Impl.GetPfd(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetPfd(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

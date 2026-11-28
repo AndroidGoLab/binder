@@ -315,7 +315,8 @@ func (s *BufferSubscriberStub) OnTransaction(
 				_arg_subscription = NewBufferSubscriptionProxy(_subscriptionBinder)
 			}
 		}
-		_err := s.Impl.OnSubscribe(ctx, _arg_subscription)
+		var _err error
+		_err = s.Impl.OnSubscribe(ctx, _arg_subscription)
 		return nil, _err
 	case TransactionIBufferSubscriberOnBufferCacheUpdate:
 		var _arg_update BufferCacheUpdate
@@ -330,7 +331,8 @@ func (s *BufferSubscriberStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnBufferCacheUpdate(ctx, _arg_update)
+		var _err error
+		_err = s.Impl.OnBufferCacheUpdate(ctx, _arg_update)
 		return nil, _err
 	case TransactionIBufferSubscriberOnNext:
 		var _arg_frame Frame
@@ -345,13 +347,16 @@ func (s *BufferSubscriberStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnNext(ctx, _arg_frame)
+		var _err error
+		_err = s.Impl.OnNext(ctx, _arg_frame)
 		return nil, _err
 	case TransactionIBufferSubscriberOnError:
-		_err := s.Impl.OnError(ctx)
+		var _err error
+		_err = s.Impl.OnError(ctx)
 		return nil, _err
 	case TransactionIBufferSubscriberOnComplete:
-		_err := s.Impl.OnComplete(ctx)
+		var _err error
+		_err = s.Impl.OnComplete(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

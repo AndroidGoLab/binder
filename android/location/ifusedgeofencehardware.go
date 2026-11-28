@@ -488,7 +488,9 @@ func (s *FusedGeofenceHardwareStub) OnTransaction(
 
 	switch code {
 	case TransactionIFusedGeofenceHardwareIsSupported:
-		_result, _err := s.Impl.IsSupported(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsSupported(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -522,7 +524,8 @@ func (s *FusedGeofenceHardwareStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.AddGeofences(ctx, _arg_geofenceRequestsArray)
+		var _err error
+		_err = s.Impl.AddGeofences(ctx, _arg_geofenceRequestsArray)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -550,7 +553,8 @@ func (s *FusedGeofenceHardwareStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.RemoveGeofences(ctx, _arg_geofenceIds)
+		var _err error
+		_err = s.Impl.RemoveGeofences(ctx, _arg_geofenceIds)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

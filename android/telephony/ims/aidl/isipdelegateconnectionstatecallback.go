@@ -384,7 +384,8 @@ func (s *SipDelegateConnectionStateCallbackStub) OnTransaction(
 				_arg_c = NewSipDelegateProxy(_cBinder)
 			}
 		}
-		_err := s.Impl.OnCreated(ctx, _arg_c)
+		var _err error
+		_err = s.Impl.OnCreated(ctx, _arg_c)
 		return nil, _err
 	case TransactionISipDelegateConnectionStateCallbackOnFeatureTagStatusChanged:
 		var _arg_registrationState ims.DelegateRegistrationState
@@ -423,7 +424,8 @@ func (s *SipDelegateConnectionStateCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnFeatureTagStatusChanged(ctx, _arg_registrationState, _arg_deniedFeatureTags)
+		var _err error
+		_err = s.Impl.OnFeatureTagStatusChanged(ctx, _arg_registrationState, _arg_deniedFeatureTags)
 		return nil, _err
 	case TransactionISipDelegateConnectionStateCallbackOnImsConfigurationChanged:
 		var _arg_registeredSipConfig ims.SipDelegateImsConfiguration
@@ -438,7 +440,8 @@ func (s *SipDelegateConnectionStateCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnImsConfigurationChanged(ctx, _arg_registeredSipConfig)
+		var _err error
+		_err = s.Impl.OnImsConfigurationChanged(ctx, _arg_registeredSipConfig)
 		return nil, _err
 	case TransactionISipDelegateConnectionStateCallbackOnConfigurationChanged:
 		var _arg_registeredSipConfig ims.SipDelegateConfiguration
@@ -453,7 +456,8 @@ func (s *SipDelegateConnectionStateCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnConfigurationChanged(ctx, _arg_registeredSipConfig)
+		var _err error
+		_err = s.Impl.OnConfigurationChanged(ctx, _arg_registeredSipConfig)
 		return nil, _err
 	case TransactionISipDelegateConnectionStateCallbackOnDestroyed:
 		_arg_reason, _err := _data.ReadInt32()

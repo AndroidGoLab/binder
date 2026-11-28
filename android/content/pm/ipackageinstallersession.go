@@ -2183,7 +2183,9 @@ func (s *PackageInstallerSessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPackageInstallerSessionGetNames:
-		_result, _err := s.Impl.GetNames(ctx)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.GetNames(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2212,7 +2214,8 @@ func (s *PackageInstallerSessionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.OpenWrite(ctx, _arg_name, _arg_offsetBytes, _arg_lengthBytes)
+		var _result int32
+		_result, _err = s.Impl.OpenWrite(ctx, _arg_name, _arg_offsetBytes, _arg_lengthBytes)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2226,7 +2229,8 @@ func (s *PackageInstallerSessionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.OpenRead(ctx, _arg_name)
+		var _result int32
+		_result, _err = s.Impl.OpenRead(ctx, _arg_name)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2388,7 +2392,8 @@ func (s *PackageInstallerSessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPackageInstallerSessionClose:
-		_err := s.Impl.Close(ctx)
+		var _err error
+		_err = s.Impl.Close(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2447,7 +2452,8 @@ func (s *PackageInstallerSessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPackageInstallerSessionAbandon:
-		_err := s.Impl.Abandon(ctx)
+		var _err error
+		_err = s.Impl.Abandon(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2456,7 +2462,8 @@ func (s *PackageInstallerSessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPackageInstallerSessionSeal:
-		_err := s.Impl.Seal(ctx)
+		var _err error
+		_err = s.Impl.Seal(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2465,7 +2472,9 @@ func (s *PackageInstallerSessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPackageInstallerSessionFetchPackageNames:
-		_result, _err := s.Impl.FetchPackageNames(ctx)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.FetchPackageNames(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2482,7 +2491,9 @@ func (s *PackageInstallerSessionStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIPackageInstallerSessionGetDataLoaderParams:
-		_result, _err := s.Impl.GetDataLoaderParams(ctx)
+		var _result DataLoaderParamsParcel
+		var _err error
+		_result, _err = s.Impl.GetDataLoaderParams(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2549,7 +2560,9 @@ func (s *PackageInstallerSessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPackageInstallerSessionIsMultiPackage:
-		_result, _err := s.Impl.IsMultiPackage(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsMultiPackage(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2559,7 +2572,9 @@ func (s *PackageInstallerSessionStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIPackageInstallerSessionGetChildSessionIds:
-		_result, _err := s.Impl.GetChildSessionIds(ctx)
+		var _result []int32
+		var _err error
+		_result, _err = s.Impl.GetChildSessionIds(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2602,7 +2617,9 @@ func (s *PackageInstallerSessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPackageInstallerSessionGetParentSessionId:
-		_result, _err := s.Impl.GetParentSessionId(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetParentSessionId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2612,7 +2629,9 @@ func (s *PackageInstallerSessionStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIPackageInstallerSessionIsStaged:
-		_result, _err := s.Impl.IsStaged(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsStaged(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2622,7 +2641,9 @@ func (s *PackageInstallerSessionStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIPackageInstallerSessionGetInstallFlags:
-		_result, _err := s.Impl.GetInstallFlags(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetInstallFlags(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2656,7 +2677,8 @@ func (s *PackageInstallerSessionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.RequestUserPreapproval(ctx, _arg_details, _arg_statusReceiver)
+		var _err error
+		_err = s.Impl.RequestUserPreapproval(ctx, _arg_details, _arg_statusReceiver)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2677,7 +2699,9 @@ func (s *PackageInstallerSessionStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIPackageInstallerSessionIsApplicationEnabledSettingPersistent:
-		_result, _err := s.Impl.IsApplicationEnabledSettingPersistent(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsApplicationEnabledSettingPersistent(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2687,7 +2711,9 @@ func (s *PackageInstallerSessionStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIPackageInstallerSessionIsRequestUpdateOwnership:
-		_result, _err := s.Impl.IsRequestUpdateOwnership(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsRequestUpdateOwnership(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2697,7 +2723,9 @@ func (s *PackageInstallerSessionStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIPackageInstallerSessionGetAppMetadataFd:
-		_result, _err := s.Impl.GetAppMetadataFd(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetAppMetadataFd(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2707,7 +2735,9 @@ func (s *PackageInstallerSessionStub) OnTransaction(
 		_reply.WriteParcelFileDescriptor(_result)
 		return _reply, nil
 	case TransactionIPackageInstallerSessionOpenWriteAppMetadata:
-		_result, _err := s.Impl.OpenWriteAppMetadata(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.OpenWriteAppMetadata(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2717,7 +2747,8 @@ func (s *PackageInstallerSessionStub) OnTransaction(
 		_reply.WriteParcelFileDescriptor(_result)
 		return _reply, nil
 	case TransactionIPackageInstallerSessionRemoveAppMetadata:
-		_err := s.Impl.RemoveAppMetadata(ctx)
+		var _err error
+		_err = s.Impl.RemoveAppMetadata(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2738,7 +2769,8 @@ func (s *PackageInstallerSessionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetPreVerifiedDomains(ctx, _arg_preVerifiedDomains)
+		var _err error
+		_err = s.Impl.SetPreVerifiedDomains(ctx, _arg_preVerifiedDomains)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2747,7 +2779,9 @@ func (s *PackageInstallerSessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPackageInstallerSessionGetPreVerifiedDomains:
-		_result, _err := s.Impl.GetPreVerifiedDomains(ctx)
+		var _result domain.DomainSet
+		var _err error
+		_result, _err = s.Impl.GetPreVerifiedDomains(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

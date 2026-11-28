@@ -276,7 +276,8 @@ func (s *ResourceObserverServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.RegisterObserver(ctx, _arg_observer, _arg_filters)
+		var _err error
+		_err = s.Impl.RegisterObserver(ctx, _arg_observer, _arg_filters)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -307,7 +308,8 @@ func (s *ResourceObserverServiceStub) OnTransaction(
 				_arg_observer = NewResourceObserverProxy(_observerBinder)
 			}
 		}
-		_err := s.Impl.UnregisterObserver(ctx, _arg_observer)
+		var _err error
+		_err = s.Impl.UnregisterObserver(ctx, _arg_observer)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

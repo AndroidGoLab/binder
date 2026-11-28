@@ -310,13 +310,16 @@ func (s *VisualQueryDetectionVoiceInteractionCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnResultDetected(ctx, _arg_partialResult)
+		var _err error
+		_err = s.Impl.OnResultDetected(ctx, _arg_partialResult)
 		return nil, _err
 	case TransactionIVisualQueryDetectionVoiceInteractionCallbackOnQueryFinished:
-		_err := s.Impl.OnQueryFinished(ctx)
+		var _err error
+		_err = s.Impl.OnQueryFinished(ctx)
 		return nil, _err
 	case TransactionIVisualQueryDetectionVoiceInteractionCallbackOnQueryRejected:
-		_err := s.Impl.OnQueryRejected(ctx)
+		var _err error
+		_err = s.Impl.OnQueryRejected(ctx)
 		return nil, _err
 	case TransactionIVisualQueryDetectionVoiceInteractionCallbackOnVisualQueryDetectionServiceFailure:
 		var _arg_visualQueryDetectionServiceFailure VisualQueryDetectionServiceFailure
@@ -331,7 +334,8 @@ func (s *VisualQueryDetectionVoiceInteractionCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnVisualQueryDetectionServiceFailure(ctx, _arg_visualQueryDetectionServiceFailure)
+		var _err error
+		_err = s.Impl.OnVisualQueryDetectionServiceFailure(ctx, _arg_visualQueryDetectionServiceFailure)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

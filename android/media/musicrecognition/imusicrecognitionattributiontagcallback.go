@@ -116,7 +116,8 @@ func (s *MusicRecognitionAttributionTagCallbackStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.OnAttributionTag(ctx)
+		var _err error
+		_err = s.Impl.OnAttributionTag(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

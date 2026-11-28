@@ -557,7 +557,9 @@ func (s *ActivityRecognitionHardwareStub) OnTransaction(
 
 	switch code {
 	case TransactionIActivityRecognitionHardwareGetSupportedActivities:
-		_result, _err := s.Impl.GetSupportedActivities(ctx)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.GetSupportedActivities(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -578,7 +580,8 @@ func (s *ActivityRecognitionHardwareStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsActivitySupported(ctx, _arg_activityType)
+		var _result bool
+		_result, _err = s.Impl.IsActivitySupported(ctx, _arg_activityType)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -598,7 +601,9 @@ func (s *ActivityRecognitionHardwareStub) OnTransaction(
 				_arg_sink = NewActivityRecognitionHardwareSinkProxy(_sinkBinder)
 			}
 		}
-		_result, _err := s.Impl.RegisterSink(ctx, _arg_sink)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.RegisterSink(ctx, _arg_sink)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -630,7 +635,9 @@ func (s *ActivityRecognitionHardwareStub) OnTransaction(
 				_arg_sink = NewActivityRecognitionHardwareSinkProxy(_sinkBinder)
 			}
 		}
-		_result, _err := s.Impl.UnregisterSink(ctx, _arg_sink)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.UnregisterSink(ctx, _arg_sink)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -664,7 +671,8 @@ func (s *ActivityRecognitionHardwareStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.EnableActivityEvent(ctx, _arg_activityType, _arg_eventType, _arg_reportLatencyNs)
+		var _result bool
+		_result, _err = s.Impl.EnableActivityEvent(ctx, _arg_activityType, _arg_eventType, _arg_reportLatencyNs)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -682,7 +690,8 @@ func (s *ActivityRecognitionHardwareStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.DisableActivityEvent(ctx, _arg_activityType, _arg_eventType)
+		var _result bool
+		_result, _err = s.Impl.DisableActivityEvent(ctx, _arg_activityType, _arg_eventType)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -692,7 +701,9 @@ func (s *ActivityRecognitionHardwareStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIActivityRecognitionHardwareFlush:
-		_result, _err := s.Impl.Flush(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.Flush(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

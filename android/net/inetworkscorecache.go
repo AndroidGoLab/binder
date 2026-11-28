@@ -188,10 +188,12 @@ func (s *NetworkScoreCacheStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.UpdateScores(ctx, _arg_networks)
+		var _err error
+		_err = s.Impl.UpdateScores(ctx, _arg_networks)
 		return nil, _err
 	case TransactionINetworkScoreCacheClearScores:
-		_err := s.Impl.ClearScores(ctx)
+		var _err error
+		_err = s.Impl.ClearScores(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

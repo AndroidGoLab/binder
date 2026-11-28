@@ -446,7 +446,8 @@ func (s *CellBroadcastServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetCellBroadcastAreaInfo(ctx, _arg_slotIndex)
+		var _result string
+		_result, _err = s.Impl.GetCellBroadcastAreaInfo(ctx, _arg_slotIndex)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

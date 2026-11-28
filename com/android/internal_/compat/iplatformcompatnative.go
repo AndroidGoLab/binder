@@ -401,7 +401,8 @@ func (s *PlatformCompatNativeStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsChangeEnabledByPackageName(ctx, _arg_changeId, _arg_packageName)
+		var _result bool
+		_result, _err = s.Impl.IsChangeEnabledByPackageName(ctx, _arg_changeId, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -419,7 +420,8 @@ func (s *PlatformCompatNativeStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsChangeEnabledByUid(ctx, _arg_changeId, _arg_uid)
+		var _result bool
+		_result, _err = s.Impl.IsChangeEnabledByUid(ctx, _arg_changeId, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

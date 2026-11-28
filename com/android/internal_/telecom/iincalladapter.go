@@ -2227,7 +2227,8 @@ func (s *InCallAdapterStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.RequestCallEndpointChange(ctx, _arg_endpoint, _arg_callback)
+		var _err error
+		_err = s.Impl.RequestCallEndpointChange(ctx, _arg_endpoint, _arg_callback)
 		return nil, _err
 	case TransactionIInCallAdapterEnterBackgroundAudioProcessing:
 		_arg_callId, _err := _data.ReadString16()
@@ -2364,7 +2365,8 @@ func (s *InCallAdapterStub) OnTransaction(
 		_err = s.Impl.AddConferenceParticipants(ctx, _arg_callId, _arg_participants)
 		return nil, _err
 	case TransactionIInCallAdapterTurnOnProximitySensor:
-		_err := s.Impl.TurnOnProximitySensor(ctx)
+		var _err error
+		_err = s.Impl.TurnOnProximitySensor(ctx)
 		return nil, _err
 	case TransactionIInCallAdapterTurnOffProximitySensor:
 		_arg_screenOnImmediately, _err := _data.ReadBool()

@@ -214,7 +214,8 @@ func (s *SysuiUnlockAnimationControllerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnLauncherSmartspaceStateUpdated(ctx, _arg_state)
+		var _err error
+		_err = s.Impl.OnLauncherSmartspaceStateUpdated(ctx, _arg_state)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

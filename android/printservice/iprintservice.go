@@ -660,7 +660,8 @@ func (s *PrintServiceStub) OnTransaction(
 				_arg_client = NewPrintServiceClientProxy(_clientBinder)
 			}
 		}
-		_err := s.Impl.SetClient(ctx, _arg_client)
+		var _err error
+		_err = s.Impl.SetClient(ctx, _arg_client)
 		return nil, _err
 	case TransactionIPrintServiceRequestCancelPrintJob:
 		var _arg_printJobInfo types.PrintJobInfo
@@ -675,7 +676,8 @@ func (s *PrintServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.RequestCancelPrintJob(ctx, _arg_printJobInfo)
+		var _err error
+		_err = s.Impl.RequestCancelPrintJob(ctx, _arg_printJobInfo)
 		return nil, _err
 	case TransactionIPrintServiceOnPrintJobQueued:
 		var _arg_printJobInfo types.PrintJobInfo
@@ -690,10 +692,12 @@ func (s *PrintServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnPrintJobQueued(ctx, _arg_printJobInfo)
+		var _err error
+		_err = s.Impl.OnPrintJobQueued(ctx, _arg_printJobInfo)
 		return nil, _err
 	case TransactionIPrintServiceCreatePrinterDiscoverySession:
-		_err := s.Impl.CreatePrinterDiscoverySession(ctx)
+		var _err error
+		_err = s.Impl.CreatePrinterDiscoverySession(ctx)
 		return nil, _err
 	case TransactionIPrintServiceStartPrinterDiscovery:
 		var _arg_priorityList []types.PrinterId
@@ -720,10 +724,12 @@ func (s *PrintServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.StartPrinterDiscovery(ctx, _arg_priorityList)
+		var _err error
+		_err = s.Impl.StartPrinterDiscovery(ctx, _arg_priorityList)
 		return nil, _err
 	case TransactionIPrintServiceStopPrinterDiscovery:
-		_err := s.Impl.StopPrinterDiscovery(ctx)
+		var _err error
+		_err = s.Impl.StopPrinterDiscovery(ctx)
 		return nil, _err
 	case TransactionIPrintServiceValidatePrinters:
 		var _arg_printerIds []types.PrinterId
@@ -750,7 +756,8 @@ func (s *PrintServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ValidatePrinters(ctx, _arg_printerIds)
+		var _err error
+		_err = s.Impl.ValidatePrinters(ctx, _arg_printerIds)
 		return nil, _err
 	case TransactionIPrintServiceStartPrinterStateTracking:
 		var _arg_printerId types.PrinterId
@@ -765,7 +772,8 @@ func (s *PrintServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.StartPrinterStateTracking(ctx, _arg_printerId)
+		var _err error
+		_err = s.Impl.StartPrinterStateTracking(ctx, _arg_printerId)
 		return nil, _err
 	case TransactionIPrintServiceRequestCustomPrinterIcon:
 		var _arg_printerId types.PrinterId
@@ -780,7 +788,8 @@ func (s *PrintServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.RequestCustomPrinterIcon(ctx, _arg_printerId)
+		var _err error
+		_err = s.Impl.RequestCustomPrinterIcon(ctx, _arg_printerId)
 		return nil, _err
 	case TransactionIPrintServiceStopPrinterStateTracking:
 		var _arg_printerId types.PrinterId
@@ -795,10 +804,12 @@ func (s *PrintServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.StopPrinterStateTracking(ctx, _arg_printerId)
+		var _err error
+		_err = s.Impl.StopPrinterStateTracking(ctx, _arg_printerId)
 		return nil, _err
 	case TransactionIPrintServiceDestroyPrinterDiscoverySession:
-		_err := s.Impl.DestroyPrinterDiscoverySession(ctx)
+		var _err error
+		_err = s.Impl.DestroyPrinterDiscoverySession(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

@@ -129,7 +129,8 @@ func (s *MediaMetricsServiceStub) OnTransaction(
 			}
 			_arg_buffer = _bytes
 		}
-		_err := s.Impl.SubmitBuffer(ctx, _arg_buffer)
+		var _err error
+		_err = s.Impl.SubmitBuffer(ctx, _arg_buffer)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

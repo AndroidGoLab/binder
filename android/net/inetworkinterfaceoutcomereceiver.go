@@ -185,7 +185,8 @@ func (s *NetworkInterfaceOutcomeReceiverStub) OnTransaction(
 				return nil, fmt.Errorf("android.net.EthernetNetworkManagementException _arg_e: %w", parcel.ErrIncompleteCodec)
 			}
 		}
-		_err := s.Impl.OnError(ctx, _arg_e)
+		var _err error
+		_err = s.Impl.OnError(ctx, _arg_e)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

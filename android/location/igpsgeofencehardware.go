@@ -420,7 +420,9 @@ func (s *GpsGeofenceHardwareStub) OnTransaction(
 
 	switch code {
 	case TransactionIGpsGeofenceHardwareIsHardwareGeofenceSupported:
-		_result, _err := s.Impl.IsHardwareGeofenceSupported(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsHardwareGeofenceSupported(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -462,7 +464,8 @@ func (s *GpsGeofenceHardwareStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.AddCircularHardwareGeofence(ctx, _arg_geofenceId, _arg_latitude, _arg_longitude, _arg_radius, _arg_lastTransition, _arg_monitorTransition, _arg_notificationResponsiveness, _arg_unknownTimer)
+		var _result bool
+		_result, _err = s.Impl.AddCircularHardwareGeofence(ctx, _arg_geofenceId, _arg_latitude, _arg_longitude, _arg_radius, _arg_lastTransition, _arg_monitorTransition, _arg_notificationResponsiveness, _arg_unknownTimer)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -476,7 +479,8 @@ func (s *GpsGeofenceHardwareStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.RemoveHardwareGeofence(ctx, _arg_geofenceId)
+		var _result bool
+		_result, _err = s.Impl.RemoveHardwareGeofence(ctx, _arg_geofenceId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -490,7 +494,8 @@ func (s *GpsGeofenceHardwareStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.PauseHardwareGeofence(ctx, _arg_geofenceId)
+		var _result bool
+		_result, _err = s.Impl.PauseHardwareGeofence(ctx, _arg_geofenceId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -508,7 +513,8 @@ func (s *GpsGeofenceHardwareStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ResumeHardwareGeofence(ctx, _arg_geofenceId, _arg_monitorTransition)
+		var _result bool
+		_result, _err = s.Impl.ResumeHardwareGeofence(ctx, _arg_geofenceId, _arg_monitorTransition)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

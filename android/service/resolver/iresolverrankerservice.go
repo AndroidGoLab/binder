@@ -258,7 +258,8 @@ func (s *ResolverRankerServiceStub) OnTransaction(
 				_arg_result = NewResolverRankerResultProxy(_resultBinder)
 			}
 		}
-		_err := s.Impl.Predict(ctx, _arg_targets, _arg_result)
+		var _err error
+		_err = s.Impl.Predict(ctx, _arg_targets, _arg_result)
 		return nil, _err
 	case TransactionIResolverRankerServiceTrain:
 		var _arg_targets []ResolverTarget

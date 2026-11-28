@@ -132,7 +132,8 @@ func (s *GetEuiccInfoCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnSuccess(ctx, _arg_euiccInfo)
+		var _err error
+		_err = s.Impl.OnSuccess(ctx, _arg_euiccInfo)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

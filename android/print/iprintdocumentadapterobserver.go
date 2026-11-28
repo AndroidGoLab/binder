@@ -92,7 +92,8 @@ func (s *PrintDocumentAdapterObserverStub) OnTransaction(
 
 	switch code {
 	case TransactionIPrintDocumentAdapterObserverOnDestroy:
-		_err := s.Impl.OnDestroy(ctx)
+		var _err error
+		_err = s.Impl.OnDestroy(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

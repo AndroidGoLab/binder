@@ -154,7 +154,8 @@ func (s *ModuleChangeCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnAudioPortsChanged(ctx, _arg_audioPorts)
+		var _err error
+		_err = s.Impl.OnAudioPortsChanged(ctx, _arg_audioPorts)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

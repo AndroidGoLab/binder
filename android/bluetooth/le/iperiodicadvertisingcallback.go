@@ -422,7 +422,8 @@ func (s *PeriodicAdvertisingCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnPeriodicAdvertisingReport(ctx, _arg_report)
+		var _err error
+		_err = s.Impl.OnPeriodicAdvertisingReport(ctx, _arg_report)
 		return nil, _err
 	case TransactionIPeriodicAdvertisingCallbackOnSyncLost:
 		_arg_syncHandle, _err := _data.ReadInt32()

@@ -367,7 +367,8 @@ func (s *SoundTriggerCallbackStub) OnTransaction(
 		_err = s.Impl.OnPhraseRecognition(ctx, _arg_modelHandle, _arg_event, _arg_captureSession)
 		return nil, _err
 	case TransactionISoundTriggerCallbackOnResourcesAvailable:
-		_err := s.Impl.OnResourcesAvailable(ctx)
+		var _err error
+		_err = s.Impl.OnResourcesAvailable(ctx)
 		return nil, _err
 	case TransactionISoundTriggerCallbackOnModelUnloaded:
 		_arg_modelHandle, _err := _data.ReadInt32()
@@ -377,7 +378,8 @@ func (s *SoundTriggerCallbackStub) OnTransaction(
 		_err = s.Impl.OnModelUnloaded(ctx, _arg_modelHandle)
 		return nil, _err
 	case TransactionISoundTriggerCallbackOnModuleDied:
-		_err := s.Impl.OnModuleDied(ctx)
+		var _err error
+		_err = s.Impl.OnModuleDied(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

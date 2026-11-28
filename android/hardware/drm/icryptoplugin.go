@@ -488,7 +488,9 @@ func (s *CryptoPluginStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.Decrypt(ctx, _arg_args)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.Decrypt(ctx, _arg_args)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -498,7 +500,9 @@ func (s *CryptoPluginStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionICryptoPluginGetLogMessages:
-		_result, _err := s.Impl.GetLogMessages(ctx)
+		var _result []LogMessage
+		var _err error
+		_result, _err = s.Impl.GetLogMessages(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -537,7 +541,8 @@ func (s *CryptoPluginStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.RequiresSecureDecoderComponent(ctx, _arg_mime)
+		var _result bool
+		_result, _err = s.Impl.RequiresSecureDecoderComponent(ctx, _arg_mime)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -555,7 +560,8 @@ func (s *CryptoPluginStub) OnTransaction(
 			}
 			_arg_sessionId = _bytes
 		}
-		_err := s.Impl.SetMediaDrmSession(ctx, _arg_sessionId)
+		var _err error
+		_err = s.Impl.SetMediaDrmSession(ctx, _arg_sessionId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -576,7 +582,8 @@ func (s *CryptoPluginStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetSharedBufferBase(ctx, _arg_base)
+		var _err error
+		_err = s.Impl.SetSharedBufferBase(ctx, _arg_base)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

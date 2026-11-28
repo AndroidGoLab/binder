@@ -388,7 +388,8 @@ func (s *ShellTransitionsStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.RegisterRemote(ctx, _arg_filter, _arg_remoteTransition)
+		var _err error
+		_err = s.Impl.RegisterRemote(ctx, _arg_filter, _arg_remoteTransition)
 		return nil, _err
 	case TransactionIShellTransitionsUnregisterRemote:
 		var _arg_remoteTransition window.RemoteTransition
@@ -403,10 +404,13 @@ func (s *ShellTransitionsStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.UnregisterRemote(ctx, _arg_remoteTransition)
+		var _err error
+		_err = s.Impl.UnregisterRemote(ctx, _arg_remoteTransition)
 		return nil, _err
 	case TransactionIShellTransitionsGetShellApplyToken:
-		_result, _err := s.Impl.GetShellApplyToken(ctx)
+		var _result binder.IBinder
+		var _err error
+		_result, _err = s.Impl.GetShellApplyToken(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -440,10 +444,13 @@ func (s *ShellTransitionsStub) OnTransaction(
 				_arg_listener = NewHomeTransitionListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.SetHomeTransitionListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.SetHomeTransitionListener(ctx, _arg_listener)
 		return nil, _err
 	case TransactionIShellTransitionsGetHomeTaskOverlayContainer:
-		_result, _err := s.Impl.GetHomeTaskOverlayContainer(ctx)
+		var _result view.SurfaceControl
+		var _err error
+		_result, _err = s.Impl.GetHomeTaskOverlayContainer(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

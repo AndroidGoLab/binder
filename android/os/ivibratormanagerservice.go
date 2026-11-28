@@ -831,7 +831,9 @@ func (s *VibratorManagerServiceStub) OnTransaction(
 
 	switch code {
 	case TransactionIVibratorManagerServiceGetVibratorIds:
-		_result, _err := s.Impl.GetVibratorIds(ctx)
+		var _result []int32
+		var _err error
+		_result, _err = s.Impl.GetVibratorIds(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -852,7 +854,8 @@ func (s *VibratorManagerServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetVibratorInfo(ctx, _arg_vibratorId)
+		var _result VibratorInfo
+		_result, _err = s.Impl.GetVibratorInfo(ctx, _arg_vibratorId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -869,7 +872,8 @@ func (s *VibratorManagerServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsVibrating(ctx, _arg_vibratorId)
+		var _result bool
+		_result, _err = s.Impl.IsVibrating(ctx, _arg_vibratorId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -893,7 +897,8 @@ func (s *VibratorManagerServiceStub) OnTransaction(
 				_arg_listener = NewVibratorStateListenerProxy(_listenerBinder)
 			}
 		}
-		_result, _err := s.Impl.RegisterVibratorStateListener(ctx, _arg_vibratorId, _arg_listener)
+		var _result bool
+		_result, _err = s.Impl.RegisterVibratorStateListener(ctx, _arg_vibratorId, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -929,7 +934,8 @@ func (s *VibratorManagerServiceStub) OnTransaction(
 				_arg_listener = NewVibratorStateListenerProxy(_listenerBinder)
 			}
 		}
-		_result, _err := s.Impl.UnregisterVibratorStateListener(ctx, _arg_vibratorId, _arg_listener)
+		var _result bool
+		_result, _err = s.Impl.UnregisterVibratorStateListener(ctx, _arg_vibratorId, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -987,7 +993,8 @@ func (s *VibratorManagerServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.SetAlwaysOnEffect(ctx, _arg_uid, _arg_opPkg, _arg_alwaysOnId, _arg_vibration, _arg_attributes)
+		var _result bool
+		_result, _err = s.Impl.SetAlwaysOnEffect(ctx, _arg_uid, _arg_opPkg, _arg_alwaysOnId, _arg_vibration, _arg_attributes)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

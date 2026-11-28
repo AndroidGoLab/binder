@@ -860,7 +860,8 @@ func (s *ComponentStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ConfigureVideoTunnel(ctx, _arg_avSyncHwId)
+		var _result common.NativeHandle
+		_result, _err = s.Impl.ConfigureVideoTunnel(ctx, _arg_avSyncHwId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -885,7 +886,9 @@ func (s *ComponentStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.CreateBlockPool(ctx, _arg_allocator)
+		var _result IComponentBlockPool
+		var _err error
+		_result, _err = s.Impl.CreateBlockPool(ctx, _arg_allocator)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -936,7 +939,9 @@ func (s *ComponentStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIComponentFlush:
-		_result, _err := s.Impl.Flush(ctx)
+		var _result WorkBundle
+		var _err error
+		_result, _err = s.Impl.Flush(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -949,7 +954,9 @@ func (s *ComponentStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIComponentGetInterface:
-		_result, _err := s.Impl.GetInterface(ctx)
+		var _result IComponentInterface
+		var _err error
+		_result, _err = s.Impl.GetInterface(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -985,7 +992,8 @@ func (s *ComponentStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.Queue(ctx, _arg_workBundle)
+		var _err error
+		_err = s.Impl.Queue(ctx, _arg_workBundle)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -994,7 +1002,8 @@ func (s *ComponentStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIComponentRelease:
-		_err := s.Impl.Release(ctx)
+		var _err error
+		_err = s.Impl.Release(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1003,7 +1012,8 @@ func (s *ComponentStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIComponentReset:
-		_err := s.Impl.Reset(ctx)
+		var _err error
+		_err = s.Impl.Reset(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1012,7 +1022,8 @@ func (s *ComponentStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIComponentStart:
-		_err := s.Impl.Start(ctx)
+		var _err error
+		_err = s.Impl.Start(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1021,7 +1032,8 @@ func (s *ComponentStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIComponentStop:
-		_err := s.Impl.Stop(ctx)
+		var _err error
+		_err = s.Impl.Stop(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1040,7 +1052,9 @@ func (s *ComponentStub) OnTransaction(
 				_arg_inputSurface = NewInputSurfaceProxy(_inputSurfaceBinder)
 			}
 		}
-		_result, _err := s.Impl.ConnectToInputSurface(ctx, _arg_inputSurface)
+		var _result IInputSurfaceConnection
+		var _err error
+		_result, _err = s.Impl.ConnectToInputSurface(ctx, _arg_inputSurface)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1064,7 +1078,9 @@ func (s *ComponentStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIComponentAsInputSink:
-		_result, _err := s.Impl.AsInputSink(ctx)
+		var _result IInputSink
+		var _err error
+		_result, _err = s.Impl.AsInputSink(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

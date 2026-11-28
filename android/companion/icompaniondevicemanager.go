@@ -3169,7 +3169,8 @@ func (s *CompanionDeviceManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.Associate(ctx, _arg_request, _arg_callback)
+		var _err error
+		_err = s.Impl.Associate(ctx, _arg_request, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3196,7 +3197,9 @@ func (s *CompanionDeviceManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAssociations(ctx)
+		var _result []AssociationInfo
+		var _err error
+		_result, _err = s.Impl.GetAssociations(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3219,7 +3222,9 @@ func (s *CompanionDeviceManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAllAssociationsForUser(ctx)
+		var _result []AssociationInfo
+		var _err error
+		_result, _err = s.Impl.GetAllAssociationsForUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3283,7 +3288,9 @@ func (s *CompanionDeviceManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.HasNotificationAccess(ctx, _arg_component)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.HasNotificationAccess(ctx, _arg_component)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3308,7 +3315,9 @@ func (s *CompanionDeviceManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.RequestNotificationAccess(ctx, _arg_component)
+		var _result app.PendingIntent
+		var _err error
+		_result, _err = s.Impl.RequestNotificationAccess(ctx, _arg_component)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3344,7 +3353,8 @@ func (s *CompanionDeviceManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsDeviceAssociatedForWifiConnection(ctx, _arg_packageName, _arg_macAddress)
+		var _result bool
+		_result, _err = s.Impl.IsDeviceAssociatedForWifiConnection(ctx, _arg_packageName, _arg_macAddress)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3403,7 +3413,8 @@ func (s *CompanionDeviceManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CanPairWithoutPrompt(ctx, _arg_packageName, _arg_deviceMacAddress)
+		var _result bool
+		_result, _err = s.Impl.CanPairWithoutPrompt(ctx, _arg_packageName, _arg_deviceMacAddress)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3454,7 +3465,8 @@ func (s *CompanionDeviceManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.AddOnAssociationsChangedListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.AddOnAssociationsChangedListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3488,7 +3500,8 @@ func (s *CompanionDeviceManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.RemoveOnAssociationsChangedListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.RemoveOnAssociationsChangedListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3519,7 +3532,8 @@ func (s *CompanionDeviceManagerStub) OnTransaction(
 				_arg_listener = NewOnTransportsChangedListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.AddOnTransportsChangedListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.AddOnTransportsChangedListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3550,7 +3564,8 @@ func (s *CompanionDeviceManagerStub) OnTransaction(
 				_arg_listener = NewOnTransportsChangedListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.RemoveOnTransportsChangedListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.RemoveOnTransportsChangedListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3717,7 +3732,8 @@ func (s *CompanionDeviceManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.BuildPermissionTransferUserConsentIntent(ctx, _arg_associationId)
+		var _result app.PendingIntent
+		_result, _err = s.Impl.BuildPermissionTransferUserConsentIntent(ctx, _arg_associationId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3752,7 +3768,8 @@ func (s *CompanionDeviceManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsPermissionTransferUserConsented(ctx, _arg_associationId)
+		var _result bool
+		_result, _err = s.Impl.IsPermissionTransferUserConsented(ctx, _arg_associationId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3855,7 +3872,8 @@ func (s *CompanionDeviceManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsCompanionApplicationBound(ctx, _arg_packageName)
+		var _result bool
+		_result, _err = s.Impl.IsCompanionApplicationBound(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3871,7 +3889,9 @@ func (s *CompanionDeviceManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.BuildAssociationCancellationIntent(ctx)
+		var _result app.PendingIntent
+		var _err error
+		_result, _err = s.Impl.BuildAssociationCancellationIntent(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3960,7 +3980,8 @@ func (s *CompanionDeviceManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetPermissionSyncRequest(ctx, _arg_associationId)
+		var _result datatransfer.PermissionSyncRequest
+		_result, _err = s.Impl.GetPermissionSyncRequest(ctx, _arg_associationId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4019,7 +4040,9 @@ func (s *CompanionDeviceManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetBackupPayload(ctx)
+		var _result []byte
+		var _err error
+		_result, _err = s.Impl.GetBackupPayload(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4040,7 +4063,8 @@ func (s *CompanionDeviceManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.ApplyRestoredPayload(ctx, _arg_payload)
+		var _err error
+		_err = s.Impl.ApplyRestoredPayload(ctx, _arg_payload)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

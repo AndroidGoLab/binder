@@ -791,7 +791,8 @@ func (s *VrManagerStub) OnTransaction(
 				_arg_cb = NewVrStateCallbacksProxy(_cbBinder)
 			}
 		}
-		_err := s.Impl.RegisterListener(ctx, _arg_cb)
+		var _err error
+		_err = s.Impl.RegisterListener(ctx, _arg_cb)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -822,7 +823,8 @@ func (s *VrManagerStub) OnTransaction(
 				_arg_cb = NewVrStateCallbacksProxy(_cbBinder)
 			}
 		}
-		_err := s.Impl.UnregisterListener(ctx, _arg_cb)
+		var _err error
+		_err = s.Impl.UnregisterListener(ctx, _arg_cb)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -853,7 +855,8 @@ func (s *VrManagerStub) OnTransaction(
 				_arg_cb = NewPersistentVrStateCallbacksProxy(_cbBinder)
 			}
 		}
-		_err := s.Impl.RegisterPersistentVrStateListener(ctx, _arg_cb)
+		var _err error
+		_err = s.Impl.RegisterPersistentVrStateListener(ctx, _arg_cb)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -884,7 +887,8 @@ func (s *VrManagerStub) OnTransaction(
 				_arg_cb = NewPersistentVrStateCallbacksProxy(_cbBinder)
 			}
 		}
-		_err := s.Impl.UnregisterPersistentVrStateListener(ctx, _arg_cb)
+		var _err error
+		_err = s.Impl.UnregisterPersistentVrStateListener(ctx, _arg_cb)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -905,7 +909,9 @@ func (s *VrManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVrManagerGetVrModeState:
-		_result, _err := s.Impl.GetVrModeState(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.GetVrModeState(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -915,7 +921,9 @@ func (s *VrManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIVrManagerGetPersistentVrModeEnabled:
-		_result, _err := s.Impl.GetPersistentVrModeEnabled(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.GetPersistentVrModeEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -950,7 +958,8 @@ func (s *VrManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetVr2dDisplayProperties(ctx, _arg_vr2dDisplayProperties)
+		var _err error
+		_err = s.Impl.SetVr2dDisplayProperties(ctx, _arg_vr2dDisplayProperties)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -959,7 +968,9 @@ func (s *VrManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVrManagerGetVr2dDisplayId:
-		_result, _err := s.Impl.GetVr2dDisplayId(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetVr2dDisplayId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

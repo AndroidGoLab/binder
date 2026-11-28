@@ -488,7 +488,9 @@ func (s *LightsManagerStub) OnTransaction(
 
 	switch code {
 	case TransactionILightsManagerGetLights:
-		_result, _err := s.Impl.GetLights(ctx)
+		var _result []Light
+		var _err error
+		_result, _err = s.Impl.GetLights(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -512,7 +514,8 @@ func (s *LightsManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetLightState(ctx, _arg_lightId)
+		var _result LightState
+		_result, _err = s.Impl.GetLightState(ctx, _arg_lightId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -566,7 +569,8 @@ func (s *LightsManagerStub) OnTransaction(
 			}
 			_arg_sessionToken = _sessionTokenBinder
 		}
-		_err := s.Impl.CloseSession(ctx, _arg_sessionToken)
+		var _err error
+		_err = s.Impl.CloseSession(ctx, _arg_sessionToken)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -638,7 +642,8 @@ func (s *LightsManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetLightStates(ctx, _arg_sessionToken, _arg_lightIds, _arg_states)
+		var _err error
+		_err = s.Impl.SetLightStates(ctx, _arg_sessionToken, _arg_lightIds, _arg_states)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

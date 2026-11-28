@@ -183,7 +183,8 @@ func (s *GnssMeasurementsListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnGnssMeasurementsReceived(ctx, _arg_event)
+		var _err error
+		_err = s.Impl.OnGnssMeasurementsReceived(ctx, _arg_event)
 		return nil, _err
 	case TransactionIGnssMeasurementsListenerOnStatusChanged:
 		_arg_status, _err := _data.ReadInt32()

@@ -92,7 +92,8 @@ func (s *UndoMediaTransferCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIUndoMediaTransferCallbackOnUndoTriggered:
-		_err := s.Impl.OnUndoTriggered(ctx)
+		var _err error
+		_err = s.Impl.OnUndoTriggered(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

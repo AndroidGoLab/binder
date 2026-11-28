@@ -400,7 +400,8 @@ func (s *InlineSuggestionsRequestCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIInlineSuggestionsRequestCallbackOnInlineSuggestionsUnsupported:
-		_err := s.Impl.OnInlineSuggestionsUnsupported(ctx)
+		var _err error
+		_err = s.Impl.OnInlineSuggestionsUnsupported(ctx)
 		return nil, _err
 	case TransactionIInlineSuggestionsRequestCallbackOnInlineSuggestionsRequest:
 		var _arg_request viewInputmethod.InlineSuggestionsRequest
@@ -425,7 +426,8 @@ func (s *InlineSuggestionsRequestCallbackStub) OnTransaction(
 				_arg_callback = NewInlineSuggestionsResponseCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.OnInlineSuggestionsRequest(ctx, _arg_request, _arg_callback)
+		var _err error
+		_err = s.Impl.OnInlineSuggestionsRequest(ctx, _arg_request, _arg_callback)
 		return nil, _err
 	case TransactionIInlineSuggestionsRequestCallbackOnInputMethodStartInput:
 		var _arg_imeFieldId autofill.AutofillId
@@ -440,7 +442,8 @@ func (s *InlineSuggestionsRequestCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnInputMethodStartInput(ctx, _arg_imeFieldId)
+		var _err error
+		_err = s.Impl.OnInputMethodStartInput(ctx, _arg_imeFieldId)
 		return nil, _err
 	case TransactionIInlineSuggestionsRequestCallbackOnInputMethodShowInputRequested:
 		_arg_requestResult, _err := _data.ReadBool()
@@ -450,16 +453,20 @@ func (s *InlineSuggestionsRequestCallbackStub) OnTransaction(
 		_err = s.Impl.OnInputMethodShowInputRequested(ctx, _arg_requestResult)
 		return nil, _err
 	case TransactionIInlineSuggestionsRequestCallbackOnInputMethodStartInputView:
-		_err := s.Impl.OnInputMethodStartInputView(ctx)
+		var _err error
+		_err = s.Impl.OnInputMethodStartInputView(ctx)
 		return nil, _err
 	case TransactionIInlineSuggestionsRequestCallbackOnInputMethodFinishInputView:
-		_err := s.Impl.OnInputMethodFinishInputView(ctx)
+		var _err error
+		_err = s.Impl.OnInputMethodFinishInputView(ctx)
 		return nil, _err
 	case TransactionIInlineSuggestionsRequestCallbackOnInputMethodFinishInput:
-		_err := s.Impl.OnInputMethodFinishInput(ctx)
+		var _err error
+		_err = s.Impl.OnInputMethodFinishInput(ctx)
 		return nil, _err
 	case TransactionIInlineSuggestionsRequestCallbackOnInlineSuggestionsSessionInvalidated:
-		_err := s.Impl.OnInlineSuggestionsSessionInvalidated(ctx)
+		var _err error
+		_err = s.Impl.OnInlineSuggestionsSessionInvalidated(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

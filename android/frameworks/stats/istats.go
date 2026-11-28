@@ -131,7 +131,8 @@ func (s *StatsStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ReportVendorAtom(ctx, _arg_vendorAtom)
+		var _err error
+		_err = s.Impl.ReportVendorAtom(ctx, _arg_vendorAtom)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

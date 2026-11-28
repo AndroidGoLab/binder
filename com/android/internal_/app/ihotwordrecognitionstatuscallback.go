@@ -765,7 +765,8 @@ func (s *HotwordRecognitionStatusCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnKeyphraseDetected(ctx, _arg_recognitionEvent, _arg_result)
+		var _err error
+		_err = s.Impl.OnKeyphraseDetected(ctx, _arg_recognitionEvent, _arg_result)
 		return nil, _err
 	case TransactionIHotwordRecognitionStatusCallbackOnKeyphraseDetectedFromExternalSource:
 		var _arg_result types.HotwordDetectedResult
@@ -780,7 +781,8 @@ func (s *HotwordRecognitionStatusCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnKeyphraseDetectedFromExternalSource(ctx, _arg_result)
+		var _err error
+		_err = s.Impl.OnKeyphraseDetectedFromExternalSource(ctx, _arg_result)
 		return nil, _err
 	case TransactionIHotwordRecognitionStatusCallbackOnGenericSoundTriggerDetected:
 		var _arg_recognitionEvent soundtrigger.SoundTriggerGenericRecognitionEvent
@@ -795,7 +797,8 @@ func (s *HotwordRecognitionStatusCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnGenericSoundTriggerDetected(ctx, _arg_recognitionEvent)
+		var _err error
+		_err = s.Impl.OnGenericSoundTriggerDetected(ctx, _arg_recognitionEvent)
 		return nil, _err
 	case TransactionIHotwordRecognitionStatusCallbackOnRejected:
 		var _arg_result types.HotwordRejectedResult
@@ -810,7 +813,8 @@ func (s *HotwordRecognitionStatusCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnRejected(ctx, _arg_result)
+		var _err error
+		_err = s.Impl.OnRejected(ctx, _arg_result)
 		return nil, _err
 	case TransactionIHotwordRecognitionStatusCallbackOnHotwordDetectionServiceFailure:
 		var _arg_hotwordDetectionServiceFailure types.HotwordDetectionServiceFailure
@@ -825,7 +829,8 @@ func (s *HotwordRecognitionStatusCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnHotwordDetectionServiceFailure(ctx, _arg_hotwordDetectionServiceFailure)
+		var _err error
+		_err = s.Impl.OnHotwordDetectionServiceFailure(ctx, _arg_hotwordDetectionServiceFailure)
 		return nil, _err
 	case TransactionIHotwordRecognitionStatusCallbackOnVisualQueryDetectionServiceFailure:
 		var _arg_visualQueryDetectionServiceFailure types.VisualQueryDetectionServiceFailure
@@ -840,7 +845,8 @@ func (s *HotwordRecognitionStatusCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnVisualQueryDetectionServiceFailure(ctx, _arg_visualQueryDetectionServiceFailure)
+		var _err error
+		_err = s.Impl.OnVisualQueryDetectionServiceFailure(ctx, _arg_visualQueryDetectionServiceFailure)
 		return nil, _err
 	case TransactionIHotwordRecognitionStatusCallbackOnSoundTriggerFailure:
 		var _arg_soundTriggerFailure types.SoundTriggerFailure
@@ -855,7 +861,8 @@ func (s *HotwordRecognitionStatusCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnSoundTriggerFailure(ctx, _arg_soundTriggerFailure)
+		var _err error
+		_err = s.Impl.OnSoundTriggerFailure(ctx, _arg_soundTriggerFailure)
 		return nil, _err
 	case TransactionIHotwordRecognitionStatusCallbackOnUnknownFailure:
 		_arg_errorMessage, _err := _data.ReadString16()
@@ -865,10 +872,12 @@ func (s *HotwordRecognitionStatusCallbackStub) OnTransaction(
 		_err = s.Impl.OnUnknownFailure(ctx, _arg_errorMessage)
 		return nil, _err
 	case TransactionIHotwordRecognitionStatusCallbackOnRecognitionPaused:
-		_err := s.Impl.OnRecognitionPaused(ctx)
+		var _err error
+		_err = s.Impl.OnRecognitionPaused(ctx)
 		return nil, _err
 	case TransactionIHotwordRecognitionStatusCallbackOnRecognitionResumed:
-		_err := s.Impl.OnRecognitionResumed(ctx)
+		var _err error
+		_err = s.Impl.OnRecognitionResumed(ctx)
 		return nil, _err
 	case TransactionIHotwordRecognitionStatusCallbackOnStatusReported:
 		_arg_status, _err := _data.ReadInt32()
@@ -878,7 +887,8 @@ func (s *HotwordRecognitionStatusCallbackStub) OnTransaction(
 		_err = s.Impl.OnStatusReported(ctx, _arg_status)
 		return nil, _err
 	case TransactionIHotwordRecognitionStatusCallbackOnProcessRestarted:
-		_err := s.Impl.OnProcessRestarted(ctx)
+		var _err error
+		_err = s.Impl.OnProcessRestarted(ctx)
 		return nil, _err
 	case TransactionIHotwordRecognitionStatusCallbackOnOpenFile:
 		_arg_filename, _err := _data.ReadString16()

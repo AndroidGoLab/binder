@@ -123,10 +123,12 @@ func (s *VoiceInteractionSessionShowCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIVoiceInteractionSessionShowCallbackOnFailed:
-		_err := s.Impl.OnFailed(ctx)
+		var _err error
+		_err = s.Impl.OnFailed(ctx)
 		return nil, _err
 	case TransactionIVoiceInteractionSessionShowCallbackOnShown:
-		_err := s.Impl.OnShown(ctx)
+		var _err error
+		_err = s.Impl.OnShown(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

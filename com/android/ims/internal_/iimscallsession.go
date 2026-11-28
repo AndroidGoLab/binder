@@ -2375,7 +2375,8 @@ func (s *ImsCallSessionStub) OnTransaction(
 
 	switch code {
 	case TransactionIImsCallSessionClose:
-		_err := s.Impl.Close(ctx)
+		var _err error
+		_err = s.Impl.Close(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2384,7 +2385,9 @@ func (s *ImsCallSessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIImsCallSessionGetCallId:
-		_result, _err := s.Impl.GetCallId(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetCallId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2394,7 +2397,9 @@ func (s *ImsCallSessionStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIImsCallSessionGetCallProfile:
-		_result, _err := s.Impl.GetCallProfile(ctx)
+		var _result ims.ImsCallProfile
+		var _err error
+		_result, _err = s.Impl.GetCallProfile(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2407,7 +2412,9 @@ func (s *ImsCallSessionStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIImsCallSessionGetLocalCallProfile:
-		_result, _err := s.Impl.GetLocalCallProfile(ctx)
+		var _result ims.ImsCallProfile
+		var _err error
+		_result, _err = s.Impl.GetLocalCallProfile(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2420,7 +2427,9 @@ func (s *ImsCallSessionStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIImsCallSessionGetRemoteCallProfile:
-		_result, _err := s.Impl.GetRemoteCallProfile(ctx)
+		var _result ims.ImsCallProfile
+		var _err error
+		_result, _err = s.Impl.GetRemoteCallProfile(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2437,7 +2446,8 @@ func (s *ImsCallSessionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetProperty(ctx, _arg_name)
+		var _result string
+		_result, _err = s.Impl.GetProperty(ctx, _arg_name)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2447,7 +2457,9 @@ func (s *ImsCallSessionStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIImsCallSessionGetState:
-		_result, _err := s.Impl.GetState(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetState(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2457,7 +2469,9 @@ func (s *ImsCallSessionStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIImsCallSessionIsInCall:
-		_result, _err := s.Impl.IsInCall(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsInCall(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2477,7 +2491,8 @@ func (s *ImsCallSessionStub) OnTransaction(
 				_arg_listener = types.NewImsCallSessionListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.SetListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.SetListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2567,7 +2582,8 @@ func (s *ImsCallSessionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.StartConference(ctx, _arg_participants, _arg_profile)
+		var _err error
+		_err = s.Impl.StartConference(ctx, _arg_participants, _arg_profile)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2654,7 +2670,8 @@ func (s *ImsCallSessionStub) OnTransaction(
 				_arg_transferToSession = NewImsCallSessionProxy(_transferToSessionBinder)
 			}
 		}
-		_err := s.Impl.ConsultativeTransfer(ctx, _arg_transferToSession)
+		var _err error
+		_err = s.Impl.ConsultativeTransfer(ctx, _arg_transferToSession)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2700,7 +2717,8 @@ func (s *ImsCallSessionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.Hold(ctx, _arg_profile)
+		var _err error
+		_err = s.Impl.Hold(ctx, _arg_profile)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2721,7 +2739,8 @@ func (s *ImsCallSessionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.Resume(ctx, _arg_profile)
+		var _err error
+		_err = s.Impl.Resume(ctx, _arg_profile)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2730,7 +2749,8 @@ func (s *ImsCallSessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIImsCallSessionMerge:
-		_err := s.Impl.Merge(ctx)
+		var _err error
+		_err = s.Impl.Merge(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2783,7 +2803,8 @@ func (s *ImsCallSessionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ExtendToConference(ctx, _arg_participants)
+		var _err error
+		_err = s.Impl.ExtendToConference(ctx, _arg_participants)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2811,7 +2832,8 @@ func (s *ImsCallSessionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.InviteParticipants(ctx, _arg_participants)
+		var _err error
+		_err = s.Impl.InviteParticipants(ctx, _arg_participants)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2839,7 +2861,8 @@ func (s *ImsCallSessionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.RemoveParticipants(ctx, _arg_participants)
+		var _err error
+		_err = s.Impl.RemoveParticipants(ctx, _arg_participants)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2888,7 +2911,8 @@ func (s *ImsCallSessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIImsCallSessionStopDtmf:
-		_err := s.Impl.StopDtmf(ctx)
+		var _err error
+		_err = s.Impl.StopDtmf(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2910,7 +2934,9 @@ func (s *ImsCallSessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIImsCallSessionGetVideoCallProvider:
-		_result, _err := s.Impl.GetVideoCallProvider(ctx)
+		var _result IImsVideoCallProvider
+		var _err error
+		_result, _err = s.Impl.GetVideoCallProvider(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2934,7 +2960,9 @@ func (s *ImsCallSessionStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsCallSessionIsMultiparty:
-		_result, _err := s.Impl.IsMultiparty(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsMultiparty(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2956,7 +2984,8 @@ func (s *ImsCallSessionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SendRttModifyRequest(ctx, _arg_toProfile)
+		var _err error
+		_err = s.Impl.SendRttModifyRequest(ctx, _arg_toProfile)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3015,7 +3044,8 @@ func (s *ImsCallSessionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SendRtpHeaderExtensions(ctx, _arg_extensions)
+		var _err error
+		_err = s.Impl.SendRtpHeaderExtensions(ctx, _arg_extensions)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

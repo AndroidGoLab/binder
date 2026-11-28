@@ -299,7 +299,8 @@ func (s *CredentialProviderServiceStub) OnTransaction(
 				_arg_callback = NewBeginGetCredentialCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.OnBeginGetCredential(ctx, _arg_request, _arg_callback)
+		var _err error
+		_err = s.Impl.OnBeginGetCredential(ctx, _arg_request, _arg_callback)
 		return nil, _err
 	case TransactionICredentialProviderServiceOnBeginCreateCredential:
 		var _arg_request BeginCreateCredentialRequest
@@ -324,7 +325,8 @@ func (s *CredentialProviderServiceStub) OnTransaction(
 				_arg_callback = NewBeginCreateCredentialCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.OnBeginCreateCredential(ctx, _arg_request, _arg_callback)
+		var _err error
+		_err = s.Impl.OnBeginCreateCredential(ctx, _arg_request, _arg_callback)
 		return nil, _err
 	case TransactionICredentialProviderServiceOnClearCredentialState:
 		var _arg_request ClearCredentialStateRequest
@@ -349,7 +351,8 @@ func (s *CredentialProviderServiceStub) OnTransaction(
 				_arg_callback = NewClearCredentialStateCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.OnClearCredentialState(ctx, _arg_request, _arg_callback)
+		var _err error
+		_err = s.Impl.OnClearCredentialState(ctx, _arg_request, _arg_callback)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

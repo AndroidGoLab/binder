@@ -622,7 +622,9 @@ func (s *StreamInStub) OnTransaction(
 
 	switch code {
 	case TransactionIStreamInGetStreamCommon:
-		_result, _err := s.Impl.GetStreamCommon(ctx)
+		var _result IStreamCommon
+		var _err error
+		_result, _err = s.Impl.GetStreamCommon(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -646,7 +648,9 @@ func (s *StreamInStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIStreamInGetActiveMicrophones:
-		_result, _err := s.Impl.GetActiveMicrophones(ctx)
+		var _result []common.MicrophoneDynamicInfo
+		var _err error
+		_result, _err = s.Impl.GetActiveMicrophones(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -664,7 +668,9 @@ func (s *StreamInStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIStreamInGetMicrophoneDirection:
-		_result, _err := s.Impl.GetMicrophoneDirection(ctx)
+		var _result IStreamInMicrophoneDirection
+		var _err error
+		_result, _err = s.Impl.GetMicrophoneDirection(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -688,7 +694,9 @@ func (s *StreamInStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStreamInGetMicrophoneFieldDimension:
-		_result, _err := s.Impl.GetMicrophoneFieldDimension(ctx)
+		var _result float32
+		var _err error
+		_result, _err = s.Impl.GetMicrophoneFieldDimension(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -723,7 +731,8 @@ func (s *StreamInStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.UpdateMetadata(ctx, _arg_sinkMetadata)
+		var _err error
+		_err = s.Impl.UpdateMetadata(ctx, _arg_sinkMetadata)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -732,7 +741,9 @@ func (s *StreamInStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStreamInGetHwGain:
-		_result, _err := s.Impl.GetHwGain(ctx)
+		var _result []float32
+		var _err error
+		_result, _err = s.Impl.GetHwGain(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -766,7 +777,8 @@ func (s *StreamInStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetHwGain(ctx, _arg_channelGains)
+		var _err error
+		_err = s.Impl.SetHwGain(ctx, _arg_channelGains)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

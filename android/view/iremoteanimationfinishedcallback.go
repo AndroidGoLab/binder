@@ -92,7 +92,8 @@ func (s *RemoteAnimationFinishedCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIRemoteAnimationFinishedCallbackOnAnimationFinished:
-		_err := s.Impl.OnAnimationFinished(ctx)
+		var _err error
+		_err = s.Impl.OnAnimationFinished(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

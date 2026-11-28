@@ -5535,7 +5535,9 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetTvInteractiveAppServiceList(ctx)
+		var _result []TvInteractiveAppServiceInfo
+		var _err error
+		_result, _err = s.Impl.GetTvInteractiveAppServiceList(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5570,7 +5572,9 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAppLinkInfoList(ctx)
+		var _result []AppLinkInfo
+		var _err error
+		_result, _err = s.Impl.GetAppLinkInfoList(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5697,7 +5701,8 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.StartInteractiveApp(ctx, _arg_sessionToken)
+		var _err error
+		_err = s.Impl.StartInteractiveApp(ctx, _arg_sessionToken)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5729,7 +5734,8 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.StopInteractiveApp(ctx, _arg_sessionToken)
+		var _err error
+		_err = s.Impl.StopInteractiveApp(ctx, _arg_sessionToken)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5761,7 +5767,8 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.ResetInteractiveApp(ctx, _arg_sessionToken)
+		var _err error
+		_err = s.Impl.ResetInteractiveApp(ctx, _arg_sessionToken)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5817,7 +5824,8 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.CreateBiInteractiveApp(ctx, _arg_sessionToken, _arg_biIAppUri, _arg_params)
+		var _err error
+		_err = s.Impl.CreateBiInteractiveApp(ctx, _arg_sessionToken, _arg_biIAppUri, _arg_params)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5933,7 +5941,8 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.SendCurrentVideoBounds(ctx, _arg_sessionToken, _arg_bounds)
+		var _err error
+		_err = s.Impl.SendCurrentVideoBounds(ctx, _arg_sessionToken, _arg_bounds)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5977,7 +5986,8 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.SendCurrentChannelUri(ctx, _arg_sessionToken, _arg_channelUri)
+		var _err error
+		_err = s.Impl.SendCurrentChannelUri(ctx, _arg_sessionToken, _arg_channelUri)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6105,7 +6115,8 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.SendTrackInfoList(ctx, _arg_sessionToken, _arg_tracks)
+		var _err error
+		_err = s.Impl.SendTrackInfoList(ctx, _arg_sessionToken, _arg_tracks)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6228,7 +6239,8 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.SendAvailableSpeeds(ctx, _arg_sessionToken, _arg_speeds)
+		var _err error
+		_err = s.Impl.SendAvailableSpeeds(ctx, _arg_sessionToken, _arg_speeds)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6368,7 +6380,8 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.SendTvRecordingInfo(ctx, _arg_sessionToken, _arg_recordingInfo)
+		var _err error
+		_err = s.Impl.SendTvRecordingInfo(ctx, _arg_sessionToken, _arg_recordingInfo)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6424,7 +6437,8 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.SendTvRecordingInfoList(ctx, _arg_sessionToken, _arg_recordingInfoList)
+		var _err error
+		_err = s.Impl.SendTvRecordingInfoList(ctx, _arg_sessionToken, _arg_recordingInfoList)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6516,7 +6530,8 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.NotifyTimeShiftPlaybackParams(ctx, _arg_sessionToken, _arg_params)
+		var _err error
+		_err = s.Impl.NotifyTimeShiftPlaybackParams(ctx, _arg_sessionToken, _arg_params)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6922,7 +6937,8 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.ReleaseSession(ctx, _arg_sessionToken)
+		var _err error
+		_err = s.Impl.ReleaseSession(ctx, _arg_sessionToken)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6966,7 +6982,8 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.NotifyTuned(ctx, _arg_sessionToken, _arg_channelUri)
+		var _err error
+		_err = s.Impl.NotifyTuned(ctx, _arg_sessionToken, _arg_channelUri)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -7062,7 +7079,8 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.NotifyTracksChanged(ctx, _arg_sessionToken, _arg_tracks)
+		var _err error
+		_err = s.Impl.NotifyTracksChanged(ctx, _arg_sessionToken, _arg_tracks)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -7094,7 +7112,8 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.NotifyVideoAvailable(ctx, _arg_sessionToken)
+		var _err error
+		_err = s.Impl.NotifyVideoAvailable(ctx, _arg_sessionToken)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -7198,7 +7217,8 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.NotifyContentAllowed(ctx, _arg_sessionToken)
+		var _err error
+		_err = s.Impl.NotifyContentAllowed(ctx, _arg_sessionToken)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -7438,7 +7458,8 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.SetSurface(ctx, _arg_sessionToken, _arg_surface)
+		var _err error
+		_err = s.Impl.SetSurface(ctx, _arg_sessionToken, _arg_surface)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -7616,7 +7637,8 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.NotifyAdBufferConsumed(ctx, _arg_sessionToken, _arg_buffer)
+		var _err error
+		_err = s.Impl.NotifyAdBufferConsumed(ctx, _arg_sessionToken, _arg_buffer)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -7672,7 +7694,8 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.SendSelectedTrackInfo(ctx, _arg_sessionToken, _arg_tracks)
+		var _err error
+		_err = s.Impl.SendSelectedTrackInfo(ctx, _arg_sessionToken, _arg_tracks)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -7724,7 +7747,8 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.CreateMediaView(ctx, _arg_sessionToken, _arg_windowToken, _arg_frame)
+		var _err error
+		_err = s.Impl.CreateMediaView(ctx, _arg_sessionToken, _arg_windowToken, _arg_frame)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -7768,7 +7792,8 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.RelayoutMediaView(ctx, _arg_sessionToken, _arg_frame)
+		var _err error
+		_err = s.Impl.RelayoutMediaView(ctx, _arg_sessionToken, _arg_frame)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -7800,7 +7825,8 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.RemoveMediaView(ctx, _arg_sessionToken)
+		var _err error
+		_err = s.Impl.RemoveMediaView(ctx, _arg_sessionToken)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -7834,7 +7860,8 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.RegisterCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.RegisterCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -7868,7 +7895,8 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.UnregisterCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.UnregisterCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

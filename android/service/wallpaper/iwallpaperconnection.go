@@ -500,7 +500,8 @@ func (s *WallpaperConnectionStub) OnTransaction(
 				_arg_engine = NewWallpaperEngineProxy(_engineBinder)
 			}
 		}
-		_err := s.Impl.EngineShown(ctx, _arg_engine)
+		var _err error
+		_err = s.Impl.EngineShown(ctx, _arg_engine)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -525,7 +526,8 @@ func (s *WallpaperConnectionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetWallpaper(ctx, _arg_name)
+		var _result int32
+		_result, _err = s.Impl.SetWallpaper(ctx, _arg_name)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

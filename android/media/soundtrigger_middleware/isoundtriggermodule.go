@@ -770,7 +770,9 @@ func (s *SoundTriggerModuleStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.LoadModel(ctx, _arg_model)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.LoadModel(ctx, _arg_model)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -792,7 +794,9 @@ func (s *SoundTriggerModuleStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.LoadPhraseModel(ctx, _arg_model)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.LoadPhraseModel(ctx, _arg_model)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -831,7 +835,8 @@ func (s *SoundTriggerModuleStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.StartRecognition(ctx, _arg_modelHandle, _arg_config)
+		var _result binder.IBinder
+		_result, _err = s.Impl.StartRecognition(ctx, _arg_modelHandle, _arg_config)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -912,7 +917,8 @@ func (s *SoundTriggerModuleStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_modelParam := soundtrigger.ModelParameter(_raw_modelParam)
-		_result, _err := s.Impl.GetModelParameter(ctx, _arg_modelHandle, _arg_modelParam)
+		var _result int32
+		_result, _err = s.Impl.GetModelParameter(ctx, _arg_modelHandle, _arg_modelParam)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -931,7 +937,8 @@ func (s *SoundTriggerModuleStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_modelParam := soundtrigger.ModelParameter(_raw_modelParam)
-		_result, _err := s.Impl.QueryModelParameterSupport(ctx, _arg_modelHandle, _arg_modelParam)
+		var _result soundtrigger.ModelParameterRange
+		_result, _err = s.Impl.QueryModelParameterSupport(ctx, _arg_modelHandle, _arg_modelParam)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -944,7 +951,8 @@ func (s *SoundTriggerModuleStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISoundTriggerModuleDetach:
-		_err := s.Impl.Detach(ctx)
+		var _err error
+		_err = s.Impl.Detach(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

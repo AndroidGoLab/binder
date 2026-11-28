@@ -184,7 +184,8 @@ func (s *TimeZoneProviderStub) OnTransaction(
 		_err = s.Impl.StartUpdates(ctx, _arg_manager, _arg_initializationTimeoutMillis, _arg_eventFilteringAgeThresholdMillis)
 		return nil, _err
 	case TransactionITimeZoneProviderStopUpdates:
-		_err := s.Impl.StopUpdates(ctx)
+		var _err error
+		_err = s.Impl.StopUpdates(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

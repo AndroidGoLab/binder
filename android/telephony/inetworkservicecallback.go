@@ -174,7 +174,8 @@ func (s *NetworkServiceCallbackStub) OnTransaction(
 		_err = s.Impl.OnRequestNetworkRegistrationInfoComplete(ctx, _arg_result, _arg_state)
 		return nil, _err
 	case TransactionINetworkServiceCallbackOnNetworkStateChanged:
-		_err := s.Impl.OnNetworkStateChanged(ctx)
+		var _err error
+		_err = s.Impl.OnNetworkStateChanged(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

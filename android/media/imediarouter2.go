@@ -545,7 +545,8 @@ func (s *MediaRouter2Stub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.NotifyRouterRegistered(ctx, _arg_currentRoutes, _arg_currentSystemSessionInfo)
+		var _err error
+		_err = s.Impl.NotifyRouterRegistered(ctx, _arg_currentRoutes, _arg_currentSystemSessionInfo)
 		return nil, _err
 	case TransactionIMediaRouter2NotifyRoutesUpdated:
 		var _arg_routes []MediaRoute2Info
@@ -572,7 +573,8 @@ func (s *MediaRouter2Stub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.NotifyRoutesUpdated(ctx, _arg_routes)
+		var _err error
+		_err = s.Impl.NotifyRoutesUpdated(ctx, _arg_routes)
 		return nil, _err
 	case TransactionIMediaRouter2NotifySessionCreated:
 		_arg_requestId, _err := _data.ReadInt32()
@@ -607,7 +609,8 @@ func (s *MediaRouter2Stub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.NotifySessionInfoChanged(ctx, _arg_sessionInfo)
+		var _err error
+		_err = s.Impl.NotifySessionInfoChanged(ctx, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIMediaRouter2NotifySessionReleased:
 		var _arg_sessionInfo RoutingSessionInfo
@@ -622,7 +625,8 @@ func (s *MediaRouter2Stub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.NotifySessionReleased(ctx, _arg_sessionInfo)
+		var _err error
+		_err = s.Impl.NotifySessionReleased(ctx, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIMediaRouter2RequestCreateSessionByManager:
 		_arg_uniqueRequestId, _err := _data.ReadInt64()

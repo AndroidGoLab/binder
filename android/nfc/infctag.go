@@ -1391,7 +1391,8 @@ func (s *NfcTagStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.Connect(ctx, _arg_nativeHandle, _arg_technology)
+		var _result int32
+		_result, _err = s.Impl.Connect(ctx, _arg_nativeHandle, _arg_technology)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1405,7 +1406,8 @@ func (s *NfcTagStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.Reconnect(ctx, _arg_nativeHandle)
+		var _result int32
+		_result, _err = s.Impl.Reconnect(ctx, _arg_nativeHandle)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1419,7 +1421,8 @@ func (s *NfcTagStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetTechList(ctx, _arg_nativeHandle)
+		var _result []int32
+		_result, _err = s.Impl.GetTechList(ctx, _arg_nativeHandle)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1440,7 +1443,8 @@ func (s *NfcTagStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsNdef(ctx, _arg_nativeHandle)
+		var _result bool
+		_result, _err = s.Impl.IsNdef(ctx, _arg_nativeHandle)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1454,7 +1458,8 @@ func (s *NfcTagStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsPresent(ctx, _arg_nativeHandle)
+		var _result bool
+		_result, _err = s.Impl.IsPresent(ctx, _arg_nativeHandle)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1480,7 +1485,8 @@ func (s *NfcTagStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.Transceive(ctx, _arg_nativeHandle, _arg_data, _arg_raw)
+		var _result TransceiveResult
+		_result, _err = s.Impl.Transceive(ctx, _arg_nativeHandle, _arg_data, _arg_raw)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1497,7 +1503,8 @@ func (s *NfcTagStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.NdefRead(ctx, _arg_nativeHandle)
+		var _result NdefMessage
+		_result, _err = s.Impl.NdefRead(ctx, _arg_nativeHandle)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1526,7 +1533,8 @@ func (s *NfcTagStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.NdefWrite(ctx, _arg_nativeHandle, _arg_msg)
+		var _result int32
+		_result, _err = s.Impl.NdefWrite(ctx, _arg_nativeHandle, _arg_msg)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1540,7 +1548,8 @@ func (s *NfcTagStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.NdefMakeReadOnly(ctx, _arg_nativeHandle)
+		var _result int32
+		_result, _err = s.Impl.NdefMakeReadOnly(ctx, _arg_nativeHandle)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1554,7 +1563,8 @@ func (s *NfcTagStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.NdefIsWritable(ctx, _arg_nativeHandle)
+		var _result bool
+		_result, _err = s.Impl.NdefIsWritable(ctx, _arg_nativeHandle)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1576,7 +1586,8 @@ func (s *NfcTagStub) OnTransaction(
 			}
 			_arg_key = _bytes
 		}
-		_result, _err := s.Impl.FormatNdef(ctx, _arg_nativeHandle, _arg_key)
+		var _result int32
+		_result, _err = s.Impl.FormatNdef(ctx, _arg_nativeHandle, _arg_key)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1590,7 +1601,8 @@ func (s *NfcTagStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.Rediscover(ctx, _arg_nativehandle)
+		var _result Tag
+		_result, _err = s.Impl.Rediscover(ctx, _arg_nativehandle)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1623,7 +1635,8 @@ func (s *NfcTagStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetTimeout(ctx, _arg_technology, _arg_timeout)
+		var _result int32
+		_result, _err = s.Impl.SetTimeout(ctx, _arg_technology, _arg_timeout)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1637,7 +1650,8 @@ func (s *NfcTagStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetTimeout(ctx, _arg_technology)
+		var _result int32
+		_result, _err = s.Impl.GetTimeout(ctx, _arg_technology)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1647,7 +1661,8 @@ func (s *NfcTagStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionINfcTagResetTimeouts:
-		_err := s.Impl.ResetTimeouts(ctx)
+		var _err error
+		_err = s.Impl.ResetTimeouts(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1660,7 +1675,8 @@ func (s *NfcTagStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CanMakeReadOnly(ctx, _arg_ndefType)
+		var _result bool
+		_result, _err = s.Impl.CanMakeReadOnly(ctx, _arg_ndefType)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1674,7 +1690,8 @@ func (s *NfcTagStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetMaxTransceiveLength(ctx, _arg_technology)
+		var _result int32
+		_result, _err = s.Impl.GetMaxTransceiveLength(ctx, _arg_technology)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1684,7 +1701,9 @@ func (s *NfcTagStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionINfcTagGetExtendedLengthApdusSupported:
-		_result, _err := s.Impl.GetExtendedLengthApdusSupported(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.GetExtendedLengthApdusSupported(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1698,7 +1717,8 @@ func (s *NfcTagStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsTagUpToDate(ctx, _arg_cookie)
+		var _result bool
+		_result, _err = s.Impl.IsTagUpToDate(ctx, _arg_cookie)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

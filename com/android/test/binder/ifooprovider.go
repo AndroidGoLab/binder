@@ -202,7 +202,9 @@ func (s *FooProviderStub) OnTransaction(
 
 	switch code {
 	case TransactionIFooProviderCreateFoo:
-		_result, _err := s.Impl.CreateFoo(ctx)
+		var _result IFoo
+		var _err error
+		_result, _err = s.Impl.CreateFoo(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -226,7 +228,9 @@ func (s *FooProviderStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIFooProviderIsFooGarbageCollected:
-		_result, _err := s.Impl.IsFooGarbageCollected(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsFooGarbageCollected(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -236,7 +240,8 @@ func (s *FooProviderStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIFooProviderKillProcess:
-		_err := s.Impl.KillProcess(ctx)
+		var _err error
+		_err = s.Impl.KillProcess(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

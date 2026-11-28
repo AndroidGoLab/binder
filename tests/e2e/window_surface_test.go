@@ -14,7 +14,6 @@ import (
 
 	genGui "github.com/AndroidGoLab/binder/android/gui"
 	genDisplay "github.com/AndroidGoLab/binder/android/hardware/display"
-	"github.com/AndroidGoLab/binder/android/graphics"
 	genView "github.com/AndroidGoLab/binder/android/view"
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/binder/versionaware"
@@ -260,8 +259,7 @@ func TestWindowSurface_WindowManager_GetInitialDisplaySize(t *testing.T) {
 	driver := windowSurfaceOpenBinder(t)
 	wm := getWindowManager(ctx, t, driver)
 
-	var size graphics.Point
-	err := wm.GetInitialDisplaySize(ctx, 0, &size)
+	size, err := wm.GetInitialDisplaySize(ctx, 0)
 	requireOrSkip(t, err)
 	assert.Greater(t, size.X, int32(0), "initial display width should be > 0")
 	assert.Greater(t, size.Y, int32(0), "initial display height should be > 0")
@@ -273,8 +271,7 @@ func TestWindowSurface_WindowManager_GetBaseDisplaySize(t *testing.T) {
 	driver := windowSurfaceOpenBinder(t)
 	wm := getWindowManager(ctx, t, driver)
 
-	var size graphics.Point
-	err := wm.GetBaseDisplaySize(ctx, 0, &size)
+	size, err := wm.GetBaseDisplaySize(ctx, 0)
 	requireOrSkip(t, err)
 	assert.Greater(t, size.X, int32(0), "base display width should be > 0")
 	assert.Greater(t, size.Y, int32(0), "base display height should be > 0")

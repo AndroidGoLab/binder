@@ -463,7 +463,9 @@ func (s *IdentityCredentialStoreStub) OnTransaction(
 
 	switch code {
 	case TransactionIIdentityCredentialStoreGetHardwareInformation:
-		_result, _err := s.Impl.GetHardwareInformation(ctx)
+		var _result HardwareInformation
+		var _err error
+		_result, _err = s.Impl.GetHardwareInformation(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -484,7 +486,8 @@ func (s *IdentityCredentialStoreStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CreateCredential(ctx, _arg_docType, _arg_testCredential)
+		var _result IWritableIdentityCredential
+		_result, _err = s.Impl.CreateCredential(ctx, _arg_docType, _arg_testCredential)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -521,7 +524,8 @@ func (s *IdentityCredentialStoreStub) OnTransaction(
 			}
 			_arg_credentialData = _bytes
 		}
-		_result, _err := s.Impl.GetCredential(ctx, _arg_cipherSuite, _arg_credentialData)
+		var _result IIdentityCredential
+		_result, _err = s.Impl.GetCredential(ctx, _arg_cipherSuite, _arg_credentialData)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -550,7 +554,8 @@ func (s *IdentityCredentialStoreStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_cipherSuite := CipherSuite(_raw_cipherSuite)
-		_result, _err := s.Impl.CreatePresentationSession(ctx, _arg_cipherSuite)
+		var _result IPresentationSession
+		_result, _err = s.Impl.CreatePresentationSession(ctx, _arg_cipherSuite)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -574,7 +579,9 @@ func (s *IdentityCredentialStoreStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIIdentityCredentialStoreGetRemotelyProvisionedComponent:
-		_result, _err := s.Impl.GetRemotelyProvisionedComponent(ctx)
+		var _result keymint.IRemotelyProvisionedComponent
+		var _err error
+		_result, _err = s.Impl.GetRemotelyProvisionedComponent(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

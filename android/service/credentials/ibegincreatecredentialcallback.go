@@ -255,7 +255,8 @@ func (s *BeginCreateCredentialCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnSuccess(ctx, _arg_request)
+		var _err error
+		_err = s.Impl.OnSuccess(ctx, _arg_request)
 		return nil, _err
 	case TransactionIBeginCreateCredentialCallbackOnFailure:
 		_arg_errorType, _err := _data.ReadString16()
@@ -279,7 +280,8 @@ func (s *BeginCreateCredentialCallbackStub) OnTransaction(
 				_arg_cancellation = os.NewCancellationSignalProxy(_cancellationBinder)
 			}
 		}
-		_err := s.Impl.OnCancellable(ctx, _arg_cancellation)
+		var _err error
+		_err = s.Impl.OnCancellable(ctx, _arg_cancellation)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

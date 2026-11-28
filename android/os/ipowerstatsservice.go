@@ -226,7 +226,8 @@ func (s *PowerStatsServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.GetSupportedPowerMonitors(ctx, _arg_resultReceiver)
+		var _err error
+		_err = s.Impl.GetSupportedPowerMonitors(ctx, _arg_resultReceiver)
 		return nil, _err
 	case TransactionIPowerStatsServiceGetPowerMonitorReadings:
 		var _arg_powerMonitorIndices []int32
@@ -260,7 +261,8 @@ func (s *PowerStatsServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.GetPowerMonitorReadings(ctx, _arg_powerMonitorIndices, _arg_resultReceiver)
+		var _err error
+		_err = s.Impl.GetPowerMonitorReadings(ctx, _arg_powerMonitorIndices, _arg_resultReceiver)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

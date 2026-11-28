@@ -193,7 +193,8 @@ func (s *GnssAntennaInfoStub) OnTransaction(
 				_arg_callback = NewGnssAntennaInfoCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.SetCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.SetCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -214,7 +215,8 @@ func (s *GnssAntennaInfoStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIGnssAntennaInfoClose:
-		_err := s.Impl.Close(ctx)
+		var _err error
+		_err = s.Impl.Close(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

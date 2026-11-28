@@ -3359,7 +3359,8 @@ func (s *ConnectionServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.AddConnectionServiceAdapter(ctx, _arg_adapter, _arg_sessionInfo)
+		var _err error
+		_err = s.Impl.AddConnectionServiceAdapter(ctx, _arg_adapter, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceRemoveConnectionServiceAdapter:
 		var _arg_adapter IConnectionServiceAdapter
@@ -3384,7 +3385,8 @@ func (s *ConnectionServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.RemoveConnectionServiceAdapter(ctx, _arg_adapter, _arg_sessionInfo)
+		var _err error
+		_err = s.Impl.RemoveConnectionServiceAdapter(ctx, _arg_adapter, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceCreateConnection:
 		var _arg_connectionManagerPhoneAccount androidTelecom.PhoneAccountHandle
@@ -4430,7 +4432,8 @@ func (s *ConnectionServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ConnectionServiceFocusLost(ctx, _arg_sessionInfo)
+		var _err error
+		_err = s.Impl.ConnectionServiceFocusLost(ctx, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceConnectionServiceFocusGained:
 		var _arg_sessionInfo Logging.SessionInfo
@@ -4445,7 +4448,8 @@ func (s *ConnectionServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ConnectionServiceFocusGained(ctx, _arg_sessionInfo)
+		var _err error
+		_err = s.Impl.ConnectionServiceFocusGained(ctx, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceHandoverFailed:
 		_arg_callId, _err := _data.ReadString16()

@@ -1750,7 +1750,8 @@ func (s *TvInputSessionCallbackStub) OnTransaction(
 			}
 			_arg_hardwareSessionToken = _hardwareSessionTokenBinder
 		}
-		_err := s.Impl.OnSessionCreated(ctx, _arg_session, _arg_hardwareSessionToken)
+		var _err error
+		_err = s.Impl.OnSessionCreated(ctx, _arg_session, _arg_hardwareSessionToken)
 		return nil, _err
 	case TransactionITvInputSessionCallbackOnSessionEvent:
 		_arg_name, _err := _data.ReadString16()
@@ -1784,7 +1785,8 @@ func (s *TvInputSessionCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnChannelRetuned(ctx, _arg_channelUri)
+		var _err error
+		_err = s.Impl.OnChannelRetuned(ctx, _arg_channelUri)
 		return nil, _err
 	case TransactionITvInputSessionCallbackOnAudioPresentationsChanged:
 		var _arg_tvAudioPresentations []media.AudioPresentation
@@ -1811,7 +1813,8 @@ func (s *TvInputSessionCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnAudioPresentationsChanged(ctx, _arg_tvAudioPresentations)
+		var _err error
+		_err = s.Impl.OnAudioPresentationsChanged(ctx, _arg_tvAudioPresentations)
 		return nil, _err
 	case TransactionITvInputSessionCallbackOnAudioPresentationSelected:
 		_arg_presentationId, _err := _data.ReadInt32()
@@ -1849,7 +1852,8 @@ func (s *TvInputSessionCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnTracksChanged(ctx, _arg_tracks)
+		var _err error
+		_err = s.Impl.OnTracksChanged(ctx, _arg_tracks)
 		return nil, _err
 	case TransactionITvInputSessionCallbackOnTrackSelected:
 		_arg_type_, _err := _data.ReadInt32()
@@ -1863,7 +1867,8 @@ func (s *TvInputSessionCallbackStub) OnTransaction(
 		_err = s.Impl.OnTrackSelected(ctx, _arg_type_, _arg_trackId)
 		return nil, _err
 	case TransactionITvInputSessionCallbackOnVideoAvailable:
-		_err := s.Impl.OnVideoAvailable(ctx)
+		var _err error
+		_err = s.Impl.OnVideoAvailable(ctx)
 		return nil, _err
 	case TransactionITvInputSessionCallbackOnVideoUnavailable:
 		_arg_reason, _err := _data.ReadInt32()
@@ -1880,7 +1885,8 @@ func (s *TvInputSessionCallbackStub) OnTransaction(
 		_err = s.Impl.OnVideoFreezeUpdated(ctx, _arg_isFrozen)
 		return nil, _err
 	case TransactionITvInputSessionCallbackOnContentAllowed:
-		_err := s.Impl.OnContentAllowed(ctx)
+		var _err error
+		_err = s.Impl.OnContentAllowed(ctx)
 		return nil, _err
 	case TransactionITvInputSessionCallbackOnContentBlocked:
 		_arg_rating, _err := _data.ReadString16()
@@ -1942,7 +1948,8 @@ func (s *TvInputSessionCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnAitInfoUpdated(ctx, _arg_aitInfo)
+		var _err error
+		_err = s.Impl.OnAitInfoUpdated(ctx, _arg_aitInfo)
 		return nil, _err
 	case TransactionITvInputSessionCallbackOnSignalStrength:
 		_arg_strength, _err := _data.ReadInt32()
@@ -1985,7 +1992,8 @@ func (s *TvInputSessionCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnAvailableSpeeds(ctx, _arg_speeds)
+		var _err error
+		_err = s.Impl.OnAvailableSpeeds(ctx, _arg_speeds)
 		return nil, _err
 	case TransactionITvInputSessionCallbackOnTuned:
 		var _arg_channelUri net.Uri
@@ -2000,7 +2008,8 @@ func (s *TvInputSessionCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnTuned(ctx, _arg_channelUri)
+		var _err error
+		_err = s.Impl.OnTuned(ctx, _arg_channelUri)
 		return nil, _err
 	case TransactionITvInputSessionCallbackOnRecordingStopped:
 		var _arg_recordedProgramUri net.Uri
@@ -2015,7 +2024,8 @@ func (s *TvInputSessionCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnRecordingStopped(ctx, _arg_recordedProgramUri)
+		var _err error
+		_err = s.Impl.OnRecordingStopped(ctx, _arg_recordedProgramUri)
 		return nil, _err
 	case TransactionITvInputSessionCallbackOnError:
 		_arg_error_, _err := _data.ReadInt32()
@@ -2037,7 +2047,8 @@ func (s *TvInputSessionCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnBroadcastInfoResponse(ctx, _arg_response)
+		var _err error
+		_err = s.Impl.OnBroadcastInfoResponse(ctx, _arg_response)
 		return nil, _err
 	case TransactionITvInputSessionCallbackOnAdResponse:
 		var _arg_response AdResponse
@@ -2052,7 +2063,8 @@ func (s *TvInputSessionCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnAdResponse(ctx, _arg_response)
+		var _err error
+		_err = s.Impl.OnAdResponse(ctx, _arg_response)
 		return nil, _err
 	case TransactionITvInputSessionCallbackOnAdBufferConsumed:
 		var _arg_buffer AdBuffer
@@ -2067,7 +2079,8 @@ func (s *TvInputSessionCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnAdBufferConsumed(ctx, _arg_buffer)
+		var _err error
+		_err = s.Impl.OnAdBufferConsumed(ctx, _arg_buffer)
 		return nil, _err
 	case TransactionITvInputSessionCallbackOnTvMessage:
 		_arg_type_, _err := _data.ReadInt32()

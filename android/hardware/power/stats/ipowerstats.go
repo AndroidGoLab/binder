@@ -544,7 +544,9 @@ func (s *PowerStatsStub) OnTransaction(
 
 	switch code {
 	case TransactionIPowerStatsGetPowerEntityInfo:
-		_result, _err := s.Impl.GetPowerEntityInfo(ctx)
+		var _result []PowerEntity
+		var _err error
+		_result, _err = s.Impl.GetPowerEntityInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -581,7 +583,9 @@ func (s *PowerStatsStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetStateResidency(ctx, _arg_powerEntityIds)
+		var _result []StateResidencyResult
+		var _err error
+		_result, _err = s.Impl.GetStateResidency(ctx, _arg_powerEntityIds)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -599,7 +603,9 @@ func (s *PowerStatsStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIPowerStatsGetEnergyConsumerInfo:
-		_result, _err := s.Impl.GetEnergyConsumerInfo(ctx)
+		var _result []EnergyConsumer
+		var _err error
+		_result, _err = s.Impl.GetEnergyConsumerInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -636,7 +642,9 @@ func (s *PowerStatsStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetEnergyConsumed(ctx, _arg_energyConsumerIds)
+		var _result []EnergyConsumerResult
+		var _err error
+		_result, _err = s.Impl.GetEnergyConsumed(ctx, _arg_energyConsumerIds)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -654,7 +662,9 @@ func (s *PowerStatsStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIPowerStatsGetEnergyMeterInfo:
-		_result, _err := s.Impl.GetEnergyMeterInfo(ctx)
+		var _result []Channel
+		var _err error
+		_result, _err = s.Impl.GetEnergyMeterInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -691,7 +701,9 @@ func (s *PowerStatsStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.ReadEnergyMeter(ctx, _arg_channelIds)
+		var _result []EnergyMeasurement
+		var _err error
+		_result, _err = s.Impl.ReadEnergyMeter(ctx, _arg_channelIds)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

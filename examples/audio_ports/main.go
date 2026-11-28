@@ -57,10 +57,9 @@ func run(
 
 	// One call: older services cap the reply at the inout count, newer ones
 	// (android16-qpr1+) dropped count and return every port. The result is
-	// len(ports) either way; count is left unchanged when the device dropped it.
-	count := common.Int{Value: request}
-	var ports []media.AudioPortFw
-	generation, err := policy.ListAudioPorts(ctx, role, portType, &count, &ports)
+	// len(ports) either way; count comes back unchanged when the device
+	// dropped it.
+	generation, _, ports, err := policy.ListAudioPorts(ctx, role, portType, common.Int{Value: request}, int(request))
 	if err != nil {
 		return fmt.Errorf("listAudioPorts: %w", err)
 	}

@@ -516,7 +516,8 @@ func (s *StorageEventListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnVolumeRecordChanged(ctx, _arg_rec)
+		var _err error
+		_err = s.Impl.OnVolumeRecordChanged(ctx, _arg_rec)
 		return nil, _err
 	case TransactionIStorageEventListenerOnVolumeForgotten:
 		_arg_fsUuid, _err := _data.ReadString16()
@@ -557,7 +558,8 @@ func (s *StorageEventListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnDiskDestroyed(ctx, _arg_disk)
+		var _err error
+		_err = s.Impl.OnDiskDestroyed(ctx, _arg_disk)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

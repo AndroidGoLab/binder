@@ -244,7 +244,8 @@ func (s *MusicRecognitionManagerCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnRecognitionSucceeded(ctx, _arg_result, _arg_extras)
+		var _err error
+		_err = s.Impl.OnRecognitionSucceeded(ctx, _arg_result, _arg_extras)
 		return nil, _err
 	case TransactionIMusicRecognitionManagerCallbackOnRecognitionFailed:
 		_arg_failureCode, _err := _data.ReadInt32()
@@ -254,7 +255,8 @@ func (s *MusicRecognitionManagerCallbackStub) OnTransaction(
 		_err = s.Impl.OnRecognitionFailed(ctx, _arg_failureCode)
 		return nil, _err
 	case TransactionIMusicRecognitionManagerCallbackOnAudioStreamClosed:
-		_err := s.Impl.OnAudioStreamClosed(ctx)
+		var _err error
+		_err = s.Impl.OnAudioStreamClosed(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

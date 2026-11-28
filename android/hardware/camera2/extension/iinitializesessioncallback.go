@@ -145,7 +145,8 @@ func (s *InitializeSessionCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIInitializeSessionCallbackOnSuccess:
-		_err := s.Impl.OnSuccess(ctx)
+		var _err error
+		_err = s.Impl.OnSuccess(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -154,7 +155,8 @@ func (s *InitializeSessionCallbackStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIInitializeSessionCallbackOnFailure:
-		_err := s.Impl.OnFailure(ctx)
+		var _err error
+		_err = s.Impl.OnFailure(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

@@ -132,7 +132,8 @@ func (s *RecommendationServiceStub) OnTransaction(
 				_arg_callbacks = NewRecommendationServiceCallbacksProxy(_callbacksBinder)
 			}
 		}
-		_err := s.Impl.RegisterCallbacks(ctx, _arg_callbacks)
+		var _err error
+		_err = s.Impl.RegisterCallbacks(ctx, _arg_callbacks)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

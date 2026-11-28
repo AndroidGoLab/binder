@@ -671,7 +671,9 @@ func (s *SystemConfigStub) OnTransaction(
 
 	switch code {
 	case TransactionISystemConfigGetDisabledUntilUsedPreinstalledCarrierApps:
-		_result, _err := s.Impl.GetDisabledUntilUsedPreinstalledCarrierApps(ctx)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.GetDisabledUntilUsedPreinstalledCarrierApps(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -688,7 +690,9 @@ func (s *SystemConfigStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISystemConfigGetDisabledUntilUsedPreinstalledCarrierAssociatedApps:
-		_result, _err := s.Impl.GetDisabledUntilUsedPreinstalledCarrierAssociatedApps(ctx)
+		var _result map[any]any
+		var _err error
+		_result, _err = s.Impl.GetDisabledUntilUsedPreinstalledCarrierAssociatedApps(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -706,7 +710,9 @@ func (s *SystemConfigStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISystemConfigGetDisabledUntilUsedPreinstalledCarrierAssociatedAppEntries:
-		_result, _err := s.Impl.GetDisabledUntilUsedPreinstalledCarrierAssociatedAppEntries(ctx)
+		var _result map[any]any
+		var _err error
+		_result, _err = s.Impl.GetDisabledUntilUsedPreinstalledCarrierAssociatedAppEntries(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -728,7 +734,8 @@ func (s *SystemConfigStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetSystemPermissionUids(ctx, _arg_permissionName)
+		var _result []int32
+		_result, _err = s.Impl.GetSystemPermissionUids(ctx, _arg_permissionName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -749,7 +756,8 @@ func (s *SystemConfigStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetEnabledComponentOverrides(ctx, _arg_packageName)
+		var _result []types.ComponentName
+		_result, _err = s.Impl.GetEnabledComponentOverrides(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -769,7 +777,9 @@ func (s *SystemConfigStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISystemConfigGetDefaultVrComponents:
-		_result, _err := s.Impl.GetDefaultVrComponents(ctx)
+		var _result []types.ComponentName
+		var _err error
+		_result, _err = s.Impl.GetDefaultVrComponents(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -789,7 +799,9 @@ func (s *SystemConfigStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISystemConfigGetPreventUserDisablePackages:
-		_result, _err := s.Impl.GetPreventUserDisablePackages(ctx)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.GetPreventUserDisablePackages(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -806,7 +818,9 @@ func (s *SystemConfigStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISystemConfigGetEnhancedConfirmationTrustedPackages:
-		_result, _err := s.Impl.GetEnhancedConfirmationTrustedPackages(ctx)
+		var _result []pmTypes.SignedPackageParcel
+		var _err error
+		_result, _err = s.Impl.GetEnhancedConfirmationTrustedPackages(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -826,7 +840,9 @@ func (s *SystemConfigStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISystemConfigGetEnhancedConfirmationTrustedInstallers:
-		_result, _err := s.Impl.GetEnhancedConfirmationTrustedInstallers(ctx)
+		var _result []pmTypes.SignedPackageParcel
+		var _err error
+		_result, _err = s.Impl.GetEnhancedConfirmationTrustedInstallers(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

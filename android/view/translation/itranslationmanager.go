@@ -810,7 +810,8 @@ func (s *TranslationManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.RegisterTranslationCapabilityCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.RegisterTranslationCapabilityCallback(ctx, _arg_callback)
 		return nil, _err
 	case TransactionITranslationManagerUnregisterTranslationCapabilityCallback:
 		var _arg_callback os.IRemoteCallback
@@ -826,7 +827,8 @@ func (s *TranslationManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.UnregisterTranslationCapabilityCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.UnregisterTranslationCapabilityCallback(ctx, _arg_callback)
 		return nil, _err
 	case TransactionITranslationManagerOnSessionCreated:
 		var _arg_translationContext TranslationContext
@@ -956,7 +958,8 @@ func (s *TranslationManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.RegisterUiTranslationStateCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.RegisterUiTranslationStateCallback(ctx, _arg_callback)
 		return nil, _err
 	case TransactionITranslationManagerUnregisterUiTranslationStateCallback:
 		var _arg_callback os.IRemoteCallback
@@ -972,7 +975,8 @@ func (s *TranslationManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.UnregisterUiTranslationStateCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.UnregisterUiTranslationStateCallback(ctx, _arg_callback)
 		return nil, _err
 	case TransactionITranslationManagerGetServiceSettingsActivity:
 		var _arg_result internalOs.IResultReceiver
@@ -988,7 +992,8 @@ func (s *TranslationManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.GetServiceSettingsActivity(ctx, _arg_result)
+		var _err error
+		_err = s.Impl.GetServiceSettingsActivity(ctx, _arg_result)
 		return nil, _err
 	case TransactionITranslationManagerOnTranslationFinished:
 		_arg_activityDestroyed, _err := _data.ReadBool()

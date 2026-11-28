@@ -37,7 +37,7 @@ const (
 type IOptionsService interface {
 	AsBinder() binder.IBinder
 	GetVersion(ctx context.Context, optionsServiceHandle int32) (common.StatusCode, error)
-	AddListener(ctx context.Context, optionsServiceHandle int32, optionsListener IOptionsListener, optionsServiceListenerHdl *common.UceLong) (common.StatusCode, error)
+	AddListener(ctx context.Context, optionsServiceHandle int32, optionsListener IOptionsListener, optionsServiceListenerHdl common.UceLong) (common.StatusCode, common.UceLong, error)
 	RemoveListener(ctx context.Context, optionsServiceHandle int32, optionsServiceListenerHdl common.UceLong) (common.StatusCode, error)
 	SetMyInfo(ctx context.Context, optionsServiceHandle int32, capInfo common.CapInfo, reqUserData int32) (common.StatusCode, error)
 	GetMyInfo(ctx context.Context, optionsServiceHandle int32, reqUserdata int32) (common.StatusCode, error)
@@ -136,11 +136,9 @@ func (p *OptionsServiceProxy) AddListener(
 	ctx context.Context,
 	optionsServiceHandle int32,
 	optionsListener IOptionsListener,
-	optionsServiceListenerHdl *common.UceLong,
-) (_result common.StatusCode, _err error) {
-	if optionsServiceListenerHdl == nil {
-		return _result, fmt.Errorf("%s: nil optionsServiceListenerHdl destination", DescriptorIOptionsService+"."+MethodIOptionsServiceAddListener)
-	}
+	optionsServiceListenerHdl common.UceLong,
+) (_result common.StatusCode, _outOptionsServiceListenerHdl common.UceLong, _err error) {
+	_outOptionsServiceListenerHdl = optionsServiceListenerHdl
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -163,11 +161,11 @@ func (p *OptionsServiceProxy) AddListener(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(optionsServiceHandle)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(optionsListener), p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _result, _outOptionsServiceListenerHdl, _err
 		}
 		_data.WriteInt32(1)
-		if _err := (*optionsServiceListenerHdl).MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+		if _err := _outOptionsServiceListenerHdl.MarshalParcel(ctx, _data); _err != nil {
+			return _result, _outOptionsServiceListenerHdl, _err
 		}
 	} else {
 		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
@@ -175,18 +173,18 @@ func (p *OptionsServiceProxy) AddListener(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceAddListener, _di, _err)
+					return _result, _outOptionsServiceListenerHdl, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceAddListener, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(optionsServiceHandle)
 			case 1:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(optionsListener), p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _result, _outOptionsServiceListenerHdl, _err
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := (*optionsServiceListenerHdl).MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+				if _err := _outOptionsServiceListenerHdl.MarshalParcel(ctx, _data); _err != nil {
+					return _result, _outOptionsServiceListenerHdl, _err
 				}
 			}
 		}
@@ -194,7 +192,7 @@ func (p *OptionsServiceProxy) AddListener(
 
 	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOptionsService, MethodIOptionsServiceAddListener)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOptionsService, MethodIOptionsServiceAddListener, _err)
+		return _result, _outOptionsServiceListenerHdl, fmt.Errorf("resolving %s.%s: %w", DescriptorIOptionsService, MethodIOptionsServiceAddListener, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
@@ -207,10 +205,10 @@ func (p *OptionsServiceProxy) AddListener(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _result, _outOptionsServiceListenerHdl, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOptionsService+"."+MethodIOptionsServiceAddListener)
+		return _result, _outOptionsServiceListenerHdl, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOptionsService+"."+MethodIOptionsServiceAddListener)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -222,27 +220,27 @@ func (p *OptionsServiceProxy) AddListener(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _result, _outOptionsServiceListenerHdl, _err
 	}
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _result, _outOptionsServiceListenerHdl, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _result, _outOptionsServiceListenerHdl, _err
 		}
 	}
 	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _result, _outOptionsServiceListenerHdl, _err
 			}
 			if _nullInd != 0 {
-				if _err = (*optionsServiceListenerHdl).UnmarshalParcel(_reply); _err != nil {
-					return _result, _err
+				if _err = _outOptionsServiceListenerHdl.UnmarshalParcel(_reply); _err != nil {
+					return _result, _outOptionsServiceListenerHdl, _err
 				}
 			}
 		}
@@ -253,11 +251,11 @@ func (p *OptionsServiceProxy) AddListener(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _result, _err
+						return _result, _outOptionsServiceListenerHdl, _err
 					}
 					if _nullInd != 0 {
-						if _err = (*optionsServiceListenerHdl).UnmarshalParcel(_reply); _err != nil {
-							return _result, _err
+						if _err = _outOptionsServiceListenerHdl.UnmarshalParcel(_reply); _err != nil {
+							return _result, _outOptionsServiceListenerHdl, _err
 						}
 					}
 				}
@@ -265,7 +263,7 @@ func (p *OptionsServiceProxy) AddListener(
 		}
 	}
 
-	return _result, nil
+	return _result, _outOptionsServiceListenerHdl, nil
 }
 
 func (p *OptionsServiceProxy) RemoveListener(
@@ -813,7 +811,8 @@ func (s *OptionsServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetVersion(ctx, _arg_optionsServiceHandle)
+		var _result common.StatusCode
+		_result, _err = s.Impl.GetVersion(ctx, _arg_optionsServiceHandle)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -852,7 +851,8 @@ func (s *OptionsServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.AddListener(ctx, _arg_optionsServiceHandle, _arg_optionsListener, &_arg_optionsServiceListenerHdl)
+		var _result common.StatusCode
+		_result, _arg_optionsServiceListenerHdl, _err = s.Impl.AddListener(ctx, _arg_optionsServiceHandle, _arg_optionsListener, _arg_optionsServiceListenerHdl)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -897,7 +897,8 @@ func (s *OptionsServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.RemoveListener(ctx, _arg_optionsServiceHandle, _arg_optionsServiceListenerHdl)
+		var _result common.StatusCode
+		_result, _err = s.Impl.RemoveListener(ctx, _arg_optionsServiceHandle, _arg_optionsServiceListenerHdl)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -930,7 +931,8 @@ func (s *OptionsServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetMyInfo(ctx, _arg_optionsServiceHandle, _arg_capInfo, _arg_reqUserData)
+		var _result common.StatusCode
+		_result, _err = s.Impl.SetMyInfo(ctx, _arg_optionsServiceHandle, _arg_capInfo, _arg_reqUserData)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -951,7 +953,8 @@ func (s *OptionsServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetMyInfo(ctx, _arg_optionsServiceHandle, _arg_reqUserdata)
+		var _result common.StatusCode
+		_result, _err = s.Impl.GetMyInfo(ctx, _arg_optionsServiceHandle, _arg_reqUserdata)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -976,7 +979,8 @@ func (s *OptionsServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetContactCap(ctx, _arg_optionsServiceHandle, _arg_remoteURI, _arg_reqUserData)
+		var _result common.StatusCode
+		_result, _err = s.Impl.GetContactCap(ctx, _arg_optionsServiceHandle, _arg_remoteURI, _arg_reqUserData)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1016,7 +1020,8 @@ func (s *OptionsServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetContactListCap(ctx, _arg_optionsServiceHandle, _arg_remoteURIList, _arg_reqUserData)
+		var _result common.StatusCode
+		_result, _err = s.Impl.GetContactListCap(ctx, _arg_optionsServiceHandle, _arg_remoteURIList, _arg_reqUserData)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1061,7 +1066,8 @@ func (s *OptionsServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ResponseIncomingOptions(ctx, _arg_optionsServiceHandle, _arg_tId, _arg_sipResponseCode, _arg_reasonPhrase, _arg_capInfo, _arg_bContactInBL)
+		var _result common.StatusCode
+		_result, _err = s.Impl.ResponseIncomingOptions(ctx, _arg_optionsServiceHandle, _arg_tId, _arg_sipResponseCode, _arg_reasonPhrase, _arg_capInfo, _arg_bContactInBL)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1083,7 +1089,7 @@ func (s *OptionsServiceStub) OnTransaction(
 // without AsBinder (which is provided by the stub itself).
 type IOptionsServiceServer interface {
 	GetVersion(ctx context.Context, optionsServiceHandle int32) (common.StatusCode, error)
-	AddListener(ctx context.Context, optionsServiceHandle int32, optionsListener IOptionsListener, optionsServiceListenerHdl *common.UceLong) (common.StatusCode, error)
+	AddListener(ctx context.Context, optionsServiceHandle int32, optionsListener IOptionsListener, optionsServiceListenerHdl common.UceLong) (common.StatusCode, common.UceLong, error)
 	RemoveListener(ctx context.Context, optionsServiceHandle int32, optionsServiceListenerHdl common.UceLong) (common.StatusCode, error)
 	SetMyInfo(ctx context.Context, optionsServiceHandle int32, capInfo common.CapInfo, reqUserData int32) (common.StatusCode, error)
 	GetMyInfo(ctx context.Context, optionsServiceHandle int32, reqUserdata int32) (common.StatusCode, error)
@@ -1112,8 +1118,8 @@ func (w *optionsServiceStubWrapper) AddListener(
 	ctx context.Context,
 	optionsServiceHandle int32,
 	optionsListener IOptionsListener,
-	optionsServiceListenerHdl *common.UceLong,
-) (common.StatusCode, error) {
+	optionsServiceListenerHdl common.UceLong,
+) (common.StatusCode, common.UceLong, error) {
 	return w.impl.AddListener(ctx, optionsServiceHandle, optionsListener, optionsServiceListenerHdl)
 }
 

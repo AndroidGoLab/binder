@@ -654,7 +654,9 @@ func (s *NetdStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINetdCreateOemNetwork:
-		_result, _err := s.Impl.CreateOemNetwork(ctx)
+		var _result INetdOemNetwork
+		var _err error
+		_result, _err = s.Impl.CreateOemNetwork(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

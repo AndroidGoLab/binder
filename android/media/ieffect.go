@@ -33,10 +33,10 @@ type IEffect interface {
 	AsBinder() binder.IBinder
 	Enable(ctx context.Context) (int32, error)
 	Disable(ctx context.Context) (int32, error)
-	Command(ctx context.Context, cmdCode int32, cmdData []byte, maxResponseSize int32, response *[]byte) (int32, error)
+	Command(ctx context.Context, cmdCode int32, cmdData []byte, maxResponseSize int32, responseLen int) (int32, []byte, error)
 	Disconnect(ctx context.Context) error
 	GetCblk(ctx context.Context) (SharedFileRegion, error)
-	GetConfig(ctx context.Context, config *EffectConfig) (int32, error)
+	GetConfig(ctx context.Context) (int32, EffectConfig, error)
 }
 
 type EffectProxy struct {
@@ -148,11 +148,8 @@ func (p *EffectProxy) Command(
 	cmdCode int32,
 	cmdData []byte,
 	maxResponseSize int32,
-	response *[]byte,
-) (_result int32, _err error) {
-	if response == nil {
-		return _result, fmt.Errorf("%s: nil response destination", DescriptorIEffect+"."+MethodIEffectCommand)
-	}
+	responseLen int,
+) (_result int32, _outResponse []byte, _err error) {
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -176,14 +173,14 @@ func (p *EffectProxy) Command(
 			_data.WriteByteArray(cmdData)
 		}
 		_data.WriteInt32(maxResponseSize)
-		_data.WriteInt32(int32(len((*response))))
+		_data.WriteInt32(int32(responseLen))
 	} else {
 		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEffect+"."+MethodIEffectCommand, _di, _err)
+					return _result, _outResponse, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEffect+"."+MethodIEffectCommand, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(cmdCode)
@@ -196,14 +193,14 @@ func (p *EffectProxy) Command(
 			case 2:
 				_data.WriteInt32(maxResponseSize)
 			case 3:
-				_data.WriteInt32(int32(len((*response))))
+				_data.WriteInt32(int32(responseLen))
 			}
 		}
 	}
 
 	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEffect, MethodIEffectCommand)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEffect, MethodIEffectCommand, _err)
+		return _result, _outResponse, fmt.Errorf("resolving %s.%s: %w", DescriptorIEffect, MethodIEffectCommand, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
@@ -216,38 +213,38 @@ func (p *EffectProxy) Command(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _result, _outResponse, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEffect+"."+MethodIEffectCommand)
+		return _result, _outResponse, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEffect+"."+MethodIEffectCommand)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _result, _outResponse, _err
 	}
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _result, _outResponse, _err
 	}
 	if _paramMap == nil {
-		(*response), _err = _reply.ReadByteArray()
+		_outResponse, _err = _reply.ReadByteArray()
 		if _err != nil {
-			return _result, _err
+			return _result, _outResponse, _err
 		}
 	} else {
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 3:
-				(*response), _err = _reply.ReadByteArray()
+				_outResponse, _err = _reply.ReadByteArray()
 				if _err != nil {
-					return _result, _err
+					return _result, _outResponse, _err
 				}
 			}
 		}
 	}
 
-	return _result, nil
+	return _result, _outResponse, nil
 }
 
 func (p *EffectProxy) Disconnect(
@@ -340,11 +337,7 @@ func (p *EffectProxy) GetCblk(
 
 func (p *EffectProxy) GetConfig(
 	ctx context.Context,
-	config *EffectConfig,
-) (_result int32, _err error) {
-	if config == nil {
-		return _result, fmt.Errorf("%s: nil config destination", DescriptorIEffect+"."+MethodIEffectGetConfig)
-	}
+) (_result int32, _outConfig EffectConfig, _err error) {
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -364,7 +357,7 @@ func (p *EffectProxy) GetConfig(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEffect+"."+MethodIEffectGetConfig, _di, _err)
+					return _result, _outConfig, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEffect+"."+MethodIEffectGetConfig, _di, _err)
 				}
 			case 0:
 			}
@@ -373,7 +366,7 @@ func (p *EffectProxy) GetConfig(
 
 	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEffect, MethodIEffectGetConfig)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEffect, MethodIEffectGetConfig, _err)
+		return _result, _outConfig, fmt.Errorf("resolving %s.%s: %w", DescriptorIEffect, MethodIEffectGetConfig, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
@@ -386,29 +379,29 @@ func (p *EffectProxy) GetConfig(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _result, _outConfig, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEffect+"."+MethodIEffectGetConfig)
+		return _result, _outConfig, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIEffect+"."+MethodIEffectGetConfig)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _result, _outConfig, _err
 	}
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _result, _outConfig, _err
 	}
 	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _result, _outConfig, _err
 			}
 			if _nullInd != 0 {
-				if _err = (*config).UnmarshalParcel(_reply); _err != nil {
-					return _result, _err
+				if _err = _outConfig.UnmarshalParcel(_reply); _err != nil {
+					return _result, _outConfig, _err
 				}
 			}
 		}
@@ -419,11 +412,11 @@ func (p *EffectProxy) GetConfig(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _result, _err
+						return _result, _outConfig, _err
 					}
 					if _nullInd != 0 {
-						if _err = (*config).UnmarshalParcel(_reply); _err != nil {
-							return _result, _err
+						if _err = _outConfig.UnmarshalParcel(_reply); _err != nil {
+							return _result, _outConfig, _err
 						}
 					}
 				}
@@ -431,7 +424,7 @@ func (p *EffectProxy) GetConfig(
 		}
 	}
 
-	return _result, nil
+	return _result, _outConfig, nil
 }
 
 // EffectStub dispatches incoming binder transactions
@@ -458,7 +451,9 @@ func (s *EffectStub) OnTransaction(
 
 	switch code {
 	case TransactionIEffectEnable:
-		_result, _err := s.Impl.Enable(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.Enable(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -468,7 +463,9 @@ func (s *EffectStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIEffectDisable:
-		_result, _err := s.Impl.Disable(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.Disable(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -494,7 +491,7 @@ func (s *EffectStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		var _arg_response []byte
+		var _arg_responseLen int
 		{
 			_outLen, _err := _data.ReadInt32()
 			if _err != nil {
@@ -503,11 +500,11 @@ func (s *EffectStub) OnTransaction(
 			if _outLen > 1000000 {
 				return nil, fmt.Errorf("out array length too large: %d", _outLen)
 			}
-			if _outLen >= 0 {
-				_arg_response = make([]byte, _outLen)
-			}
+			_arg_responseLen = int(_outLen)
 		}
-		_result, _err := s.Impl.Command(ctx, _arg_cmdCode, _arg_cmdData, _arg_maxResponseSize, &_arg_response)
+		var _result int32
+		var _arg_response []byte
+		_result, _arg_response, _err = s.Impl.Command(ctx, _arg_cmdCode, _arg_cmdData, _arg_maxResponseSize, _arg_responseLen)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -522,7 +519,8 @@ func (s *EffectStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIEffectDisconnect:
-		_err := s.Impl.Disconnect(ctx)
+		var _err error
+		_err = s.Impl.Disconnect(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -531,7 +529,9 @@ func (s *EffectStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIEffectGetCblk:
-		_result, _err := s.Impl.GetCblk(ctx)
+		var _result SharedFileRegion
+		var _err error
+		_result, _err = s.Impl.GetCblk(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -544,8 +544,10 @@ func (s *EffectStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIEffectGetConfig:
+		var _result int32
 		var _arg_config EffectConfig
-		_result, _err := s.Impl.GetConfig(ctx, &_arg_config)
+		var _err error
+		_result, _arg_config, _err = s.Impl.GetConfig(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -569,10 +571,10 @@ func (s *EffectStub) OnTransaction(
 type IEffectServer interface {
 	Enable(ctx context.Context) (int32, error)
 	Disable(ctx context.Context) (int32, error)
-	Command(ctx context.Context, cmdCode int32, cmdData []byte, maxResponseSize int32, response *[]byte) (int32, error)
+	Command(ctx context.Context, cmdCode int32, cmdData []byte, maxResponseSize int32, responseLen int) (int32, []byte, error)
 	Disconnect(ctx context.Context) error
 	GetCblk(ctx context.Context) (SharedFileRegion, error)
-	GetConfig(ctx context.Context, config *EffectConfig) (int32, error)
+	GetConfig(ctx context.Context) (int32, EffectConfig, error)
 }
 
 type effectStubWrapper struct {
@@ -601,9 +603,9 @@ func (w *effectStubWrapper) Command(
 	cmdCode int32,
 	cmdData []byte,
 	maxResponseSize int32,
-	response *[]byte,
-) (int32, error) {
-	return w.impl.Command(ctx, cmdCode, cmdData, maxResponseSize, response)
+	responseLen int,
+) (int32, []byte, error) {
+	return w.impl.Command(ctx, cmdCode, cmdData, maxResponseSize, responseLen)
 }
 
 func (w *effectStubWrapper) Disconnect(
@@ -620,9 +622,8 @@ func (w *effectStubWrapper) GetCblk(
 
 func (w *effectStubWrapper) GetConfig(
 	ctx context.Context,
-	config *EffectConfig,
-) (int32, error) {
-	return w.impl.GetConfig(ctx, config)
+) (int32, EffectConfig, error) {
+	return w.impl.GetConfig(ctx)
 }
 
 var _ IEffect = (*effectStubWrapper)(nil)

@@ -1098,7 +1098,8 @@ func (s *StorageStatsManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsQuotaSupported(ctx, _arg_volumeUuid)
+		var _result bool
+		_result, _err = s.Impl.IsQuotaSupported(ctx, _arg_volumeUuid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1115,7 +1116,8 @@ func (s *StorageStatsManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsReservedSupported(ctx, _arg_volumeUuid)
+		var _result bool
+		_result, _err = s.Impl.IsReservedSupported(ctx, _arg_volumeUuid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1132,7 +1134,8 @@ func (s *StorageStatsManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetTotalBytes(ctx, _arg_volumeUuid)
+		var _result int64
+		_result, _err = s.Impl.GetTotalBytes(ctx, _arg_volumeUuid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1149,7 +1152,8 @@ func (s *StorageStatsManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetFreeBytes(ctx, _arg_volumeUuid)
+		var _result int64
+		_result, _err = s.Impl.GetFreeBytes(ctx, _arg_volumeUuid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1166,7 +1170,8 @@ func (s *StorageStatsManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetCacheBytes(ctx, _arg_volumeUuid)
+		var _result int64
+		_result, _err = s.Impl.GetCacheBytes(ctx, _arg_volumeUuid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1187,7 +1192,8 @@ func (s *StorageStatsManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetCacheQuotaBytes(ctx, _arg_volumeUuid, _arg_uid)
+		var _result int64
+		_result, _err = s.Impl.GetCacheQuotaBytes(ctx, _arg_volumeUuid, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1211,7 +1217,8 @@ func (s *StorageStatsManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.QueryStatsForPackage(ctx, _arg_volumeUuid, _arg_packageName)
+		var _result StorageStats
+		_result, _err = s.Impl.QueryStatsForPackage(ctx, _arg_volumeUuid, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1235,7 +1242,8 @@ func (s *StorageStatsManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.QueryStatsForUid(ctx, _arg_volumeUuid, _arg_uid)
+		var _result StorageStats
+		_result, _err = s.Impl.QueryStatsForUid(ctx, _arg_volumeUuid, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1258,7 +1266,8 @@ func (s *StorageStatsManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.QueryStatsForUser(ctx, _arg_volumeUuid)
+		var _result StorageStats
+		_result, _err = s.Impl.QueryStatsForUser(ctx, _arg_volumeUuid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1281,7 +1290,8 @@ func (s *StorageStatsManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.QueryExternalStatsForUser(ctx, _arg_volumeUuid)
+		var _result ExternalStorageStats
+		_result, _err = s.Impl.QueryExternalStatsForUser(ctx, _arg_volumeUuid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1308,7 +1318,8 @@ func (s *StorageStatsManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.QueryCratesForPackage(ctx, _arg_volumeUuid, _arg_packageName)
+		var _result pm.ParceledListSlice
+		_result, _err = s.Impl.QueryCratesForPackage(ctx, _arg_volumeUuid, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1332,7 +1343,8 @@ func (s *StorageStatsManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.QueryCratesForUid(ctx, _arg_volumeUuid, _arg_uid)
+		var _result pm.ParceledListSlice
+		_result, _err = s.Impl.QueryCratesForUid(ctx, _arg_volumeUuid, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1355,7 +1367,8 @@ func (s *StorageStatsManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.QueryCratesForUser(ctx, _arg_volumeUuid)
+		var _result pm.ParceledListSlice
+		_result, _err = s.Impl.QueryCratesForUser(ctx, _arg_volumeUuid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

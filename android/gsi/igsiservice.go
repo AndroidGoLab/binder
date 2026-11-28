@@ -95,7 +95,7 @@ type IGsiService interface {
 	ZeroPartition(ctx context.Context, name string) (int32, error)
 	OpenImageService(ctx context.Context, prefix string) (IImageService, error)
 	DumpDeviceMapperDevices(ctx context.Context) (string, error)
-	GetAvbPublicKey(ctx context.Context, dst *AvbPublicKey) (int32, error)
+	GetAvbPublicKey(ctx context.Context) (int32, AvbPublicKey, error)
 	SuggestScratchSize(ctx context.Context) (int64, error)
 }
 
@@ -1448,11 +1448,7 @@ func (p *GsiServiceProxy) DumpDeviceMapperDevices(
 
 func (p *GsiServiceProxy) GetAvbPublicKey(
 	ctx context.Context,
-	dst *AvbPublicKey,
-) (_result int32, _err error) {
-	if dst == nil {
-		return _result, fmt.Errorf("%s: nil dst destination", DescriptorIGsiService+"."+MethodIGsiServiceGetAvbPublicKey)
-	}
+) (_result int32, _outDst AvbPublicKey, _err error) {
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1472,7 +1468,7 @@ func (p *GsiServiceProxy) GetAvbPublicKey(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGsiService+"."+MethodIGsiServiceGetAvbPublicKey, _di, _err)
+					return _result, _outDst, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGsiService+"."+MethodIGsiServiceGetAvbPublicKey, _di, _err)
 				}
 			case 0:
 			}
@@ -1481,7 +1477,7 @@ func (p *GsiServiceProxy) GetAvbPublicKey(
 
 	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGsiService, MethodIGsiServiceGetAvbPublicKey)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiService, MethodIGsiServiceGetAvbPublicKey, _err)
+		return _result, _outDst, fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiService, MethodIGsiServiceGetAvbPublicKey, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
@@ -1494,29 +1490,29 @@ func (p *GsiServiceProxy) GetAvbPublicKey(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _result, _outDst, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGsiService+"."+MethodIGsiServiceGetAvbPublicKey)
+		return _result, _outDst, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIGsiService+"."+MethodIGsiServiceGetAvbPublicKey)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _result, _outDst, _err
 	}
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _result, _outDst, _err
 	}
 	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _result, _outDst, _err
 			}
 			if _nullInd != 0 {
-				if _err = (*dst).UnmarshalParcel(_reply); _err != nil {
-					return _result, _err
+				if _err = _outDst.UnmarshalParcel(_reply); _err != nil {
+					return _result, _outDst, _err
 				}
 			}
 		}
@@ -1527,11 +1523,11 @@ func (p *GsiServiceProxy) GetAvbPublicKey(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _result, _err
+						return _result, _outDst, _err
 					}
 					if _nullInd != 0 {
-						if _err = (*dst).UnmarshalParcel(_reply); _err != nil {
-							return _result, _err
+						if _err = _outDst.UnmarshalParcel(_reply); _err != nil {
+							return _result, _outDst, _err
 						}
 					}
 				}
@@ -1539,7 +1535,7 @@ func (p *GsiServiceProxy) GetAvbPublicKey(
 		}
 	}
 
-	return _result, nil
+	return _result, _outDst, nil
 }
 
 func (p *GsiServiceProxy) SuggestScratchSize(
@@ -1618,7 +1614,8 @@ func (s *GsiServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CommitGsiChunkFromStream(ctx, _arg_stream, _arg_bytes)
+		var _result bool
+		_result, _err = s.Impl.CommitGsiChunkFromStream(ctx, _arg_stream, _arg_bytes)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1628,7 +1625,9 @@ func (s *GsiServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIGsiServiceGetInstallProgress:
-		_result, _err := s.Impl.GetInstallProgress(ctx)
+		var _result GsiProgress
+		var _err error
+		_result, _err = s.Impl.GetInstallProgress(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1649,7 +1648,8 @@ func (s *GsiServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetGsiAshmem(ctx, _arg_stream, _arg_size)
+		var _result bool
+		_result, _err = s.Impl.SetGsiAshmem(ctx, _arg_stream, _arg_size)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1663,7 +1663,8 @@ func (s *GsiServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CommitGsiChunkFromAshmem(ctx, _arg_bytes)
+		var _result bool
+		_result, _err = s.Impl.CommitGsiChunkFromAshmem(ctx, _arg_bytes)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1681,7 +1682,8 @@ func (s *GsiServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.EnableGsi(ctx, _arg_oneShot, _arg_dsuSlot)
+		var _result int32
+		_result, _err = s.Impl.EnableGsi(ctx, _arg_oneShot, _arg_dsuSlot)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1712,7 +1714,9 @@ func (s *GsiServiceStub) OnTransaction(
 		_err = s.Impl.EnableGsiAsync(ctx, _arg_oneShot, _arg_dsuSlot, _arg_result)
 		return nil, _err
 	case TransactionIGsiServiceIsGsiEnabled:
-		_result, _err := s.Impl.IsGsiEnabled(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsGsiEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1722,7 +1726,9 @@ func (s *GsiServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIGsiServiceCancelGsiInstall:
-		_result, _err := s.Impl.CancelGsiInstall(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.CancelGsiInstall(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1732,7 +1738,9 @@ func (s *GsiServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIGsiServiceIsGsiInstallInProgress:
-		_result, _err := s.Impl.IsGsiInstallInProgress(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsGsiInstallInProgress(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1742,7 +1750,9 @@ func (s *GsiServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIGsiServiceRemoveGsi:
-		_result, _err := s.Impl.RemoveGsi(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.RemoveGsi(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1762,10 +1772,13 @@ func (s *GsiServiceStub) OnTransaction(
 				_arg_result = NewGsiServiceCallbackProxy(_resultBinder)
 			}
 		}
-		_err := s.Impl.RemoveGsiAsync(ctx, _arg_result)
+		var _err error
+		_err = s.Impl.RemoveGsiAsync(ctx, _arg_result)
 		return nil, _err
 	case TransactionIGsiServiceDisableGsi:
-		_result, _err := s.Impl.DisableGsi(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.DisableGsi(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1775,7 +1788,9 @@ func (s *GsiServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIGsiServiceIsGsiInstalled:
-		_result, _err := s.Impl.IsGsiInstalled(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsGsiInstalled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1785,7 +1800,9 @@ func (s *GsiServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIGsiServiceIsGsiRunning:
-		_result, _err := s.Impl.IsGsiRunning(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsGsiRunning(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1795,7 +1812,9 @@ func (s *GsiServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIGsiServiceGetActiveDsuSlot:
-		_result, _err := s.Impl.GetActiveDsuSlot(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetActiveDsuSlot(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1805,7 +1824,9 @@ func (s *GsiServiceStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIGsiServiceGetInstalledGsiImageDir:
-		_result, _err := s.Impl.GetInstalledGsiImageDir(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetInstalledGsiImageDir(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1815,7 +1836,9 @@ func (s *GsiServiceStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIGsiServiceGetInstalledDsuSlots:
-		_result, _err := s.Impl.GetInstalledDsuSlots(ctx)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.GetInstalledDsuSlots(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1834,7 +1857,8 @@ func (s *GsiServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.OpenInstall(ctx, _arg_installDir)
+		var _result int32
+		_result, _err = s.Impl.OpenInstall(ctx, _arg_installDir)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1844,7 +1868,9 @@ func (s *GsiServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIGsiServiceCloseInstall:
-		_result, _err := s.Impl.CloseInstall(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.CloseInstall(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1866,7 +1892,8 @@ func (s *GsiServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CreatePartition(ctx, _arg_name, _arg_size, _arg_readOnly)
+		var _result int32
+		_result, _err = s.Impl.CreatePartition(ctx, _arg_name, _arg_size, _arg_readOnly)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1876,7 +1903,9 @@ func (s *GsiServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIGsiServiceClosePartition:
-		_result, _err := s.Impl.ClosePartition(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.ClosePartition(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1890,7 +1919,8 @@ func (s *GsiServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ZeroPartition(ctx, _arg_name)
+		var _result int32
+		_result, _err = s.Impl.ZeroPartition(ctx, _arg_name)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1904,7 +1934,8 @@ func (s *GsiServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.OpenImageService(ctx, _arg_prefix)
+		var _result IImageService
+		_result, _err = s.Impl.OpenImageService(ctx, _arg_prefix)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1928,7 +1959,9 @@ func (s *GsiServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIGsiServiceDumpDeviceMapperDevices:
-		_result, _err := s.Impl.DumpDeviceMapperDevices(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.DumpDeviceMapperDevices(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1938,8 +1971,10 @@ func (s *GsiServiceStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIGsiServiceGetAvbPublicKey:
+		var _result int32
 		var _arg_dst AvbPublicKey
-		_result, _err := s.Impl.GetAvbPublicKey(ctx, &_arg_dst)
+		var _err error
+		_result, _arg_dst, _err = s.Impl.GetAvbPublicKey(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1953,7 +1988,9 @@ func (s *GsiServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIGsiServiceSuggestScratchSize:
-		_result, _err := s.Impl.SuggestScratchSize(ctx)
+		var _result int64
+		var _err error
+		_result, _err = s.Impl.SuggestScratchSize(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1995,7 +2032,7 @@ type IGsiServiceServer interface {
 	ZeroPartition(ctx context.Context, name string) (int32, error)
 	OpenImageService(ctx context.Context, prefix string) (IImageService, error)
 	DumpDeviceMapperDevices(ctx context.Context) (string, error)
-	GetAvbPublicKey(ctx context.Context, dst *AvbPublicKey) (int32, error)
+	GetAvbPublicKey(ctx context.Context) (int32, AvbPublicKey, error)
 	SuggestScratchSize(ctx context.Context) (int64, error)
 }
 
@@ -2171,9 +2208,8 @@ func (w *gsiServiceStubWrapper) DumpDeviceMapperDevices(
 
 func (w *gsiServiceStubWrapper) GetAvbPublicKey(
 	ctx context.Context,
-	dst *AvbPublicKey,
-) (int32, error) {
-	return w.impl.GetAvbPublicKey(ctx, dst)
+) (int32, AvbPublicKey, error) {
+	return w.impl.GetAvbPublicKey(ctx)
 }
 
 func (w *gsiServiceStubWrapper) SuggestScratchSize(

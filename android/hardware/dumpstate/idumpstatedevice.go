@@ -296,7 +296,9 @@ func (s *DumpstateDeviceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDumpstateDeviceGetVerboseLoggingEnabled:
-		_result, _err := s.Impl.GetVerboseLoggingEnabled(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.GetVerboseLoggingEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

@@ -151,7 +151,8 @@ func (s *ShellCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.OpenFile(ctx, _arg_path, _arg_seLinuxContext, _arg_mode)
+		var _result int32
+		_result, _err = s.Impl.OpenFile(ctx, _arg_path, _arg_seLinuxContext, _arg_mode)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

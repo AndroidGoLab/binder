@@ -423,7 +423,8 @@ func (s *VibratorControlServiceStub) OnTransaction(
 				_arg_controller = NewVibratorControllerProxy(_controllerBinder)
 			}
 		}
-		_err := s.Impl.RegisterVibratorController(ctx, _arg_controller)
+		var _err error
+		_err = s.Impl.RegisterVibratorController(ctx, _arg_controller)
 		return nil, _err
 	case TransactionIVibratorControlServiceUnregisterVibratorController:
 		var _arg_controller IVibratorController
@@ -436,7 +437,8 @@ func (s *VibratorControlServiceStub) OnTransaction(
 				_arg_controller = NewVibratorControllerProxy(_controllerBinder)
 			}
 		}
-		_err := s.Impl.UnregisterVibratorController(ctx, _arg_controller)
+		var _err error
+		_err = s.Impl.UnregisterVibratorController(ctx, _arg_controller)
 		return nil, _err
 	case TransactionIVibratorControlServiceSetVibrationParams:
 		var _arg_params []VibrationParam
@@ -473,7 +475,8 @@ func (s *VibratorControlServiceStub) OnTransaction(
 				_arg_token = NewVibratorControllerProxy(_tokenBinder)
 			}
 		}
-		_err := s.Impl.SetVibrationParams(ctx, _arg_params, _arg_token)
+		var _err error
+		_err = s.Impl.SetVibrationParams(ctx, _arg_params, _arg_token)
 		return nil, _err
 	case TransactionIVibratorControlServiceClearVibrationParams:
 		_arg_typesMask, _err := _data.ReadInt32()
@@ -525,7 +528,8 @@ func (s *VibratorControlServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnRequestVibrationParamsComplete(ctx, _arg_requestToken, _arg_result)
+		var _err error
+		_err = s.Impl.OnRequestVibrationParamsComplete(ctx, _arg_requestToken, _arg_result)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

@@ -31,11 +31,11 @@ const (
 
 type IProcessStats interface {
 	AsBinder() binder.IBinder
-	GetCurrentStats(ctx context.Context, historic *[]int32) ([]byte, error)
+	GetCurrentStats(ctx context.Context) ([]byte, []int32, error)
 	GetStatsOverTime(ctx context.Context, minTime int64) (int32, error)
 	GetCurrentMemoryState(ctx context.Context) (int32, error)
-	GetCommittedStats(ctx context.Context, highWaterMarkMs int64, section int32, doAggregate bool, committedStats *[]int32) (int64, error)
-	GetCommittedStatsMerged(ctx context.Context, highWaterMarkMs int64, section int32, doAggregate bool, committedStats *[]int32, mergedStats *ProcessStats) (int64, error)
+	GetCommittedStats(ctx context.Context, highWaterMarkMs int64, section int32, doAggregate bool) (int64, []int32, error)
+	GetCommittedStatsMerged(ctx context.Context, highWaterMarkMs int64, section int32, doAggregate bool) (int64, []int32, ProcessStats, error)
 	GetMinAssociationDumpDuration(ctx context.Context) (int64, error)
 }
 
@@ -57,11 +57,7 @@ var _ IProcessStats = (*ProcessStatsProxy)(nil)
 
 func (p *ProcessStatsProxy) GetCurrentStats(
 	ctx context.Context,
-	historic *[]int32,
-) (_result []byte, _err error) {
-	if historic == nil {
-		return _result, fmt.Errorf("%s: nil historic destination", DescriptorIProcessStats+"."+MethodIProcessStatsGetCurrentStats)
-	}
+) (_result []byte, _outHistoric []int32, _err error) {
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -81,7 +77,7 @@ func (p *ProcessStatsProxy) GetCurrentStats(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIProcessStats+"."+MethodIProcessStatsGetCurrentStats, _di, _err)
+					return _result, _outHistoric, fmt.Errorf("%s: device parameter %d: %w", DescriptorIProcessStats+"."+MethodIProcessStatsGetCurrentStats, _di, _err)
 				}
 			case 0:
 			}
@@ -90,7 +86,7 @@ func (p *ProcessStatsProxy) GetCurrentStats(
 
 	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProcessStats, MethodIProcessStatsGetCurrentStats)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIProcessStats, MethodIProcessStatsGetCurrentStats, _err)
+		return _result, _outHistoric, fmt.Errorf("resolving %s.%s: %w", DescriptorIProcessStats, MethodIProcessStatsGetCurrentStats, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
@@ -103,38 +99,38 @@ func (p *ProcessStatsProxy) GetCurrentStats(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _result, _outHistoric, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIProcessStats+"."+MethodIProcessStatsGetCurrentStats)
+		return _result, _outHistoric, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIProcessStats+"."+MethodIProcessStatsGetCurrentStats)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _result, _outHistoric, _err
 	}
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
-		return _result, _err
+		return _result, _outHistoric, _err
 	}
 	if _paramMap == nil {
 		_outCount0, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _err
+			return _result, _outHistoric, _err
 		}
 		if _outCount0 > 1000000 {
-			return _result, fmt.Errorf("array count too large: %d", _outCount0)
+			return _result, _outHistoric, fmt.Errorf("array count too large: %d", _outCount0)
 		}
 		if _outCount0 >= 0 {
-			(*historic) = make([]int32, _outCount0)
+			_outHistoric = make([]int32, _outCount0)
 			for _i := int32(0); _i < _outCount0; _i++ {
-				(*historic)[_i], _err = _reply.ReadParcelFileDescriptor()
+				_outHistoric[_i], _err = _reply.ReadParcelFileDescriptor()
 				if _err != nil {
-					return _result, _err
+					return _result, _outHistoric, _err
 				}
 			}
 		} else {
-			(*historic) = nil
+			_outHistoric = nil
 		}
 	} else {
 		for _, _pi := range _paramMap {
@@ -142,27 +138,27 @@ func (p *ProcessStatsProxy) GetCurrentStats(
 			case 0:
 				_outCount1, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _result, _outHistoric, _err
 				}
 				if _outCount1 > 1000000 {
-					return _result, fmt.Errorf("array count too large: %d", _outCount1)
+					return _result, _outHistoric, fmt.Errorf("array count too large: %d", _outCount1)
 				}
 				if _outCount1 >= 0 {
-					(*historic) = make([]int32, _outCount1)
+					_outHistoric = make([]int32, _outCount1)
 					for _i := int32(0); _i < _outCount1; _i++ {
-						(*historic)[_i], _err = _reply.ReadParcelFileDescriptor()
+						_outHistoric[_i], _err = _reply.ReadParcelFileDescriptor()
 						if _err != nil {
-							return _result, _err
+							return _result, _outHistoric, _err
 						}
 					}
 				} else {
-					(*historic) = nil
+					_outHistoric = nil
 				}
 			}
 		}
 	}
 
-	return _result, nil
+	return _result, _outHistoric, nil
 }
 
 func (p *ProcessStatsProxy) GetStatsOverTime(
@@ -279,11 +275,7 @@ func (p *ProcessStatsProxy) GetCommittedStats(
 	highWaterMarkMs int64,
 	section int32,
 	doAggregate bool,
-	committedStats *[]int32,
-) (_result int64, _err error) {
-	if committedStats == nil {
-		return _result, fmt.Errorf("%s: nil committedStats destination", DescriptorIProcessStats+"."+MethodIProcessStatsGetCommittedStats)
-	}
+) (_result int64, _outCommittedStats []int32, _err error) {
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -309,7 +301,7 @@ func (p *ProcessStatsProxy) GetCommittedStats(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIProcessStats+"."+MethodIProcessStatsGetCommittedStats, _di, _err)
+					return _result, _outCommittedStats, fmt.Errorf("%s: device parameter %d: %w", DescriptorIProcessStats+"."+MethodIProcessStatsGetCommittedStats, _di, _err)
 				}
 			case 0:
 				_data.WriteInt64(highWaterMarkMs)
@@ -324,7 +316,7 @@ func (p *ProcessStatsProxy) GetCommittedStats(
 
 	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProcessStats, MethodIProcessStatsGetCommittedStats)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIProcessStats, MethodIProcessStatsGetCommittedStats, _err)
+		return _result, _outCommittedStats, fmt.Errorf("resolving %s.%s: %w", DescriptorIProcessStats, MethodIProcessStatsGetCommittedStats, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
@@ -337,38 +329,38 @@ func (p *ProcessStatsProxy) GetCommittedStats(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _result, _outCommittedStats, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIProcessStats+"."+MethodIProcessStatsGetCommittedStats)
+		return _result, _outCommittedStats, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIProcessStats+"."+MethodIProcessStatsGetCommittedStats)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _result, _outCommittedStats, _err
 	}
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
-		return _result, _err
+		return _result, _outCommittedStats, _err
 	}
 	if _paramMap == nil {
 		_outCount0, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _err
+			return _result, _outCommittedStats, _err
 		}
 		if _outCount0 > 1000000 {
-			return _result, fmt.Errorf("array count too large: %d", _outCount0)
+			return _result, _outCommittedStats, fmt.Errorf("array count too large: %d", _outCount0)
 		}
 		if _outCount0 >= 0 {
-			(*committedStats) = make([]int32, _outCount0)
+			_outCommittedStats = make([]int32, _outCount0)
 			for _i := int32(0); _i < _outCount0; _i++ {
-				(*committedStats)[_i], _err = _reply.ReadParcelFileDescriptor()
+				_outCommittedStats[_i], _err = _reply.ReadParcelFileDescriptor()
 				if _err != nil {
-					return _result, _err
+					return _result, _outCommittedStats, _err
 				}
 			}
 		} else {
-			(*committedStats) = nil
+			_outCommittedStats = nil
 		}
 	} else {
 		for _, _pi := range _paramMap {
@@ -376,27 +368,27 @@ func (p *ProcessStatsProxy) GetCommittedStats(
 			case 3:
 				_outCount1, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _result, _outCommittedStats, _err
 				}
 				if _outCount1 > 1000000 {
-					return _result, fmt.Errorf("array count too large: %d", _outCount1)
+					return _result, _outCommittedStats, fmt.Errorf("array count too large: %d", _outCount1)
 				}
 				if _outCount1 >= 0 {
-					(*committedStats) = make([]int32, _outCount1)
+					_outCommittedStats = make([]int32, _outCount1)
 					for _i := int32(0); _i < _outCount1; _i++ {
-						(*committedStats)[_i], _err = _reply.ReadParcelFileDescriptor()
+						_outCommittedStats[_i], _err = _reply.ReadParcelFileDescriptor()
 						if _err != nil {
-							return _result, _err
+							return _result, _outCommittedStats, _err
 						}
 					}
 				} else {
-					(*committedStats) = nil
+					_outCommittedStats = nil
 				}
 			}
 		}
 	}
 
-	return _result, nil
+	return _result, _outCommittedStats, nil
 }
 
 func (p *ProcessStatsProxy) GetCommittedStatsMerged(
@@ -404,15 +396,7 @@ func (p *ProcessStatsProxy) GetCommittedStatsMerged(
 	highWaterMarkMs int64,
 	section int32,
 	doAggregate bool,
-	committedStats *[]int32,
-	mergedStats *ProcessStats,
-) (_result int64, _err error) {
-	if committedStats == nil {
-		return _result, fmt.Errorf("%s: nil committedStats destination", DescriptorIProcessStats+"."+MethodIProcessStatsGetCommittedStatsMerged)
-	}
-	if mergedStats == nil {
-		return _result, fmt.Errorf("%s: nil mergedStats destination", DescriptorIProcessStats+"."+MethodIProcessStatsGetCommittedStatsMerged)
-	}
+) (_result int64, _outCommittedStats []int32, _outMergedStats ProcessStats, _err error) {
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -439,7 +423,7 @@ func (p *ProcessStatsProxy) GetCommittedStatsMerged(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIProcessStats+"."+MethodIProcessStatsGetCommittedStatsMerged, _di, _err)
+					return _result, _outCommittedStats, _outMergedStats, fmt.Errorf("%s: device parameter %d: %w", DescriptorIProcessStats+"."+MethodIProcessStatsGetCommittedStatsMerged, _di, _err)
 				}
 			case 0:
 				_data.WriteInt64(highWaterMarkMs)
@@ -455,7 +439,7 @@ func (p *ProcessStatsProxy) GetCommittedStatsMerged(
 
 	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProcessStats, MethodIProcessStatsGetCommittedStatsMerged)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIProcessStats, MethodIProcessStatsGetCommittedStatsMerged, _err)
+		return _result, _outCommittedStats, _outMergedStats, fmt.Errorf("resolving %s.%s: %w", DescriptorIProcessStats, MethodIProcessStatsGetCommittedStatsMerged, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
@@ -468,47 +452,47 @@ func (p *ProcessStatsProxy) GetCommittedStatsMerged(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _result, _outCommittedStats, _outMergedStats, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIProcessStats+"."+MethodIProcessStatsGetCommittedStatsMerged)
+		return _result, _outCommittedStats, _outMergedStats, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIProcessStats+"."+MethodIProcessStatsGetCommittedStatsMerged)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _result, _outCommittedStats, _outMergedStats, _err
 	}
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
-		return _result, _err
+		return _result, _outCommittedStats, _outMergedStats, _err
 	}
 	if _paramMap == nil {
 		_outCount0, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _err
+			return _result, _outCommittedStats, _outMergedStats, _err
 		}
 		if _outCount0 > 1000000 {
-			return _result, fmt.Errorf("array count too large: %d", _outCount0)
+			return _result, _outCommittedStats, _outMergedStats, fmt.Errorf("array count too large: %d", _outCount0)
 		}
 		if _outCount0 >= 0 {
-			(*committedStats) = make([]int32, _outCount0)
+			_outCommittedStats = make([]int32, _outCount0)
 			for _i := int32(0); _i < _outCount0; _i++ {
-				(*committedStats)[_i], _err = _reply.ReadParcelFileDescriptor()
+				_outCommittedStats[_i], _err = _reply.ReadParcelFileDescriptor()
 				if _err != nil {
-					return _result, _err
+					return _result, _outCommittedStats, _outMergedStats, _err
 				}
 			}
 		} else {
-			(*committedStats) = nil
+			_outCommittedStats = nil
 		}
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _result, _outCommittedStats, _outMergedStats, _err
 			}
 			if _nullInd != 0 {
-				if _err = (*mergedStats).UnmarshalParcel(_reply); _err != nil {
-					return _result, _err
+				if _err = _outMergedStats.UnmarshalParcel(_reply); _err != nil {
+					return _result, _outCommittedStats, _outMergedStats, _err
 				}
 			}
 		}
@@ -518,31 +502,31 @@ func (p *ProcessStatsProxy) GetCommittedStatsMerged(
 			case 3:
 				_outCount1, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _result, _outCommittedStats, _outMergedStats, _err
 				}
 				if _outCount1 > 1000000 {
-					return _result, fmt.Errorf("array count too large: %d", _outCount1)
+					return _result, _outCommittedStats, _outMergedStats, fmt.Errorf("array count too large: %d", _outCount1)
 				}
 				if _outCount1 >= 0 {
-					(*committedStats) = make([]int32, _outCount1)
+					_outCommittedStats = make([]int32, _outCount1)
 					for _i := int32(0); _i < _outCount1; _i++ {
-						(*committedStats)[_i], _err = _reply.ReadParcelFileDescriptor()
+						_outCommittedStats[_i], _err = _reply.ReadParcelFileDescriptor()
 						if _err != nil {
-							return _result, _err
+							return _result, _outCommittedStats, _outMergedStats, _err
 						}
 					}
 				} else {
-					(*committedStats) = nil
+					_outCommittedStats = nil
 				}
 			case 4:
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _result, _err
+						return _result, _outCommittedStats, _outMergedStats, _err
 					}
 					if _nullInd != 0 {
-						if _err = (*mergedStats).UnmarshalParcel(_reply); _err != nil {
-							return _result, _err
+						if _err = _outMergedStats.UnmarshalParcel(_reply); _err != nil {
+							return _result, _outCommittedStats, _outMergedStats, _err
 						}
 					}
 				}
@@ -550,7 +534,7 @@ func (p *ProcessStatsProxy) GetCommittedStatsMerged(
 		}
 	}
 
-	return _result, nil
+	return _result, _outCommittedStats, _outMergedStats, nil
 }
 
 func (p *ProcessStatsProxy) GetMinAssociationDumpDuration(
@@ -621,8 +605,10 @@ func (s *ProcessStatsStub) OnTransaction(
 
 	switch code {
 	case TransactionIProcessStatsGetCurrentStats:
+		var _result []byte
 		var _arg_historic []int32
-		_result, _err := s.Impl.GetCurrentStats(ctx, &_arg_historic)
+		var _err error
+		_result, _arg_historic, _err = s.Impl.GetCurrentStats(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -644,7 +630,8 @@ func (s *ProcessStatsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetStatsOverTime(ctx, _arg_minTime)
+		var _result int32
+		_result, _err = s.Impl.GetStatsOverTime(ctx, _arg_minTime)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -654,7 +641,9 @@ func (s *ProcessStatsStub) OnTransaction(
 		_reply.WriteParcelFileDescriptor(_result)
 		return _reply, nil
 	case TransactionIProcessStatsGetCurrentMemoryState:
-		_result, _err := s.Impl.GetCurrentMemoryState(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetCurrentMemoryState(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -676,8 +665,9 @@ func (s *ProcessStatsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		var _result int64
 		var _arg_committedStats []int32
-		_result, _err := s.Impl.GetCommittedStats(ctx, _arg_highWaterMarkMs, _arg_section, _arg_doAggregate, &_arg_committedStats)
+		_result, _arg_committedStats, _err = s.Impl.GetCommittedStats(ctx, _arg_highWaterMarkMs, _arg_section, _arg_doAggregate)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -707,9 +697,10 @@ func (s *ProcessStatsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		var _result int64
 		var _arg_committedStats []int32
 		var _arg_mergedStats ProcessStats
-		_result, _err := s.Impl.GetCommittedStatsMerged(ctx, _arg_highWaterMarkMs, _arg_section, _arg_doAggregate, &_arg_committedStats, &_arg_mergedStats)
+		_result, _arg_committedStats, _arg_mergedStats, _err = s.Impl.GetCommittedStatsMerged(ctx, _arg_highWaterMarkMs, _arg_section, _arg_doAggregate)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -731,7 +722,9 @@ func (s *ProcessStatsStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIProcessStatsGetMinAssociationDumpDuration:
-		_result, _err := s.Impl.GetMinAssociationDumpDuration(ctx)
+		var _result int64
+		var _err error
+		_result, _err = s.Impl.GetMinAssociationDumpDuration(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -749,11 +742,11 @@ func (s *ProcessStatsStub) OnTransaction(
 // provide to NewProcessStatsStub. It contains only the business methods,
 // without AsBinder (which is provided by the stub itself).
 type IProcessStatsServer interface {
-	GetCurrentStats(ctx context.Context, historic *[]int32) ([]byte, error)
+	GetCurrentStats(ctx context.Context) ([]byte, []int32, error)
 	GetStatsOverTime(ctx context.Context, minTime int64) (int32, error)
 	GetCurrentMemoryState(ctx context.Context) (int32, error)
-	GetCommittedStats(ctx context.Context, highWaterMarkMs int64, section int32, doAggregate bool, committedStats *[]int32) (int64, error)
-	GetCommittedStatsMerged(ctx context.Context, highWaterMarkMs int64, section int32, doAggregate bool, committedStats *[]int32, mergedStats *ProcessStats) (int64, error)
+	GetCommittedStats(ctx context.Context, highWaterMarkMs int64, section int32, doAggregate bool) (int64, []int32, error)
+	GetCommittedStatsMerged(ctx context.Context, highWaterMarkMs int64, section int32, doAggregate bool) (int64, []int32, ProcessStats, error)
 	GetMinAssociationDumpDuration(ctx context.Context) (int64, error)
 }
 
@@ -768,9 +761,8 @@ func (w *processStatsStubWrapper) AsBinder() binder.IBinder {
 
 func (w *processStatsStubWrapper) GetCurrentStats(
 	ctx context.Context,
-	historic *[]int32,
-) ([]byte, error) {
-	return w.impl.GetCurrentStats(ctx, historic)
+) ([]byte, []int32, error) {
+	return w.impl.GetCurrentStats(ctx)
 }
 
 func (w *processStatsStubWrapper) GetStatsOverTime(
@@ -791,9 +783,8 @@ func (w *processStatsStubWrapper) GetCommittedStats(
 	highWaterMarkMs int64,
 	section int32,
 	doAggregate bool,
-	committedStats *[]int32,
-) (int64, error) {
-	return w.impl.GetCommittedStats(ctx, highWaterMarkMs, section, doAggregate, committedStats)
+) (int64, []int32, error) {
+	return w.impl.GetCommittedStats(ctx, highWaterMarkMs, section, doAggregate)
 }
 
 func (w *processStatsStubWrapper) GetCommittedStatsMerged(
@@ -801,10 +792,8 @@ func (w *processStatsStubWrapper) GetCommittedStatsMerged(
 	highWaterMarkMs int64,
 	section int32,
 	doAggregate bool,
-	committedStats *[]int32,
-	mergedStats *ProcessStats,
-) (int64, error) {
-	return w.impl.GetCommittedStatsMerged(ctx, highWaterMarkMs, section, doAggregate, committedStats, mergedStats)
+) (int64, []int32, ProcessStats, error) {
+	return w.impl.GetCommittedStatsMerged(ctx, highWaterMarkMs, section, doAggregate)
 }
 
 func (w *processStatsStubWrapper) GetMinAssociationDumpDuration(

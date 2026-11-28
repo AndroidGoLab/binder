@@ -870,7 +870,9 @@ func (s *GraphicBufferSourceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIGraphicBufferSourceGetStopTimeOffsetUs:
-		_result, _err := s.Impl.GetStopTimeOffsetUs(ctx)
+		var _result int64
+		var _err error
+		_result, _err = s.Impl.GetStopTimeOffsetUs(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -906,7 +908,8 @@ func (s *GraphicBufferSourceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIGraphicBufferSourceSignalEndOfInputStream:
-		_err := s.Impl.SignalEndOfInputStream(ctx)
+		var _err error
+		_err = s.Impl.SignalEndOfInputStream(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

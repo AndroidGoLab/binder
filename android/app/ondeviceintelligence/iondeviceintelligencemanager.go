@@ -721,7 +721,8 @@ func (s *OnDeviceIntelligenceManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.GetVersion(ctx, _arg_remoteCallback)
+		var _err error
+		_err = s.Impl.GetVersion(ctx, _arg_remoteCallback)
 		return nil, _err
 	case TransactionIOnDeviceIntelligenceManagerGetFeature:
 		_arg_featureId, _err := _data.ReadInt32()
@@ -751,7 +752,8 @@ func (s *OnDeviceIntelligenceManagerStub) OnTransaction(
 				_arg_listFeaturesCallback = NewListFeaturesCallbackProxy(_listFeaturesCallbackBinder)
 			}
 		}
-		_err := s.Impl.ListFeatures(ctx, _arg_listFeaturesCallback)
+		var _err error
+		_err = s.Impl.ListFeatures(ctx, _arg_listFeaturesCallback)
 		return nil, _err
 	case TransactionIOnDeviceIntelligenceManagerGetFeatureDetails:
 		var _arg_feature Feature
@@ -776,7 +778,8 @@ func (s *OnDeviceIntelligenceManagerStub) OnTransaction(
 				_arg_featureDetailsCallback = NewFeatureDetailsCallbackProxy(_featureDetailsCallbackBinder)
 			}
 		}
-		_err := s.Impl.GetFeatureDetails(ctx, _arg_feature, _arg_featureDetailsCallback)
+		var _err error
+		_err = s.Impl.GetFeatureDetails(ctx, _arg_feature, _arg_featureDetailsCallback)
 		return nil, _err
 	case TransactionIOnDeviceIntelligenceManagerRequestFeatureDownload:
 		var _arg_feature Feature
@@ -811,7 +814,8 @@ func (s *OnDeviceIntelligenceManagerStub) OnTransaction(
 				_arg_callback = NewDownloadCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.RequestFeatureDownload(ctx, _arg_feature, _arg_signal, _arg_callback)
+		var _err error
+		_err = s.Impl.RequestFeatureDownload(ctx, _arg_feature, _arg_signal, _arg_callback)
 		return nil, _err
 	case TransactionIOnDeviceIntelligenceManagerRequestTokenCount:
 		var _arg_feature Feature
@@ -858,7 +862,8 @@ func (s *OnDeviceIntelligenceManagerStub) OnTransaction(
 				_arg_tokenCountcallback = NewTokenCountCallbackProxy(_tokenCountcallbackBinder)
 			}
 		}
-		_err := s.Impl.RequestTokenCount(ctx, _arg_feature, _arg_request, _arg_signal, _arg_tokenCountcallback)
+		var _err error
+		_err = s.Impl.RequestTokenCount(ctx, _arg_feature, _arg_request, _arg_signal, _arg_tokenCountcallback)
 		return nil, _err
 	case TransactionIOnDeviceIntelligenceManagerProcessRequest:
 		var _arg_feature Feature

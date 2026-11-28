@@ -455,10 +455,12 @@ func (s *HintSessionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ReportActualWorkDuration(ctx, _arg_actualDurationNanos, _arg_timeStampNanos)
+		var _err error
+		_err = s.Impl.ReportActualWorkDuration(ctx, _arg_actualDurationNanos, _arg_timeStampNanos)
 		return nil, _err
 	case TransactionIHintSessionClose:
-		_err := s.Impl.Close(ctx)
+		var _err error
+		_err = s.Impl.Close(ctx)
 		return nil, _err
 	case TransactionIHintSessionSendHint:
 		_arg_hint, _err := _data.ReadInt32()
@@ -503,7 +505,8 @@ func (s *HintSessionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ReportActualWorkDuration2(ctx, _arg_workDurations)
+		var _err error
+		_err = s.Impl.ReportActualWorkDuration2(ctx, _arg_workDurations)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

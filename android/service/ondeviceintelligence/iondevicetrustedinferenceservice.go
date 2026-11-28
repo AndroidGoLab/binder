@@ -510,7 +510,8 @@ func (s *OnDeviceTrustedInferenceServiceStub) OnTransaction(
 				_arg_storageService = NewRemoteStorageServiceProxy(_storageServiceBinder)
 			}
 		}
-		_err := s.Impl.RegisterRemoteStorageService(ctx, _arg_storageService)
+		var _err error
+		_err = s.Impl.RegisterRemoteStorageService(ctx, _arg_storageService)
 		return nil, _err
 	case TransactionIOnDeviceTrustedInferenceServiceRequestTokenCount:
 		var _arg_feature appOndeviceintelligence.Feature
@@ -557,7 +558,8 @@ func (s *OnDeviceTrustedInferenceServiceStub) OnTransaction(
 				_arg_tokenCountCallback = appOndeviceintelligence.NewTokenCountCallbackProxy(_tokenCountCallbackBinder)
 			}
 		}
-		_err := s.Impl.RequestTokenCount(ctx, _arg_feature, _arg_request, _arg_cancellationSignal, _arg_tokenCountCallback)
+		var _err error
+		_err = s.Impl.RequestTokenCount(ctx, _arg_feature, _arg_request, _arg_cancellationSignal, _arg_tokenCountCallback)
 		return nil, _err
 	case TransactionIOnDeviceTrustedInferenceServiceProcessRequest:
 		var _arg_feature appOndeviceintelligence.Feature
@@ -704,7 +706,8 @@ func (s *OnDeviceTrustedInferenceServiceStub) OnTransaction(
 				_arg_callback = NewProcessingUpdateStatusCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.UpdateProcessingState(ctx, _arg_processingState, _arg_callback)
+		var _err error
+		_err = s.Impl.UpdateProcessingState(ctx, _arg_processingState, _arg_callback)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

@@ -233,10 +233,12 @@ func (s *DreamServiceStub) OnTransaction(
 		_err = s.Impl.Attach(ctx, _arg_windowToken, _arg_canDoze, _arg_isPreviewMode, _arg_started)
 		return nil, _err
 	case TransactionIDreamServiceDetach:
-		_err := s.Impl.Detach(ctx)
+		var _err error
+		_err = s.Impl.Detach(ctx)
 		return nil, _err
 	case TransactionIDreamServiceWakeUp:
-		_err := s.Impl.WakeUp(ctx)
+		var _err error
+		_err = s.Impl.WakeUp(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

@@ -191,7 +191,8 @@ func (s *WindowFocusObserverStub) OnTransaction(
 			}
 			_arg_inputToken = _inputTokenBinder
 		}
-		_err := s.Impl.FocusGained(ctx, _arg_inputToken)
+		var _err error
+		_err = s.Impl.FocusGained(ctx, _arg_inputToken)
 		return nil, _err
 	case TransactionIWindowFocusObserverFocusLost:
 		var _arg_inputToken binder.IBinder
@@ -202,7 +203,8 @@ func (s *WindowFocusObserverStub) OnTransaction(
 			}
 			_arg_inputToken = _inputTokenBinder
 		}
-		_err := s.Impl.FocusLost(ctx, _arg_inputToken)
+		var _err error
+		_err = s.Impl.FocusLost(ctx, _arg_inputToken)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

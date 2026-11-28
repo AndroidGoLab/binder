@@ -497,7 +497,8 @@ func (s *DropBoxManagerServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsTagEnabled(ctx, _arg_tag)
+		var _result bool
+		_result, _err = s.Impl.IsTagEnabled(ctx, _arg_tag)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -519,7 +520,8 @@ func (s *DropBoxManagerServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetNextEntry(ctx, _arg_tag, _arg_millis, _arg_packageName)
+		var _result types.DropBoxManagerEntry
+		_result, _err = s.Impl.GetNextEntry(ctx, _arg_tag, _arg_millis, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -547,7 +549,8 @@ func (s *DropBoxManagerServiceStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetNextEntryWithAttribution(ctx, _arg_tag, _arg_millis, _arg_packageName)
+		var _result types.DropBoxManagerEntry
+		_result, _err = s.Impl.GetNextEntryWithAttribution(ctx, _arg_tag, _arg_millis, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

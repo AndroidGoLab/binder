@@ -584,7 +584,8 @@ func (s *AppHibernationServiceStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsHibernatingForUser(ctx, _arg_packageName)
+		var _result bool
+		_result, _err = s.Impl.IsHibernatingForUser(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -618,7 +619,8 @@ func (s *AppHibernationServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsHibernatingGlobally(ctx, _arg_packageName)
+		var _result bool
+		_result, _err = s.Impl.IsHibernatingGlobally(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -648,7 +650,9 @@ func (s *AppHibernationServiceStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetHibernatingPackagesForUser(ctx)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.GetHibernatingPackagesForUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -687,7 +691,9 @@ func (s *AppHibernationServiceStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetHibernationStatsForUser(ctx, _arg_packageNames)
+		var _result map[string]HibernationStats
+		var _err error
+		_result, _err = s.Impl.GetHibernationStatsForUser(ctx, _arg_packageNames)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -708,7 +714,9 @@ func (s *AppHibernationServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAppHibernationServiceIsOatArtifactDeletionEnabled:
-		_result, _err := s.Impl.IsOatArtifactDeletionEnabled(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsOatArtifactDeletionEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

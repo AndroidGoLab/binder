@@ -505,7 +505,8 @@ func (s *SmartspaceManagerStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_err := s.Impl.CreateSmartspaceSession(ctx, _arg_config, _arg_sessionId, _arg_token)
+		var _err error
+		_err = s.Impl.CreateSmartspaceSession(ctx, _arg_config, _arg_sessionId, _arg_token)
 		return nil, _err
 	case TransactionISmartspaceManagerNotifySmartspaceEvent:
 		var _arg_sessionId SmartspaceSessionId
@@ -532,7 +533,8 @@ func (s *SmartspaceManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.NotifySmartspaceEvent(ctx, _arg_sessionId, _arg_event)
+		var _err error
+		_err = s.Impl.NotifySmartspaceEvent(ctx, _arg_sessionId, _arg_event)
 		return nil, _err
 	case TransactionISmartspaceManagerRequestSmartspaceUpdate:
 		var _arg_sessionId SmartspaceSessionId
@@ -547,7 +549,8 @@ func (s *SmartspaceManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.RequestSmartspaceUpdate(ctx, _arg_sessionId)
+		var _err error
+		_err = s.Impl.RequestSmartspaceUpdate(ctx, _arg_sessionId)
 		return nil, _err
 	case TransactionISmartspaceManagerRegisterSmartspaceUpdates:
 		var _arg_sessionId SmartspaceSessionId
@@ -572,7 +575,8 @@ func (s *SmartspaceManagerStub) OnTransaction(
 				_arg_callback = NewSmartspaceCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.RegisterSmartspaceUpdates(ctx, _arg_sessionId, _arg_callback)
+		var _err error
+		_err = s.Impl.RegisterSmartspaceUpdates(ctx, _arg_sessionId, _arg_callback)
 		return nil, _err
 	case TransactionISmartspaceManagerUnregisterSmartspaceUpdates:
 		var _arg_sessionId SmartspaceSessionId
@@ -597,7 +601,8 @@ func (s *SmartspaceManagerStub) OnTransaction(
 				_arg_callback = NewSmartspaceCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.UnregisterSmartspaceUpdates(ctx, _arg_sessionId, _arg_callback)
+		var _err error
+		_err = s.Impl.UnregisterSmartspaceUpdates(ctx, _arg_sessionId, _arg_callback)
 		return nil, _err
 	case TransactionISmartspaceManagerDestroySmartspaceSession:
 		var _arg_sessionId SmartspaceSessionId
@@ -612,7 +617,8 @@ func (s *SmartspaceManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.DestroySmartspaceSession(ctx, _arg_sessionId)
+		var _err error
+		_err = s.Impl.DestroySmartspaceSession(ctx, _arg_sessionId)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

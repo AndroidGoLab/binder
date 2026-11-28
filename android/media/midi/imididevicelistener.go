@@ -247,7 +247,8 @@ func (s *MidiDeviceListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnDeviceAdded(ctx, _arg_device)
+		var _err error
+		_err = s.Impl.OnDeviceAdded(ctx, _arg_device)
 		return nil, _err
 	case TransactionIMidiDeviceListenerOnDeviceRemoved:
 		var _arg_device MidiDeviceInfo
@@ -262,7 +263,8 @@ func (s *MidiDeviceListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnDeviceRemoved(ctx, _arg_device)
+		var _err error
+		_err = s.Impl.OnDeviceRemoved(ctx, _arg_device)
 		return nil, _err
 	case TransactionIMidiDeviceListenerOnDeviceStatusChanged:
 		var _arg_status MidiDeviceStatus
@@ -277,7 +279,8 @@ func (s *MidiDeviceListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnDeviceStatusChanged(ctx, _arg_status)
+		var _err error
+		_err = s.Impl.OnDeviceStatusChanged(ctx, _arg_status)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

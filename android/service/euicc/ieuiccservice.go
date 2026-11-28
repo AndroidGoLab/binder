@@ -1566,7 +1566,8 @@ func (s *EuiccServiceStub) OnTransaction(
 				_arg_callback = NewEuiccServiceDumpResultCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.Dump(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.Dump(ctx, _arg_callback)
 		return nil, _err
 	case TransactionIEuiccServiceGetAvailableMemoryInBytes:
 		_arg_slotId, _err := _data.ReadInt32()

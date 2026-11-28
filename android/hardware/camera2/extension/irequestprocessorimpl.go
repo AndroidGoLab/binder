@@ -560,7 +560,8 @@ func (s *RequestProcessorImplStub) OnTransaction(
 				_arg_imageProcessor = NewImageProcessorImplProxy(_imageProcessorBinder)
 			}
 		}
-		_err := s.Impl.SetImageProcessor(ctx, _arg_outputConfigId, _arg_imageProcessor)
+		var _err error
+		_err = s.Impl.SetImageProcessor(ctx, _arg_outputConfigId, _arg_imageProcessor)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -603,7 +604,9 @@ func (s *RequestProcessorImplStub) OnTransaction(
 				_arg_callback = NewRequestCallbackProxy(_callbackBinder)
 			}
 		}
-		_result, _err := s.Impl.Submit(ctx, _arg_request, _arg_callback)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.Submit(ctx, _arg_request, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -659,7 +662,9 @@ func (s *RequestProcessorImplStub) OnTransaction(
 				_arg_callback = NewRequestCallbackProxy(_callbackBinder)
 			}
 		}
-		_result, _err := s.Impl.SubmitBurst(ctx, _arg_requests, _arg_callback)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.SubmitBurst(ctx, _arg_requests, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -703,7 +708,9 @@ func (s *RequestProcessorImplStub) OnTransaction(
 				_arg_callback = NewRequestCallbackProxy(_callbackBinder)
 			}
 		}
-		_result, _err := s.Impl.SetRepeating(ctx, _arg_request, _arg_callback)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.SetRepeating(ctx, _arg_request, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -725,7 +732,8 @@ func (s *RequestProcessorImplStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIRequestProcessorImplAbortCaptures:
-		_err := s.Impl.AbortCaptures(ctx)
+		var _err error
+		_err = s.Impl.AbortCaptures(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -734,7 +742,8 @@ func (s *RequestProcessorImplStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIRequestProcessorImplStopRepeating:
-		_err := s.Impl.StopRepeating(ctx)
+		var _err error
+		_err = s.Impl.StopRepeating(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

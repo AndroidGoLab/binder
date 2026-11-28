@@ -1586,7 +1586,7 @@ func newCmdAndroidHardwareNeuralnetworksIFencedExecutionCallback_GetExecutionInf
 
 			var flagTimingLaunched neuralnetworks.Timing
 			var flagTimingFenced neuralnetworks.Timing
-			result, err := svcProxy.GetExecutionInfo(ctx, &flagTimingLaunched, &flagTimingFenced)
+			result, flagTimingLaunched, flagTimingFenced, err := svcProxy.GetExecutionInfo(ctx)
 			if err != nil {
 				return fmt.Errorf("android.hardware.neuralnetworks.IFencedExecutionCallback.GetExecutionInfo: %w", err)
 			}

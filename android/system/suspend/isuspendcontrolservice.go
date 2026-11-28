@@ -246,7 +246,9 @@ func (s *SuspendControlServiceStub) OnTransaction(
 				_arg_callback = NewSuspendCallbackProxy(_callbackBinder)
 			}
 		}
-		_result, _err := s.Impl.RegisterCallback(ctx, _arg_callback)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.RegisterCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -282,7 +284,8 @@ func (s *SuspendControlServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.RegisterWakelockCallback(ctx, _arg_callback, _arg_name)
+		var _result bool
+		_result, _err = s.Impl.RegisterWakelockCallback(ctx, _arg_callback, _arg_name)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

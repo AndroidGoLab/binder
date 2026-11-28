@@ -362,7 +362,8 @@ func (s *FillCallbackStub) OnTransaction(
 				_arg_cancellation = os.NewCancellationSignalProxy(_cancellationBinder)
 			}
 		}
-		_err := s.Impl.OnCancellable(ctx, _arg_cancellation)
+		var _err error
+		_err = s.Impl.OnCancellable(ctx, _arg_cancellation)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -445,7 +446,9 @@ func (s *FillCallbackStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIFillCallbackIsCompleted:
-		_result, _err := s.Impl.IsCompleted(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsCompleted(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -455,7 +458,8 @@ func (s *FillCallbackStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIFillCallbackCancel:
-		_err := s.Impl.Cancel(ctx)
+		var _err error
+		_err = s.Impl.Cancel(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

@@ -985,13 +985,16 @@ func (s *NetworkAgentStub) OnTransaction(
 				_arg_registry = NewNetworkAgentRegistryProxy(_registryBinder)
 			}
 		}
-		_err := s.Impl.OnRegistered(ctx, _arg_registry)
+		var _err error
+		_err = s.Impl.OnRegistered(ctx, _arg_registry)
 		return nil, _err
 	case TransactionINetworkAgentOnDisconnected:
-		_err := s.Impl.OnDisconnected(ctx)
+		var _err error
+		_err = s.Impl.OnDisconnected(ctx)
 		return nil, _err
 	case TransactionINetworkAgentOnBandwidthUpdateRequested:
-		_err := s.Impl.OnBandwidthUpdateRequested(ctx)
+		var _err error
+		_err = s.Impl.OnBandwidthUpdateRequested(ctx)
 		return nil, _err
 	case TransactionINetworkAgentOnValidationStatusChanged:
 		_arg_validationStatus, _err := _data.ReadInt32()
@@ -1080,10 +1083,12 @@ func (s *NetworkAgentStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnSignalStrengthThresholdsUpdated(ctx, _arg_thresholds)
+		var _err error
+		_err = s.Impl.OnSignalStrengthThresholdsUpdated(ctx, _arg_thresholds)
 		return nil, _err
 	case TransactionINetworkAgentOnPreventAutomaticReconnect:
-		_err := s.Impl.OnPreventAutomaticReconnect(ctx)
+		var _err error
+		_err = s.Impl.OnPreventAutomaticReconnect(ctx)
 		return nil, _err
 	case TransactionINetworkAgentOnAddNattKeepalivePacketFilter:
 		_arg_slot, _err := _data.ReadInt32()
@@ -1151,10 +1156,12 @@ func (s *NetworkAgentStub) OnTransaction(
 		_err = s.Impl.OnQosCallbackUnregistered(ctx, _arg_qosCallbackId)
 		return nil, _err
 	case TransactionINetworkAgentOnNetworkCreated:
-		_err := s.Impl.OnNetworkCreated(ctx)
+		var _err error
+		_err = s.Impl.OnNetworkCreated(ctx)
 		return nil, _err
 	case TransactionINetworkAgentOnNetworkDestroyed:
-		_err := s.Impl.OnNetworkDestroyed(ctx)
+		var _err error
+		_err = s.Impl.OnNetworkDestroyed(ctx)
 		return nil, _err
 	case TransactionINetworkAgentOnDscpPolicyStatusUpdated:
 		_arg_policyId, _err := _data.ReadInt32()

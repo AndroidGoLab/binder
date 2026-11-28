@@ -250,7 +250,8 @@ func (s *ResumeOnRebootServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.Unwrap(ctx, _arg_wrappedBlob, _arg_resultCallback)
+		var _err error
+		_err = s.Impl.Unwrap(ctx, _arg_wrappedBlob, _arg_resultCallback)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

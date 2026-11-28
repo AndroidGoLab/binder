@@ -151,7 +151,8 @@ func (s *ImsStateCallbackStub) OnTransaction(
 		_err = s.Impl.OnUnavailable(ctx, _arg_reason)
 		return nil, _err
 	case TransactionIImsStateCallbackOnAvailable:
-		_err := s.Impl.OnAvailable(ctx)
+		var _err error
+		_err = s.Impl.OnAvailable(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

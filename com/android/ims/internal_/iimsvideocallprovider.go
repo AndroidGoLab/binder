@@ -664,7 +664,8 @@ func (s *ImsVideoCallProviderStub) OnTransaction(
 				_arg_callback = NewImsVideoCallCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.SetCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.SetCallback(ctx, _arg_callback)
 		return nil, _err
 	case TransactionIImsVideoCallProviderSetCamera:
 		_arg_cameraId, _err := _data.ReadString16()
@@ -690,7 +691,8 @@ func (s *ImsVideoCallProviderStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetPreviewSurface(ctx, _arg_surface)
+		var _err error
+		_err = s.Impl.SetPreviewSurface(ctx, _arg_surface)
 		return nil, _err
 	case TransactionIImsVideoCallProviderSetDisplaySurface:
 		var _arg_surface view.Surface
@@ -705,7 +707,8 @@ func (s *ImsVideoCallProviderStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetDisplaySurface(ctx, _arg_surface)
+		var _err error
+		_err = s.Impl.SetDisplaySurface(ctx, _arg_surface)
 		return nil, _err
 	case TransactionIImsVideoCallProviderSetDeviceOrientation:
 		_arg_rotation, _err := _data.ReadInt32()
@@ -746,7 +749,8 @@ func (s *ImsVideoCallProviderStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SendSessionModifyRequest(ctx, _arg_fromProfile, _arg_toProfile)
+		var _err error
+		_err = s.Impl.SendSessionModifyRequest(ctx, _arg_fromProfile, _arg_toProfile)
 		return nil, _err
 	case TransactionIImsVideoCallProviderSendSessionModifyResponse:
 		var _arg_responseProfile telecom.VideoProfile
@@ -761,13 +765,16 @@ func (s *ImsVideoCallProviderStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SendSessionModifyResponse(ctx, _arg_responseProfile)
+		var _err error
+		_err = s.Impl.SendSessionModifyResponse(ctx, _arg_responseProfile)
 		return nil, _err
 	case TransactionIImsVideoCallProviderRequestCameraCapabilities:
-		_err := s.Impl.RequestCameraCapabilities(ctx)
+		var _err error
+		_err = s.Impl.RequestCameraCapabilities(ctx)
 		return nil, _err
 	case TransactionIImsVideoCallProviderRequestCallDataUsage:
-		_err := s.Impl.RequestCallDataUsage(ctx)
+		var _err error
+		_err = s.Impl.RequestCallDataUsage(ctx)
 		return nil, _err
 	case TransactionIImsVideoCallProviderSetPauseImage:
 		var _arg_uri types.Uri
@@ -782,7 +789,8 @@ func (s *ImsVideoCallProviderStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetPauseImage(ctx, _arg_uri)
+		var _err error
+		_err = s.Impl.SetPauseImage(ctx, _arg_uri)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

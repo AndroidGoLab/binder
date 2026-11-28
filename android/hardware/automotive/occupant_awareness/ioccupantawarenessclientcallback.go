@@ -200,7 +200,8 @@ func (s *OccupantAwarenessClientCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnDetectionEvent(ctx, _arg_detections)
+		var _err error
+		_err = s.Impl.OnDetectionEvent(ctx, _arg_detections)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

@@ -157,7 +157,8 @@ func (s *RecordingConfigDispatcherStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.DispatchRecordingConfigChange(ctx, _arg_configs)
+		var _err error
+		_err = s.Impl.DispatchRecordingConfigChange(ctx, _arg_configs)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

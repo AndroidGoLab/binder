@@ -126,7 +126,9 @@ func (s *SecurityStateManagerStub) OnTransaction(
 
 	switch code {
 	case TransactionISecurityStateManagerGetGlobalSecurityState:
-		_result, _err := s.Impl.GetGlobalSecurityState(ctx)
+		var _result Bundle
+		var _err error
+		_result, _err = s.Impl.GetGlobalSecurityState(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

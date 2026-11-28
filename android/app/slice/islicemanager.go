@@ -1212,7 +1212,8 @@ func (s *SliceManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.HasSliceAccess(ctx, _arg_pkg)
+		var _result bool
+		_result, _err = s.Impl.HasSliceAccess(ctx, _arg_pkg)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1238,7 +1239,8 @@ func (s *SliceManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetPinnedSpecs(ctx, _arg_uri, _arg_pkg)
+		var _result []SliceSpec
+		_result, _err = s.Impl.GetPinnedSpecs(ctx, _arg_uri, _arg_pkg)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1274,7 +1276,8 @@ func (s *SliceManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetPinnedSlices(ctx, _arg_pkg)
+		var _result []net.Uri
+		_result, _err = s.Impl.GetPinnedSlices(ctx, _arg_pkg)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1310,7 +1313,8 @@ func (s *SliceManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetBackupPayload(ctx, _arg_user)
+		var _result []byte
+		_result, _err = s.Impl.GetBackupPayload(ctx, _arg_user)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1466,7 +1470,8 @@ func (s *SliceManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.CheckSlicePermission(ctx, _arg_uri, _arg_callingPkg, _arg_pid, _arg_uid, _arg_autoGrantPermissions)
+		var _result int32
+		_result, _err = s.Impl.CheckSlicePermission(ctx, _arg_uri, _arg_callingPkg, _arg_pid, _arg_uid, _arg_autoGrantPermissions)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

@@ -196,7 +196,8 @@ func (s *GameSessionStub) OnTransaction(
 
 	switch code {
 	case TransactionIGameSessionOnDestroyed:
-		_err := s.Impl.OnDestroyed(ctx)
+		var _err error
+		_err = s.Impl.OnDestroyed(ctx)
 		return nil, _err
 	case TransactionIGameSessionOnTransientSystemBarVisibilityFromRevealGestureChanged:
 		_arg_visibleDueToGesture, _err := _data.ReadBool()

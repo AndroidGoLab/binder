@@ -157,7 +157,8 @@ func (s *ActiveSessionsListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnActiveSessionsChanged(ctx, _arg_sessions)
+		var _err error
+		_err = s.Impl.OnActiveSessionsChanged(ctx, _arg_sessions)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

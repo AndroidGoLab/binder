@@ -267,7 +267,8 @@ func (s *UpdateLockStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_err := s.Impl.ReleaseUpdateLock(ctx, _arg_token)
+		var _err error
+		_err = s.Impl.ReleaseUpdateLock(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

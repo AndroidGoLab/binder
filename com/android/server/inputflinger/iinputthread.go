@@ -103,7 +103,8 @@ func (s *InputThreadStub) OnTransaction(
 
 	switch code {
 	case TransactionIInputThreadFinish:
-		_err := s.Impl.Finish(ctx)
+		var _err error
+		_err = s.Impl.Finish(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

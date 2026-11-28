@@ -215,10 +215,12 @@ func (s *GetRegistrationCallbackStub) OnTransaction(
 				_arg_registration = NewRegistrationProxy(_registrationBinder)
 			}
 		}
-		_err := s.Impl.OnSuccess(ctx, _arg_registration)
+		var _err error
+		_err = s.Impl.OnSuccess(ctx, _arg_registration)
 		return nil, _err
 	case TransactionIGetRegistrationCallbackOnCancel:
-		_err := s.Impl.OnCancel(ctx)
+		var _err error
+		_err = s.Impl.OnCancel(ctx)
 		return nil, _err
 	case TransactionIGetRegistrationCallbackOnError:
 		_arg_error_, _err := _data.ReadString16()

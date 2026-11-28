@@ -2584,7 +2584,8 @@ func (s *PermissionManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAllPermissionGroups(ctx, _arg_flags)
+		var _result pm.ParceledListSlice
+		_result, _err = s.Impl.GetAllPermissionGroups(ctx, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2605,7 +2606,8 @@ func (s *PermissionManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetPermissionGroupInfo(ctx, _arg_groupName, _arg_flags)
+		var _result pm.PermissionGroupInfo
+		_result, _err = s.Impl.GetPermissionGroupInfo(ctx, _arg_groupName, _arg_flags)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2642,7 +2644,8 @@ func (s *PermissionManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetPermissionInfo(ctx, _arg_permissionName, _arg_packageName, _arg_flags)
+		var _result pm.PermissionInfo
+		_result, _err = s.Impl.GetPermissionInfo(ctx, _arg_permissionName, _arg_packageName, _arg_flags)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2675,7 +2678,8 @@ func (s *PermissionManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.QueryPermissionsByGroup(ctx, _arg_groupName, _arg_flags)
+		var _result pm.ParceledListSlice
+		_result, _err = s.Impl.QueryPermissionsByGroup(ctx, _arg_groupName, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2704,7 +2708,8 @@ func (s *PermissionManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.AddPermission(ctx, _arg_permissionInfo, _arg_async)
+		var _result bool
+		_result, _err = s.Impl.AddPermission(ctx, _arg_permissionInfo, _arg_async)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2754,7 +2759,8 @@ func (s *PermissionManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetPermissionFlags(ctx, _arg_packageName, _arg_permissionName, _arg_persistentDeviceId)
+		var _result int32
+		_result, _err = s.Impl.GetPermissionFlags(ctx, _arg_packageName, _arg_permissionName, _arg_persistentDeviceId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2830,7 +2836,8 @@ func (s *PermissionManagerStub) OnTransaction(
 				_arg_listener = NewOnPermissionsChangeListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.AddOnPermissionsChangeListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.AddOnPermissionsChangeListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2861,7 +2868,8 @@ func (s *PermissionManagerStub) OnTransaction(
 				_arg_listener = NewOnPermissionsChangeListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.RemoveOnPermissionsChangeListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.RemoveOnPermissionsChangeListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2893,7 +2901,8 @@ func (s *PermissionManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAllowlistedRestrictedPermissions(ctx, _arg_packageName, _arg_flags)
+		var _result []string
+		_result, _err = s.Impl.GetAllowlistedRestrictedPermissions(ctx, _arg_packageName, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2925,7 +2934,8 @@ func (s *PermissionManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.AddAllowlistedRestrictedPermission(ctx, _arg_packageName, _arg_permissionName, _arg_flags)
+		var _result bool
+		_result, _err = s.Impl.AddAllowlistedRestrictedPermission(ctx, _arg_packageName, _arg_permissionName, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2950,7 +2960,8 @@ func (s *PermissionManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.RemoveAllowlistedRestrictedPermission(ctx, _arg_packageName, _arg_permissionName, _arg_flags)
+		var _result bool
+		_result, _err = s.Impl.RemoveAllowlistedRestrictedPermission(ctx, _arg_packageName, _arg_permissionName, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3043,7 +3054,8 @@ func (s *PermissionManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ShouldShowRequestPermissionRationale(ctx, _arg_packageName, _arg_permissionName, _arg_deviceId)
+		var _result bool
+		_result, _err = s.Impl.ShouldShowRequestPermissionRationale(ctx, _arg_packageName, _arg_permissionName, _arg_deviceId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3068,7 +3080,8 @@ func (s *PermissionManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsPermissionRevokedByPolicy(ctx, _arg_packageName, _arg_permissionName, _arg_deviceId)
+		var _result bool
+		_result, _err = s.Impl.IsPermissionRevokedByPolicy(ctx, _arg_packageName, _arg_permissionName, _arg_deviceId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3078,7 +3091,9 @@ func (s *PermissionManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIPermissionManagerGetSplitPermissions:
-		_result, _err := s.Impl.GetSplitPermissions(ctx)
+		var _result []pmPermission.SplitPermissionInfoParcelable
+		var _err error
+		_result, _err = s.Impl.GetSplitPermissions(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3145,7 +3160,9 @@ func (s *PermissionManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAutoRevokeExemptionRequestedPackages(ctx)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.GetAutoRevokeExemptionRequestedPackages(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3165,7 +3182,9 @@ func (s *PermissionManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAutoRevokeExemptionGrantedPackages(ctx)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.GetAutoRevokeExemptionGrantedPackages(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3193,7 +3212,8 @@ func (s *PermissionManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetAutoRevokeExempted(ctx, _arg_packageName, _arg_exempted)
+		var _result bool
+		_result, _err = s.Impl.SetAutoRevokeExempted(ctx, _arg_packageName, _arg_exempted)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3210,7 +3230,8 @@ func (s *PermissionManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsAutoRevokeExempted(ctx, _arg_packageName)
+		var _result bool
+		_result, _err = s.Impl.IsAutoRevokeExempted(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3232,7 +3253,9 @@ func (s *PermissionManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.RegisterAttributionSource(ctx, _arg_source)
+		var _result binder.IBinder
+		var _err error
+		_result, _err = s.Impl.RegisterAttributionSource(ctx, _arg_source)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3268,7 +3291,9 @@ func (s *PermissionManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.IsRegisteredAttributionSource(ctx, _arg_source)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsRegisteredAttributionSource(ctx, _arg_source)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3305,7 +3330,8 @@ func (s *PermissionManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CheckPermission(ctx, _arg_packageName, _arg_permissionName, _arg_persistentDeviceId)
+		var _result int32
+		_result, _err = s.Impl.CheckPermission(ctx, _arg_packageName, _arg_permissionName, _arg_persistentDeviceId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3327,7 +3353,8 @@ func (s *PermissionManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CheckUidPermission(ctx, _arg_uid, _arg_permissionName, _arg_deviceId)
+		var _result int32
+		_result, _err = s.Impl.CheckUidPermission(ctx, _arg_uid, _arg_permissionName, _arg_deviceId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3348,7 +3375,8 @@ func (s *PermissionManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAllPermissionStates(ctx, _arg_packageName, _arg_persistentDeviceId)
+		var _result map[string]PermissionManagerPermissionState
+		_result, _err = s.Impl.GetAllPermissionStates(ctx, _arg_packageName, _arg_persistentDeviceId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

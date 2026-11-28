@@ -2426,7 +2426,8 @@ func (s *WifiNanIfaceEventCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.EventClusterEvent(ctx, _arg_event)
+		var _err error
+		_err = s.Impl.EventClusterEvent(ctx, _arg_event)
 		return nil, _err
 	case TransactionIWifiNanIfaceEventCallbackEventDataPathConfirm:
 		var _arg_event NanDataPathConfirmInd
@@ -2441,7 +2442,8 @@ func (s *WifiNanIfaceEventCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.EventDataPathConfirm(ctx, _arg_event)
+		var _err error
+		_err = s.Impl.EventDataPathConfirm(ctx, _arg_event)
 		return nil, _err
 	case TransactionIWifiNanIfaceEventCallbackEventDataPathRequest:
 		var _arg_event NanDataPathRequestInd
@@ -2456,7 +2458,8 @@ func (s *WifiNanIfaceEventCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.EventDataPathRequest(ctx, _arg_event)
+		var _err error
+		_err = s.Impl.EventDataPathRequest(ctx, _arg_event)
 		return nil, _err
 	case TransactionIWifiNanIfaceEventCallbackEventDataPathScheduleUpdate:
 		var _arg_event NanDataPathScheduleUpdateInd
@@ -2471,7 +2474,8 @@ func (s *WifiNanIfaceEventCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.EventDataPathScheduleUpdate(ctx, _arg_event)
+		var _err error
+		_err = s.Impl.EventDataPathScheduleUpdate(ctx, _arg_event)
 		return nil, _err
 	case TransactionIWifiNanIfaceEventCallbackEventDataPathTerminated:
 		_arg_ndpInstanceId, _err := _data.ReadInt32()
@@ -2493,7 +2497,8 @@ func (s *WifiNanIfaceEventCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.EventDisabled(ctx, _arg_status)
+		var _err error
+		_err = s.Impl.EventDisabled(ctx, _arg_status)
 		return nil, _err
 	case TransactionIWifiNanIfaceEventCallbackEventFollowupReceived:
 		var _arg_event NanFollowupReceivedInd
@@ -2508,7 +2513,8 @@ func (s *WifiNanIfaceEventCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.EventFollowupReceived(ctx, _arg_event)
+		var _err error
+		_err = s.Impl.EventFollowupReceived(ctx, _arg_event)
 		return nil, _err
 	case TransactionIWifiNanIfaceEventCallbackEventMatch:
 		var _arg_event NanMatchInd
@@ -2523,7 +2529,8 @@ func (s *WifiNanIfaceEventCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.EventMatch(ctx, _arg_event)
+		var _err error
+		_err = s.Impl.EventMatch(ctx, _arg_event)
 		return nil, _err
 	case TransactionIWifiNanIfaceEventCallbackEventMatchExpired:
 		_arg_discoverySessionId, _err := _data.ReadPaddedByte()
@@ -2607,7 +2614,8 @@ func (s *WifiNanIfaceEventCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.EventSuspensionModeChanged(ctx, _arg_event)
+		var _err error
+		_err = s.Impl.EventSuspensionModeChanged(ctx, _arg_event)
 		return nil, _err
 	case TransactionIWifiNanIfaceEventCallbackNotifyCapabilitiesResponse:
 		_raw_id, _err := _data.ReadInt32()
@@ -2966,7 +2974,8 @@ func (s *WifiNanIfaceEventCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.EventPairingRequest(ctx, _arg_event)
+		var _err error
+		_err = s.Impl.EventPairingRequest(ctx, _arg_event)
 		return nil, _err
 	case TransactionIWifiNanIfaceEventCallbackEventPairingConfirm:
 		var _arg_event NanPairingConfirmInd
@@ -2981,7 +2990,8 @@ func (s *WifiNanIfaceEventCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.EventPairingConfirm(ctx, _arg_event)
+		var _err error
+		_err = s.Impl.EventPairingConfirm(ctx, _arg_event)
 		return nil, _err
 	case TransactionIWifiNanIfaceEventCallbackNotifyInitiatePairingResponse:
 		_raw_id, _err := _data.ReadInt32()
@@ -3040,7 +3050,8 @@ func (s *WifiNanIfaceEventCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.EventBootstrappingRequest(ctx, _arg_event)
+		var _err error
+		_err = s.Impl.EventBootstrappingRequest(ctx, _arg_event)
 		return nil, _err
 	case TransactionIWifiNanIfaceEventCallbackEventBootstrappingConfirm:
 		var _arg_event NanBootstrappingConfirmInd
@@ -3055,7 +3066,8 @@ func (s *WifiNanIfaceEventCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.EventBootstrappingConfirm(ctx, _arg_event)
+		var _err error
+		_err = s.Impl.EventBootstrappingConfirm(ctx, _arg_event)
 		return nil, _err
 	case TransactionIWifiNanIfaceEventCallbackNotifyInitiateBootstrappingResponse:
 		_raw_id, _err := _data.ReadInt32()

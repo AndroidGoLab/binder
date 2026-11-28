@@ -92,7 +92,8 @@ func (s *CameraInjectionSessionStub) OnTransaction(
 
 	switch code {
 	case TransactionICameraInjectionSessionStopInjection:
-		_err := s.Impl.StopInjection(ctx)
+		var _err error
+		_err = s.Impl.StopInjection(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

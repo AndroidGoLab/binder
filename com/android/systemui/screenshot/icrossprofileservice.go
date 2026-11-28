@@ -180,7 +180,8 @@ func (s *CrossProfileServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.LaunchIntent(ctx, _arg_intent, _arg_bundle)
+		var _err error
+		_err = s.Impl.LaunchIntent(ctx, _arg_intent, _arg_bundle)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

@@ -679,7 +679,8 @@ func (s *OffloadStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIOffloadStopOffload:
-		_err := s.Impl.StopOffload(ctx)
+		var _err error
+		_err = s.Impl.StopOffload(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -707,7 +708,8 @@ func (s *OffloadStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetLocalPrefixes(ctx, _arg_prefixes)
+		var _err error
+		_err = s.Impl.SetLocalPrefixes(ctx, _arg_prefixes)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -720,7 +722,8 @@ func (s *OffloadStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetForwardedStats(ctx, _arg_upstream)
+		var _result ForwardedStats
+		_result, _err = s.Impl.GetForwardedStats(ctx, _arg_upstream)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

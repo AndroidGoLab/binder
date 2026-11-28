@@ -615,7 +615,7 @@ type IActivityManager interface {
 	SetServiceForeground(ctx context.Context, className content.ComponentName, token binder.IBinder, id int32, notification Notification, flags int32, foregroundServiceType int32) error
 	GetForegroundServiceType(ctx context.Context, className content.ComponentName, token binder.IBinder) (int32, error)
 	MoveActivityTaskToBack(ctx context.Context, token binder.IBinder, nonRoot bool) (bool, error)
-	GetMemoryInfo(ctx context.Context, outInfo *ActivityManagerMemoryInfo) error
+	GetMemoryInfo(ctx context.Context) (ActivityManagerMemoryInfo, error)
 	GetProcessesInErrorState(ctx context.Context) ([]ActivityManagerProcessErrorStateInfo, error)
 	ClearApplicationUserData(ctx context.Context, packageName string, keepState bool, observer types.IPackageDataObserver) (bool, error)
 	StopAppForUser(ctx context.Context, packageName string) error
@@ -669,7 +669,7 @@ type IActivityManager interface {
 	GetContentProviderExternal(ctx context.Context, name string, token binder.IBinder, tag string) (ContentProviderHolder, error)
 	RemoveContentProviderExternal(ctx context.Context, name string, token binder.IBinder) error
 	RemoveContentProviderExternalAsUser(ctx context.Context, name string, token binder.IBinder) error
-	GetMyMemoryState(ctx context.Context, outInfo *ActivityManagerRunningAppProcessInfo) error
+	GetMyMemoryState(ctx context.Context) (ActivityManagerRunningAppProcessInfo, error)
 	KillProcessesBelowForeground(ctx context.Context, reason string) (bool, error)
 	GetCurrentUser(ctx context.Context) (types.UserInfo, error)
 	GetCurrentUserId(ctx context.Context) (int32, error)
@@ -8048,11 +8048,7 @@ func (p *ActivityManagerProxy) MoveActivityTaskToBack(
 
 func (p *ActivityManagerProxy) GetMemoryInfo(
 	ctx context.Context,
-	outInfo *ActivityManagerMemoryInfo,
-) (_err error) {
-	if outInfo == nil {
-		return fmt.Errorf("%s: nil outInfo destination", DescriptorIActivityManager+"."+MethodIActivityManagerGetMemoryInfo)
-	}
+) (_outOutInfo ActivityManagerMemoryInfo, _err error) {
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -8072,7 +8068,7 @@ func (p *ActivityManagerProxy) GetMemoryInfo(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
-					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIActivityManager+"."+MethodIActivityManagerGetMemoryInfo, _di, _err)
+					return _outOutInfo, fmt.Errorf("%s: device parameter %d: %w", DescriptorIActivityManager+"."+MethodIActivityManagerGetMemoryInfo, _di, _err)
 				}
 			case 0:
 			}
@@ -8081,7 +8077,7 @@ func (p *ActivityManagerProxy) GetMemoryInfo(
 
 	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityManager, MethodIActivityManagerGetMemoryInfo)
 	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityManager, MethodIActivityManagerGetMemoryInfo, _err)
+		return _outOutInfo, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityManager, MethodIActivityManagerGetMemoryInfo, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
@@ -8094,24 +8090,24 @@ func (p *ActivityManagerProxy) GetMemoryInfo(
 		}()
 	}
 	if _err != nil {
-		return _err
+		return _outOutInfo, _err
 	}
 	if !_replyOwned {
-		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityManager+"."+MethodIActivityManagerGetMemoryInfo)
+		return _outOutInfo, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityManager+"."+MethodIActivityManagerGetMemoryInfo)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _err
+		return _outOutInfo, _err
 	}
 	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _err
+				return _outOutInfo, _err
 			}
 			if _nullInd != 0 {
-				if _err = (*outInfo).UnmarshalParcel(_reply); _err != nil {
-					return _err
+				if _err = _outOutInfo.UnmarshalParcel(_reply); _err != nil {
+					return _outOutInfo, _err
 				}
 			}
 		}
@@ -8122,11 +8118,11 @@ func (p *ActivityManagerProxy) GetMemoryInfo(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _err
+						return _outOutInfo, _err
 					}
 					if _nullInd != 0 {
-						if _err = (*outInfo).UnmarshalParcel(_reply); _err != nil {
-							return _err
+						if _err = _outOutInfo.UnmarshalParcel(_reply); _err != nil {
+							return _outOutInfo, _err
 						}
 					}
 				}
@@ -8134,7 +8130,7 @@ func (p *ActivityManagerProxy) GetMemoryInfo(
 		}
 	}
 
-	return nil
+	return _outOutInfo, nil
 }
 
 func (p *ActivityManagerProxy) GetProcessesInErrorState(
@@ -12033,11 +12029,7 @@ func (p *ActivityManagerProxy) RemoveContentProviderExternalAsUser(
 
 func (p *ActivityManagerProxy) GetMyMemoryState(
 	ctx context.Context,
-	outInfo *ActivityManagerRunningAppProcessInfo,
-) (_err error) {
-	if outInfo == nil {
-		return fmt.Errorf("%s: nil outInfo destination", DescriptorIActivityManager+"."+MethodIActivityManagerGetMyMemoryState)
-	}
+) (_outOutInfo ActivityManagerRunningAppProcessInfo, _err error) {
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -12057,7 +12049,7 @@ func (p *ActivityManagerProxy) GetMyMemoryState(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
-					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIActivityManager+"."+MethodIActivityManagerGetMyMemoryState, _di, _err)
+					return _outOutInfo, fmt.Errorf("%s: device parameter %d: %w", DescriptorIActivityManager+"."+MethodIActivityManagerGetMyMemoryState, _di, _err)
 				}
 			case 0:
 			}
@@ -12066,7 +12058,7 @@ func (p *ActivityManagerProxy) GetMyMemoryState(
 
 	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityManager, MethodIActivityManagerGetMyMemoryState)
 	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityManager, MethodIActivityManagerGetMyMemoryState, _err)
+		return _outOutInfo, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityManager, MethodIActivityManagerGetMyMemoryState, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
@@ -12079,24 +12071,24 @@ func (p *ActivityManagerProxy) GetMyMemoryState(
 		}()
 	}
 	if _err != nil {
-		return _err
+		return _outOutInfo, _err
 	}
 	if !_replyOwned {
-		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityManager+"."+MethodIActivityManagerGetMyMemoryState)
+		return _outOutInfo, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityManager+"."+MethodIActivityManagerGetMyMemoryState)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _err
+		return _outOutInfo, _err
 	}
 	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _err
+				return _outOutInfo, _err
 			}
 			if _nullInd != 0 {
-				if _err = (*outInfo).UnmarshalParcel(_reply); _err != nil {
-					return _err
+				if _err = _outOutInfo.UnmarshalParcel(_reply); _err != nil {
+					return _outOutInfo, _err
 				}
 			}
 		}
@@ -12107,11 +12099,11 @@ func (p *ActivityManagerProxy) GetMyMemoryState(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _err
+						return _outOutInfo, _err
 					}
 					if _nullInd != 0 {
-						if _err = (*outInfo).UnmarshalParcel(_reply); _err != nil {
-							return _err
+						if _err = _outOutInfo.UnmarshalParcel(_reply); _err != nil {
+							return _outOutInfo, _err
 						}
 					}
 				}
@@ -12119,7 +12111,7 @@ func (p *ActivityManagerProxy) GetMyMemoryState(
 		}
 	}
 
-	return nil
+	return _outOutInfo, nil
 }
 
 func (p *ActivityManagerProxy) KillProcessesBelowForeground(
@@ -20764,7 +20756,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.OpenContentUri(ctx, _arg_uriString)
+		var _result int32
+		_result, _err = s.Impl.OpenContentUri(ctx, _arg_uriString)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -20826,7 +20819,8 @@ func (s *ActivityManagerStub) OnTransaction(
 				_arg_observer = NewUidObserverProxy(_observerBinder)
 			}
 		}
-		_err := s.Impl.UnregisterUidObserver(ctx, _arg_observer)
+		var _err error
+		_err = s.Impl.UnregisterUidObserver(ctx, _arg_observer)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -20887,7 +20881,8 @@ func (s *ActivityManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.RegisterUidObserverForUids(ctx, _arg_observer, _arg_which, _arg_cutpoint, _arg_uids)
+		var _result binder.IBinder
+		_result, _err = s.Impl.RegisterUidObserverForUids(ctx, _arg_observer, _arg_which, _arg_cutpoint, _arg_uids)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -20990,7 +20985,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsUidActive(ctx, _arg_uid)
+		var _result bool
+		_result, _err = s.Impl.IsUidActive(ctx, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -21007,7 +21003,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetUidProcessState(ctx, _arg_uid)
+		var _result int32
+		_result, _err = s.Impl.GetUidProcessState(ctx, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -21029,7 +21026,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CheckPermission(ctx, _arg_permission, _arg_pid, _arg_uid)
+		var _result int32
+		_result, _err = s.Impl.CheckPermission(ctx, _arg_permission, _arg_pid, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -21102,7 +21100,8 @@ func (s *ActivityManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.HandleApplicationCrash(ctx, _arg_app, _arg_crashInfo)
+		var _err error
+		_err = s.Impl.HandleApplicationCrash(ctx, _arg_app, _arg_crashInfo)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -21196,7 +21195,8 @@ func (s *ActivityManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.StartActivity(ctx, _arg_caller, _arg_intent, _arg_resolvedType, _arg_resultTo, _arg_resultWho, _arg_requestCode, _arg_flags, _arg_profilerInfo, _arg_options)
+		var _result int32
+		_result, _err = s.Impl.StartActivity(ctx, _arg_caller, _arg_intent, _arg_resolvedType, _arg_resultTo, _arg_resultWho, _arg_requestCode, _arg_flags, _arg_profilerInfo, _arg_options)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -21294,7 +21294,8 @@ func (s *ActivityManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.StartActivityWithFeature(ctx, _arg_caller, _arg_intent, _arg_resolvedType, _arg_resultTo, _arg_resultWho, _arg_requestCode, _arg_flags, _arg_profilerInfo, _arg_options)
+		var _result int32
+		_result, _err = s.Impl.StartActivityWithFeature(ctx, _arg_caller, _arg_intent, _arg_resolvedType, _arg_resultTo, _arg_resultWho, _arg_requestCode, _arg_flags, _arg_profilerInfo, _arg_options)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -21316,7 +21317,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIActivityManagerUnhandledBack:
-		_err := s.Impl.UnhandledBack(ctx)
+		var _err error
+		_err = s.Impl.UnhandledBack(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -21353,7 +21355,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.FinishActivity(ctx, _arg_token, _arg_code, _arg_data, _arg_finishTask)
+		var _result bool
+		_result, _err = s.Impl.FinishActivity(ctx, _arg_token, _arg_code, _arg_data, _arg_finishTask)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -21422,7 +21425,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.RegisterReceiver(ctx, _arg_caller, _arg_callerPackage, _arg_receiver, _arg_filter, _arg_requiredPermission, _arg_flags)
+		var _result content.Intent
+		_result, _err = s.Impl.RegisterReceiver(ctx, _arg_caller, _arg_callerPackage, _arg_receiver, _arg_filter, _arg_requiredPermission, _arg_flags)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -21501,7 +21505,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.RegisterReceiverWithFeature(ctx, _arg_caller, _arg_callerPackage, _arg_receiverId, _arg_receiver, _arg_filter, _arg_requiredPermission, _arg_flags)
+		var _result content.Intent
+		_result, _err = s.Impl.RegisterReceiverWithFeature(ctx, _arg_caller, _arg_callerPackage, _arg_receiverId, _arg_receiver, _arg_filter, _arg_requiredPermission, _arg_flags)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -21536,7 +21541,8 @@ func (s *ActivityManagerStub) OnTransaction(
 				_arg_receiver = content.NewIntentReceiverProxy(_receiverBinder)
 			}
 		}
-		_err := s.Impl.UnregisterReceiver(ctx, _arg_receiver)
+		var _err error
+		_err = s.Impl.UnregisterReceiver(ctx, _arg_receiver)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -21659,7 +21665,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.BroadcastIntent(ctx, _arg_caller, _arg_intent, _arg_resolvedType, _arg_resultTo, _arg_resultCode, _arg_resultData, _arg_map_, _arg_requiredPermissions, _arg_appOp, _arg_options, _arg_serialized, _arg_sticky)
+		var _result int32
+		_result, _err = s.Impl.BroadcastIntent(ctx, _arg_caller, _arg_intent, _arg_resolvedType, _arg_resultTo, _arg_resultCode, _arg_resultData, _arg_map_, _arg_requiredPermissions, _arg_appOp, _arg_options, _arg_serialized, _arg_sticky)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -21824,7 +21831,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.BroadcastIntentWithFeature(ctx, _arg_caller, _arg_intent, _arg_resolvedType, _arg_resultTo, _arg_resultCode, _arg_resultData, _arg_map_, _arg_requiredPermissions, _arg_excludePermissions, _arg_excludePackages, _arg_appOp, _arg_options, _arg_serialized, _arg_sticky)
+		var _result int32
+		_result, _err = s.Impl.BroadcastIntentWithFeature(ctx, _arg_caller, _arg_intent, _arg_resolvedType, _arg_resultTo, _arg_resultCode, _arg_resultData, _arg_map_, _arg_requiredPermissions, _arg_excludePermissions, _arg_excludePackages, _arg_appOp, _arg_options, _arg_serialized, _arg_sticky)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -21871,7 +21879,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.UnbroadcastIntent(ctx, _arg_caller, _arg_intent)
+		var _err error
+		_err = s.Impl.UnbroadcastIntent(ctx, _arg_caller, _arg_intent)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -21983,7 +21992,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetTasks(ctx, _arg_maxNum)
+		var _result []ActivityManagerRunningTaskInfo
+		_result, _err = s.Impl.GetTasks(ctx, _arg_maxNum)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -22069,7 +22079,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetTaskForActivity(ctx, _arg_token, _arg_onlyRoot)
+		var _result int32
+		_result, _err = s.Impl.GetTaskForActivity(ctx, _arg_token, _arg_onlyRoot)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -22115,7 +22126,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetContentProvider(ctx, _arg_caller, _arg_name, _arg_stable)
+		var _result ContentProviderHolder
+		_result, _err = s.Impl.GetContentProvider(ctx, _arg_caller, _arg_name, _arg_stable)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -22174,7 +22186,8 @@ func (s *ActivityManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.PublishContentProviders(ctx, _arg_caller, _arg_providers)
+		var _err error
+		_err = s.Impl.PublishContentProviders(ctx, _arg_caller, _arg_providers)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -22211,7 +22224,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.RefContentProvider(ctx, _arg_connection, _arg_stableDelta, _arg_unstableDelta)
+		var _result bool
+		_result, _err = s.Impl.RefContentProvider(ctx, _arg_connection, _arg_stableDelta, _arg_unstableDelta)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -22245,7 +22259,9 @@ func (s *ActivityManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetRunningServiceControlPanel(ctx, _arg_service)
+		var _result PendingIntent
+		var _err error
+		_result, _err = s.Impl.GetRunningServiceControlPanel(ctx, _arg_service)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -22309,7 +22325,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.StartService(ctx, _arg_caller, _arg_service, _arg_resolvedType, _arg_requireForeground)
+		var _result content.ComponentName
+		_result, _err = s.Impl.StartService(ctx, _arg_caller, _arg_service, _arg_resolvedType, _arg_requireForeground)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -22363,7 +22380,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.StopService(ctx, _arg_caller, _arg_service, _arg_resolvedType)
+		var _result int32
+		_result, _err = s.Impl.StopService(ctx, _arg_caller, _arg_service, _arg_resolvedType)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -22439,7 +22457,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.BindService(ctx, _arg_caller, _arg_token, _arg_service, _arg_resolvedType, _arg_connection, _arg_flags)
+		var _result int32
+		_result, _err = s.Impl.BindService(ctx, _arg_caller, _arg_token, _arg_service, _arg_resolvedType, _arg_connection, _arg_flags)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -22519,7 +22538,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.BindServiceInstance(ctx, _arg_caller, _arg_token, _arg_service, _arg_resolvedType, _arg_connection, _arg_flags, _arg_instanceName)
+		var _result int32
+		_result, _err = s.Impl.BindServiceInstance(ctx, _arg_caller, _arg_token, _arg_service, _arg_resolvedType, _arg_connection, _arg_flags, _arg_instanceName)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -22590,7 +22610,9 @@ func (s *ActivityManagerStub) OnTransaction(
 				_arg_connection = NewServiceConnectionProxy(_connectionBinder)
 			}
 		}
-		_result, _err := s.Impl.UnbindService(ctx, _arg_connection)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.UnbindService(ctx, _arg_connection)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -22640,7 +22662,8 @@ func (s *ActivityManagerStub) OnTransaction(
 			}
 			_arg_service = _serviceBinder
 		}
-		_err := s.Impl.PublishService(ctx, _arg_token, _arg_intent, _arg_service)
+		var _err error
+		_err = s.Impl.PublishService(ctx, _arg_token, _arg_intent, _arg_service)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -22771,7 +22794,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.StartInstrumentation(ctx, _arg_className, _arg_profileFile, _arg_flags, _arg_arguments, _arg_watcher, _arg_connection, _arg_abiOverride)
+		var _result bool
+		_result, _err = s.Impl.StartInstrumentation(ctx, _arg_className, _arg_profileFile, _arg_flags, _arg_arguments, _arg_watcher, _arg_connection, _arg_abiOverride)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -22815,7 +22839,8 @@ func (s *ActivityManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.AddInstrumentationResults(ctx, _arg_target, _arg_results)
+		var _err error
+		_err = s.Impl.AddInstrumentationResults(ctx, _arg_target, _arg_results)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -22883,7 +22908,9 @@ func (s *ActivityManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIActivityManagerGetConfiguration:
-		_result, _err := s.Impl.GetConfiguration(ctx)
+		var _result contentRes.Configuration
+		var _err error
+		_result, _err = s.Impl.GetConfiguration(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -22908,7 +22935,9 @@ func (s *ActivityManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.UpdateConfiguration(ctx, _arg_values)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.UpdateConfiguration(ctx, _arg_values)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -22926,7 +22955,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.UpdateMccMncConfiguration(ctx, _arg_mcc, _arg_mnc)
+		var _result bool
+		_result, _err = s.Impl.UpdateMccMncConfiguration(ctx, _arg_mcc, _arg_mnc)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -22960,7 +22990,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.StopServiceToken(ctx, _arg_className, _arg_token, _arg_startId)
+		var _result bool
+		_result, _err = s.Impl.StopServiceToken(ctx, _arg_className, _arg_token, _arg_startId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -22995,7 +23026,9 @@ func (s *ActivityManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIActivityManagerGetProcessLimit:
-		_result, _err := s.Impl.GetProcessLimit(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetProcessLimit(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -23040,7 +23073,8 @@ func (s *ActivityManagerStub) OnTransaction(
 			}
 			_arg_callerToken = _callerTokenBinder
 		}
-		_result, _err := s.Impl.CheckUriPermission(ctx, _arg_uri, _arg_pid, _arg_uid, _arg_mode, _arg_callerToken)
+		var _result int32
+		_result, _err = s.Impl.CheckUriPermission(ctx, _arg_uri, _arg_pid, _arg_uid, _arg_mode, _arg_callerToken)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -23089,7 +23123,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CheckContentUriPermissionFull(ctx, _arg_uri, _arg_pid, _arg_uid, _arg_mode)
+		var _result int32
+		_result, _err = s.Impl.CheckContentUriPermissionFull(ctx, _arg_uri, _arg_pid, _arg_uid, _arg_mode)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -23158,7 +23193,8 @@ func (s *ActivityManagerStub) OnTransaction(
 			}
 			_arg_callerToken = _callerTokenBinder
 		}
-		_result, _err := s.Impl.CheckUriPermissions(ctx, _arg_uris, _arg_pid, _arg_uid, _arg_mode, _arg_callerToken)
+		var _result []int32
+		_result, _err = s.Impl.CheckUriPermissions(ctx, _arg_uris, _arg_pid, _arg_uid, _arg_mode, _arg_callerToken)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -23389,7 +23425,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetRecentTasks(ctx, _arg_maxNum, _arg_flags)
+		var _result types.ParceledListSlice
+		_result, _err = s.Impl.GetRecentTasks(ctx, _arg_maxNum, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -23523,7 +23560,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetIntentSender(ctx, _arg_type_, _arg_packageName, _arg_token, _arg_resultWho, _arg_requestCode, _arg_intents, _arg_resolvedTypes, _arg_flags, _arg_options)
+		var _result content.IIntentSender
+		_result, _err = s.Impl.GetIntentSender(ctx, _arg_type_, _arg_packageName, _arg_token, _arg_resultWho, _arg_requestCode, _arg_intents, _arg_resolvedTypes, _arg_flags, _arg_options)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -23637,7 +23675,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetIntentSenderWithFeature(ctx, _arg_type_, _arg_packageName, _arg_featureId, _arg_token, _arg_resultWho, _arg_requestCode, _arg_intents, _arg_resolvedTypes, _arg_flags, _arg_options)
+		var _result content.IIntentSender
+		_result, _err = s.Impl.GetIntentSenderWithFeature(ctx, _arg_type_, _arg_packageName, _arg_featureId, _arg_token, _arg_resultWho, _arg_requestCode, _arg_intents, _arg_resolvedTypes, _arg_flags, _arg_options)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -23671,7 +23710,8 @@ func (s *ActivityManagerStub) OnTransaction(
 				_arg_sender = content.NewIntentSenderProxy(_senderBinder)
 			}
 		}
-		_err := s.Impl.CancelIntentSender(ctx, _arg_sender)
+		var _err error
+		_err = s.Impl.CancelIntentSender(ctx, _arg_sender)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -23702,7 +23742,9 @@ func (s *ActivityManagerStub) OnTransaction(
 				_arg_sender = content.NewIntentSenderProxy(_senderBinder)
 			}
 		}
-		_result, _err := s.Impl.GetInfoForIntentSender(ctx, _arg_sender)
+		var _result ActivityManagerPendingIntentInfo
+		var _err error
+		_result, _err = s.Impl.GetInfoForIntentSender(ctx, _arg_sender)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -23747,7 +23789,9 @@ func (s *ActivityManagerStub) OnTransaction(
 				_arg_receiver = internalOs.NewResultReceiverProxy(_receiverBinder)
 			}
 		}
-		_result, _err := s.Impl.RegisterIntentSenderCancelListenerEx(ctx, _arg_sender, _arg_receiver)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.RegisterIntentSenderCancelListenerEx(ctx, _arg_sender, _arg_receiver)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -23789,7 +23833,8 @@ func (s *ActivityManagerStub) OnTransaction(
 				_arg_receiver = internalOs.NewResultReceiverProxy(_receiverBinder)
 			}
 		}
-		_err := s.Impl.UnregisterIntentSenderCancelListener(ctx, _arg_sender, _arg_receiver)
+		var _err error
+		_err = s.Impl.UnregisterIntentSenderCancelListener(ctx, _arg_sender, _arg_receiver)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -23810,7 +23855,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIActivityManagerEnterSafeMode:
-		_err := s.Impl.EnterSafeMode(ctx)
+		var _err error
+		_err = s.Impl.EnterSafeMode(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -24093,7 +24139,9 @@ func (s *ActivityManagerStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_result, _err := s.Impl.GetForegroundServiceType(ctx, _arg_className, _arg_token)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetForegroundServiceType(ctx, _arg_className, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -24127,7 +24175,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.MoveActivityTaskToBack(ctx, _arg_token, _arg_nonRoot)
+		var _result bool
+		_result, _err = s.Impl.MoveActivityTaskToBack(ctx, _arg_token, _arg_nonRoot)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -24150,7 +24199,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		return _reply, nil
 	case TransactionIActivityManagerGetMemoryInfo:
 		var _arg_outInfo ActivityManagerMemoryInfo
-		_err := s.Impl.GetMemoryInfo(ctx, &_arg_outInfo)
+		var _err error
+		_arg_outInfo, _err = s.Impl.GetMemoryInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -24163,7 +24213,9 @@ func (s *ActivityManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIActivityManagerGetProcessesInErrorState:
-		_result, _err := s.Impl.GetProcessesInErrorState(ctx)
+		var _result []ActivityManagerProcessErrorStateInfo
+		var _err error
+		_result, _err = s.Impl.GetProcessesInErrorState(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -24204,7 +24256,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ClearApplicationUserData(ctx, _arg_packageName, _arg_keepState, _arg_observer)
+		var _result bool
+		_result, _err = s.Impl.ClearApplicationUserData(ctx, _arg_packageName, _arg_keepState, _arg_observer)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -24252,7 +24305,9 @@ func (s *ActivityManagerStub) OnTransaction(
 				_arg_callback = NewForegroundServiceObserverProxy(_callbackBinder)
 			}
 		}
-		_result, _err := s.Impl.RegisterForegroundServiceObserver(ctx, _arg_callback)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.RegisterForegroundServiceObserver(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -24333,7 +24388,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.KillPids(ctx, _arg_pids, _arg_reason, _arg_secure)
+		var _result bool
+		_result, _err = s.Impl.KillPids(ctx, _arg_pids, _arg_reason, _arg_secure)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -24351,7 +24407,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetServices(ctx, _arg_maxNum, _arg_flags)
+		var _result []ActivityManagerRunningServiceInfo
+		_result, _err = s.Impl.GetServices(ctx, _arg_maxNum, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -24371,7 +24428,9 @@ func (s *ActivityManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIActivityManagerGetRunningAppProcesses:
-		_result, _err := s.Impl.GetRunningAppProcesses(ctx)
+		var _result []ActivityManagerRunningAppProcessInfo
+		var _err error
+		_result, _err = s.Impl.GetRunningAppProcesses(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -24410,7 +24469,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.PeekService(ctx, _arg_service, _arg_resolvedType)
+		var _result binder.IBinder
+		_result, _err = s.Impl.PeekService(ctx, _arg_service, _arg_resolvedType)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -24461,7 +24521,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ProfileControl(ctx, _arg_process, _arg_start, _arg_profilerInfo, _arg_profileType)
+		var _result bool
+		_result, _err = s.Impl.ProfileControl(ctx, _arg_process, _arg_start, _arg_profilerInfo, _arg_profileType)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -24475,7 +24536,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.Shutdown(ctx, _arg_timeout)
+		var _result bool
+		_result, _err = s.Impl.Shutdown(ctx, _arg_timeout)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -24485,7 +24547,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIActivityManagerStopAppSwitches:
-		_err := s.Impl.StopAppSwitches(ctx)
+		var _err error
+		_err = s.Impl.StopAppSwitches(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -24494,7 +24557,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIActivityManagerResumeAppSwitches:
-		_err := s.Impl.ResumeAppSwitches(ctx)
+		var _err error
+		_err = s.Impl.ResumeAppSwitches(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -24519,7 +24583,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.BindBackupAgent(ctx, _arg_packageName, _arg_backupRestoreMode, _arg_targetUserId, _arg_backupDestination)
+		var _result bool
+		_result, _err = s.Impl.BindBackupAgent(ctx, _arg_packageName, _arg_backupRestoreMode, _arg_targetUserId, _arg_backupDestination)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -24577,7 +24642,8 @@ func (s *ActivityManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.UnbindBackupAgent(ctx, _arg_appInfo)
+		var _err error
+		_err = s.Impl.UnbindBackupAgent(ctx, _arg_appInfo)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -24611,7 +24677,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.HandleIncomingUser(ctx, _arg_allowAll, _arg_requireFull, _arg_name, _arg_callerPackage)
+		var _result int32
+		_result, _err = s.Impl.HandleIncomingUser(ctx, _arg_allowAll, _arg_requireFull, _arg_name, _arg_callerPackage)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -24694,7 +24761,9 @@ func (s *ActivityManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetProcessMemoryInfo(ctx, _arg_pids)
+		var _result []os.DebugMemoryInfo
+		var _err error
+		_result, _err = s.Impl.GetProcessMemoryInfo(ctx, _arg_pids)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -24763,7 +24832,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.HandleApplicationWtf(ctx, _arg_app, _arg_tag, _arg_system, _arg_crashInfo, _arg_immediateCallerPid)
+		var _result bool
+		_result, _err = s.Impl.HandleApplicationWtf(ctx, _arg_app, _arg_tag, _arg_system, _arg_crashInfo, _arg_immediateCallerPid)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -24801,7 +24871,9 @@ func (s *ActivityManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIActivityManagerIsUserAMonkey:
-		_result, _err := s.Impl.IsUserAMonkey(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsUserAMonkey(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -24811,7 +24883,9 @@ func (s *ActivityManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIActivityManagerGetRunningExternalApplications:
-		_result, _err := s.Impl.GetRunningExternalApplications(ctx)
+		var _result []types.ApplicationInfo
+		var _err error
+		_result, _err = s.Impl.GetRunningExternalApplications(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -24831,7 +24905,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIActivityManagerFinishHeavyWeightApp:
-		_err := s.Impl.FinishHeavyWeightApp(ctx)
+		var _err error
+		_err = s.Impl.FinishHeavyWeightApp(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -24893,7 +24968,8 @@ func (s *ActivityManagerStub) OnTransaction(
 			}
 			_arg_binder_ = _binderBinder
 		}
-		_err := s.Impl.RegisterStrictModeCallback(ctx, _arg_binder_)
+		var _err error
+		_err = s.Impl.RegisterStrictModeCallback(ctx, _arg_binder_)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -24914,7 +24990,9 @@ func (s *ActivityManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIActivityManagerIsTopActivityImmersive:
-		_result, _err := s.Impl.IsTopActivityImmersive(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsTopActivityImmersive(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -25047,7 +25125,8 @@ func (s *ActivityManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.GetMimeTypeFilterAsync(ctx, _arg_uri, _arg_resultCallback)
+		var _err error
+		_err = s.Impl.GetMimeTypeFilterAsync(ctx, _arg_uri, _arg_resultCallback)
 		return nil, _err
 	case TransactionIActivityManagerDumpHeap:
 		_arg_process, _err := _data.ReadString16()
@@ -25089,7 +25168,8 @@ func (s *ActivityManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.DumpHeap(ctx, _arg_process, _arg_managed, _arg_mallocInfo, _arg_runGc, _arg_path, _arg_fd, _arg_finishCallback)
+		var _result bool
+		_result, _err = s.Impl.DumpHeap(ctx, _arg_process, _arg_managed, _arg_mallocInfo, _arg_runGc, _arg_path, _arg_fd, _arg_finishCallback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -25119,7 +25199,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsUserRunning(ctx, _arg_userid, _arg_flags)
+		var _result bool
+		_result, _err = s.Impl.IsUserRunning(ctx, _arg_userid, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -25150,7 +25231,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SwitchUser(ctx, _arg_userid)
+		var _result bool
+		_result, _err = s.Impl.SwitchUser(ctx, _arg_userid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -25160,7 +25242,9 @@ func (s *ActivityManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIActivityManagerGetSwitchingFromUserMessage:
-		_result, _err := s.Impl.GetSwitchingFromUserMessage(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetSwitchingFromUserMessage(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -25170,7 +25254,9 @@ func (s *ActivityManagerStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIActivityManagerGetSwitchingToUserMessage:
-		_result, _err := s.Impl.GetSwitchingToUserMessage(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetSwitchingToUserMessage(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -25197,7 +25283,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.RemoveTask(ctx, _arg_taskId)
+		var _result bool
+		_result, _err = s.Impl.RemoveTask(ctx, _arg_taskId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -25217,7 +25304,8 @@ func (s *ActivityManagerStub) OnTransaction(
 				_arg_observer = NewProcessObserverProxy(_observerBinder)
 			}
 		}
-		_err := s.Impl.RegisterProcessObserver(ctx, _arg_observer)
+		var _err error
+		_err = s.Impl.RegisterProcessObserver(ctx, _arg_observer)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -25248,7 +25336,8 @@ func (s *ActivityManagerStub) OnTransaction(
 				_arg_observer = NewProcessObserverProxy(_observerBinder)
 			}
 		}
-		_err := s.Impl.UnregisterProcessObserver(ctx, _arg_observer)
+		var _err error
+		_err = s.Impl.UnregisterProcessObserver(ctx, _arg_observer)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -25279,7 +25368,9 @@ func (s *ActivityManagerStub) OnTransaction(
 				_arg_sender = content.NewIntentSenderProxy(_senderBinder)
 			}
 		}
-		_result, _err := s.Impl.IsIntentSenderTargetedToPackage(ctx, _arg_sender)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsIntentSenderTargetedToPackage(ctx, _arg_sender)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -25313,7 +25404,8 @@ func (s *ActivityManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.UpdatePersistentConfiguration(ctx, _arg_values)
+		var _err error
+		_err = s.Impl.UpdatePersistentConfiguration(ctx, _arg_values)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -25370,7 +25462,9 @@ func (s *ActivityManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetProcessPss(ctx, _arg_pids)
+		var _result []int64
+		var _err error
+		_result, _err = s.Impl.GetProcessPss(ctx, _arg_pids)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -25416,7 +25510,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIActivityManagerKillAllBackgroundProcesses:
-		_err := s.Impl.KillAllBackgroundProcesses(ctx)
+		var _err error
+		_err = s.Impl.KillAllBackgroundProcesses(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -25444,7 +25539,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetContentProviderExternal(ctx, _arg_name, _arg_token, _arg_tag)
+		var _result ContentProviderHolder
+		_result, _err = s.Impl.GetContentProviderExternal(ctx, _arg_name, _arg_token, _arg_tag)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -25539,7 +25635,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		return _reply, nil
 	case TransactionIActivityManagerGetMyMemoryState:
 		var _arg_outInfo ActivityManagerRunningAppProcessInfo
-		_err := s.Impl.GetMyMemoryState(ctx, &_arg_outInfo)
+		var _err error
+		_arg_outInfo, _err = s.Impl.GetMyMemoryState(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -25556,7 +25653,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.KillProcessesBelowForeground(ctx, _arg_reason)
+		var _result bool
+		_result, _err = s.Impl.KillProcessesBelowForeground(ctx, _arg_reason)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -25566,7 +25664,9 @@ func (s *ActivityManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIActivityManagerGetCurrentUser:
-		_result, _err := s.Impl.GetCurrentUser(ctx)
+		var _result types.UserInfo
+		var _err error
+		_result, _err = s.Impl.GetCurrentUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -25579,7 +25679,9 @@ func (s *ActivityManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIActivityManagerGetCurrentUserId:
-		_result, _err := s.Impl.GetCurrentUserId(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetCurrentUserId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -25597,7 +25699,9 @@ func (s *ActivityManagerStub) OnTransaction(
 			}
 			_arg_activityToken = _activityTokenBinder
 		}
-		_result, _err := s.Impl.GetLaunchedFromUid(ctx, _arg_activityToken)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetLaunchedFromUid(ctx, _arg_activityToken)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -25627,7 +25731,8 @@ func (s *ActivityManagerStub) OnTransaction(
 			}
 			_arg_connection = _connectionBinder
 		}
-		_err := s.Impl.UnstableProviderDied(ctx, _arg_connection)
+		var _err error
+		_err = s.Impl.UnstableProviderDied(ctx, _arg_connection)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -25658,7 +25763,9 @@ func (s *ActivityManagerStub) OnTransaction(
 				_arg_sender = content.NewIntentSenderProxy(_senderBinder)
 			}
 		}
-		_result, _err := s.Impl.IsIntentSenderAnActivity(ctx, _arg_sender)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsIntentSenderAnActivity(ctx, _arg_sender)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -25756,7 +25863,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.StartActivityAsUser(ctx, _arg_caller, _arg_intent, _arg_resolvedType, _arg_resultTo, _arg_resultWho, _arg_requestCode, _arg_flags, _arg_profilerInfo, _arg_options)
+		var _result int32
+		_result, _err = s.Impl.StartActivityAsUser(ctx, _arg_caller, _arg_intent, _arg_resolvedType, _arg_resultTo, _arg_resultWho, _arg_requestCode, _arg_flags, _arg_profilerInfo, _arg_options)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -25857,7 +25965,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.StartActivityAsUserWithFeature(ctx, _arg_caller, _arg_intent, _arg_resolvedType, _arg_resultTo, _arg_resultWho, _arg_requestCode, _arg_flags, _arg_profilerInfo, _arg_options)
+		var _result int32
+		_result, _err = s.Impl.StartActivityAsUserWithFeature(ctx, _arg_caller, _arg_intent, _arg_resolvedType, _arg_resultTo, _arg_resultWho, _arg_requestCode, _arg_flags, _arg_profilerInfo, _arg_options)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -25897,7 +26006,8 @@ func (s *ActivityManagerStub) OnTransaction(
 				_arg_callback = NewStopUserCallbackProxy(_callbackBinder)
 			}
 		}
-		_result, _err := s.Impl.StopUser(ctx, _arg_userid, _arg_force, _arg_callback)
+		var _result int32
+		_result, _err = s.Impl.StopUser(ctx, _arg_userid, _arg_force, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -25937,7 +26047,8 @@ func (s *ActivityManagerStub) OnTransaction(
 				_arg_callback = NewStopUserCallbackProxy(_callbackBinder)
 			}
 		}
-		_result, _err := s.Impl.StopUserWithDelayedLocking(ctx, _arg_userid, _arg_force, _arg_callback)
+		var _result int32
+		_result, _err = s.Impl.StopUserWithDelayedLocking(ctx, _arg_userid, _arg_force, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -26004,7 +26115,8 @@ func (s *ActivityManagerStub) OnTransaction(
 				_arg_observer = NewUserSwitchObserverProxy(_observerBinder)
 			}
 		}
-		_err := s.Impl.UnregisterUserSwitchObserver(ctx, _arg_observer)
+		var _err error
+		_err = s.Impl.UnregisterUserSwitchObserver(ctx, _arg_observer)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -26025,7 +26137,9 @@ func (s *ActivityManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIActivityManagerGetRunningUserIds:
-		_result, _err := s.Impl.GetRunningUserIds(ctx)
+		var _result []int32
+		var _err error
+		_result, _err = s.Impl.GetRunningUserIds(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -26042,7 +26156,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIActivityManagerRequestSystemServerHeapDump:
-		_err := s.Impl.RequestSystemServerHeapDump(ctx)
+		var _err error
+		_err = s.Impl.RequestSystemServerHeapDump(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -26136,7 +26251,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIActivityManagerRequestInteractiveBugReport:
-		_err := s.Impl.RequestInteractiveBugReport(ctx)
+		var _err error
+		_err = s.Impl.RequestInteractiveBugReport(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -26145,7 +26261,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIActivityManagerRequestFullBugReport:
-		_err := s.Impl.RequestFullBugReport(ctx)
+		var _err error
+		_err = s.Impl.RequestFullBugReport(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -26167,7 +26284,9 @@ func (s *ActivityManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIActivityManagerLaunchBugReportHandlerApp:
-		_result, _err := s.Impl.LaunchBugReportHandlerApp(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.LaunchBugReportHandlerApp(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -26177,7 +26296,9 @@ func (s *ActivityManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIActivityManagerGetBugreportWhitelistedPackages:
-		_result, _err := s.Impl.GetBugreportWhitelistedPackages(ctx)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.GetBugreportWhitelistedPackages(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -26204,7 +26325,9 @@ func (s *ActivityManagerStub) OnTransaction(
 				_arg_sender = content.NewIntentSenderProxy(_senderBinder)
 			}
 		}
-		_result, _err := s.Impl.GetIntentForIntentSender(ctx, _arg_sender)
+		var _result content.Intent
+		var _err error
+		_result, _err = s.Impl.GetIntentForIntentSender(ctx, _arg_sender)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -26237,7 +26360,9 @@ func (s *ActivityManagerStub) OnTransaction(
 			}
 			_arg_activityToken = _activityTokenBinder
 		}
-		_result, _err := s.Impl.GetLaunchedFromPackage(ctx, _arg_activityToken)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetLaunchedFromPackage(ctx, _arg_activityToken)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -26325,7 +26450,9 @@ func (s *ActivityManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIActivityManagerGetAllRootTaskInfos:
-		_result, _err := s.Impl.GetAllRootTaskInfos(ctx)
+		var _result []ActivityTaskManagerRootTaskInfo
+		var _err error
+		_result, _err = s.Impl.GetAllRootTaskInfos(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -26379,7 +26506,9 @@ func (s *ActivityManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIActivityManagerGetFocusedRootTaskInfo:
-		_result, _err := s.Impl.GetFocusedRootTaskInfo(ctx)
+		var _result ActivityTaskManagerRootTaskInfo
+		var _err error
+		_result, _err = s.Impl.GetFocusedRootTaskInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -26392,7 +26521,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIActivityManagerRestart:
-		_err := s.Impl.Restart(ctx)
+		var _err error
+		_err = s.Impl.Restart(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -26401,7 +26531,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIActivityManagerPerformIdleMaintenance:
-		_err := s.Impl.PerformIdleMaintenance(ctx)
+		var _err error
+		_err = s.Impl.PerformIdleMaintenance(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -26418,7 +26549,8 @@ func (s *ActivityManagerStub) OnTransaction(
 			}
 			_arg_connection = _connectionBinder
 		}
-		_err := s.Impl.AppNotRespondingViaProvider(ctx, _arg_connection)
+		var _err error
+		_err = s.Impl.AppNotRespondingViaProvider(ctx, _arg_connection)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -26443,7 +26575,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetTaskBounds(ctx, _arg_taskId)
+		var _result graphics.Rect
+		_result, _err = s.Impl.GetTaskBounds(ctx, _arg_taskId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -26467,7 +26600,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetProcessMemoryTrimLevel(ctx, _arg_process, _arg_level)
+		var _result bool
+		_result, _err = s.Impl.SetProcessMemoryTrimLevel(ctx, _arg_process, _arg_level)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -26491,7 +26625,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetTagForIntentSender(ctx, _arg_sender, _arg_prefix)
+		var _result string
+		_result, _err = s.Impl.GetTagForIntentSender(ctx, _arg_sender, _arg_prefix)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -26517,7 +26652,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.StartUserInBackground(ctx, _arg_userid)
+		var _result bool
+		_result, _err = s.Impl.StartUserInBackground(ctx, _arg_userid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -26527,7 +26663,9 @@ func (s *ActivityManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIActivityManagerIsInLockTaskMode:
-		_result, _err := s.Impl.IsInLockTaskMode(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsInLockTaskMode(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -26553,7 +26691,8 @@ func (s *ActivityManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.StartActivityFromRecents(ctx, _arg_taskId, _arg_options)
+		var _result int32
+		_result, _err = s.Impl.StartActivityFromRecents(ctx, _arg_taskId, _arg_options)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -26596,7 +26735,9 @@ func (s *ActivityManagerStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_result, _err := s.Impl.IsTopOfTask(ctx, _arg_token)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsTopOfTask(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -26618,7 +26759,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIActivityManagerBootAnimationComplete:
-		_err := s.Impl.BootAnimationComplete(ctx)
+		var _err error
+		_err = s.Impl.BootAnimationComplete(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -26630,7 +26772,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.SetThemeOverlayReady(ctx)
+		var _err error
+		_err = s.Impl.SetThemeOverlayReady(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -26649,7 +26792,8 @@ func (s *ActivityManagerStub) OnTransaction(
 				_arg_listener = NewTaskStackListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.RegisterTaskStackListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.RegisterTaskStackListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -26680,7 +26824,8 @@ func (s *ActivityManagerStub) OnTransaction(
 				_arg_listener = NewTaskStackListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.UnregisterTaskStackListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.UnregisterTaskStackListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -26768,7 +26913,9 @@ func (s *ActivityManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIActivityManagerGetLockTaskModeState:
-		_result, _err := s.Impl.GetLockTaskModeState(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetLockTaskModeState(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -26838,7 +26985,8 @@ func (s *ActivityManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.UpdateLockTaskPackages(ctx, _arg_packages)
+		var _err error
+		_err = s.Impl.UpdateLockTaskPackages(ctx, _arg_packages)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -26956,7 +27104,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetPackageProcessState(ctx, _arg_packageName)
+		var _result int32
+		_result, _err = s.Impl.GetPackageProcessState(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -26966,7 +27115,9 @@ func (s *ActivityManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIActivityManagerStartBinderTracking:
-		_result, _err := s.Impl.StartBinderTracking(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.StartBinderTracking(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -26980,7 +27131,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.StopBinderTrackingAndDump(ctx, _arg_fd)
+		var _result bool
+		_result, _err = s.Impl.StopBinderTrackingAndDump(ctx, _arg_fd)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -27033,7 +27185,8 @@ func (s *ActivityManagerStub) OnTransaction(
 				_arg_listener = os.NewProgressListenerProxy(_listenerBinder)
 			}
 		}
-		_result, _err := s.Impl.UnlockUser(ctx, _arg_userid, _arg_token, _arg_secret, _arg_listener)
+		var _result bool
+		_result, _err = s.Impl.UnlockUser(ctx, _arg_userid, _arg_token, _arg_secret, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -27068,7 +27221,9 @@ func (s *ActivityManagerStub) OnTransaction(
 				_arg_listener = os.NewProgressListenerProxy(_listenerBinder)
 			}
 		}
-		_result, _err := s.Impl.UnlockUser2(ctx, _arg_listener)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.UnlockUser2(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -27135,7 +27290,9 @@ func (s *ActivityManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIActivityManagerGetMemoryTrimLevel:
-		_result, _err := s.Impl.GetMemoryTrimLevel(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetMemoryTrimLevel(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -27157,7 +27314,9 @@ func (s *ActivityManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.IsVrModePackageEnabled(ctx, _arg_packageName)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsVrModePackageEnabled(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -27170,7 +27329,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.NotifyLockedProfile(ctx)
+		var _err error
+		_err = s.Impl.NotifyLockedProfile(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -27203,7 +27363,8 @@ func (s *ActivityManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.StartConfirmDeviceCredentialIntent(ctx, _arg_intent, _arg_options)
+		var _err error
+		_err = s.Impl.StartConfirmDeviceCredentialIntent(ctx, _arg_intent, _arg_options)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -27224,7 +27385,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIActivityManagerSendIdleJobTrigger:
-		_err := s.Impl.SendIdleJobTrigger(ctx)
+		var _err error
+		_err = s.Impl.SendIdleJobTrigger(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -27307,7 +27469,8 @@ func (s *ActivityManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.SendIntentSender(ctx, _arg_caller, _arg_target, _arg_whitelistToken, _arg_code, _arg_intent, _arg_resolvedType, _arg_finishedReceiver, _arg_requiredPermission, _arg_options)
+		var _result int32
+		_result, _err = s.Impl.SendIntentSender(ctx, _arg_caller, _arg_target, _arg_whitelistToken, _arg_code, _arg_intent, _arg_resolvedType, _arg_finishedReceiver, _arg_requiredPermission, _arg_options)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -27333,7 +27496,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsBackgroundRestricted(ctx, _arg_packageName)
+		var _result bool
+		_result, _err = s.Impl.IsBackgroundRestricted(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -27404,7 +27568,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.ScheduleApplicationInfoChanged(ctx, _arg_packageNames)
+		var _err error
+		_err = s.Impl.ScheduleApplicationInfoChanged(ctx, _arg_packageNames)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -27466,7 +27631,8 @@ func (s *ActivityManagerStub) OnTransaction(
 				_arg_unlockProgressListener = os.NewProgressListenerProxy(_unlockProgressListenerBinder)
 			}
 		}
-		_result, _err := s.Impl.StartUserInBackgroundWithListener(ctx, _arg_userid, _arg_unlockProgressListener)
+		var _result bool
+		_result, _err = s.Impl.StartUserInBackgroundWithListener(ctx, _arg_userid, _arg_unlockProgressListener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -27520,7 +27686,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIActivityManagerStopDelegateShellPermissionIdentity:
-		_err := s.Impl.StopDelegateShellPermissionIdentity(ctx)
+		var _err error
+		_err = s.Impl.StopDelegateShellPermissionIdentity(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -27529,7 +27696,9 @@ func (s *ActivityManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIActivityManagerGetDelegatedShellPermissions:
-		_result, _err := s.Impl.GetDelegatedShellPermissions(ctx)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.GetDelegatedShellPermissions(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -27546,7 +27715,9 @@ func (s *ActivityManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIActivityManagerGetLifeMonitor:
-		_result, _err := s.Impl.GetLifeMonitor(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetLifeMonitor(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -27570,7 +27741,8 @@ func (s *ActivityManagerStub) OnTransaction(
 				_arg_unlockProgressListener = os.NewProgressListenerProxy(_unlockProgressListenerBinder)
 			}
 		}
-		_result, _err := s.Impl.StartUserInForegroundWithListener(ctx, _arg_userid, _arg_unlockProgressListener)
+		var _result bool
+		_result, _err = s.Impl.StartUserInForegroundWithListener(ctx, _arg_userid, _arg_unlockProgressListener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -27616,7 +27788,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetHistoricalProcessStartReasons(ctx, _arg_packageName, _arg_maxNum)
+		var _result types.ParceledListSlice
+		_result, _err = s.Impl.GetHistoricalProcessStartReasons(ctx, _arg_packageName, _arg_maxNum)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -27642,7 +27815,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.AddApplicationStartInfoCompleteListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.AddApplicationStartInfoCompleteListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -27676,7 +27850,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.RemoveApplicationStartInfoCompleteListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.RemoveApplicationStartInfoCompleteListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -27732,7 +27907,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetHistoricalProcessExitReasons(ctx, _arg_packageName, _arg_pid, _arg_maxNum)
+		var _result types.ParceledListSlice
+		_result, _err = s.Impl.GetHistoricalProcessExitReasons(ctx, _arg_packageName, _arg_pid, _arg_maxNum)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -27821,7 +27997,8 @@ func (s *ActivityManagerStub) OnTransaction(
 			}
 			_arg_appToken = _appTokenBinder
 		}
-		_err := s.Impl.SetActivityLocusContext(ctx, _arg_activity, _arg_locusId, _arg_appToken)
+		var _err error
+		_err = s.Impl.SetActivityLocusContext(ctx, _arg_activity, _arg_locusId, _arg_appToken)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -27850,7 +28027,8 @@ func (s *ActivityManagerStub) OnTransaction(
 			}
 			_arg_state = _bytes
 		}
-		_err := s.Impl.SetProcessStateSummary(ctx, _arg_state)
+		var _err error
+		_err = s.Impl.SetProcessStateSummary(ctx, _arg_state)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -27859,7 +28037,9 @@ func (s *ActivityManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIActivityManagerIsAppFreezerSupported:
-		_result, _err := s.Impl.IsAppFreezerSupported(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsAppFreezerSupported(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -27869,7 +28049,9 @@ func (s *ActivityManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIActivityManagerIsAppFreezerEnabled:
-		_result, _err := s.Impl.IsAppFreezerEnabled(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsAppFreezerEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -27899,7 +28081,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIActivityManagerResetAppErrors:
-		_err := s.Impl.ResetAppErrors(ctx)
+		var _err error
+		_err = s.Impl.ResetAppErrors(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -27912,7 +28095,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.EnableAppFreezer(ctx, _arg_enable)
+		var _result bool
+		_result, _err = s.Impl.EnableAppFreezer(ctx, _arg_enable)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -27926,7 +28110,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.EnableFgsNotificationRateLimit(ctx, _arg_enable)
+		var _result bool
+		_result, _err = s.Impl.EnableFgsNotificationRateLimit(ctx, _arg_enable)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -27972,7 +28157,9 @@ func (s *ActivityManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.StartProfile(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.StartProfile(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -27985,7 +28172,9 @@ func (s *ActivityManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.StopProfile(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.StopProfile(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -28009,7 +28198,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.QueryIntentComponentsForIntentSender(ctx, _arg_sender, _arg_matchFlags)
+		var _result types.ParceledListSlice
+		_result, _err = s.Impl.QueryIntentComponentsForIntentSender(ctx, _arg_sender, _arg_matchFlags)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -28041,7 +28231,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetUidProcessCapabilities(ctx, _arg_uid)
+		var _result int32
+		_result, _err = s.Impl.GetUidProcessCapabilities(ctx, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -28051,7 +28242,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIActivityManagerWaitForBroadcastIdle:
-		_err := s.Impl.WaitForBroadcastIdle(ctx)
+		var _err error
+		_err = s.Impl.WaitForBroadcastIdle(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -28060,7 +28252,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIActivityManagerWaitForBroadcastBarrier:
-		_err := s.Impl.WaitForBroadcastBarrier(ctx)
+		var _err error
+		_err = s.Impl.WaitForBroadcastBarrier(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -28086,7 +28279,9 @@ func (s *ActivityManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIActivityManagerIsModernBroadcastQueueEnabled:
-		_result, _err := s.Impl.IsModernBroadcastQueueEnabled(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsModernBroadcastQueueEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -28100,7 +28295,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsProcessFrozen(ctx, _arg_pid)
+		var _result bool
+		_result, _err = s.Impl.IsProcessFrozen(ctx, _arg_pid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -28114,7 +28310,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetBackgroundRestrictionExemptionReason(ctx, _arg_uid)
+		var _result int32
+		_result, _err = s.Impl.GetBackgroundRestrictionExemptionReason(ctx, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -28142,7 +28339,8 @@ func (s *ActivityManagerStub) OnTransaction(
 				_arg_unlockProgressListener = os.NewProgressListenerProxy(_unlockProgressListenerBinder)
 			}
 		}
-		_result, _err := s.Impl.StartUserInBackgroundVisibleOnDisplay(ctx, _arg_userid, _arg_displayId, _arg_unlockProgressListener)
+		var _result bool
+		_result, _err = s.Impl.StartUserInBackgroundVisibleOnDisplay(ctx, _arg_userid, _arg_displayId, _arg_unlockProgressListener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -28178,7 +28376,8 @@ func (s *ActivityManagerStub) OnTransaction(
 				_arg_unlockProgressListener = os.NewProgressListenerProxy(_unlockProgressListenerBinder)
 			}
 		}
-		_result, _err := s.Impl.StartProfileWithListener(ctx, _arg_userid, _arg_unlockProgressListener)
+		var _result bool
+		_result, _err = s.Impl.StartProfileWithListener(ctx, _arg_userid, _arg_unlockProgressListener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -28207,7 +28406,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.RestartUserInBackground(ctx, _arg_userStartMode)
+		var _result int32
+		_result, _err = s.Impl.RestartUserInBackground(ctx, _arg_userStartMode)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -28217,7 +28417,9 @@ func (s *ActivityManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIActivityManagerGetDisplayIdsForStartingVisibleBackgroundUsers:
-		_result, _err := s.Impl.GetDisplayIdsForStartingVisibleBackgroundUsers(ctx)
+		var _result []int32
+		var _err error
+		_result, _err = s.Impl.GetDisplayIdsForStartingVisibleBackgroundUsers(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -28254,7 +28456,9 @@ func (s *ActivityManagerStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_result, _err := s.Impl.ShouldServiceTimeOut(ctx, _arg_className, _arg_token)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.ShouldServiceTimeOut(ctx, _arg_className, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -28296,7 +28500,9 @@ func (s *ActivityManagerStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_result, _err := s.Impl.HasServiceTimeLimitExceeded(ctx, _arg_className, _arg_token)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.HasServiceTimeLimitExceeded(ctx, _arg_className, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -28328,7 +28534,8 @@ func (s *ActivityManagerStub) OnTransaction(
 				_arg_callback = NewUidFrozenStateChangedCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.RegisterUidFrozenStateChangedCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.RegisterUidFrozenStateChangedCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -28359,7 +28566,8 @@ func (s *ActivityManagerStub) OnTransaction(
 				_arg_callback = NewUidFrozenStateChangedCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.UnregisterUidFrozenStateChangedCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.UnregisterUidFrozenStateChangedCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -28399,7 +28607,9 @@ func (s *ActivityManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetUidFrozenState(ctx, _arg_uids)
+		var _result []int32
+		var _err error
+		_result, _err = s.Impl.GetUidFrozenState(ctx, _arg_uids)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -28432,7 +28642,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CheckPermissionForDevice(ctx, _arg_permission, _arg_pid, _arg_uid, _arg_deviceId)
+		var _result int32
+		_result, _err = s.Impl.CheckPermissionForDevice(ctx, _arg_permission, _arg_pid, _arg_uid, _arg_deviceId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -28468,7 +28679,8 @@ func (s *ActivityManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetBindingUidProcessState(ctx, _arg_uid)
+		var _result int32
+		_result, _err = s.Impl.GetBindingUidProcessState(ctx, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -28563,7 +28775,7 @@ type IActivityManagerServer interface {
 	SetServiceForeground(ctx context.Context, className content.ComponentName, token binder.IBinder, id int32, notification Notification, flags int32, foregroundServiceType int32) error
 	GetForegroundServiceType(ctx context.Context, className content.ComponentName, token binder.IBinder) (int32, error)
 	MoveActivityTaskToBack(ctx context.Context, token binder.IBinder, nonRoot bool) (bool, error)
-	GetMemoryInfo(ctx context.Context, outInfo *ActivityManagerMemoryInfo) error
+	GetMemoryInfo(ctx context.Context) (ActivityManagerMemoryInfo, error)
 	GetProcessesInErrorState(ctx context.Context) ([]ActivityManagerProcessErrorStateInfo, error)
 	ClearApplicationUserData(ctx context.Context, packageName string, keepState bool, observer types.IPackageDataObserver) (bool, error)
 	StopAppForUser(ctx context.Context, packageName string) error
@@ -28617,7 +28829,7 @@ type IActivityManagerServer interface {
 	GetContentProviderExternal(ctx context.Context, name string, token binder.IBinder, tag string) (ContentProviderHolder, error)
 	RemoveContentProviderExternal(ctx context.Context, name string, token binder.IBinder) error
 	RemoveContentProviderExternalAsUser(ctx context.Context, name string, token binder.IBinder) error
-	GetMyMemoryState(ctx context.Context, outInfo *ActivityManagerRunningAppProcessInfo) error
+	GetMyMemoryState(ctx context.Context) (ActivityManagerRunningAppProcessInfo, error)
 	KillProcessesBelowForeground(ctx context.Context, reason string) (bool, error)
 	GetCurrentUser(ctx context.Context) (types.UserInfo, error)
 	GetCurrentUserId(ctx context.Context) (int32, error)
@@ -29467,9 +29679,8 @@ func (w *activityManagerStubWrapper) MoveActivityTaskToBack(
 
 func (w *activityManagerStubWrapper) GetMemoryInfo(
 	ctx context.Context,
-	outInfo *ActivityManagerMemoryInfo,
-) error {
-	return w.impl.GetMemoryInfo(ctx, outInfo)
+) (ActivityManagerMemoryInfo, error) {
+	return w.impl.GetMemoryInfo(ctx)
 }
 
 func (w *activityManagerStubWrapper) GetProcessesInErrorState(
@@ -29887,9 +30098,8 @@ func (w *activityManagerStubWrapper) RemoveContentProviderExternalAsUser(
 
 func (w *activityManagerStubWrapper) GetMyMemoryState(
 	ctx context.Context,
-	outInfo *ActivityManagerRunningAppProcessInfo,
-) error {
-	return w.impl.GetMyMemoryState(ctx, outInfo)
+) (ActivityManagerRunningAppProcessInfo, error) {
+	return w.impl.GetMyMemoryState(ctx)
 }
 
 func (w *activityManagerStubWrapper) KillProcessesBelowForeground(

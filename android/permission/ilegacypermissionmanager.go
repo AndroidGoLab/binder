@@ -802,7 +802,8 @@ func (s *LegacyPermissionManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CheckDeviceIdentifierAccess(ctx, _arg_packageName, _arg_message, _arg_pid, _arg_uid)
+		var _result int32
+		_result, _err = s.Impl.CheckDeviceIdentifierAccess(ctx, _arg_packageName, _arg_message, _arg_pid, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -831,7 +832,8 @@ func (s *LegacyPermissionManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CheckPhoneNumberAccess(ctx, _arg_packageName, _arg_message, _arg_pid, _arg_uid)
+		var _result int32
+		_result, _err = s.Impl.CheckPhoneNumberAccess(ctx, _arg_packageName, _arg_message, _arg_pid, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -863,7 +865,8 @@ func (s *LegacyPermissionManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.GrantDefaultPermissionsToEnabledCarrierApps(ctx, _arg_packageNames)
+		var _err error
+		_err = s.Impl.GrantDefaultPermissionsToEnabledCarrierApps(ctx, _arg_packageNames)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -894,7 +897,8 @@ func (s *LegacyPermissionManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.GrantDefaultPermissionsToEnabledImsServices(ctx, _arg_packageNames)
+		var _err error
+		_err = s.Impl.GrantDefaultPermissionsToEnabledImsServices(ctx, _arg_packageNames)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -925,7 +929,8 @@ func (s *LegacyPermissionManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.GrantDefaultPermissionsToEnabledTelephonyDataServices(ctx, _arg_packageNames)
+		var _err error
+		_err = s.Impl.GrantDefaultPermissionsToEnabledTelephonyDataServices(ctx, _arg_packageNames)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -956,7 +961,8 @@ func (s *LegacyPermissionManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.RevokeDefaultPermissionsFromDisabledTelephonyDataServices(ctx, _arg_packageNames)
+		var _err error
+		_err = s.Impl.RevokeDefaultPermissionsFromDisabledTelephonyDataServices(ctx, _arg_packageNames)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1003,7 +1009,8 @@ func (s *LegacyPermissionManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.RevokeDefaultPermissionsFromLuiApps(ctx, _arg_packageNames)
+		var _err error
+		_err = s.Impl.RevokeDefaultPermissionsFromLuiApps(ctx, _arg_packageNames)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

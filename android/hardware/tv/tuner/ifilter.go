@@ -51,7 +51,7 @@ const (
 
 type IFilter interface {
 	AsBinder() binder.IBinder
-	GetQueueDesc(ctx context.Context, queue *fmq.MQDescriptor) error
+	GetQueueDesc(ctx context.Context) (fmq.MQDescriptor, error)
 	Close(ctx context.Context) error
 	Configure(ctx context.Context, settings DemuxFilterSettings) error
 	ConfigureAvStreamType(ctx context.Context, avStreamType AvStreamType) error
@@ -60,7 +60,7 @@ type IFilter interface {
 	Start(ctx context.Context) error
 	Stop(ctx context.Context) error
 	Flush(ctx context.Context) error
-	GetAvSharedHandle(ctx context.Context, avMemory *common.NativeHandle) (int64, error)
+	GetAvSharedHandle(ctx context.Context) (int64, common.NativeHandle, error)
 	GetId(ctx context.Context) (int32, error)
 	GetId64Bit(ctx context.Context) (int64, error)
 	ReleaseAvHandle(ctx context.Context, avMemory common.NativeHandle, avDataId int64) error
@@ -86,11 +86,7 @@ var _ IFilter = (*FilterProxy)(nil)
 
 func (p *FilterProxy) GetQueueDesc(
 	ctx context.Context,
-	queue *fmq.MQDescriptor,
-) (_err error) {
-	if queue == nil {
-		return fmt.Errorf("%s: nil queue destination", DescriptorIFilter+"."+MethodIFilterGetQueueDesc)
-	}
+) (_outQueue fmq.MQDescriptor, _err error) {
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -110,7 +106,7 @@ func (p *FilterProxy) GetQueueDesc(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
-					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFilter+"."+MethodIFilterGetQueueDesc, _di, _err)
+					return _outQueue, fmt.Errorf("%s: device parameter %d: %w", DescriptorIFilter+"."+MethodIFilterGetQueueDesc, _di, _err)
 				}
 			case 0:
 			}
@@ -119,7 +115,7 @@ func (p *FilterProxy) GetQueueDesc(
 
 	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIFilter, MethodIFilterGetQueueDesc, TransactionIFilterGetQueueDesc)
 	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFilter, MethodIFilterGetQueueDesc, _err)
+		return _outQueue, fmt.Errorf("resolving %s.%s: %w", DescriptorIFilter, MethodIFilterGetQueueDesc, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
@@ -132,24 +128,24 @@ func (p *FilterProxy) GetQueueDesc(
 		}()
 	}
 	if _err != nil {
-		return _err
+		return _outQueue, _err
 	}
 	if !_replyOwned {
-		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIFilter+"."+MethodIFilterGetQueueDesc)
+		return _outQueue, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIFilter+"."+MethodIFilterGetQueueDesc)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _err
+		return _outQueue, _err
 	}
 	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _err
+				return _outQueue, _err
 			}
 			if _nullInd != 0 {
-				if _err = (*queue).UnmarshalParcel(_reply); _err != nil {
-					return _err
+				if _err = _outQueue.UnmarshalParcel(_reply); _err != nil {
+					return _outQueue, _err
 				}
 			}
 		}
@@ -160,11 +156,11 @@ func (p *FilterProxy) GetQueueDesc(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _err
+						return _outQueue, _err
 					}
 					if _nullInd != 0 {
-						if _err = (*queue).UnmarshalParcel(_reply); _err != nil {
-							return _err
+						if _err = _outQueue.UnmarshalParcel(_reply); _err != nil {
+							return _outQueue, _err
 						}
 					}
 				}
@@ -172,7 +168,7 @@ func (p *FilterProxy) GetQueueDesc(
 		}
 	}
 
-	return nil
+	return _outQueue, nil
 }
 
 func (p *FilterProxy) Close(
@@ -585,11 +581,7 @@ func (p *FilterProxy) Flush(
 
 func (p *FilterProxy) GetAvSharedHandle(
 	ctx context.Context,
-	avMemory *common.NativeHandle,
-) (_result int64, _err error) {
-	if avMemory == nil {
-		return _result, fmt.Errorf("%s: nil avMemory destination", DescriptorIFilter+"."+MethodIFilterGetAvSharedHandle)
-	}
+) (_result int64, _outAvMemory common.NativeHandle, _err error) {
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -609,7 +601,7 @@ func (p *FilterProxy) GetAvSharedHandle(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIFilter+"."+MethodIFilterGetAvSharedHandle, _di, _err)
+					return _result, _outAvMemory, fmt.Errorf("%s: device parameter %d: %w", DescriptorIFilter+"."+MethodIFilterGetAvSharedHandle, _di, _err)
 				}
 			case 0:
 			}
@@ -618,7 +610,7 @@ func (p *FilterProxy) GetAvSharedHandle(
 
 	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIFilter, MethodIFilterGetAvSharedHandle, TransactionIFilterGetAvSharedHandle)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFilter, MethodIFilterGetAvSharedHandle, _err)
+		return _result, _outAvMemory, fmt.Errorf("resolving %s.%s: %w", DescriptorIFilter, MethodIFilterGetAvSharedHandle, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
@@ -631,29 +623,29 @@ func (p *FilterProxy) GetAvSharedHandle(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _result, _outAvMemory, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIFilter+"."+MethodIFilterGetAvSharedHandle)
+		return _result, _outAvMemory, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIFilter+"."+MethodIFilterGetAvSharedHandle)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _result, _outAvMemory, _err
 	}
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
-		return _result, _err
+		return _result, _outAvMemory, _err
 	}
 	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _result, _outAvMemory, _err
 			}
 			if _nullInd != 0 {
-				if _err = (*avMemory).UnmarshalParcel(_reply); _err != nil {
-					return _result, _err
+				if _err = _outAvMemory.UnmarshalParcel(_reply); _err != nil {
+					return _result, _outAvMemory, _err
 				}
 			}
 		}
@@ -664,11 +656,11 @@ func (p *FilterProxy) GetAvSharedHandle(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _result, _err
+						return _result, _outAvMemory, _err
 					}
 					if _nullInd != 0 {
-						if _err = (*avMemory).UnmarshalParcel(_reply); _err != nil {
-							return _result, _err
+						if _err = _outAvMemory.UnmarshalParcel(_reply); _err != nil {
+							return _result, _outAvMemory, _err
 						}
 					}
 				}
@@ -676,7 +668,7 @@ func (p *FilterProxy) GetAvSharedHandle(
 		}
 	}
 
-	return _result, nil
+	return _result, _outAvMemory, nil
 }
 
 func (p *FilterProxy) GetId(
@@ -1006,7 +998,8 @@ func (s *FilterStub) OnTransaction(
 	switch code {
 	case TransactionIFilterGetQueueDesc:
 		var _arg_queue fmq.MQDescriptor
-		_err := s.Impl.GetQueueDesc(ctx, &_arg_queue)
+		var _err error
+		_arg_queue, _err = s.Impl.GetQueueDesc(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1019,7 +1012,8 @@ func (s *FilterStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIFilterClose:
-		_err := s.Impl.Close(ctx)
+		var _err error
+		_err = s.Impl.Close(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1040,7 +1034,8 @@ func (s *FilterStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.Configure(ctx, _arg_settings)
+		var _err error
+		_err = s.Impl.Configure(ctx, _arg_settings)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1061,7 +1056,8 @@ func (s *FilterStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ConfigureAvStreamType(ctx, _arg_avStreamType)
+		var _err error
+		_err = s.Impl.ConfigureAvStreamType(ctx, _arg_avStreamType)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1096,7 +1092,8 @@ func (s *FilterStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIFilterStart:
-		_err := s.Impl.Start(ctx)
+		var _err error
+		_err = s.Impl.Start(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1105,7 +1102,8 @@ func (s *FilterStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIFilterStop:
-		_err := s.Impl.Stop(ctx)
+		var _err error
+		_err = s.Impl.Stop(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1114,7 +1112,8 @@ func (s *FilterStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIFilterFlush:
-		_err := s.Impl.Flush(ctx)
+		var _err error
+		_err = s.Impl.Flush(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1123,8 +1122,10 @@ func (s *FilterStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIFilterGetAvSharedHandle:
+		var _result int64
 		var _arg_avMemory common.NativeHandle
-		_result, _err := s.Impl.GetAvSharedHandle(ctx, &_arg_avMemory)
+		var _err error
+		_result, _arg_avMemory, _err = s.Impl.GetAvSharedHandle(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1138,7 +1139,9 @@ func (s *FilterStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIFilterGetId:
-		_result, _err := s.Impl.GetId(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1148,7 +1151,9 @@ func (s *FilterStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIFilterGetId64Bit:
-		_result, _err := s.Impl.GetId64Bit(ctx)
+		var _result int64
+		var _err error
+		_result, _err = s.Impl.GetId64Bit(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1193,7 +1198,8 @@ func (s *FilterStub) OnTransaction(
 				_arg_filter = NewFilterProxy(_filterBinder)
 			}
 		}
-		_err := s.Impl.SetDataSource(ctx, _arg_filter)
+		var _err error
+		_err = s.Impl.SetDataSource(ctx, _arg_filter)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1226,7 +1232,8 @@ func (s *FilterStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetDelayHint(ctx, _arg_hint)
+		var _err error
+		_err = s.Impl.SetDelayHint(ctx, _arg_hint)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1243,7 +1250,7 @@ func (s *FilterStub) OnTransaction(
 // provide to NewFilterStub. It contains only the business methods,
 // without AsBinder (which is provided by the stub itself).
 type IFilterServer interface {
-	GetQueueDesc(ctx context.Context, queue *fmq.MQDescriptor) error
+	GetQueueDesc(ctx context.Context) (fmq.MQDescriptor, error)
 	Close(ctx context.Context) error
 	Configure(ctx context.Context, settings DemuxFilterSettings) error
 	ConfigureAvStreamType(ctx context.Context, avStreamType AvStreamType) error
@@ -1252,7 +1259,7 @@ type IFilterServer interface {
 	Start(ctx context.Context) error
 	Stop(ctx context.Context) error
 	Flush(ctx context.Context) error
-	GetAvSharedHandle(ctx context.Context, avMemory *common.NativeHandle) (int64, error)
+	GetAvSharedHandle(ctx context.Context) (int64, common.NativeHandle, error)
 	GetId(ctx context.Context) (int32, error)
 	GetId64Bit(ctx context.Context) (int64, error)
 	ReleaseAvHandle(ctx context.Context, avMemory common.NativeHandle, avDataId int64) error
@@ -1271,9 +1278,8 @@ func (w *filterStubWrapper) AsBinder() binder.IBinder {
 
 func (w *filterStubWrapper) GetQueueDesc(
 	ctx context.Context,
-	queue *fmq.MQDescriptor,
-) error {
-	return w.impl.GetQueueDesc(ctx, queue)
+) (fmq.MQDescriptor, error) {
+	return w.impl.GetQueueDesc(ctx)
 }
 
 func (w *filterStubWrapper) Close(
@@ -1330,9 +1336,8 @@ func (w *filterStubWrapper) Flush(
 
 func (w *filterStubWrapper) GetAvSharedHandle(
 	ctx context.Context,
-	avMemory *common.NativeHandle,
-) (int64, error) {
-	return w.impl.GetAvSharedHandle(ctx, avMemory)
+) (int64, common.NativeHandle, error) {
+	return w.impl.GetAvSharedHandle(ctx)
 }
 
 func (w *filterStubWrapper) GetId(

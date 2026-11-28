@@ -307,7 +307,8 @@ func (s *BackgroundInstallControlServiceStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetBackgroundInstalledPackages(ctx, _arg_flags)
+		var _result ParceledListSlice
+		_result, _err = s.Impl.GetBackgroundInstalledPackages(ctx, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -330,7 +331,8 @@ func (s *BackgroundInstallControlServiceStub) OnTransaction(
 				_arg_callback = os.NewRemoteCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.RegisterBackgroundInstallCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.RegisterBackgroundInstallCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -361,7 +363,8 @@ func (s *BackgroundInstallControlServiceStub) OnTransaction(
 				_arg_callback = os.NewRemoteCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.UnregisterBackgroundInstallCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.UnregisterBackgroundInstallCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

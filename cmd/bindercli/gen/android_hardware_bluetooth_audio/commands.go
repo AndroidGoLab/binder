@@ -1269,7 +1269,7 @@ func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProvider_ParseA2dpConfigu
 			}
 
 			var flagCodecParameters audio.CodecParameters
-			result, err := svcProxy.ParseA2dpConfiguration(ctx, flagCodecId, flagConfiguration, &flagCodecParameters)
+			result, flagCodecParameters, err := svcProxy.ParseA2dpConfiguration(ctx, flagCodecId, flagConfiguration)
 			if err != nil {
 				return fmt.Errorf("android.hardware.bluetooth.audio.IBluetoothAudioProvider.ParseA2dpConfiguration: %w", err)
 			}

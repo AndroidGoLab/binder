@@ -220,7 +220,9 @@ func (s *PooledGraphicBufferAllocatorStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.Allocate(ctx, _arg_desc)
+		var _result IPooledGraphicBufferAllocatorAllocation
+		var _err error
+		_result, _err = s.Impl.Allocate(ctx, _arg_desc)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -237,7 +239,8 @@ func (s *PooledGraphicBufferAllocatorStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.Deallocate(ctx, _arg_id)
+		var _result bool
+		_result, _err = s.Impl.Deallocate(ctx, _arg_id)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

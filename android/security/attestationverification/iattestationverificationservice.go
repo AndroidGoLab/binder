@@ -174,7 +174,8 @@ func (s *AttestationVerificationServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnVerifyAttestation(ctx, _arg_requirements, _arg_attestation, _arg_callback)
+		var _err error
+		_err = s.Impl.OnVerifyAttestation(ctx, _arg_requirements, _arg_attestation, _arg_callback)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

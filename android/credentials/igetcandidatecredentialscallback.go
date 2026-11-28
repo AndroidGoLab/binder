@@ -193,7 +193,8 @@ func (s *GetCandidateCredentialsCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnResponse(ctx, _arg_response)
+		var _err error
+		_err = s.Impl.OnResponse(ctx, _arg_response)
 		return nil, _err
 	case TransactionIGetCandidateCredentialsCallbackOnError:
 		_arg_errorType, _err := _data.ReadString16()

@@ -1568,7 +1568,7 @@ func newCmdAndroidHardwareSecurityKeymintIRemotelyProvisionedComponent_GenerateE
 			}
 
 			var flagMacedPublicKey keymint.MacedPublicKey
-			result, err := svcProxy.GenerateEcdsaP256KeyPair(ctx, flagTestMode, &flagMacedPublicKey)
+			result, flagMacedPublicKey, err := svcProxy.GenerateEcdsaP256KeyPair(ctx, flagTestMode)
 			if err != nil {
 				return fmt.Errorf("android.hardware.security.keymint.IRemotelyProvisionedComponent.GenerateEcdsaP256KeyPair: %w", err)
 			}
@@ -1652,7 +1652,7 @@ func newCmdAndroidHardwareSecurityKeymintIRemotelyProvisionedComponent_GenerateC
 
 			var flagDeviceInfo keymint.DeviceInfo
 			var flagProtectedData keymint.ProtectedData
-			result, err := svcProxy.GenerateCertificateRequest(ctx, flagTestMode, flagKeysToSign, flagEndpointEncryptionCertChain, flagChallenge, &flagDeviceInfo, &flagProtectedData)
+			result, flagDeviceInfo, flagProtectedData, err := svcProxy.GenerateCertificateRequest(ctx, flagTestMode, flagKeysToSign, flagEndpointEncryptionCertChain, flagChallenge)
 			if err != nil {
 				return fmt.Errorf("android.hardware.security.keymint.IRemotelyProvisionedComponent.GenerateCertificateRequest: %w", err)
 			}

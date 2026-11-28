@@ -1556,7 +1556,9 @@ func (s *VibratorStub) OnTransaction(
 
 	switch code {
 	case TransactionIVibratorGetCapabilities:
-		_result, _err := s.Impl.GetCapabilities(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetCapabilities(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1566,7 +1568,8 @@ func (s *VibratorStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIVibratorOff:
-		_err := s.Impl.Off(ctx)
+		var _err error
+		_err = s.Impl.Off(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1630,7 +1633,8 @@ func (s *VibratorStub) OnTransaction(
 				_arg_callback = NewVibratorCallbackProxy(_callbackBinder)
 			}
 		}
-		_result, _err := s.Impl.Perform(ctx, _arg_effect, _arg_strength, _arg_callback)
+		var _result int32
+		_result, _err = s.Impl.Perform(ctx, _arg_effect, _arg_strength, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1652,7 +1656,9 @@ func (s *VibratorStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVibratorGetSupportedEffects:
-		_result, _err := s.Impl.GetSupportedEffects(ctx)
+		var _result []Effect
+		var _err error
+		_result, _err = s.Impl.GetSupportedEffects(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1693,7 +1699,9 @@ func (s *VibratorStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVibratorGetCompositionDelayMax:
-		_result, _err := s.Impl.GetCompositionDelayMax(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetCompositionDelayMax(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1703,7 +1711,9 @@ func (s *VibratorStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIVibratorGetCompositionSizeMax:
-		_result, _err := s.Impl.GetCompositionSizeMax(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetCompositionSizeMax(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1713,7 +1723,9 @@ func (s *VibratorStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIVibratorGetSupportedPrimitives:
-		_result, _err := s.Impl.GetSupportedPrimitives(ctx)
+		var _result []CompositePrimitive
+		var _err error
+		_result, _err = s.Impl.GetSupportedPrimitives(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1733,7 +1745,8 @@ func (s *VibratorStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_primitive := CompositePrimitive(_raw_primitive)
-		_result, _err := s.Impl.GetPrimitiveDuration(ctx, _arg_primitive)
+		var _result int32
+		_result, _err = s.Impl.GetPrimitiveDuration(ctx, _arg_primitive)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1777,7 +1790,8 @@ func (s *VibratorStub) OnTransaction(
 				_arg_callback = NewVibratorCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.Compose(ctx, _arg_composite, _arg_callback)
+		var _err error
+		_err = s.Impl.Compose(ctx, _arg_composite, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1798,7 +1812,9 @@ func (s *VibratorStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVibratorGetSupportedAlwaysOnEffects:
-		_result, _err := s.Impl.GetSupportedAlwaysOnEffects(ctx)
+		var _result []Effect
+		var _err error
+		_result, _err = s.Impl.GetSupportedAlwaysOnEffects(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1849,7 +1865,9 @@ func (s *VibratorStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVibratorGetResonantFrequency:
-		_result, _err := s.Impl.GetResonantFrequency(ctx)
+		var _result float32
+		var _err error
+		_result, _err = s.Impl.GetResonantFrequency(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1859,7 +1877,9 @@ func (s *VibratorStub) OnTransaction(
 		_reply.WriteFloat32(_result)
 		return _reply, nil
 	case TransactionIVibratorGetQFactor:
-		_result, _err := s.Impl.GetQFactor(ctx)
+		var _result float32
+		var _err error
+		_result, _err = s.Impl.GetQFactor(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1869,7 +1889,9 @@ func (s *VibratorStub) OnTransaction(
 		_reply.WriteFloat32(_result)
 		return _reply, nil
 	case TransactionIVibratorGetFrequencyResolution:
-		_result, _err := s.Impl.GetFrequencyResolution(ctx)
+		var _result float32
+		var _err error
+		_result, _err = s.Impl.GetFrequencyResolution(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1879,7 +1901,9 @@ func (s *VibratorStub) OnTransaction(
 		_reply.WriteFloat32(_result)
 		return _reply, nil
 	case TransactionIVibratorGetFrequencyMinimum:
-		_result, _err := s.Impl.GetFrequencyMinimum(ctx)
+		var _result float32
+		var _err error
+		_result, _err = s.Impl.GetFrequencyMinimum(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1889,7 +1913,9 @@ func (s *VibratorStub) OnTransaction(
 		_reply.WriteFloat32(_result)
 		return _reply, nil
 	case TransactionIVibratorGetBandwidthAmplitudeMap:
-		_result, _err := s.Impl.GetBandwidthAmplitudeMap(ctx)
+		var _result []float32
+		var _err error
+		_result, _err = s.Impl.GetBandwidthAmplitudeMap(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1904,7 +1930,9 @@ func (s *VibratorStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIVibratorGetPwlePrimitiveDurationMax:
-		_result, _err := s.Impl.GetPwlePrimitiveDurationMax(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetPwlePrimitiveDurationMax(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1914,7 +1942,9 @@ func (s *VibratorStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIVibratorGetPwleCompositionSizeMax:
-		_result, _err := s.Impl.GetPwleCompositionSizeMax(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetPwleCompositionSizeMax(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1924,7 +1954,9 @@ func (s *VibratorStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIVibratorGetSupportedBraking:
-		_result, _err := s.Impl.GetSupportedBraking(ctx)
+		var _result []Braking
+		var _err error
+		_result, _err = s.Impl.GetSupportedBraking(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1973,7 +2005,8 @@ func (s *VibratorStub) OnTransaction(
 				_arg_callback = NewVibratorCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.ComposePwle(ctx, _arg_composite, _arg_callback)
+		var _err error
+		_err = s.Impl.ComposePwle(ctx, _arg_composite, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

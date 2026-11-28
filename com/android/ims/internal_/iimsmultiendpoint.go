@@ -193,7 +193,8 @@ func (s *ImsMultiEndpointStub) OnTransaction(
 				_arg_listener = NewImsExternalCallStateListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.SetListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.SetListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -214,7 +215,8 @@ func (s *ImsMultiEndpointStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsMultiEndpointRequestImsExternalCallStateInfo:
-		_err := s.Impl.RequestImsExternalCallStateInfo(ctx)
+		var _err error
+		_err = s.Impl.RequestImsExternalCallStateInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

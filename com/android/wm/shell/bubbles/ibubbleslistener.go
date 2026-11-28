@@ -137,7 +137,8 @@ func (s *BubblesListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnBubbleStateChange(ctx, _arg_update)
+		var _err error
+		_err = s.Impl.OnBubbleStateChange(ctx, _arg_update)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

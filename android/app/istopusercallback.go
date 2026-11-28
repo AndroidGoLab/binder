@@ -190,7 +190,8 @@ func (s *StopUserCallbackStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.UserStopped(ctx)
+		var _err error
+		_err = s.Impl.UserStopped(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -202,7 +203,8 @@ func (s *StopUserCallbackStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.UserStopAborted(ctx)
+		var _err error
+		_err = s.Impl.UserStopAborted(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

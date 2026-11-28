@@ -190,7 +190,8 @@ func (s *PrinterDiscoveryObserverStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnPrintersAdded(ctx, _arg_printers)
+		var _err error
+		_err = s.Impl.OnPrintersAdded(ctx, _arg_printers)
 		return nil, _err
 	case TransactionIPrinterDiscoveryObserverOnPrintersRemoved:
 		var _arg_printerIds pm.ParceledListSlice
@@ -205,7 +206,8 @@ func (s *PrinterDiscoveryObserverStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnPrintersRemoved(ctx, _arg_printerIds)
+		var _err error
+		_err = s.Impl.OnPrintersRemoved(ctx, _arg_printerIds)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

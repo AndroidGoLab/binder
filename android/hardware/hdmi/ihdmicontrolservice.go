@@ -4128,7 +4128,9 @@ func (s *HdmiControlServiceStub) OnTransaction(
 
 	switch code {
 	case TransactionIHdmiControlServiceGetSupportedTypes:
-		_result, _err := s.Impl.GetSupportedTypes(ctx)
+		var _result []int32
+		var _err error
+		_result, _err = s.Impl.GetSupportedTypes(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4145,7 +4147,9 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIHdmiControlServiceGetActiveSource:
-		_result, _err := s.Impl.GetActiveSource(ctx)
+		var _result HdmiDeviceInfo
+		var _err error
+		_result, _err = s.Impl.GetActiveSource(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4168,7 +4172,8 @@ func (s *HdmiControlServiceStub) OnTransaction(
 				_arg_callback = NewHdmiControlCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.OneTouchPlay(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.OneTouchPlay(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4189,7 +4194,8 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIHdmiControlServiceToggleAndFollowTvPower:
-		_err := s.Impl.ToggleAndFollowTvPower(ctx)
+		var _err error
+		_err = s.Impl.ToggleAndFollowTvPower(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4198,7 +4204,9 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIHdmiControlServiceShouldHandleTvPowerKey:
-		_result, _err := s.Impl.ShouldHandleTvPowerKey(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.ShouldHandleTvPowerKey(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4218,7 +4226,8 @@ func (s *HdmiControlServiceStub) OnTransaction(
 				_arg_callback = NewHdmiControlCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.QueryDisplayStatus(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.QueryDisplayStatus(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4249,7 +4258,8 @@ func (s *HdmiControlServiceStub) OnTransaction(
 				_arg_listener = NewHdmiControlStatusChangeListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.AddHdmiControlStatusChangeListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.AddHdmiControlStatusChangeListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4280,7 +4290,8 @@ func (s *HdmiControlServiceStub) OnTransaction(
 				_arg_listener = NewHdmiControlStatusChangeListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.RemoveHdmiControlStatusChangeListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.RemoveHdmiControlStatusChangeListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4311,7 +4322,8 @@ func (s *HdmiControlServiceStub) OnTransaction(
 				_arg_listener = NewHdmiCecVolumeControlFeatureListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.AddHdmiCecVolumeControlFeatureListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.AddHdmiCecVolumeControlFeatureListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4342,7 +4354,8 @@ func (s *HdmiControlServiceStub) OnTransaction(
 				_arg_listener = NewHdmiCecVolumeControlFeatureListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.RemoveHdmiCecVolumeControlFeatureListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.RemoveHdmiCecVolumeControlFeatureListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4373,7 +4386,8 @@ func (s *HdmiControlServiceStub) OnTransaction(
 				_arg_listener = NewHdmiHotplugEventListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.AddHotplugEventListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.AddHotplugEventListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4404,7 +4418,8 @@ func (s *HdmiControlServiceStub) OnTransaction(
 				_arg_listener = NewHdmiHotplugEventListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.RemoveHotplugEventListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.RemoveHotplugEventListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4435,7 +4450,8 @@ func (s *HdmiControlServiceStub) OnTransaction(
 				_arg_listener = NewHdmiDeviceEventListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.AddDeviceEventListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.AddDeviceEventListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4568,7 +4584,9 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIHdmiControlServiceGetPortInfo:
-		_result, _err := s.Impl.GetPortInfo(ctx)
+		var _result []HdmiPortInfo
+		var _err error
+		_result, _err = s.Impl.GetPortInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4588,7 +4606,9 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIHdmiControlServiceCanChangeSystemAudioMode:
-		_result, _err := s.Impl.CanChangeSystemAudioMode(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.CanChangeSystemAudioMode(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4598,7 +4618,9 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIHdmiControlServiceGetSystemAudioMode:
-		_result, _err := s.Impl.GetSystemAudioMode(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.GetSystemAudioMode(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4608,7 +4630,9 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIHdmiControlServiceGetPhysicalAddress:
-		_result, _err := s.Impl.GetPhysicalAddress(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetPhysicalAddress(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4663,7 +4687,8 @@ func (s *HdmiControlServiceStub) OnTransaction(
 				_arg_listener = NewHdmiSystemAudioModeChangeListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.AddSystemAudioModeChangeListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.AddSystemAudioModeChangeListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4694,7 +4719,8 @@ func (s *HdmiControlServiceStub) OnTransaction(
 				_arg_listener = NewHdmiSystemAudioModeChangeListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.RemoveSystemAudioModeChangeListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.RemoveSystemAudioModeChangeListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4785,7 +4811,8 @@ func (s *HdmiControlServiceStub) OnTransaction(
 				_arg_listener = NewHdmiInputChangeListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.SetInputChangeListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.SetInputChangeListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4806,7 +4833,9 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIHdmiControlServiceGetInputDevices:
-		_result, _err := s.Impl.GetInputDevices(ctx)
+		var _result []HdmiDeviceInfo
+		var _err error
+		_result, _err = s.Impl.GetInputDevices(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4826,7 +4855,9 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIHdmiControlServiceGetDeviceList:
-		_result, _err := s.Impl.GetDeviceList(ctx)
+		var _result []HdmiDeviceInfo
+		var _err error
+		_result, _err = s.Impl.GetDeviceList(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4984,7 +5015,8 @@ func (s *HdmiControlServiceStub) OnTransaction(
 				_arg_callback = NewHdmiRecordListenerProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.SetHdmiRecordListener(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.SetHdmiRecordListener(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5128,7 +5160,8 @@ func (s *HdmiControlServiceStub) OnTransaction(
 				_arg_listener = NewHdmiMhlVendorCommandListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.AddHdmiMhlVendorCommandListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.AddHdmiMhlVendorCommandListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5187,7 +5220,8 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIHdmiControlServiceSetSystemAudioModeOnForAudioOnlySource:
-		_err := s.Impl.SetSystemAudioModeOnForAudioOnlySource(ctx)
+		var _err error
+		_err = s.Impl.SetSystemAudioModeOnForAudioOnlySource(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5200,7 +5234,8 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetMessageHistorySize(ctx, _arg_newSize)
+		var _result bool
+		_result, _err = s.Impl.SetMessageHistorySize(ctx, _arg_newSize)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5210,7 +5245,9 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIHdmiControlServiceGetMessageHistorySize:
-		_result, _err := s.Impl.GetMessageHistorySize(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetMessageHistorySize(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5290,7 +5327,9 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIHdmiControlServiceGetUserCecSettings:
-		_result, _err := s.Impl.GetUserCecSettings(ctx)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.GetUserCecSettings(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5311,7 +5350,8 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAllowedCecSettingStringValues(ctx, _arg_name)
+		var _result []string
+		_result, _err = s.Impl.GetAllowedCecSettingStringValues(ctx, _arg_name)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5332,7 +5372,8 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAllowedCecSettingIntValues(ctx, _arg_name)
+		var _result []int32
+		_result, _err = s.Impl.GetAllowedCecSettingIntValues(ctx, _arg_name)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5353,7 +5394,8 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetCecSettingStringValue(ctx, _arg_name)
+		var _result string
+		_result, _err = s.Impl.GetCecSettingStringValue(ctx, _arg_name)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5384,7 +5426,8 @@ func (s *HdmiControlServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetCecSettingIntValue(ctx, _arg_name)
+		var _result int32
+		_result, _err = s.Impl.GetCecSettingIntValue(ctx, _arg_name)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

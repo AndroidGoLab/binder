@@ -165,7 +165,8 @@ func (s *GraphicsStatsStub) OnTransaction(
 				_arg_callback = NewGraphicsStatsCallbackProxy(_callbackBinder)
 			}
 		}
-		_result, _err := s.Impl.RequestBufferForProcess(ctx, _arg_packageName, _arg_callback)
+		var _result int32
+		_result, _err = s.Impl.RequestBufferForProcess(ctx, _arg_packageName, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

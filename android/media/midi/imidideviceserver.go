@@ -569,7 +569,8 @@ func (s *MidiDeviceServerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.OpenInputPort(ctx, _arg_token, _arg_portNumber)
+		var _result int32
+		_result, _err = s.Impl.OpenInputPort(ctx, _arg_token, _arg_portNumber)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -603,7 +604,8 @@ func (s *MidiDeviceServerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.OpenOutputPort(ctx, _arg_token, _arg_portNumber)
+		var _result int32
+		_result, _err = s.Impl.OpenOutputPort(ctx, _arg_token, _arg_portNumber)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -633,7 +635,8 @@ func (s *MidiDeviceServerStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_err := s.Impl.ClosePort(ctx, _arg_token)
+		var _err error
+		_err = s.Impl.ClosePort(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -654,7 +657,8 @@ func (s *MidiDeviceServerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIMidiDeviceServerCloseDevice:
-		_err := s.Impl.CloseDevice(ctx)
+		var _err error
+		_err = s.Impl.CloseDevice(ctx)
 		return nil, _err
 	case TransactionIMidiDeviceServerConnectPorts:
 		var _arg_token binder.IBinder
@@ -673,7 +677,8 @@ func (s *MidiDeviceServerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ConnectPorts(ctx, _arg_token, _arg_fd, _arg_outputPortNumber)
+		var _result int32
+		_result, _err = s.Impl.ConnectPorts(ctx, _arg_token, _arg_fd, _arg_outputPortNumber)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -695,7 +700,9 @@ func (s *MidiDeviceServerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIMidiDeviceServerGetDeviceInfo:
-		_result, _err := s.Impl.GetDeviceInfo(ctx)
+		var _result MidiDeviceInfo
+		var _err error
+		_result, _err = s.Impl.GetDeviceInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -720,7 +727,8 @@ func (s *MidiDeviceServerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetDeviceInfo(ctx, _arg_deviceInfo)
+		var _err error
+		_err = s.Impl.SetDeviceInfo(ctx, _arg_deviceInfo)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

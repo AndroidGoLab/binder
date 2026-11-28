@@ -142,7 +142,8 @@ func (s *NetInitiatedListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SendNiResponse(ctx, _arg_notifId, _arg_userResponse)
+		var _result bool
+		_result, _err = s.Impl.SendNiResponse(ctx, _arg_notifId, _arg_userResponse)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

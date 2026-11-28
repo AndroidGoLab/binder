@@ -136,7 +136,8 @@ func (s *AppCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnTagDiscovered(ctx, _arg_tag)
+		var _err error
+		_err = s.Impl.OnTagDiscovered(ctx, _arg_tag)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

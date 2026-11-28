@@ -219,7 +219,8 @@ func (s *CellInfoCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnCellInfo(ctx, _arg_state)
+		var _err error
+		_err = s.Impl.OnCellInfo(ctx, _arg_state)
 		return nil, _err
 	case TransactionICellInfoCallbackOnError:
 		_arg_errorCode, _err := _data.ReadInt32()

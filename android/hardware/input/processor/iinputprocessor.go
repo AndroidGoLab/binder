@@ -254,7 +254,9 @@ func (s *InputProcessorStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.Classify(ctx, _arg_event)
+		var _result common.Classification
+		var _err error
+		_result, _err = s.Impl.Classify(ctx, _arg_event)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -264,7 +266,8 @@ func (s *InputProcessorStub) OnTransaction(
 		_reply.WritePaddedByte(byte(_result))
 		return _reply, nil
 	case TransactionIInputProcessorReset:
-		_err := s.Impl.Reset(ctx)
+		var _err error
+		_err = s.Impl.Reset(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

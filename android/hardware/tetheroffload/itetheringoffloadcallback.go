@@ -191,7 +191,8 @@ func (s *TetheringOffloadCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.UpdateTimeout(ctx, _arg_params)
+		var _err error
+		_err = s.Impl.UpdateTimeout(ctx, _arg_params)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

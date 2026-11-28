@@ -43,7 +43,7 @@ type IPower interface {
 	IsBoostSupported(ctx context.Context, type_ Boost) (bool, error)
 	CreateHintSession(ctx context.Context, tgid int32, uid int32, threadIds []int32, durationNanos int64) (IPowerHintSession, error)
 	GetHintSessionPreferredRate(ctx context.Context) (int64, error)
-	CreateHintSessionWithConfig(ctx context.Context, tgid int32, uid int32, threadIds []int32, durationNanos int64, tag SessionTag, config *SessionConfig) (IPowerHintSession, error)
+	CreateHintSessionWithConfig(ctx context.Context, tgid int32, uid int32, threadIds []int32, durationNanos int64, tag SessionTag) (IPowerHintSession, SessionConfig, error)
 	GetSessionChannel(ctx context.Context, tgid int32, uid int32) (ChannelConfig, error)
 	CloseSessionChannel(ctx context.Context, tgid int32, uid int32) error
 }
@@ -459,11 +459,7 @@ func (p *PowerProxy) CreateHintSessionWithConfig(
 	threadIds []int32,
 	durationNanos int64,
 	tag SessionTag,
-	config *SessionConfig,
-) (_result IPowerHintSession, _err error) {
-	if config == nil {
-		return _result, fmt.Errorf("%s: nil config destination", DescriptorIPower+"."+MethodIPowerCreateHintSessionWithConfig)
-	}
+) (_result IPowerHintSession, _outConfig SessionConfig, _err error) {
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -503,7 +499,7 @@ func (p *PowerProxy) CreateHintSessionWithConfig(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPower+"."+MethodIPowerCreateHintSessionWithConfig, _di, _err)
+					return _result, _outConfig, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPower+"."+MethodIPowerCreateHintSessionWithConfig, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(tgid)
@@ -527,7 +523,7 @@ func (p *PowerProxy) CreateHintSessionWithConfig(
 
 	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIPower, MethodIPowerCreateHintSessionWithConfig, TransactionIPowerCreateHintSessionWithConfig)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPower, MethodIPowerCreateHintSessionWithConfig, _err)
+		return _result, _outConfig, fmt.Errorf("resolving %s.%s: %w", DescriptorIPower, MethodIPowerCreateHintSessionWithConfig, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
@@ -540,10 +536,10 @@ func (p *PowerProxy) CreateHintSessionWithConfig(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _result, _outConfig, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPower+"."+MethodIPowerCreateHintSessionWithConfig)
+		return _result, _outConfig, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPower+"."+MethodIPowerCreateHintSessionWithConfig)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -555,12 +551,12 @@ func (p *PowerProxy) CreateHintSessionWithConfig(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _result, _outConfig, _err
 	}
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _result, _outConfig, _err
 	}
 	if _binder != nil {
 		_result = NewPowerHintSessionProxy(_binder)
@@ -569,11 +565,11 @@ func (p *PowerProxy) CreateHintSessionWithConfig(
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _result, _outConfig, _err
 			}
 			if _nullInd != 0 {
-				if _err = (*config).UnmarshalParcel(_reply); _err != nil {
-					return _result, _err
+				if _err = _outConfig.UnmarshalParcel(_reply); _err != nil {
+					return _result, _outConfig, _err
 				}
 			}
 		}
@@ -584,11 +580,11 @@ func (p *PowerProxy) CreateHintSessionWithConfig(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _result, _err
+						return _result, _outConfig, _err
 					}
 					if _nullInd != 0 {
-						if _err = (*config).UnmarshalParcel(_reply); _err != nil {
-							return _result, _err
+						if _err = _outConfig.UnmarshalParcel(_reply); _err != nil {
+							return _result, _outConfig, _err
 						}
 					}
 				}
@@ -596,7 +592,7 @@ func (p *PowerProxy) CreateHintSessionWithConfig(
 		}
 	}
 
-	return _result, nil
+	return _result, _outConfig, nil
 }
 
 func (p *PowerProxy) GetSessionChannel(
@@ -769,7 +765,8 @@ func (s *PowerStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_type_ := Mode(_raw_type_)
-		_result, _err := s.Impl.IsModeSupported(ctx, _arg_type_)
+		var _result bool
+		_result, _err = s.Impl.IsModeSupported(ctx, _arg_type_)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -796,7 +793,8 @@ func (s *PowerStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_type_ := Boost(_raw_type_)
-		_result, _err := s.Impl.IsBoostSupported(ctx, _arg_type_)
+		var _result bool
+		_result, _err = s.Impl.IsBoostSupported(ctx, _arg_type_)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -837,7 +835,8 @@ func (s *PowerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CreateHintSession(ctx, _arg_tgid, _arg_uid, _arg_threadIds, _arg_durationNanos)
+		var _result IPowerHintSession
+		_result, _err = s.Impl.CreateHintSession(ctx, _arg_tgid, _arg_uid, _arg_threadIds, _arg_durationNanos)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -861,7 +860,9 @@ func (s *PowerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIPowerGetHintSessionPreferredRate:
-		_result, _err := s.Impl.GetHintSessionPreferredRate(ctx)
+		var _result int64
+		var _err error
+		_result, _err = s.Impl.GetHintSessionPreferredRate(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -907,8 +908,9 @@ func (s *PowerStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_tag := SessionTag(_raw_tag)
+		var _result IPowerHintSession
 		var _arg_config SessionConfig
-		_result, _err := s.Impl.CreateHintSessionWithConfig(ctx, _arg_tgid, _arg_uid, _arg_threadIds, _arg_durationNanos, _arg_tag, &_arg_config)
+		_result, _arg_config, _err = s.Impl.CreateHintSessionWithConfig(ctx, _arg_tgid, _arg_uid, _arg_threadIds, _arg_durationNanos, _arg_tag)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -944,7 +946,8 @@ func (s *PowerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetSessionChannel(ctx, _arg_tgid, _arg_uid)
+		var _result ChannelConfig
+		_result, _err = s.Impl.GetSessionChannel(ctx, _arg_tgid, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -982,7 +985,7 @@ type IPowerServer interface {
 	IsBoostSupported(ctx context.Context, type_ Boost) (bool, error)
 	CreateHintSession(ctx context.Context, tgid int32, uid int32, threadIds []int32, durationNanos int64) (IPowerHintSession, error)
 	GetHintSessionPreferredRate(ctx context.Context) (int64, error)
-	CreateHintSessionWithConfig(ctx context.Context, tgid int32, uid int32, threadIds []int32, durationNanos int64, tag SessionTag, config *SessionConfig) (IPowerHintSession, error)
+	CreateHintSessionWithConfig(ctx context.Context, tgid int32, uid int32, threadIds []int32, durationNanos int64, tag SessionTag) (IPowerHintSession, SessionConfig, error)
 	GetSessionChannel(ctx context.Context, tgid int32, uid int32) (ChannelConfig, error)
 	CloseSessionChannel(ctx context.Context, tgid int32, uid int32) error
 }
@@ -1049,9 +1052,8 @@ func (w *powerStubWrapper) CreateHintSessionWithConfig(
 	threadIds []int32,
 	durationNanos int64,
 	tag SessionTag,
-	config *SessionConfig,
-) (IPowerHintSession, error) {
-	return w.impl.CreateHintSessionWithConfig(ctx, tgid, uid, threadIds, durationNanos, tag, config)
+) (IPowerHintSession, SessionConfig, error) {
+	return w.impl.CreateHintSessionWithConfig(ctx, tgid, uid, threadIds, durationNanos, tag)
 }
 
 func (w *powerStubWrapper) GetSessionChannel(

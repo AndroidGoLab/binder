@@ -214,7 +214,8 @@ func (s *NonStandardCertCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetBlob(ctx, _arg_alias)
+		var _result []byte
+		_result, _err = s.Impl.GetBlob(ctx, _arg_alias)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -232,7 +233,8 @@ func (s *NonStandardCertCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ListAliases(ctx, _arg_prefix)
+		var _result []string
+		_result, _err = s.Impl.ListAliases(ctx, _arg_prefix)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

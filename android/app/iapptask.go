@@ -426,7 +426,8 @@ func (s *AppTaskStub) OnTransaction(
 
 	switch code {
 	case TransactionIAppTaskFinishAndRemoveTask:
-		_err := s.Impl.FinishAndRemoveTask(ctx)
+		var _err error
+		_err = s.Impl.FinishAndRemoveTask(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -435,7 +436,9 @@ func (s *AppTaskStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAppTaskGetTaskInfo:
-		_result, _err := s.Impl.GetTaskInfo(ctx)
+		var _result ActivityManagerRecentTaskInfo
+		var _err error
+		_result, _err = s.Impl.GetTaskInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -461,7 +464,8 @@ func (s *AppTaskStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.MoveToFront(ctx, _arg_appThread)
+		var _err error
+		_err = s.Impl.MoveToFront(ctx, _arg_appThread)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -524,7 +528,8 @@ func (s *AppTaskStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.StartActivity(ctx, _arg_whoThread, _arg_intent, _arg_resolvedType, _arg_options)
+		var _result int32
+		_result, _err = s.Impl.StartActivity(ctx, _arg_whoThread, _arg_intent, _arg_resolvedType, _arg_options)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

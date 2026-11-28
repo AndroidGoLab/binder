@@ -1115,7 +1115,8 @@ func (s *SessionCallbackStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISessionCallbackOnAuthenticationFailed:
-		_err := s.Impl.OnAuthenticationFailed(ctx)
+		var _err error
+		_err = s.Impl.OnAuthenticationFailed(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1137,7 +1138,8 @@ func (s *SessionCallbackStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISessionCallbackOnLockoutPermanent:
-		_err := s.Impl.OnLockoutPermanent(ctx)
+		var _err error
+		_err = s.Impl.OnLockoutPermanent(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1146,7 +1148,8 @@ func (s *SessionCallbackStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISessionCallbackOnLockoutCleared:
-		_err := s.Impl.OnLockoutCleared(ctx)
+		var _err error
+		_err = s.Impl.OnLockoutCleared(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1155,7 +1158,8 @@ func (s *SessionCallbackStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISessionCallbackOnInteractionDetected:
-		_err := s.Impl.OnInteractionDetected(ctx)
+		var _err error
+		_err = s.Impl.OnInteractionDetected(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1183,7 +1187,8 @@ func (s *SessionCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnEnrollmentsEnumerated(ctx, _arg_enrollmentIds)
+		var _err error
+		_err = s.Impl.OnEnrollmentsEnumerated(ctx, _arg_enrollmentIds)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1211,7 +1216,8 @@ func (s *SessionCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnEnrollmentsRemoved(ctx, _arg_enrollmentIds)
+		var _err error
+		_err = s.Impl.OnEnrollmentsRemoved(ctx, _arg_enrollmentIds)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1246,7 +1252,8 @@ func (s *SessionCallbackStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISessionCallbackOnSessionClosed:
-		_err := s.Impl.OnSessionClosed(ctx)
+		var _err error
+		_err = s.Impl.OnSessionClosed(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

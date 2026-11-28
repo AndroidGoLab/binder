@@ -225,7 +225,9 @@ func (s *LightsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionILightsGetLights:
-		_result, _err := s.Impl.GetLights(ctx)
+		var _result []HwLight
+		var _err error
+		_result, _err = s.Impl.GetLights(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

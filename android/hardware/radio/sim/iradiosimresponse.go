@@ -2431,7 +2431,8 @@ func (s *RadioSimResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.EnableUiccApplicationsResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.EnableUiccApplicationsResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioSimResponseGetAllowedCarriersResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -2564,7 +2565,8 @@ func (s *RadioSimResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.GetIccCardStatusResponse(ctx, _arg_info, _arg_cardStatus)
+		var _err error
+		_err = s.Impl.GetIccCardStatusResponse(ctx, _arg_info, _arg_cardStatus)
 		return nil, _err
 	case TransactionIRadioSimResponseGetImsiForAppResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -2610,7 +2612,8 @@ func (s *RadioSimResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.GetSimPhonebookCapacityResponse(ctx, _arg_info, _arg_capacity)
+		var _err error
+		_err = s.Impl.GetSimPhonebookCapacityResponse(ctx, _arg_info, _arg_capacity)
 		return nil, _err
 	case TransactionIRadioSimResponseGetSimPhonebookRecordsResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -2625,7 +2628,8 @@ func (s *RadioSimResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.GetSimPhonebookRecordsResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.GetSimPhonebookRecordsResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioSimResponseIccCloseLogicalChannelResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -2640,7 +2644,8 @@ func (s *RadioSimResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.IccCloseLogicalChannelResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.IccCloseLogicalChannelResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioSimResponseIccIoForAppResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -2667,7 +2672,8 @@ func (s *RadioSimResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.IccIoForAppResponse(ctx, _arg_info, _arg_iccIo)
+		var _err error
+		_err = s.Impl.IccIoForAppResponse(ctx, _arg_info, _arg_iccIo)
 		return nil, _err
 	case TransactionIRadioSimResponseIccOpenLogicalChannelResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -2721,7 +2727,8 @@ func (s *RadioSimResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.IccTransmitApduBasicChannelResponse(ctx, _arg_info, _arg_result)
+		var _err error
+		_err = s.Impl.IccTransmitApduBasicChannelResponse(ctx, _arg_info, _arg_result)
 		return nil, _err
 	case TransactionIRadioSimResponseIccTransmitApduLogicalChannelResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -2748,7 +2755,8 @@ func (s *RadioSimResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.IccTransmitApduLogicalChannelResponse(ctx, _arg_info, _arg_result)
+		var _err error
+		_err = s.Impl.IccTransmitApduLogicalChannelResponse(ctx, _arg_info, _arg_result)
 		return nil, _err
 	case TransactionIRadioSimResponseReportStkServiceIsRunningResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -2763,7 +2771,8 @@ func (s *RadioSimResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ReportStkServiceIsRunningResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.ReportStkServiceIsRunningResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioSimResponseRequestIccSimAuthenticationResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -2790,7 +2799,8 @@ func (s *RadioSimResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.RequestIccSimAuthenticationResponse(ctx, _arg_info, _arg_result)
+		var _err error
+		_err = s.Impl.RequestIccSimAuthenticationResponse(ctx, _arg_info, _arg_result)
 		return nil, _err
 	case TransactionIRadioSimResponseSendEnvelopeResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -2836,7 +2846,8 @@ func (s *RadioSimResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SendEnvelopeWithStatusResponse(ctx, _arg_info, _arg_iccIo)
+		var _err error
+		_err = s.Impl.SendEnvelopeWithStatusResponse(ctx, _arg_info, _arg_iccIo)
 		return nil, _err
 	case TransactionIRadioSimResponseSendTerminalResponseToSimResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -2851,7 +2862,8 @@ func (s *RadioSimResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SendTerminalResponseToSimResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.SendTerminalResponseToSimResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioSimResponseSetAllowedCarriersResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -2866,7 +2878,8 @@ func (s *RadioSimResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetAllowedCarriersResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.SetAllowedCarriersResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioSimResponseSetCarrierInfoForImsiEncryptionResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -2881,7 +2894,8 @@ func (s *RadioSimResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetCarrierInfoForImsiEncryptionResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.SetCarrierInfoForImsiEncryptionResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioSimResponseSetCdmaSubscriptionSourceResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -2896,7 +2910,8 @@ func (s *RadioSimResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetCdmaSubscriptionSourceResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.SetCdmaSubscriptionSourceResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioSimResponseSetFacilityLockForAppResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -2930,7 +2945,8 @@ func (s *RadioSimResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetSimCardPowerResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.SetSimCardPowerResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioSimResponseSetUiccSubscriptionResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -2945,7 +2961,8 @@ func (s *RadioSimResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetUiccSubscriptionResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.SetUiccSubscriptionResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioSimResponseSupplyIccPin2ForAppResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -3079,7 +3096,8 @@ func (s *RadioSimResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.IccCloseLogicalChannelWithSessionInfoResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.IccCloseLogicalChannelWithSessionInfoResponse(ctx, _arg_info)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

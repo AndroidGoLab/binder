@@ -131,7 +131,8 @@ func (s *SatelliteCapabilitiesCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnSatelliteCapabilitiesChanged(ctx, _arg_capabilities)
+		var _err error
+		_err = s.Impl.OnSatelliteCapabilitiesChanged(ctx, _arg_capabilities)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

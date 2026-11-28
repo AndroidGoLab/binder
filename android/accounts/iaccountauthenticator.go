@@ -1301,7 +1301,8 @@ func (s *AccountAuthenticatorStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ConfirmCredentials(ctx, _arg_response, _arg_account, _arg_options)
+		var _err error
+		_err = s.Impl.ConfirmCredentials(ctx, _arg_response, _arg_account, _arg_options)
 		return nil, _err
 	case TransactionIAccountAuthenticatorGetAuthToken:
 		var _arg_response IAccountAuthenticatorResponse
@@ -1461,7 +1462,8 @@ func (s *AccountAuthenticatorStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.HasFeatures(ctx, _arg_response, _arg_account, _arg_features)
+		var _err error
+		_err = s.Impl.HasFeatures(ctx, _arg_response, _arg_account, _arg_features)
 		return nil, _err
 	case TransactionIAccountAuthenticatorGetAccountRemovalAllowed:
 		var _arg_response IAccountAuthenticatorResponse
@@ -1486,7 +1488,8 @@ func (s *AccountAuthenticatorStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.GetAccountRemovalAllowed(ctx, _arg_response, _arg_account)
+		var _err error
+		_err = s.Impl.GetAccountRemovalAllowed(ctx, _arg_response, _arg_account)
 		return nil, _err
 	case TransactionIAccountAuthenticatorGetAccountCredentialsForCloning:
 		var _arg_response IAccountAuthenticatorResponse
@@ -1511,7 +1514,8 @@ func (s *AccountAuthenticatorStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.GetAccountCredentialsForCloning(ctx, _arg_response, _arg_account)
+		var _err error
+		_err = s.Impl.GetAccountCredentialsForCloning(ctx, _arg_response, _arg_account)
 		return nil, _err
 	case TransactionIAccountAuthenticatorAddAccountFromCredentials:
 		var _arg_response IAccountAuthenticatorResponse
@@ -1548,7 +1552,8 @@ func (s *AccountAuthenticatorStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.AddAccountFromCredentials(ctx, _arg_response, _arg_account, _arg_accountCredentials)
+		var _err error
+		_err = s.Impl.AddAccountFromCredentials(ctx, _arg_response, _arg_account, _arg_accountCredentials)
 		return nil, _err
 	case TransactionIAccountAuthenticatorStartAddAccountSession:
 		var _arg_response IAccountAuthenticatorResponse

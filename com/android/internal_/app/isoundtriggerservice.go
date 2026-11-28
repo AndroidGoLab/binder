@@ -562,7 +562,9 @@ func (s *SoundTriggerServiceStub) OnTransaction(
 			}
 			_arg_client = _clientBinder
 		}
-		_result, _err := s.Impl.AttachAsOriginator(ctx, _arg_originatorIdentity, _arg_moduleProperties, _arg_client)
+		var _result ISoundTriggerSession
+		var _err error
+		_result, _err = s.Impl.AttachAsOriginator(ctx, _arg_originatorIdentity, _arg_moduleProperties, _arg_client)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -630,7 +632,9 @@ func (s *SoundTriggerServiceStub) OnTransaction(
 			}
 			_arg_client = _clientBinder
 		}
-		_result, _err := s.Impl.AttachAsMiddleman(ctx, _arg_middlemanIdentity, _arg_originatorIdentity, _arg_moduleProperties, _arg_client)
+		var _result ISoundTriggerSession
+		var _err error
+		_result, _err = s.Impl.AttachAsMiddleman(ctx, _arg_middlemanIdentity, _arg_originatorIdentity, _arg_moduleProperties, _arg_client)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -666,7 +670,9 @@ func (s *SoundTriggerServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.ListModuleProperties(ctx, _arg_originatorIdentity)
+		var _result []soundtrigger.SoundTriggerModuleProperties
+		var _err error
+		_result, _err = s.Impl.ListModuleProperties(ctx, _arg_originatorIdentity)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -696,7 +702,8 @@ func (s *SoundTriggerServiceStub) OnTransaction(
 				_arg_injection = soundtrigger_middleware.NewSoundTriggerInjectionProxy(_injectionBinder)
 			}
 		}
-		_err := s.Impl.AttachInjection(ctx, _arg_injection)
+		var _err error
+		_err = s.Impl.AttachInjection(ctx, _arg_injection)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

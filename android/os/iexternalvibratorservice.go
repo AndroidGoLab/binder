@@ -247,7 +247,9 @@ func (s *ExternalVibratorServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.OnExternalVibrationStart(ctx, _arg_vib)
+		var _result ExternalVibrationScale
+		var _err error
+		_result, _err = s.Impl.OnExternalVibrationStart(ctx, _arg_vib)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -284,7 +286,8 @@ func (s *ExternalVibratorServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnExternalVibrationStop(ctx, _arg_vib)
+		var _err error
+		_err = s.Impl.OnExternalVibrationStop(ctx, _arg_vib)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

@@ -903,7 +903,8 @@ func (s *OnAppsChangedListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnPackagesSuspended(ctx, _arg_user, _arg_packageNames, _arg_launcherExtras)
+		var _err error
+		_err = s.Impl.OnPackagesSuspended(ctx, _arg_user, _arg_packageNames, _arg_launcherExtras)
 		return nil, _err
 	case TransactionIOnAppsChangedListenerOnPackagesUnsuspended:
 		var _arg_user os.UserHandle
@@ -937,7 +938,8 @@ func (s *OnAppsChangedListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnPackagesUnsuspended(ctx, _arg_user, _arg_packageNames)
+		var _err error
+		_err = s.Impl.OnPackagesUnsuspended(ctx, _arg_user, _arg_packageNames)
 		return nil, _err
 	case TransactionIOnAppsChangedListenerOnShortcutChanged:
 		var _arg_user os.UserHandle

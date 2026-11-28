@@ -420,7 +420,8 @@ func (s *BluetoothCallbackStub) OnTransaction(
 			}
 			_arg_adapterServiceBinder = _adapterServiceBinderBinder
 		}
-		_err := s.Impl.SetAdapterServiceBinder(ctx, _arg_adapterServiceBinder)
+		var _err error
+		_err = s.Impl.SetAdapterServiceBinder(ctx, _arg_adapterServiceBinder)
 		return nil, _err
 	case TransactionIBluetoothCallbackOnMediaProfileConnectionChange:
 		_arg_connected, _err := _data.ReadBool()

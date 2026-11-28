@@ -215,7 +215,9 @@ func (s *NoteTaskBubblesServiceStub) OnTransaction(
 
 	switch code {
 	case TransactionINoteTaskBubblesServiceAreBubblesAvailable:
-		_result, _err := s.Impl.AreBubblesAvailable(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.AreBubblesAvailable(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -261,7 +263,8 @@ func (s *NoteTaskBubblesServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ShowOrHideAppBubble(ctx, _arg_intent, _arg_userHandle, _arg_icon)
+		var _err error
+		_err = s.Impl.ShowOrHideAppBubble(ctx, _arg_intent, _arg_userHandle, _arg_icon)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

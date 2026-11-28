@@ -221,10 +221,12 @@ func (s *GameServiceStub) OnTransaction(
 				_arg_gameServiceController = NewGameServiceControllerProxy(_gameServiceControllerBinder)
 			}
 		}
-		_err := s.Impl.Connected(ctx, _arg_gameServiceController)
+		var _err error
+		_err = s.Impl.Connected(ctx, _arg_gameServiceController)
 		return nil, _err
 	case TransactionIGameServiceDisconnected:
-		_err := s.Impl.Disconnected(ctx)
+		var _err error
+		_err = s.Impl.Disconnected(ctx)
 		return nil, _err
 	case TransactionIGameServiceGameStarted:
 		var _arg_gameStartedEvent GameStartedEvent
@@ -239,7 +241,8 @@ func (s *GameServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.GameStarted(ctx, _arg_gameStartedEvent)
+		var _err error
+		_err = s.Impl.GameStarted(ctx, _arg_gameStartedEvent)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

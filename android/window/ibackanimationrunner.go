@@ -229,7 +229,8 @@ func (s *BackAnimationRunnerStub) OnTransaction(
 
 	switch code {
 	case TransactionIBackAnimationRunnerOnAnimationCancelled:
-		_err := s.Impl.OnAnimationCancelled(ctx)
+		var _err error
+		_err = s.Impl.OnAnimationCancelled(ctx)
 		return nil, _err
 	case TransactionIBackAnimationRunnerOnAnimationStart:
 		var _arg_apps []types.RemoteAnimationTarget
@@ -314,7 +315,8 @@ func (s *BackAnimationRunnerStub) OnTransaction(
 				_arg_finishedCallback = NewBackAnimationFinishedCallbackProxy(_finishedCallbackBinder)
 			}
 		}
-		_err := s.Impl.OnAnimationStart(ctx, _arg_apps, _arg_wallpapers, _arg_nonApps, _arg_finishedCallback)
+		var _err error
+		_err = s.Impl.OnAnimationStart(ctx, _arg_apps, _arg_wallpapers, _arg_nonApps, _arg_finishedCallback)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

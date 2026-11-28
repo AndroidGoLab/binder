@@ -1098,7 +1098,8 @@ func (s *NetworkAgentRegistryStub) OnTransaction(
 				return nil, fmt.Errorf("android.net.NetworkCapabilities _arg_nc: %w", parcel.ErrIncompleteCodec)
 			}
 		}
-		_err := s.Impl.SendNetworkCapabilities(ctx, _arg_nc)
+		var _err error
+		_err = s.Impl.SendNetworkCapabilities(ctx, _arg_nc)
 		return nil, _err
 	case TransactionINetworkAgentRegistrySendLinkProperties:
 		var _arg_lp *LinkProperties
@@ -1111,7 +1112,8 @@ func (s *NetworkAgentRegistryStub) OnTransaction(
 				return nil, fmt.Errorf("android.net.LinkProperties _arg_lp: %w", parcel.ErrIncompleteCodec)
 			}
 		}
-		_err := s.Impl.SendLinkProperties(ctx, _arg_lp)
+		var _err error
+		_err = s.Impl.SendLinkProperties(ctx, _arg_lp)
 		return nil, _err
 	case TransactionINetworkAgentRegistrySendNetworkInfo:
 		var _arg_info *NetworkInfo
@@ -1124,7 +1126,8 @@ func (s *NetworkAgentRegistryStub) OnTransaction(
 				return nil, fmt.Errorf("android.net.NetworkInfo _arg_info: %w", parcel.ErrIncompleteCodec)
 			}
 		}
-		_err := s.Impl.SendNetworkInfo(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.SendNetworkInfo(ctx, _arg_info)
 		return nil, _err
 	case TransactionINetworkAgentRegistrySendLocalNetworkConfig:
 		var _arg_config *LocalNetworkConfig
@@ -1137,7 +1140,8 @@ func (s *NetworkAgentRegistryStub) OnTransaction(
 				return nil, fmt.Errorf("android.net.LocalNetworkConfig _arg_config: %w", parcel.ErrIncompleteCodec)
 			}
 		}
-		_err := s.Impl.SendLocalNetworkConfig(ctx, _arg_config)
+		var _err error
+		_err = s.Impl.SendLocalNetworkConfig(ctx, _arg_config)
 		return nil, _err
 	case TransactionINetworkAgentRegistrySendScore:
 		var _arg_score NetworkScore
@@ -1152,7 +1156,8 @@ func (s *NetworkAgentRegistryStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SendScore(ctx, _arg_score)
+		var _err error
+		_err = s.Impl.SendScore(ctx, _arg_score)
 		return nil, _err
 	case TransactionINetworkAgentRegistrySendExplicitlySelected:
 		_arg_explicitlySelected, _err := _data.ReadBool()
@@ -1201,7 +1206,8 @@ func (s *NetworkAgentRegistryStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SendUnderlyingNetworks(ctx, _arg_networks)
+		var _err error
+		_err = s.Impl.SendUnderlyingNetworks(ctx, _arg_networks)
 		return nil, _err
 	case TransactionINetworkAgentRegistrySendEpsQosSessionAvailable:
 		_arg_callbackId, _err := _data.ReadInt32()
@@ -1320,7 +1326,8 @@ func (s *NetworkAgentRegistryStub) OnTransaction(
 				return nil, fmt.Errorf("android.net.DscpPolicy _arg_policy: %w", parcel.ErrIncompleteCodec)
 			}
 		}
-		_err := s.Impl.SendAddDscpPolicy(ctx, _arg_policy)
+		var _err error
+		_err = s.Impl.SendAddDscpPolicy(ctx, _arg_policy)
 		return nil, _err
 	case TransactionINetworkAgentRegistrySendRemoveDscpPolicy:
 		_arg_policyId, _err := _data.ReadInt32()
@@ -1330,7 +1337,8 @@ func (s *NetworkAgentRegistryStub) OnTransaction(
 		_err = s.Impl.SendRemoveDscpPolicy(ctx, _arg_policyId)
 		return nil, _err
 	case TransactionINetworkAgentRegistrySendRemoveAllDscpPolicies:
-		_err := s.Impl.SendRemoveAllDscpPolicies(ctx)
+		var _err error
+		_err = s.Impl.SendRemoveAllDscpPolicies(ctx)
 		return nil, _err
 	case TransactionINetworkAgentRegistrySendUnregisterAfterReplacement:
 		_arg_timeoutMillis, _err := _data.ReadInt32()

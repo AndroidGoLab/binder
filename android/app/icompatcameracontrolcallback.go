@@ -123,10 +123,12 @@ func (s *CompatCameraControlCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionICompatCameraControlCallbackApplyCameraCompatTreatment:
-		_err := s.Impl.ApplyCameraCompatTreatment(ctx)
+		var _err error
+		_err = s.Impl.ApplyCameraCompatTreatment(ctx)
 		return nil, _err
 	case TransactionICompatCameraControlCallbackRevertCameraCompatTreatment:
-		_err := s.Impl.RevertCameraCompatTreatment(ctx)
+		var _err error
+		_err = s.Impl.RevertCameraCompatTreatment(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

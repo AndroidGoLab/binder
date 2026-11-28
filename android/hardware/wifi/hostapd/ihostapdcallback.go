@@ -246,7 +246,8 @@ func (s *HostapdCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnApInstanceInfoChanged(ctx, _arg_apInfo)
+		var _err error
+		_err = s.Impl.OnApInstanceInfoChanged(ctx, _arg_apInfo)
 		return nil, _err
 	case TransactionIHostapdCallbackOnConnectedClientsChanged:
 		var _arg_clientInfo ClientInfo
@@ -261,7 +262,8 @@ func (s *HostapdCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnConnectedClientsChanged(ctx, _arg_clientInfo)
+		var _err error
+		_err = s.Impl.OnConnectedClientsChanged(ctx, _arg_clientInfo)
 		return nil, _err
 	case TransactionIHostapdCallbackOnFailure:
 		_arg_ifaceName, _err := _data.ReadString16()

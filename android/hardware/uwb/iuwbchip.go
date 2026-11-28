@@ -458,7 +458,9 @@ func (s *UwbChipStub) OnTransaction(
 
 	switch code {
 	case TransactionIUwbChipGetName:
-		_result, _err := s.Impl.GetName(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetName(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -478,7 +480,8 @@ func (s *UwbChipStub) OnTransaction(
 				_arg_clientCallback = NewUwbClientCallbackProxy(_clientCallbackBinder)
 			}
 		}
-		_err := s.Impl.Open(ctx, _arg_clientCallback)
+		var _err error
+		_err = s.Impl.Open(ctx, _arg_clientCallback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -499,7 +502,8 @@ func (s *UwbChipStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIUwbChipClose:
-		_err := s.Impl.Close(ctx)
+		var _err error
+		_err = s.Impl.Close(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -508,7 +512,8 @@ func (s *UwbChipStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIUwbChipCoreInit:
-		_err := s.Impl.CoreInit(ctx)
+		var _err error
+		_err = s.Impl.CoreInit(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -530,7 +535,9 @@ func (s *UwbChipStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIUwbChipGetSupportedAndroidUciVersion:
-		_result, _err := s.Impl.GetSupportedAndroidUciVersion(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetSupportedAndroidUciVersion(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -548,7 +555,9 @@ func (s *UwbChipStub) OnTransaction(
 			}
 			_arg_data = _bytes
 		}
-		_result, _err := s.Impl.SendUciMessage(ctx, _arg_data)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.SendUciMessage(ctx, _arg_data)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

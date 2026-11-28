@@ -1074,7 +1074,8 @@ func (s *BluetoothLeBroadcastAssistantCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnSourceFound(ctx, _arg_source)
+		var _err error
+		_err = s.Impl.OnSourceFound(ctx, _arg_source)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

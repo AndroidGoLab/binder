@@ -193,7 +193,8 @@ func (s *ContentProtectionServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnLoginDetected(ctx, _arg_events)
+		var _err error
+		_err = s.Impl.OnLoginDetected(ctx, _arg_events)
 		return nil, _err
 	case TransactionIContentProtectionServiceOnUpdateAllowlistRequest:
 		var _arg_callback binder.IBinder
@@ -204,7 +205,8 @@ func (s *ContentProtectionServiceStub) OnTransaction(
 			}
 			_arg_callback = _callbackBinder
 		}
-		_err := s.Impl.OnUpdateAllowlistRequest(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.OnUpdateAllowlistRequest(ctx, _arg_callback)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

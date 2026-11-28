@@ -319,7 +319,9 @@ func (s *SecureElementServiceStub) OnTransaction(
 
 	switch code {
 	case TransactionISecureElementServiceGetReaders:
-		_result, _err := s.Impl.GetReaders(ctx)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.GetReaders(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -338,7 +340,8 @@ func (s *SecureElementServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetReader(ctx, _arg_reader)
+		var _result ISecureElementReader
+		_result, _err = s.Impl.GetReader(ctx, _arg_reader)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -396,7 +399,8 @@ func (s *SecureElementServiceStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsNfcEventAllowed(ctx, _arg_reader, _arg_aid, _arg_packageNames)
+		var _result []bool
+		_result, _err = s.Impl.IsNfcEventAllowed(ctx, _arg_reader, _arg_aid, _arg_packageNames)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

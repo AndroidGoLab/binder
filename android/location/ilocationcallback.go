@@ -140,7 +140,8 @@ func (s *LocationCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnLocation(ctx, _arg_location)
+		var _err error
+		_err = s.Impl.OnLocation(ctx, _arg_location)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

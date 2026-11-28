@@ -188,7 +188,9 @@ func (s *OemNetdStub) OnTransaction(
 
 	switch code {
 	case TransactionIOemNetdIsAlive:
-		_result, _err := s.Impl.IsAlive(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsAlive(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -208,7 +210,8 @@ func (s *OemNetdStub) OnTransaction(
 				_arg_listener = NewOemNetdUnsolicitedEventListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.RegisterOemUnsolicitedEventListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.RegisterOemUnsolicitedEventListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

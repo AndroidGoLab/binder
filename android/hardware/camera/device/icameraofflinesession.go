@@ -236,7 +236,8 @@ func (s *CameraOfflineSessionStub) OnTransaction(
 
 	switch code {
 	case TransactionICameraOfflineSessionClose:
-		_err := s.Impl.Close(ctx)
+		var _err error
+		_err = s.Impl.Close(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -245,7 +246,9 @@ func (s *CameraOfflineSessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionICameraOfflineSessionGetCaptureResultMetadataQueue:
-		_result, _err := s.Impl.GetCaptureResultMetadataQueue(ctx)
+		var _result fmq.MQDescriptor
+		var _err error
+		_result, _err = s.Impl.GetCaptureResultMetadataQueue(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -268,7 +271,8 @@ func (s *CameraOfflineSessionStub) OnTransaction(
 				_arg_cb = NewCameraDeviceCallbackProxy(_cbBinder)
 			}
 		}
-		_err := s.Impl.SetCallback(ctx, _arg_cb)
+		var _err error
+		_err = s.Impl.SetCallback(ctx, _arg_cb)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

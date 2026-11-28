@@ -103,7 +103,8 @@ func (s *ResourcesReclaimListenerStub) OnTransaction(
 
 	switch code {
 	case TransactionIResourcesReclaimListenerOnReclaimResources:
-		_err := s.Impl.OnReclaimResources(ctx)
+		var _err error
+		_err = s.Impl.OnReclaimResources(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

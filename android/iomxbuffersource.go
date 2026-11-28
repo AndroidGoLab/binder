@@ -324,7 +324,8 @@ func (s *OMXBufferSourceStub) OnTransaction(
 
 	switch code {
 	case TransactionIOMXBufferSourceOnOmxExecuting:
-		_err := s.Impl.OnOmxExecuting(ctx)
+		var _err error
+		_err = s.Impl.OnOmxExecuting(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -333,7 +334,8 @@ func (s *OMXBufferSourceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIOMXBufferSourceOnOmxIdle:
-		_err := s.Impl.OnOmxIdle(ctx)
+		var _err error
+		_err = s.Impl.OnOmxIdle(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -342,7 +344,8 @@ func (s *OMXBufferSourceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIOMXBufferSourceOnOmxLoaded:
-		_err := s.Impl.OnOmxLoaded(ctx)
+		var _err error
+		_err = s.Impl.OnOmxLoaded(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

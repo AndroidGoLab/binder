@@ -1056,7 +1056,8 @@ func (s *WindowOrganizerControllerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ApplyTransaction(ctx, _arg_t)
+		var _err error
+		_err = s.Impl.ApplyTransaction(ctx, _arg_t)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1099,7 +1100,9 @@ func (s *WindowOrganizerControllerStub) OnTransaction(
 				_arg_callback = NewWindowContainerTransactionCallbackProxy(_callbackBinder)
 			}
 		}
-		_result, _err := s.Impl.ApplySyncTransaction(ctx, _arg_t, _arg_callback)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.ApplySyncTransaction(ctx, _arg_t, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1138,7 +1141,8 @@ func (s *WindowOrganizerControllerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.StartNewTransition(ctx, _arg_type_, _arg_t)
+		var _result binder.IBinder
+		_result, _err = s.Impl.StartNewTransition(ctx, _arg_type_, _arg_t)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1183,7 +1187,8 @@ func (s *WindowOrganizerControllerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.StartTransition(ctx, _arg_transitionToken, _arg_t)
+		var _err error
+		_err = s.Impl.StartTransition(ctx, _arg_transitionToken, _arg_t)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1242,7 +1247,8 @@ func (s *WindowOrganizerControllerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.StartLegacyTransition(ctx, _arg_type_, _arg_adapter, _arg_syncCallback, _arg_t)
+		var _result int32
+		_result, _err = s.Impl.StartLegacyTransition(ctx, _arg_type_, _arg_adapter, _arg_syncCallback, _arg_t)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1285,7 +1291,8 @@ func (s *WindowOrganizerControllerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.FinishTransition(ctx, _arg_transitionToken, _arg_t)
+		var _err error
+		_err = s.Impl.FinishTransition(ctx, _arg_transitionToken, _arg_t)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1306,7 +1313,9 @@ func (s *WindowOrganizerControllerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowOrganizerControllerGetTaskOrganizerController:
-		_result, _err := s.Impl.GetTaskOrganizerController(ctx)
+		var _result ITaskOrganizerController
+		var _err error
+		_result, _err = s.Impl.GetTaskOrganizerController(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1330,7 +1339,9 @@ func (s *WindowOrganizerControllerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowOrganizerControllerGetDisplayAreaOrganizerController:
-		_result, _err := s.Impl.GetDisplayAreaOrganizerController(ctx)
+		var _result IDisplayAreaOrganizerController
+		var _err error
+		_result, _err = s.Impl.GetDisplayAreaOrganizerController(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1354,7 +1365,9 @@ func (s *WindowOrganizerControllerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowOrganizerControllerGetTaskFragmentOrganizerController:
-		_result, _err := s.Impl.GetTaskFragmentOrganizerController(ctx)
+		var _result ITaskFragmentOrganizerController
+		var _err error
+		_result, _err = s.Impl.GetTaskFragmentOrganizerController(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1388,7 +1401,8 @@ func (s *WindowOrganizerControllerStub) OnTransaction(
 				_arg_player = NewTransitionPlayerProxy(_playerBinder)
 			}
 		}
-		_err := s.Impl.RegisterTransitionPlayer(ctx, _arg_player)
+		var _err error
+		_err = s.Impl.RegisterTransitionPlayer(ctx, _arg_player)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1409,7 +1423,9 @@ func (s *WindowOrganizerControllerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowOrganizerControllerGetTransitionMetricsReporter:
-		_result, _err := s.Impl.GetTransitionMetricsReporter(ctx)
+		var _result ITransitionMetricsReporter
+		var _err error
+		_result, _err = s.Impl.GetTransitionMetricsReporter(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1433,7 +1449,9 @@ func (s *WindowOrganizerControllerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowOrganizerControllerGetApplyToken:
-		_result, _err := s.Impl.GetApplyToken(ctx)
+		var _result binder.IBinder
+		var _err error
+		_result, _err = s.Impl.GetApplyToken(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

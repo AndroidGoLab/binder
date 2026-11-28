@@ -126,7 +126,9 @@ func (s *StatusBarNotificationHolderStub) OnTransaction(
 
 	switch code {
 	case TransactionIStatusBarNotificationHolderGet:
-		_result, _err := s.Impl.Get(ctx)
+		var _result StatusBarNotification
+		var _err error
+		_result, _err = s.Impl.Get(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

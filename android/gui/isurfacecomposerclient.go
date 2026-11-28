@@ -616,7 +616,8 @@ func (s *SurfaceComposerClientStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.CreateSurface(ctx, _arg_name, _arg_flags, _arg_parent, _arg_metadata)
+		var _result CreateSurfaceResult
+		_result, _err = s.Impl.CreateSurface(ctx, _arg_name, _arg_flags, _arg_parent, _arg_metadata)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -649,7 +650,8 @@ func (s *SurfaceComposerClientStub) OnTransaction(
 			}
 			_arg_handle = _handleBinder
 		}
-		_err := s.Impl.ClearLayerFrameStats(ctx, _arg_handle)
+		var _err error
+		_err = s.Impl.ClearLayerFrameStats(ctx, _arg_handle)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -678,7 +680,9 @@ func (s *SurfaceComposerClientStub) OnTransaction(
 			}
 			_arg_handle = _handleBinder
 		}
-		_result, _err := s.Impl.GetLayerFrameStats(ctx, _arg_handle)
+		var _result FrameStats
+		var _err error
+		_result, _err = s.Impl.GetLayerFrameStats(ctx, _arg_handle)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -711,7 +715,9 @@ func (s *SurfaceComposerClientStub) OnTransaction(
 			}
 			_arg_mirrorFromHandle = _mirrorFromHandleBinder
 		}
-		_result, _err := s.Impl.MirrorSurface(ctx, _arg_mirrorFromHandle)
+		var _result CreateSurfaceResult
+		var _err error
+		_result, _err = s.Impl.MirrorSurface(ctx, _arg_mirrorFromHandle)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -740,7 +746,8 @@ func (s *SurfaceComposerClientStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.MirrorDisplay(ctx, _arg_displayId)
+		var _result CreateSurfaceResult
+		_result, _err = s.Impl.MirrorDisplay(ctx, _arg_displayId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -765,7 +772,9 @@ func (s *SurfaceComposerClientStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISurfaceComposerClientGetSchedulingPolicy:
-		_result, _err := s.Impl.GetSchedulingPolicy(ctx)
+		var _result SchedulingPolicy
+		var _err error
+		_result, _err = s.Impl.GetSchedulingPolicy(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

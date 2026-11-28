@@ -289,7 +289,7 @@ func newCmdComAndroidImsInternalUceUceserviceIUceService_CreateOptionsService() 
 
 			var flagOptionsServiceListenerHdl common.UceLong
 
-			result, err := svcProxy.CreateOptionsService(ctx, flagOptionsListener, &flagOptionsServiceListenerHdl)
+			result, flagOptionsServiceListenerHdl, err := svcProxy.CreateOptionsService(ctx, flagOptionsListener, flagOptionsServiceListenerHdl)
 			if err != nil {
 				return fmt.Errorf("com.android.ims.internal.uce.uceservice.IUceService.CreateOptionsService: %w", err)
 			}
@@ -354,7 +354,7 @@ func newCmdComAndroidImsInternalUceUceserviceIUceService_CreateOptionsServiceFor
 				return fmt.Errorf("reading flag iccId: %w", err)
 			}
 
-			result, err := svcProxy.CreateOptionsServiceForSubscription(ctx, flagOptionsListener, &flagOptionsServiceListenerHdl, flagIccId)
+			result, flagOptionsServiceListenerHdl, err := svcProxy.CreateOptionsServiceForSubscription(ctx, flagOptionsListener, flagOptionsServiceListenerHdl, flagIccId)
 			if err != nil {
 				return fmt.Errorf("com.android.ims.internal.uce.uceservice.IUceService.CreateOptionsServiceForSubscription: %w", err)
 			}
@@ -466,7 +466,7 @@ func newCmdComAndroidImsInternalUceUceserviceIUceService_CreatePresenceService()
 
 			var flagPresenceServiceListenerHdl common.UceLong
 
-			result, err := svcProxy.CreatePresenceService(ctx, flagPresenceServiceListener, &flagPresenceServiceListenerHdl)
+			result, flagPresenceServiceListenerHdl, err := svcProxy.CreatePresenceService(ctx, flagPresenceServiceListener, flagPresenceServiceListenerHdl)
 			if err != nil {
 				return fmt.Errorf("com.android.ims.internal.uce.uceservice.IUceService.CreatePresenceService: %w", err)
 			}
@@ -531,7 +531,7 @@ func newCmdComAndroidImsInternalUceUceserviceIUceService_CreatePresenceServiceFo
 				return fmt.Errorf("reading flag iccId: %w", err)
 			}
 
-			result, err := svcProxy.CreatePresenceServiceForSubscription(ctx, flagPresenceServiceListener, &flagPresenceServiceListenerHdl, flagIccId)
+			result, flagPresenceServiceListenerHdl, err := svcProxy.CreatePresenceServiceForSubscription(ctx, flagPresenceServiceListener, flagPresenceServiceListenerHdl, flagIccId)
 			if err != nil {
 				return fmt.Errorf("com.android.ims.internal.uce.uceservice.IUceService.CreatePresenceServiceForSubscription: %w", err)
 			}

@@ -483,7 +483,8 @@ func (s *HostapdStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.AddAccessPoint(ctx, _arg_ifaceParams, _arg_nwParams)
+		var _err error
+		_err = s.Impl.AddAccessPoint(ctx, _arg_ifaceParams, _arg_nwParams)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -528,7 +529,8 @@ func (s *HostapdStub) OnTransaction(
 				_arg_callback = NewHostapdCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.RegisterCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.RegisterCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -576,7 +578,8 @@ func (s *HostapdStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIHostapdTerminate:
-		_err := s.Impl.Terminate(ctx)
+		var _err error
+		_err = s.Impl.Terminate(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

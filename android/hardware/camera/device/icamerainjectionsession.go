@@ -228,7 +228,8 @@ func (s *CameraInjectionSessionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ConfigureInjectionStreams(ctx, _arg_requestedConfiguration, _arg_characteristics)
+		var _err error
+		_err = s.Impl.ConfigureInjectionStreams(ctx, _arg_requestedConfiguration, _arg_characteristics)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -237,7 +238,9 @@ func (s *CameraInjectionSessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionICameraInjectionSessionGetCameraDeviceSession:
-		_result, _err := s.Impl.GetCameraDeviceSession(ctx)
+		var _result ICameraDeviceSession
+		var _err error
+		_result, _err = s.Impl.GetCameraDeviceSession(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

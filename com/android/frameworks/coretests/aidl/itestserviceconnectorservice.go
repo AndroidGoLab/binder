@@ -103,7 +103,8 @@ func (s *TestServiceConnectorServiceStub) OnTransaction(
 
 	switch code {
 	case TransactionITestServiceConnectorServiceCrashProcess:
-		_err := s.Impl.CrashProcess(ctx)
+		var _err error
+		_err = s.Impl.CrashProcess(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

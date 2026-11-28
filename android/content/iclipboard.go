@@ -1248,7 +1248,8 @@ func (s *ClipboardStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetPrimaryClip(ctx, _arg_pkg, _arg_deviceId)
+		var _result ClipData
+		_result, _err = s.Impl.GetPrimaryClip(ctx, _arg_pkg, _arg_deviceId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1286,7 +1287,8 @@ func (s *ClipboardStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetPrimaryClipDescription(ctx, _arg_deviceId)
+		var _result ClipDescription
+		_result, _err = s.Impl.GetPrimaryClipDescription(ctx, _arg_deviceId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1324,7 +1326,8 @@ func (s *ClipboardStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.HasPrimaryClip(ctx, _arg_deviceId)
+		var _result bool
+		_result, _err = s.Impl.HasPrimaryClip(ctx, _arg_deviceId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1435,7 +1438,8 @@ func (s *ClipboardStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.HasClipboardText(ctx, _arg_deviceId)
+		var _result bool
+		_result, _err = s.Impl.HasClipboardText(ctx, _arg_deviceId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1458,7 +1462,8 @@ func (s *ClipboardStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetPrimaryClipSource(ctx, _arg_deviceId)
+		var _result string
+		_result, _err = s.Impl.GetPrimaryClipSource(ctx, _arg_deviceId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1471,7 +1476,9 @@ func (s *ClipboardStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.AreClipboardAccessNotificationsEnabledForUser(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.AreClipboardAccessNotificationsEnabledForUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

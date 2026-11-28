@@ -205,7 +205,9 @@ func (s *UwbStub) OnTransaction(
 
 	switch code {
 	case TransactionIUwbGetChips:
-		_result, _err := s.Impl.GetChips(ctx)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.GetChips(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -224,7 +226,8 @@ func (s *UwbStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetChip(ctx, _arg_name)
+		var _result IUwbChip
+		_result, _err = s.Impl.GetChip(ctx, _arg_name)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

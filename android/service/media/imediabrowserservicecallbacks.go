@@ -315,7 +315,8 @@ func (s *MediaBrowserServiceCallbacksStub) OnTransaction(
 		_err = s.Impl.OnConnect(ctx, _arg_root, _arg_session, _arg_extras)
 		return nil, _err
 	case TransactionIMediaBrowserServiceCallbacksOnConnectFailed:
-		_err := s.Impl.OnConnectFailed(ctx)
+		var _err error
+		_err = s.Impl.OnConnectFailed(ctx)
 		return nil, _err
 	case TransactionIMediaBrowserServiceCallbacksOnLoadChildren:
 		_arg_mediaId, _err := _data.ReadString16()
@@ -349,7 +350,8 @@ func (s *MediaBrowserServiceCallbacksStub) OnTransaction(
 		_err = s.Impl.OnLoadChildren(ctx, _arg_mediaId, _arg_list, _arg_options)
 		return nil, _err
 	case TransactionIMediaBrowserServiceCallbacksOnDisconnect:
-		_err := s.Impl.OnDisconnect(ctx)
+		var _err error
+		_err = s.Impl.OnDisconnect(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

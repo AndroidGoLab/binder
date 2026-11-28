@@ -912,7 +912,8 @@ func (s *FrontendStub) OnTransaction(
 				_arg_callback = NewFrontendCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.SetCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.SetCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -945,7 +946,8 @@ func (s *FrontendStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.Tune(ctx, _arg_settings)
+		var _err error
+		_err = s.Impl.Tune(ctx, _arg_settings)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -954,7 +956,8 @@ func (s *FrontendStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIFrontendStopTune:
-		_err := s.Impl.StopTune(ctx)
+		var _err error
+		_err = s.Impl.StopTune(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -963,7 +966,8 @@ func (s *FrontendStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIFrontendClose:
-		_err := s.Impl.Close(ctx)
+		var _err error
+		_err = s.Impl.Close(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -998,7 +1002,8 @@ func (s *FrontendStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIFrontendStopScan:
-		_err := s.Impl.StopScan(ctx)
+		var _err error
+		_err = s.Impl.StopScan(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1027,7 +1032,9 @@ func (s *FrontendStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetStatus(ctx, _arg_statusTypes)
+		var _result []FrontendStatus
+		var _err error
+		_result, _err = s.Impl.GetStatus(ctx, _arg_statusTypes)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1062,7 +1069,8 @@ func (s *FrontendStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.LinkCiCam(ctx, _arg_ciCamId)
+		var _result int32
+		_result, _err = s.Impl.LinkCiCam(ctx, _arg_ciCamId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1085,7 +1093,9 @@ func (s *FrontendStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIFrontendGetHardwareInfo:
-		_result, _err := s.Impl.GetHardwareInfo(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetHardwareInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1128,7 +1138,9 @@ func (s *FrontendStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetFrontendStatusReadiness(ctx, _arg_statusTypes)
+		var _result []FrontendStatusReadiness
+		var _err error
+		_result, _err = s.Impl.GetFrontendStatusReadiness(ctx, _arg_statusTypes)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

@@ -454,7 +454,8 @@ func (s *TestNetworkManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CreateInterface(ctx, _arg_isTun, _arg_hasCarrier, _arg_bringUp, _arg_disableIpv6ProvisioningDelay, _arg_addrs, _arg_iface)
+		var _result *TestNetworkInterface
+		_result, _err = s.Impl.CreateInterface(ctx, _arg_isTun, _arg_hasCarrier, _arg_bringUp, _arg_disableIpv6ProvisioningDelay, _arg_addrs, _arg_iface)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

@@ -533,7 +533,8 @@ func (s *WifiChipEventCallbackStub) OnTransaction(
 			}
 			_arg_data = _bytes
 		}
-		_err := s.Impl.OnDebugRingBufferDataAvailable(ctx, _arg_status, _arg_data)
+		var _err error
+		_err = s.Impl.OnDebugRingBufferDataAvailable(ctx, _arg_status, _arg_data)
 		return nil, _err
 	case TransactionIWifiChipEventCallbackOnIfaceAdded:
 		_raw_type_, _err := _data.ReadInt32()
@@ -584,7 +585,8 @@ func (s *WifiChipEventCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnRadioModeChange(ctx, _arg_radioModeInfos)
+		var _err error
+		_err = s.Impl.OnRadioModeChange(ctx, _arg_radioModeInfos)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

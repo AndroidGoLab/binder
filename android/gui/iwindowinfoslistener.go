@@ -131,7 +131,8 @@ func (s *WindowInfosListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnWindowInfosChanged(ctx, _arg_update)
+		var _err error
+		_err = s.Impl.OnWindowInfosChanged(ctx, _arg_update)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

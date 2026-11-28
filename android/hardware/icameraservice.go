@@ -2191,7 +2191,8 @@ func (s *CameraServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetNumberOfCameras(ctx, _arg_type_)
+		var _result int32
+		_result, _err = s.Impl.GetNumberOfCameras(ctx, _arg_type_)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2209,7 +2210,8 @@ func (s *CameraServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetCameraInfo(ctx, _arg_cameraId, _arg_overrideToPortrait)
+		var _result CameraInfo
+		_result, _err = s.Impl.GetCameraInfo(ctx, _arg_cameraId, _arg_overrideToPortrait)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2259,7 +2261,8 @@ func (s *CameraServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.Connect(ctx, _arg_client, _arg_cameraId, _arg_clientUid, _arg_clientPid, _arg_targetSdkVersion, _arg_overrideToPortrait, _arg_forceSlowJpegMode)
+		var _result ICamera
+		_result, _err = s.Impl.Connect(ctx, _arg_client, _arg_cameraId, _arg_clientUid, _arg_clientPid, _arg_targetSdkVersion, _arg_overrideToPortrait, _arg_forceSlowJpegMode)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2320,7 +2323,8 @@ func (s *CameraServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ConnectDevice(ctx, _arg_callbacks, _arg_cameraId, _arg_featureId, _arg_clientUid, _arg_oomScoreOffset, _arg_targetSdkVersion, _arg_overrideToPortrait)
+		var _result camera2.ICameraDeviceUser
+		_result, _err = s.Impl.ConnectDevice(ctx, _arg_callbacks, _arg_cameraId, _arg_featureId, _arg_clientUid, _arg_oomScoreOffset, _arg_targetSdkVersion, _arg_overrideToPortrait)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2354,7 +2358,9 @@ func (s *CameraServiceStub) OnTransaction(
 				_arg_listener = NewCameraServiceListenerProxy(_listenerBinder)
 			}
 		}
-		_result, _err := s.Impl.AddListener(ctx, _arg_listener)
+		var _result []CameraStatus
+		var _err error
+		_result, _err = s.Impl.AddListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2384,7 +2390,9 @@ func (s *CameraServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionICameraServiceGetConcurrentCameraIds:
-		_result, _err := s.Impl.GetConcurrentCameraIds(ctx)
+		var _result []utils.ConcurrentCameraIdCombination
+		var _err error
+		_result, _err = s.Impl.GetConcurrentCameraIds(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2430,7 +2438,8 @@ func (s *CameraServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsConcurrentSessionConfigurationSupported(ctx, _arg_sessions, _arg_targetSdkVersion)
+		var _result bool
+		_result, _err = s.Impl.IsConcurrentSessionConfigurationSupported(ctx, _arg_sessions, _arg_targetSdkVersion)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2452,7 +2461,8 @@ func (s *CameraServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.RemapCameraIds(ctx, _arg_cameraIdRemapping)
+		var _err error
+		_err = s.Impl.RemapCameraIds(ctx, _arg_cameraIdRemapping)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2496,7 +2506,8 @@ func (s *CameraServiceStub) OnTransaction(
 				_arg_listener = NewCameraServiceListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.RemoveListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.RemoveListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2529,7 +2540,8 @@ func (s *CameraServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetCameraCharacteristics(ctx, _arg_cameraId, _arg_targetSdkVersion, _arg_overrideToPortrait)
+		var _result impl.CameraMetadataNative
+		_result, _err = s.Impl.GetCameraCharacteristics(ctx, _arg_cameraId, _arg_targetSdkVersion, _arg_overrideToPortrait)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2542,7 +2554,9 @@ func (s *CameraServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionICameraServiceGetCameraVendorTagDescriptor:
-		_result, _err := s.Impl.GetCameraVendorTagDescriptor(ctx)
+		var _result params.VendorTagDescriptor
+		var _err error
+		_result, _err = s.Impl.GetCameraVendorTagDescriptor(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2555,7 +2569,9 @@ func (s *CameraServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionICameraServiceGetCameraVendorTagCache:
-		_result, _err := s.Impl.GetCameraVendorTagCache(ctx)
+		var _result params.VendorTagDescriptorCache
+		var _err error
+		_result, _err = s.Impl.GetCameraVendorTagCache(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2572,7 +2588,8 @@ func (s *CameraServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetLegacyParameters(ctx, _arg_cameraId)
+		var _result string
+		_result, _err = s.Impl.GetLegacyParameters(ctx, _arg_cameraId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2590,7 +2607,8 @@ func (s *CameraServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SupportsCameraApi(ctx, _arg_cameraId, _arg_apiVersion)
+		var _result bool
+		_result, _err = s.Impl.SupportsCameraApi(ctx, _arg_cameraId, _arg_apiVersion)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2604,7 +2622,8 @@ func (s *CameraServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsHiddenPhysicalCamera(ctx, _arg_cameraId)
+		var _result bool
+		_result, _err = s.Impl.IsHiddenPhysicalCamera(ctx, _arg_cameraId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2636,7 +2655,8 @@ func (s *CameraServiceStub) OnTransaction(
 				_arg_CameraInjectionCallback = camera2.NewCameraInjectionCallbackProxy(_CameraInjectionCallbackBinder)
 			}
 		}
-		_result, _err := s.Impl.InjectCamera(ctx, _arg_packageName, _arg_internalCamId, _arg_externalCamId, _arg_CameraInjectionCallback)
+		var _result camera2.ICameraInjectionSession
+		_result, _err = s.Impl.InjectCamera(ctx, _arg_packageName, _arg_internalCamId, _arg_externalCamId, _arg_CameraInjectionCallback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2738,7 +2758,8 @@ func (s *CameraServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetTorchStrengthLevel(ctx, _arg_cameraId)
+		var _result int32
+		_result, _err = s.Impl.GetTorchStrengthLevel(ctx, _arg_cameraId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2774,7 +2795,8 @@ func (s *CameraServiceStub) OnTransaction(
 		_err = s.Impl.NotifySystemEvent(ctx, _arg_eventId, _arg_args)
 		return nil, _err
 	case TransactionICameraServiceNotifyDisplayConfigurationChange:
-		_err := s.Impl.NotifyDisplayConfigurationChange(ctx)
+		var _err error
+		_err = s.Impl.NotifyDisplayConfigurationChange(ctx)
 		return nil, _err
 	case TransactionICameraServiceNotifyDeviceStateChange:
 		_arg_newState, _err := _data.ReadInt64()
@@ -2796,7 +2818,9 @@ func (s *CameraServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.ReportExtensionSessionStats(ctx, _arg_stats)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.ReportExtensionSessionStats(ctx, _arg_stats)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2814,7 +2838,8 @@ func (s *CameraServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CreateDefaultRequest(ctx, _arg_cameraId, _arg_templateId)
+		var _result impl.CameraMetadataNative
+		_result, _err = s.Impl.CreateDefaultRequest(ctx, _arg_cameraId, _arg_templateId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2843,7 +2868,8 @@ func (s *CameraServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.IsSessionConfigurationWithParametersSupported(ctx, _arg_cameraId, _arg_sessionConfiguration)
+		var _result bool
+		_result, _err = s.Impl.IsSessionConfigurationWithParametersSupported(ctx, _arg_cameraId, _arg_sessionConfiguration)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2877,7 +2903,8 @@ func (s *CameraServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetSessionCharacteristics(ctx, _arg_cameraId, _arg_targetSdkVersion, _arg_overrideToPortrait, _arg_sessionConfiguration)
+		var _result impl.CameraMetadataNative
+		_result, _err = s.Impl.GetSessionCharacteristics(ctx, _arg_cameraId, _arg_targetSdkVersion, _arg_overrideToPortrait, _arg_sessionConfiguration)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

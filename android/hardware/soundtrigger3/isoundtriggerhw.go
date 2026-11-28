@@ -883,7 +883,9 @@ func (s *SoundTriggerHwStub) OnTransaction(
 
 	switch code {
 	case TransactionISoundTriggerHwGetProperties:
-		_result, _err := s.Impl.GetProperties(ctx)
+		var _result soundtrigger.Properties
+		var _err error
+		_result, _err = s.Impl.GetProperties(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -906,7 +908,8 @@ func (s *SoundTriggerHwStub) OnTransaction(
 				_arg_callback = NewSoundTriggerHwGlobalCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.RegisterGlobalCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.RegisterGlobalCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -949,7 +952,9 @@ func (s *SoundTriggerHwStub) OnTransaction(
 				_arg_callback = NewSoundTriggerHwCallbackProxy(_callbackBinder)
 			}
 		}
-		_result, _err := s.Impl.LoadSoundModel(ctx, _arg_soundModel, _arg_callback)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.LoadSoundModel(ctx, _arg_soundModel, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -993,7 +998,9 @@ func (s *SoundTriggerHwStub) OnTransaction(
 				_arg_callback = NewSoundTriggerHwCallbackProxy(_callbackBinder)
 			}
 		}
-		_result, _err := s.Impl.LoadPhraseSoundModel(ctx, _arg_soundModel, _arg_callback)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.LoadPhraseSoundModel(ctx, _arg_soundModel, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1096,7 +1103,8 @@ func (s *SoundTriggerHwStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_modelParam := soundtrigger.ModelParameter(_raw_modelParam)
-		_result, _err := s.Impl.QueryParameter(ctx, _arg_modelHandle, _arg_modelParam)
+		var _result soundtrigger.ModelParameterRange
+		_result, _err = s.Impl.QueryParameter(ctx, _arg_modelHandle, _arg_modelParam)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1118,7 +1126,8 @@ func (s *SoundTriggerHwStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_modelParam := soundtrigger.ModelParameter(_raw_modelParam)
-		_result, _err := s.Impl.GetParameter(ctx, _arg_modelHandle, _arg_modelParam)
+		var _result int32
+		_result, _err = s.Impl.GetParameter(ctx, _arg_modelHandle, _arg_modelParam)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

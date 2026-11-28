@@ -214,7 +214,8 @@ func (s *RemoteSessionCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnSessionChanged(ctx, _arg_sessionToken)
+		var _err error
+		_err = s.Impl.OnSessionChanged(ctx, _arg_sessionToken)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

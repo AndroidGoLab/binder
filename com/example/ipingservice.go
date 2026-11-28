@@ -176,7 +176,9 @@ func (s *PingServiceStub) OnTransaction(
 
 	switch code {
 	case TransactionIPingServicePing:
-		_result, _err := s.Impl.Ping(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.Ping(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -190,7 +192,8 @@ func (s *PingServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.Echo(ctx, _arg_message)
+		var _result string
+		_result, _err = s.Impl.Echo(ctx, _arg_message)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

@@ -131,7 +131,8 @@ func (s *AndroidFutureStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.Complete(ctx, _arg_resultContainer)
+		var _err error
+		_err = s.Impl.Complete(ctx, _arg_resultContainer)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

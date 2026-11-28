@@ -295,7 +295,8 @@ func (s *InputFlingerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CreateInputChannel(ctx, _arg_name)
+		var _result InputChannelCore
+		_result, _err = s.Impl.CreateInputChannel(ctx, _arg_name)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -328,7 +329,8 @@ func (s *InputFlingerStub) OnTransaction(
 			}
 			_arg_connectionToken = _connectionTokenBinder
 		}
-		_err := s.Impl.RemoveInputChannel(ctx, _arg_connectionToken)
+		var _err error
+		_err = s.Impl.RemoveInputChannel(ctx, _arg_connectionToken)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -361,7 +363,8 @@ func (s *InputFlingerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetFocusedWindow(ctx, _arg_request)
+		var _err error
+		_err = s.Impl.SetFocusedWindow(ctx, _arg_request)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

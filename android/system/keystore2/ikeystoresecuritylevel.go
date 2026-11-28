@@ -783,7 +783,8 @@ func (s *KeystoreSecurityLevelStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CreateOperation(ctx, _arg_key, _arg_operationParameters, _arg_forced)
+		var _result CreateOperationResponse
+		_result, _err = s.Impl.CreateOperation(ctx, _arg_key, _arg_operationParameters, _arg_forced)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -869,7 +870,8 @@ func (s *KeystoreSecurityLevelStub) OnTransaction(
 			}
 			_arg_entropy = _bytes
 		}
-		_result, _err := s.Impl.GenerateKey(ctx, _arg_key, _arg_attestationKey, _arg_params, _arg_flags, _arg_entropy)
+		var _result KeyMetadata
+		_result, _err = s.Impl.GenerateKey(ctx, _arg_key, _arg_attestationKey, _arg_params, _arg_flags, _arg_entropy)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -943,7 +945,8 @@ func (s *KeystoreSecurityLevelStub) OnTransaction(
 			}
 			_arg_keyData = _bytes
 		}
-		_result, _err := s.Impl.ImportKey(ctx, _arg_key, _arg_attestationKey, _arg_params, _arg_flags, _arg_keyData)
+		var _result KeyMetadata
+		_result, _err = s.Impl.ImportKey(ctx, _arg_key, _arg_attestationKey, _arg_params, _arg_flags, _arg_keyData)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1036,7 +1039,9 @@ func (s *KeystoreSecurityLevelStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.ImportWrappedKey(ctx, _arg_key, _arg_wrappingKey, _arg_maskingKey, _arg_params, _arg_authenticators)
+		var _result KeyMetadata
+		var _err error
+		_result, _err = s.Impl.ImportWrappedKey(ctx, _arg_key, _arg_wrappingKey, _arg_maskingKey, _arg_params, _arg_authenticators)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1061,7 +1066,9 @@ func (s *KeystoreSecurityLevelStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.ConvertStorageKeyToEphemeral(ctx, _arg_storageKey)
+		var _result EphemeralStorageKeyResponse
+		var _err error
+		_result, _err = s.Impl.ConvertStorageKeyToEphemeral(ctx, _arg_storageKey)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1086,7 +1093,8 @@ func (s *KeystoreSecurityLevelStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.DeleteKey(ctx, _arg_key)
+		var _err error
+		_err = s.Impl.DeleteKey(ctx, _arg_key)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

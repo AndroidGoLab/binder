@@ -145,7 +145,8 @@ func (s *InputSurfaceConnectionStub) OnTransaction(
 
 	switch code {
 	case TransactionIInputSurfaceConnectionDisconnect:
-		_err := s.Impl.Disconnect(ctx)
+		var _err error
+		_err = s.Impl.Disconnect(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -154,7 +155,8 @@ func (s *InputSurfaceConnectionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIInputSurfaceConnectionSignalEndOfStream:
-		_err := s.Impl.SignalEndOfStream(ctx)
+		var _err error
+		_err = s.Impl.SignalEndOfStream(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

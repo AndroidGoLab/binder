@@ -2300,7 +2300,8 @@ func (s *PackageInstallerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CreateSession(ctx, _arg_params, _arg_installerPackageName, _arg_installerAttributionTag)
+		var _result int32
+		_result, _err = s.Impl.CreateSession(ctx, _arg_params, _arg_installerPackageName, _arg_installerAttributionTag)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2369,7 +2370,8 @@ func (s *PackageInstallerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.OpenSession(ctx, _arg_sessionId)
+		var _result IPackageInstallerSession
+		_result, _err = s.Impl.OpenSession(ctx, _arg_sessionId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2397,7 +2399,8 @@ func (s *PackageInstallerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetSessionInfo(ctx, _arg_sessionId)
+		var _result PackageInstallerSessionInfo
+		_result, _err = s.Impl.GetSessionInfo(ctx, _arg_sessionId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2413,7 +2416,9 @@ func (s *PackageInstallerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAllSessions(ctx)
+		var _result ParceledListSlice
+		var _err error
+		_result, _err = s.Impl.GetAllSessions(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2433,7 +2438,8 @@ func (s *PackageInstallerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetMySessions(ctx, _arg_installerPackageName)
+		var _result ParceledListSlice
+		_result, _err = s.Impl.GetMySessions(ctx, _arg_installerPackageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2446,7 +2452,9 @@ func (s *PackageInstallerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIPackageInstallerGetStagedSessions:
-		_result, _err := s.Impl.GetStagedSessions(ctx)
+		var _result ParceledListSlice
+		var _err error
+		_result, _err = s.Impl.GetStagedSessions(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2472,7 +2480,8 @@ func (s *PackageInstallerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.RegisterCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.RegisterCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2503,7 +2512,8 @@ func (s *PackageInstallerStub) OnTransaction(
 				_arg_callback = NewPackageInstallerCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.UnregisterCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.UnregisterCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

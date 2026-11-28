@@ -467,7 +467,8 @@ func (s *BluetoothHciStub) OnTransaction(
 
 	switch code {
 	case TransactionIBluetoothHciClose:
-		_err := s.Impl.Close(ctx)
+		var _err error
+		_err = s.Impl.Close(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -486,7 +487,8 @@ func (s *BluetoothHciStub) OnTransaction(
 				_arg_callback = NewBluetoothHciCallbacksProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.Initialize(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.Initialize(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -515,7 +517,8 @@ func (s *BluetoothHciStub) OnTransaction(
 			}
 			_arg_data = _bytes
 		}
-		_err := s.Impl.SendAclData(ctx, _arg_data)
+		var _err error
+		_err = s.Impl.SendAclData(ctx, _arg_data)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -532,7 +535,8 @@ func (s *BluetoothHciStub) OnTransaction(
 			}
 			_arg_command = _bytes
 		}
-		_err := s.Impl.SendHciCommand(ctx, _arg_command)
+		var _err error
+		_err = s.Impl.SendHciCommand(ctx, _arg_command)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -549,7 +553,8 @@ func (s *BluetoothHciStub) OnTransaction(
 			}
 			_arg_data = _bytes
 		}
-		_err := s.Impl.SendIsoData(ctx, _arg_data)
+		var _err error
+		_err = s.Impl.SendIsoData(ctx, _arg_data)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -566,7 +571,8 @@ func (s *BluetoothHciStub) OnTransaction(
 			}
 			_arg_data = _bytes
 		}
-		_err := s.Impl.SendScoData(ctx, _arg_data)
+		var _err error
+		_err = s.Impl.SendScoData(ctx, _arg_data)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

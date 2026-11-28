@@ -142,7 +142,8 @@ func (s *InputSinkStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.Queue(ctx, _arg_workBundle)
+		var _err error
+		_err = s.Impl.Queue(ctx, _arg_workBundle)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

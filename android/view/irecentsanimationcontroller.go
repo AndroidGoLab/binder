@@ -808,7 +808,8 @@ func (s *RecentsAnimationControllerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ScreenshotTask(ctx, _arg_taskId)
+		var _result window.TaskSnapshot
+		_result, _err = s.Impl.ScreenshotTask(ctx, _arg_taskId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -923,7 +924,8 @@ func (s *RecentsAnimationControllerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIRecentsAnimationControllerCleanupScreenshot:
-		_err := s.Impl.CleanupScreenshot(ctx)
+		var _err error
+		_err = s.Impl.CleanupScreenshot(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -966,7 +968,8 @@ func (s *RecentsAnimationControllerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.RemoveTask(ctx, _arg_taskId)
+		var _result bool
+		_result, _err = s.Impl.RemoveTask(ctx, _arg_taskId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

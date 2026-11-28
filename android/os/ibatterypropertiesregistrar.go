@@ -23,7 +23,7 @@ const (
 
 type IBatteryPropertiesRegistrar interface {
 	AsBinder() binder.IBinder
-	GetProperty(ctx context.Context, id int32, prop *BatteryProperty) (int32, error)
+	GetProperty(ctx context.Context, id int32) (int32, BatteryProperty, error)
 	ScheduleUpdate(ctx context.Context) error
 }
 
@@ -46,11 +46,7 @@ var _ IBatteryPropertiesRegistrar = (*BatteryPropertiesRegistrarProxy)(nil)
 func (p *BatteryPropertiesRegistrarProxy) GetProperty(
 	ctx context.Context,
 	id int32,
-	prop *BatteryProperty,
-) (_result int32, _err error) {
-	if prop == nil {
-		return _result, fmt.Errorf("%s: nil prop destination", DescriptorIBatteryPropertiesRegistrar+"."+MethodIBatteryPropertiesRegistrarGetProperty)
-	}
+) (_result int32, _outProp BatteryProperty, _err error) {
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -72,7 +68,7 @@ func (p *BatteryPropertiesRegistrarProxy) GetProperty(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryPropertiesRegistrar+"."+MethodIBatteryPropertiesRegistrarGetProperty, _di, _err)
+					return _result, _outProp, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryPropertiesRegistrar+"."+MethodIBatteryPropertiesRegistrarGetProperty, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(id)
@@ -83,7 +79,7 @@ func (p *BatteryPropertiesRegistrarProxy) GetProperty(
 
 	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryPropertiesRegistrar, MethodIBatteryPropertiesRegistrarGetProperty)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryPropertiesRegistrar, MethodIBatteryPropertiesRegistrarGetProperty, _err)
+		return _result, _outProp, fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryPropertiesRegistrar, MethodIBatteryPropertiesRegistrarGetProperty, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
@@ -96,29 +92,29 @@ func (p *BatteryPropertiesRegistrarProxy) GetProperty(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _result, _outProp, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryPropertiesRegistrar+"."+MethodIBatteryPropertiesRegistrarGetProperty)
+		return _result, _outProp, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryPropertiesRegistrar+"."+MethodIBatteryPropertiesRegistrarGetProperty)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _result, _outProp, _err
 	}
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _result, _outProp, _err
 	}
 	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _result, _outProp, _err
 			}
 			if _nullInd != 0 {
-				if _err = (*prop).UnmarshalParcel(_reply); _err != nil {
-					return _result, _err
+				if _err = _outProp.UnmarshalParcel(_reply); _err != nil {
+					return _result, _outProp, _err
 				}
 			}
 		}
@@ -129,11 +125,11 @@ func (p *BatteryPropertiesRegistrarProxy) GetProperty(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _result, _err
+						return _result, _outProp, _err
 					}
 					if _nullInd != 0 {
-						if _err = (*prop).UnmarshalParcel(_reply); _err != nil {
-							return _result, _err
+						if _err = _outProp.UnmarshalParcel(_reply); _err != nil {
+							return _result, _outProp, _err
 						}
 					}
 				}
@@ -141,7 +137,7 @@ func (p *BatteryPropertiesRegistrarProxy) GetProperty(
 		}
 	}
 
-	return _result, nil
+	return _result, _outProp, nil
 }
 
 func (p *BatteryPropertiesRegistrarProxy) ScheduleUpdate(
@@ -200,8 +196,9 @@ func (s *BatteryPropertiesRegistrarStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		var _result int32
 		var _arg_prop BatteryProperty
-		_result, _err := s.Impl.GetProperty(ctx, _arg_id, &_arg_prop)
+		_result, _arg_prop, _err = s.Impl.GetProperty(ctx, _arg_id)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -215,7 +212,8 @@ func (s *BatteryPropertiesRegistrarStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIBatteryPropertiesRegistrarScheduleUpdate:
-		_err := s.Impl.ScheduleUpdate(ctx)
+		var _err error
+		_err = s.Impl.ScheduleUpdate(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)
@@ -226,7 +224,7 @@ func (s *BatteryPropertiesRegistrarStub) OnTransaction(
 // provide to NewBatteryPropertiesRegistrarStub. It contains only the business methods,
 // without AsBinder (which is provided by the stub itself).
 type IBatteryPropertiesRegistrarServer interface {
-	GetProperty(ctx context.Context, id int32, prop *BatteryProperty) (int32, error)
+	GetProperty(ctx context.Context, id int32) (int32, BatteryProperty, error)
 	ScheduleUpdate(ctx context.Context) error
 }
 
@@ -242,9 +240,8 @@ func (w *batteryPropertiesRegistrarStubWrapper) AsBinder() binder.IBinder {
 func (w *batteryPropertiesRegistrarStubWrapper) GetProperty(
 	ctx context.Context,
 	id int32,
-	prop *BatteryProperty,
-) (int32, error) {
-	return w.impl.GetProperty(ctx, id, prop)
+) (int32, BatteryProperty, error) {
+	return w.impl.GetProperty(ctx, id)
 }
 
 func (w *batteryPropertiesRegistrarStubWrapper) ScheduleUpdate(

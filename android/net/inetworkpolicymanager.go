@@ -1976,7 +1976,8 @@ func (s *NetworkPolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetUidPolicy(ctx, _arg_uid)
+		var _result int32
+		_result, _err = s.Impl.GetUidPolicy(ctx, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1990,7 +1991,8 @@ func (s *NetworkPolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetUidsWithPolicy(ctx, _arg_policy)
+		var _result []int32
+		_result, _err = s.Impl.GetUidsWithPolicy(ctx, _arg_policy)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2017,7 +2019,8 @@ func (s *NetworkPolicyManagerStub) OnTransaction(
 				_arg_listener = NewNetworkPolicyListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.RegisterListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.RegisterListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2048,7 +2051,8 @@ func (s *NetworkPolicyManagerStub) OnTransaction(
 				_arg_listener = NewNetworkPolicyListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.UnregisterListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.UnregisterListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2093,7 +2097,8 @@ func (s *NetworkPolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetNetworkPolicies(ctx, _arg_policies)
+		var _err error
+		_err = s.Impl.SetNetworkPolicies(ctx, _arg_policies)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2105,7 +2110,9 @@ func (s *NetworkPolicyManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetNetworkPolicies(ctx)
+		var _result []NetworkPolicy
+		var _err error
+		_result, _err = s.Impl.GetNetworkPolicies(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2135,7 +2142,8 @@ func (s *NetworkPolicyManagerStub) OnTransaction(
 				return nil, fmt.Errorf("android.net.NetworkTemplate _arg_template: %w", parcel.ErrIncompleteCodec)
 			}
 		}
-		_err := s.Impl.SnoozeLimit(ctx, _arg_template)
+		var _err error
+		_err = s.Impl.SnoozeLimit(ctx, _arg_template)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2157,7 +2165,9 @@ func (s *NetworkPolicyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINetworkPolicyManagerGetRestrictBackground:
-		_result, _err := s.Impl.GetRestrictBackground(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.GetRestrictBackground(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2167,7 +2177,9 @@ func (s *NetworkPolicyManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINetworkPolicyManagerGetRestrictBackgroundByCaller:
-		_result, _err := s.Impl.GetRestrictBackgroundByCaller(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetRestrictBackgroundByCaller(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2181,7 +2193,8 @@ func (s *NetworkPolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetRestrictBackgroundStatus(ctx, _arg_uid)
+		var _result int32
+		_result, _err = s.Impl.GetRestrictBackgroundStatus(ctx, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2233,7 +2246,9 @@ func (s *NetworkPolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetMultipathPreference(ctx, _arg_network)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetMultipathPreference(ctx, _arg_network)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2253,7 +2268,9 @@ func (s *NetworkPolicyManagerStub) OnTransaction(
 				return nil, fmt.Errorf("android.net.NetworkTemplate _arg_template: %w", parcel.ErrIncompleteCodec)
 			}
 		}
-		_result, _err := s.Impl.GetSubscriptionPlan(ctx, _arg_template)
+		var _result telephony.SubscriptionPlan
+		var _err error
+		_result, _err = s.Impl.GetSubscriptionPlan(ctx, _arg_template)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2266,7 +2283,8 @@ func (s *NetworkPolicyManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionINetworkPolicyManagerNotifyStatsProviderWarningOrLimitReached:
-		_err := s.Impl.NotifyStatsProviderWarningOrLimitReached(ctx)
+		var _err error
+		_err = s.Impl.NotifyStatsProviderWarningOrLimitReached(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2282,7 +2300,8 @@ func (s *NetworkPolicyManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetSubscriptionPlans(ctx, _arg_subId)
+		var _result []telephony.SubscriptionPlan
+		_result, _err = s.Impl.GetSubscriptionPlans(ctx, _arg_subId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2350,7 +2369,8 @@ func (s *NetworkPolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetSubscriptionPlansOwner(ctx, _arg_subId)
+		var _result string
+		_result, _err = s.Impl.GetSubscriptionPlansOwner(ctx, _arg_subId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2428,7 +2448,8 @@ func (s *NetworkPolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsUidNetworkingBlocked(ctx, _arg_uid, _arg_meteredNetwork)
+		var _result bool
+		_result, _err = s.Impl.IsUidNetworkingBlocked(ctx, _arg_uid, _arg_meteredNetwork)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2442,7 +2463,8 @@ func (s *NetworkPolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsUidRestrictedOnMeteredNetworks(ctx, _arg_uid)
+		var _result bool
+		_result, _err = s.Impl.IsUidRestrictedOnMeteredNetworks(ctx, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

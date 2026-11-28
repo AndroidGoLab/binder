@@ -539,7 +539,8 @@ func (s *ImeTrackerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.OnStart(ctx, _arg_tag, _arg_uid, _arg_type_, _arg_origin, _arg_reason, _arg_fromUser)
+		var _result viewInputmethod.ImeTrackerToken
+		_result, _err = s.Impl.OnStart(ctx, _arg_tag, _arg_uid, _arg_type_, _arg_origin, _arg_reason, _arg_fromUser)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -617,7 +618,8 @@ func (s *ImeTrackerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnShown(ctx, _arg_statsToken)
+		var _err error
+		_err = s.Impl.OnShown(ctx, _arg_statsToken)
 		return nil, _err
 	case TransactionIImeTrackerOnHidden:
 		var _arg_statsToken viewInputmethod.ImeTrackerToken
@@ -632,10 +634,13 @@ func (s *ImeTrackerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnHidden(ctx, _arg_statsToken)
+		var _err error
+		_err = s.Impl.OnHidden(ctx, _arg_statsToken)
 		return nil, _err
 	case TransactionIImeTrackerHasPendingImeVisibilityRequests:
-		_result, _err := s.Impl.HasPendingImeVisibilityRequests(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.HasPendingImeVisibilityRequests(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

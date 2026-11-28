@@ -594,7 +594,7 @@ func newCmdComAndroidImsInternalUcePresenceIPresenceService_AddListener() *cobra
 
 			var flagPresenceServiceListenerHdl common.UceLong
 
-			result, err := svcProxy.AddListener(ctx, flagPresenceServiceHdl, flagPresenceServiceListener, &flagPresenceServiceListenerHdl)
+			result, flagPresenceServiceListenerHdl, err := svcProxy.AddListener(ctx, flagPresenceServiceHdl, flagPresenceServiceListener, flagPresenceServiceListenerHdl)
 			if err != nil {
 				return fmt.Errorf("com.android.ims.internal.uce.presence.IPresenceService.AddListener: %w", err)
 			}

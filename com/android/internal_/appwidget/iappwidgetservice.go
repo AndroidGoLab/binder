@@ -2742,7 +2742,8 @@ func (s *AppWidgetServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.StartListening(ctx, _arg_host, _arg_hostId, _arg_appWidgetIds)
+		var _result pm.ParceledListSlice
+		_result, _err = s.Impl.StartListening(ctx, _arg_host, _arg_hostId, _arg_appWidgetIds)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2790,7 +2791,8 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.AllocateAppWidgetId(ctx, _arg_hostId)
+		var _result int32
+		_result, _err = s.Impl.AllocateAppWidgetId(ctx, _arg_hostId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2833,7 +2835,8 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAppWidgetServiceDeleteAllHosts:
-		_err := s.Impl.DeleteAllHosts(ctx)
+		var _err error
+		_err = s.Impl.DeleteAllHosts(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2849,7 +2852,8 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAppWidgetViews(ctx, _arg_appWidgetId)
+		var _result widget.RemoteViews
+		_result, _err = s.Impl.GetAppWidgetViews(ctx, _arg_appWidgetId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2869,7 +2873,8 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAppWidgetIdsForHost(ctx, _arg_hostId)
+		var _result []int32
+		_result, _err = s.Impl.GetAppWidgetIdsForHost(ctx, _arg_hostId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2913,7 +2918,8 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CreateAppWidgetConfigIntentSender(ctx, _arg_appWidgetId, _arg_intentFlags)
+		var _result content.IntentSender
+		_result, _err = s.Impl.CreateAppWidgetConfigIntentSender(ctx, _arg_appWidgetId, _arg_intentFlags)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2972,7 +2978,8 @@ func (s *AppWidgetServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.UpdateAppWidgetIds(ctx, _arg_appWidgetIds, _arg_views)
+		var _err error
+		_err = s.Impl.UpdateAppWidgetIds(ctx, _arg_appWidgetIds, _arg_views)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3028,7 +3035,8 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAppWidgetOptions(ctx, _arg_appWidgetId)
+		var _result os.Bundle
+		_result, _err = s.Impl.GetAppWidgetOptions(ctx, _arg_appWidgetId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3087,7 +3095,8 @@ func (s *AppWidgetServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.PartiallyUpdateAppWidgetIds(ctx, _arg_appWidgetIds, _arg_views)
+		var _err error
+		_err = s.Impl.PartiallyUpdateAppWidgetIds(ctx, _arg_appWidgetIds, _arg_views)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3120,7 +3129,8 @@ func (s *AppWidgetServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.UpdateAppWidgetProvider(ctx, _arg_provider, _arg_views)
+		var _err error
+		_err = s.Impl.UpdateAppWidgetProvider(ctx, _arg_provider, _arg_views)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3202,7 +3212,8 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetInstalledProvidersForProfile(ctx, _arg_categoryFilter, _arg_profileId, _arg_packageName)
+		var _result pm.ParceledListSlice
+		_result, _err = s.Impl.GetInstalledProvidersForProfile(ctx, _arg_categoryFilter, _arg_profileId, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3222,7 +3233,8 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAppWidgetInfo(ctx, _arg_appWidgetId)
+		var _result androidAppwidget.AppWidgetProviderInfo
+		_result, _err = s.Impl.GetAppWidgetInfo(ctx, _arg_appWidgetId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3242,7 +3254,8 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.HasBindAppWidgetPermission(ctx, _arg_packageName)
+		var _result bool
+		_result, _err = s.Impl.HasBindAppWidgetPermission(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3307,7 +3320,8 @@ func (s *AppWidgetServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.BindAppWidgetId(ctx, _arg_appWidgetId, _arg_providerProfileId, _arg_providerComponent, _arg_options)
+		var _result bool
+		_result, _err = s.Impl.BindAppWidgetId(ctx, _arg_appWidgetId, _arg_providerProfileId, _arg_providerComponent, _arg_options)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3380,7 +3394,8 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.BindRemoteViewsService(ctx, _arg_appWidgetId, _arg_intent, _arg_caller, _arg_token, _arg_connection, _arg_flags)
+		var _result bool
+		_result, _err = s.Impl.BindRemoteViewsService(ctx, _arg_appWidgetId, _arg_intent, _arg_caller, _arg_token, _arg_connection, _arg_flags)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3426,7 +3441,8 @@ func (s *AppWidgetServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.NotifyProviderInheritance(ctx, _arg_componentNames)
+		var _err error
+		_err = s.Impl.NotifyProviderInheritance(ctx, _arg_componentNames)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3447,7 +3463,9 @@ func (s *AppWidgetServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetAppWidgetIds(ctx, _arg_providerComponent)
+		var _result []int32
+		var _err error
+		_result, _err = s.Impl.GetAppWidgetIds(ctx, _arg_providerComponent)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3471,7 +3489,8 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsBoundWidgetPackage(ctx, _arg_packageName)
+		var _result bool
+		_result, _err = s.Impl.IsBoundWidgetPackage(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3521,7 +3540,8 @@ func (s *AppWidgetServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.RequestPinAppWidget(ctx, _arg_packageName, _arg_providerComponent, _arg_extras, _arg_resultIntent)
+		var _result bool
+		_result, _err = s.Impl.RequestPinAppWidget(ctx, _arg_packageName, _arg_providerComponent, _arg_extras, _arg_resultIntent)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3543,7 +3563,9 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAppWidgetServiceIsRequestPinAppWidgetSupported:
-		_result, _err := s.Impl.IsRequestPinAppWidgetSupported(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsRequestPinAppWidgetSupported(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3623,7 +3645,8 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetWidgetPreview(ctx, _arg_providerComponent, _arg_profileId, _arg_widgetCategory)
+		var _result widget.RemoteViews
+		_result, _err = s.Impl.GetWidgetPreview(ctx, _arg_providerComponent, _arg_profileId, _arg_widgetCategory)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

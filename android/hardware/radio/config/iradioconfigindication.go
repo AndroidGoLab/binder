@@ -248,7 +248,8 @@ func (s *RadioConfigIndicationStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnSimultaneousCallingSupportChanged(ctx, _arg_enabledLogicalSlots)
+		var _err error
+		_err = s.Impl.OnSimultaneousCallingSupportChanged(ctx, _arg_enabledLogicalSlots)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

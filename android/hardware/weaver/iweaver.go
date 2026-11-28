@@ -294,7 +294,9 @@ func (s *WeaverStub) OnTransaction(
 
 	switch code {
 	case TransactionIWeaverGetConfig:
-		_result, _err := s.Impl.GetConfig(ctx)
+		var _result WeaverConfig
+		var _err error
+		_result, _err = s.Impl.GetConfig(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -319,7 +321,8 @@ func (s *WeaverStub) OnTransaction(
 			}
 			_arg_key = _bytes
 		}
-		_result, _err := s.Impl.Read(ctx, _arg_slotId, _arg_key)
+		var _result WeaverReadResponse
+		_result, _err = s.Impl.Read(ctx, _arg_slotId, _arg_key)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

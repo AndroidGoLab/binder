@@ -307,7 +307,9 @@ func (s *BinderWorkSourceServiceStub) OnTransaction(
 
 	switch code {
 	case TransactionIBinderWorkSourceServiceGetIncomingWorkSourceUid:
-		_result, _err := s.Impl.GetIncomingWorkSourceUid(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetIncomingWorkSourceUid(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -317,7 +319,9 @@ func (s *BinderWorkSourceServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIBinderWorkSourceServiceGetBinderCallingUid:
-		_result, _err := s.Impl.GetBinderCallingUid(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetBinderCallingUid(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -327,7 +331,9 @@ func (s *BinderWorkSourceServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIBinderWorkSourceServiceGetThreadLocalWorkSourceUid:
-		_result, _err := s.Impl.GetThreadLocalWorkSourceUid(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetThreadLocalWorkSourceUid(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -350,7 +356,8 @@ func (s *BinderWorkSourceServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBinderWorkSourceServiceClearWorkSourceProvider:
-		_err := s.Impl.ClearWorkSourceProvider(ctx)
+		var _err error
+		_err = s.Impl.ClearWorkSourceProvider(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

@@ -685,7 +685,8 @@ func (s *TrustAgentServiceStub) OnTransaction(
 		_err = s.Impl.OnUserRequestedUnlock(ctx, _arg_dismissKeyguard)
 		return nil, _err
 	case TransactionITrustAgentServiceOnUserMayRequestUnlock:
-		_err := s.Impl.OnUserMayRequestUnlock(ctx)
+		var _err error
+		_err = s.Impl.OnUserMayRequestUnlock(ctx)
 		return nil, _err
 	case TransactionITrustAgentServiceOnUnlockLockout:
 		_arg_timeoutMs, _err := _data.ReadInt32()
@@ -695,13 +696,16 @@ func (s *TrustAgentServiceStub) OnTransaction(
 		_err = s.Impl.OnUnlockLockout(ctx, _arg_timeoutMs)
 		return nil, _err
 	case TransactionITrustAgentServiceOnTrustTimeout:
-		_err := s.Impl.OnTrustTimeout(ctx)
+		var _err error
+		_err = s.Impl.OnTrustTimeout(ctx)
 		return nil, _err
 	case TransactionITrustAgentServiceOnDeviceLocked:
-		_err := s.Impl.OnDeviceLocked(ctx)
+		var _err error
+		_err = s.Impl.OnDeviceLocked(ctx)
 		return nil, _err
 	case TransactionITrustAgentServiceOnDeviceUnlocked:
-		_err := s.Impl.OnDeviceUnlocked(ctx)
+		var _err error
+		_err = s.Impl.OnDeviceUnlocked(ctx)
 		return nil, _err
 	case TransactionITrustAgentServiceOnConfigure:
 		var _arg_options []os.PersistableBundle
@@ -736,7 +740,8 @@ func (s *TrustAgentServiceStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_err := s.Impl.OnConfigure(ctx, _arg_options, _arg_token)
+		var _err error
+		_err = s.Impl.OnConfigure(ctx, _arg_options, _arg_token)
 		return nil, _err
 	case TransactionITrustAgentServiceSetCallback:
 		var _arg_callback ITrustAgentServiceCallback
@@ -749,7 +754,8 @@ func (s *TrustAgentServiceStub) OnTransaction(
 				_arg_callback = NewTrustAgentServiceCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.SetCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.SetCallback(ctx, _arg_callback)
 		return nil, _err
 	case TransactionITrustAgentServiceOnEscrowTokenAdded:
 		var _arg_token []byte

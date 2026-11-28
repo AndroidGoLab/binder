@@ -376,7 +376,8 @@ func (s *ExplicitHealthCheckServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.SetCallback(ctx, _arg_callback)
 		return nil, _err
 	case TransactionIExplicitHealthCheckServiceRequest:
 		_arg_packageName, _err := _data.ReadString16()
@@ -405,7 +406,8 @@ func (s *ExplicitHealthCheckServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.GetSupportedPackages(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.GetSupportedPackages(ctx, _arg_callback)
 		return nil, _err
 	case TransactionIExplicitHealthCheckServiceGetRequestedPackages:
 		var _arg_callback os.RemoteCallback
@@ -420,7 +422,8 @@ func (s *ExplicitHealthCheckServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.GetRequestedPackages(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.GetRequestedPackages(ctx, _arg_callback)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

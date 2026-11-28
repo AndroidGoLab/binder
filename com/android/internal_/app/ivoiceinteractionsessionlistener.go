@@ -239,10 +239,12 @@ func (s *VoiceInteractionSessionListenerStub) OnTransaction(
 
 	switch code {
 	case TransactionIVoiceInteractionSessionListenerOnVoiceSessionShown:
-		_err := s.Impl.OnVoiceSessionShown(ctx)
+		var _err error
+		_err = s.Impl.OnVoiceSessionShown(ctx)
 		return nil, _err
 	case TransactionIVoiceInteractionSessionListenerOnVoiceSessionHidden:
-		_err := s.Impl.OnVoiceSessionHidden(ctx)
+		var _err error
+		_err = s.Impl.OnVoiceSessionHidden(ctx)
 		return nil, _err
 	case TransactionIVoiceInteractionSessionListenerOnVoiceSessionWindowVisibilityChanged:
 		_arg_visible, _err := _data.ReadBool()
@@ -264,7 +266,8 @@ func (s *VoiceInteractionSessionListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnSetUiHints(ctx, _arg_args)
+		var _err error
+		_err = s.Impl.OnSetUiHints(ctx, _arg_args)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

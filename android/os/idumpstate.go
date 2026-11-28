@@ -430,7 +430,8 @@ func (s *DumpstateStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.PreDumpUiData(ctx)
+		var _err error
+		_err = s.Impl.PreDumpUiData(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -502,7 +503,8 @@ func (s *DumpstateStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.CancelBugreport(ctx)
+		var _err error
+		_err = s.Impl.CancelBugreport(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

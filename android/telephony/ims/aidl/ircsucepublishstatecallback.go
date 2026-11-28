@@ -132,7 +132,8 @@ func (s *RcsUcePublishStateCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnPublishUpdated(ctx, _arg_attributes)
+		var _err error
+		_err = s.Impl.OnPublishUpdated(ctx, _arg_attributes)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

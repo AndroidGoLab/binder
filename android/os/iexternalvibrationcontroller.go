@@ -155,7 +155,9 @@ func (s *ExternalVibrationControllerStub) OnTransaction(
 
 	switch code {
 	case TransactionIExternalVibrationControllerMute:
-		_result, _err := s.Impl.Mute(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.Mute(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -165,7 +167,9 @@ func (s *ExternalVibrationControllerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIExternalVibrationControllerUnmute:
-		_result, _err := s.Impl.Unmute(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.Unmute(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

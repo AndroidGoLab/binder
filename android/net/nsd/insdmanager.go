@@ -168,7 +168,8 @@ func (s *NsdManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.Connect(ctx, _arg_cb, _arg_useJavaBackend)
+		var _result INsdServiceConnector
+		_result, _err = s.Impl.Connect(ctx, _arg_cb, _arg_useJavaBackend)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

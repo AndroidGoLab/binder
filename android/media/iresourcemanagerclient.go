@@ -155,7 +155,9 @@ func (s *ResourceManagerClientStub) OnTransaction(
 
 	switch code {
 	case TransactionIResourceManagerClientReclaimResource:
-		_result, _err := s.Impl.ReclaimResource(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.ReclaimResource(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -165,7 +167,9 @@ func (s *ResourceManagerClientStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIResourceManagerClientGetName:
-		_result, _err := s.Impl.GetName(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetName(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

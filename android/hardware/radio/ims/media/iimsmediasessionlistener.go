@@ -571,7 +571,8 @@ func (s *ImsMediaSessionListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnFirstMediaPacketReceived(ctx, _arg_config)
+		var _err error
+		_err = s.Impl.OnFirstMediaPacketReceived(ctx, _arg_config)
 		return nil, _err
 	case TransactionIImsMediaSessionListenerOnHeaderExtensionReceived:
 		var _arg_extensions []RtpHeaderExtension
@@ -598,7 +599,8 @@ func (s *ImsMediaSessionListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnHeaderExtensionReceived(ctx, _arg_extensions)
+		var _err error
+		_err = s.Impl.OnHeaderExtensionReceived(ctx, _arg_extensions)
 		return nil, _err
 	case TransactionIImsMediaSessionListenerNotifyMediaQualityStatus:
 		var _arg_quality MediaQualityStatus
@@ -613,7 +615,8 @@ func (s *ImsMediaSessionListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.NotifyMediaQualityStatus(ctx, _arg_quality)
+		var _err error
+		_err = s.Impl.NotifyMediaQualityStatus(ctx, _arg_quality)
 		return nil, _err
 	case TransactionIImsMediaSessionListenerTriggerAnbrQuery:
 		var _arg_config RtpConfig
@@ -628,7 +631,8 @@ func (s *ImsMediaSessionListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.TriggerAnbrQuery(ctx, _arg_config)
+		var _err error
+		_err = s.Impl.TriggerAnbrQuery(ctx, _arg_config)
 		return nil, _err
 	case TransactionIImsMediaSessionListenerOnDtmfReceived:
 		_raw_dtmfDigit, _err := _data.ReadInt32()
@@ -655,7 +659,8 @@ func (s *ImsMediaSessionListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnCallQualityChanged(ctx, _arg_callQuality)
+		var _err error
+		_err = s.Impl.OnCallQualityChanged(ctx, _arg_callQuality)
 		return nil, _err
 	case TransactionIImsMediaSessionListenerNotifyRtpReceptionStats:
 		var _arg_stats RtpReceptionStats
@@ -670,7 +675,8 @@ func (s *ImsMediaSessionListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.NotifyRtpReceptionStats(ctx, _arg_stats)
+		var _err error
+		_err = s.Impl.NotifyRtpReceptionStats(ctx, _arg_stats)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

@@ -162,11 +162,9 @@ func newCmdAndroidMediaTvTunerresourcemanagerITunerResourceManager_RegisterClien
 			}
 			var flagListener tunerresourcemanager.IResourcesReclaimListener = tunerresourcemanager.NewResourcesReclaimListenerProxy(flagListenerBinder)
 
+			flagClientIdLen, _ := cmd.Flags().GetInt32("client-id-length")
 			var flagClientId []int32
-			if _n, _ := cmd.Flags().GetInt32("client-id-length"); _n > 0 {
-				flagClientId = make([]int32, _n)
-			}
-			err = svcProxy.RegisterClientProfile(ctx, flagProfile, flagListener, &flagClientId)
+			flagClientId, err = svcProxy.RegisterClientProfile(ctx, flagProfile, flagListener, int(flagClientIdLen))
 			if err != nil {
 				return fmt.Errorf("android.media.tv.tunerresourcemanager.ITunerResourceManager.RegisterClientProfile: %w", err)
 			}
@@ -672,11 +670,9 @@ func newCmdAndroidMediaTvTunerresourcemanagerITunerResourceManager_RequestFronte
 			flagRequest.FrontendType, _ = cmd.Flags().GetInt32("request-frontend-type")
 			flagRequest.DesiredId, _ = cmd.Flags().GetInt32("request-desired-id")
 
+			flagFrontendHandleLen, _ := cmd.Flags().GetInt32("frontend-handle-length")
 			var flagFrontendHandle []int32
-			if _n, _ := cmd.Flags().GetInt32("frontend-handle-length"); _n > 0 {
-				flagFrontendHandle = make([]int32, _n)
-			}
-			result, err := svcProxy.RequestFrontend(ctx, flagRequest, &flagFrontendHandle)
+			result, flagFrontendHandle, err := svcProxy.RequestFrontend(ctx, flagRequest, int(flagFrontendHandleLen))
 			if err != nil {
 				return fmt.Errorf("android.media.tv.tunerresourcemanager.ITunerResourceManager.RequestFrontend: %w", err)
 			}
@@ -958,11 +954,9 @@ func newCmdAndroidMediaTvTunerresourcemanagerITunerResourceManager_RequestDemux(
 			flagRequest.ClientId, _ = cmd.Flags().GetInt32("request-client-id")
 			flagRequest.DesiredFilterTypes, _ = cmd.Flags().GetInt32("request-desired-filter-types")
 
+			flagDemuxHandleLen, _ := cmd.Flags().GetInt32("demux-handle-length")
 			var flagDemuxHandle []int32
-			if _n, _ := cmd.Flags().GetInt32("demux-handle-length"); _n > 0 {
-				flagDemuxHandle = make([]int32, _n)
-			}
-			result, err := svcProxy.RequestDemux(ctx, flagRequest, &flagDemuxHandle)
+			result, flagDemuxHandle, err := svcProxy.RequestDemux(ctx, flagRequest, int(flagDemuxHandleLen))
 			if err != nil {
 				return fmt.Errorf("android.media.tv.tunerresourcemanager.ITunerResourceManager.RequestDemux: %w", err)
 			}
@@ -1014,11 +1008,9 @@ func newCmdAndroidMediaTvTunerresourcemanagerITunerResourceManager_RequestDescra
 			var flagRequest tunerresourcemanager.TunerDescramblerRequest
 			flagRequest.ClientId, _ = cmd.Flags().GetInt32("request-client-id")
 
+			flagDescramblerHandleLen, _ := cmd.Flags().GetInt32("descrambler-handle-length")
 			var flagDescramblerHandle []int32
-			if _n, _ := cmd.Flags().GetInt32("descrambler-handle-length"); _n > 0 {
-				flagDescramblerHandle = make([]int32, _n)
-			}
-			result, err := svcProxy.RequestDescrambler(ctx, flagRequest, &flagDescramblerHandle)
+			result, flagDescramblerHandle, err := svcProxy.RequestDescrambler(ctx, flagRequest, int(flagDescramblerHandleLen))
 			if err != nil {
 				return fmt.Errorf("android.media.tv.tunerresourcemanager.ITunerResourceManager.RequestDescrambler: %w", err)
 			}
@@ -1070,11 +1062,9 @@ func newCmdAndroidMediaTvTunerresourcemanagerITunerResourceManager_RequestCasSes
 			flagRequest.ClientId, _ = cmd.Flags().GetInt32("request-client-id")
 			flagRequest.CasSystemId, _ = cmd.Flags().GetInt32("request-cas-system-id")
 
+			flagCasSessionHandleLen, _ := cmd.Flags().GetInt32("cas-session-handle-length")
 			var flagCasSessionHandle []int32
-			if _n, _ := cmd.Flags().GetInt32("cas-session-handle-length"); _n > 0 {
-				flagCasSessionHandle = make([]int32, _n)
-			}
-			result, err := svcProxy.RequestCasSession(ctx, flagRequest, &flagCasSessionHandle)
+			result, flagCasSessionHandle, err := svcProxy.RequestCasSession(ctx, flagRequest, int(flagCasSessionHandleLen))
 			if err != nil {
 				return fmt.Errorf("android.media.tv.tunerresourcemanager.ITunerResourceManager.RequestCasSession: %w", err)
 			}
@@ -1127,11 +1117,9 @@ func newCmdAndroidMediaTvTunerresourcemanagerITunerResourceManager_RequestCiCam(
 			flagRequest.ClientId, _ = cmd.Flags().GetInt32("request-client-id")
 			flagRequest.CiCamId, _ = cmd.Flags().GetInt32("request-ci-cam-id")
 
+			flagCiCamHandleLen, _ := cmd.Flags().GetInt32("ci-cam-handle-length")
 			var flagCiCamHandle []int32
-			if _n, _ := cmd.Flags().GetInt32("ci-cam-handle-length"); _n > 0 {
-				flagCiCamHandle = make([]int32, _n)
-			}
-			result, err := svcProxy.RequestCiCam(ctx, flagRequest, &flagCiCamHandle)
+			result, flagCiCamHandle, err := svcProxy.RequestCiCam(ctx, flagRequest, int(flagCiCamHandleLen))
 			if err != nil {
 				return fmt.Errorf("android.media.tv.tunerresourcemanager.ITunerResourceManager.RequestCiCam: %w", err)
 			}
@@ -1183,11 +1171,9 @@ func newCmdAndroidMediaTvTunerresourcemanagerITunerResourceManager_RequestLnb() 
 			var flagRequest tunerresourcemanager.TunerLnbRequest
 			flagRequest.ClientId, _ = cmd.Flags().GetInt32("request-client-id")
 
+			flagLnbHandleLen, _ := cmd.Flags().GetInt32("lnb-handle-length")
 			var flagLnbHandle []int32
-			if _n, _ := cmd.Flags().GetInt32("lnb-handle-length"); _n > 0 {
-				flagLnbHandle = make([]int32, _n)
-			}
-			result, err := svcProxy.RequestLnb(ctx, flagRequest, &flagLnbHandle)
+			result, flagLnbHandle, err := svcProxy.RequestLnb(ctx, flagRequest, int(flagLnbHandleLen))
 			if err != nil {
 				return fmt.Errorf("android.media.tv.tunerresourcemanager.ITunerResourceManager.RequestLnb: %w", err)
 			}

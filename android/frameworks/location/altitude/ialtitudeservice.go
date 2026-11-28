@@ -231,7 +231,9 @@ func (s *AltitudeServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.AddMslAltitudeToLocation(ctx, _arg_request)
+		var _result AddMslAltitudeToLocationResponse
+		var _err error
+		_result, _err = s.Impl.AddMslAltitudeToLocation(ctx, _arg_request)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -256,7 +258,9 @@ func (s *AltitudeServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetGeoidHeight(ctx, _arg_request)
+		var _result GetGeoidHeightResponse
+		var _err error
+		_result, _err = s.Impl.GetGeoidHeight(ctx, _arg_request)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

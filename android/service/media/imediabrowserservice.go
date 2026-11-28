@@ -609,7 +609,8 @@ func (s *MediaBrowserServiceStub) OnTransaction(
 				_arg_callbacks = NewMediaBrowserServiceCallbacksProxy(_callbacksBinder)
 			}
 		}
-		_err := s.Impl.Disconnect(ctx, _arg_callbacks)
+		var _err error
+		_err = s.Impl.Disconnect(ctx, _arg_callbacks)
 		return nil, _err
 	case TransactionIMediaBrowserServiceAddSubscriptionDeprecated:
 		_arg_uri, _err := _data.ReadString16()

@@ -865,7 +865,8 @@ func (s *GeofenceHardwareStub) OnTransaction(
 				_arg_service = androidLocation.NewGpsGeofenceHardwareProxy(_serviceBinder)
 			}
 		}
-		_err := s.Impl.SetGpsGeofenceHardware(ctx, _arg_service)
+		var _err error
+		_err = s.Impl.SetGpsGeofenceHardware(ctx, _arg_service)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -896,7 +897,8 @@ func (s *GeofenceHardwareStub) OnTransaction(
 				_arg_service = androidLocation.NewFusedGeofenceHardwareProxy(_serviceBinder)
 			}
 		}
-		_err := s.Impl.SetFusedGeofenceHardware(ctx, _arg_service)
+		var _err error
+		_err = s.Impl.SetFusedGeofenceHardware(ctx, _arg_service)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -917,7 +919,9 @@ func (s *GeofenceHardwareStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIGeofenceHardwareGetMonitoringTypes:
-		_result, _err := s.Impl.GetMonitoringTypes(ctx)
+		var _result []int32
+		var _err error
+		_result, _err = s.Impl.GetMonitoringTypes(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -938,7 +942,8 @@ func (s *GeofenceHardwareStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetStatusOfMonitoringType(ctx, _arg_monitoringType)
+		var _result int32
+		_result, _err = s.Impl.GetStatusOfMonitoringType(ctx, _arg_monitoringType)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -974,7 +979,8 @@ func (s *GeofenceHardwareStub) OnTransaction(
 				_arg_callback = NewGeofenceHardwareCallbackProxy(_callbackBinder)
 			}
 		}
-		_result, _err := s.Impl.AddCircularFence(ctx, _arg_monitoringType, _arg_request, _arg_callback)
+		var _result bool
+		_result, _err = s.Impl.AddCircularFence(ctx, _arg_monitoringType, _arg_request, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1004,7 +1010,8 @@ func (s *GeofenceHardwareStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.RemoveGeofence(ctx, _arg_id, _arg_monitoringType)
+		var _result bool
+		_result, _err = s.Impl.RemoveGeofence(ctx, _arg_id, _arg_monitoringType)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1022,7 +1029,8 @@ func (s *GeofenceHardwareStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.PauseGeofence(ctx, _arg_id, _arg_monitoringType)
+		var _result bool
+		_result, _err = s.Impl.PauseGeofence(ctx, _arg_id, _arg_monitoringType)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1044,7 +1052,8 @@ func (s *GeofenceHardwareStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ResumeGeofence(ctx, _arg_id, _arg_monitoringType, _arg_monitorTransitions)
+		var _result bool
+		_result, _err = s.Impl.ResumeGeofence(ctx, _arg_id, _arg_monitoringType, _arg_monitorTransitions)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1068,7 +1077,8 @@ func (s *GeofenceHardwareStub) OnTransaction(
 				_arg_callback = NewGeofenceHardwareMonitorCallbackProxy(_callbackBinder)
 			}
 		}
-		_result, _err := s.Impl.RegisterForMonitorStateChangeCallback(ctx, _arg_monitoringType, _arg_callback)
+		var _result bool
+		_result, _err = s.Impl.RegisterForMonitorStateChangeCallback(ctx, _arg_monitoringType, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1104,7 +1114,8 @@ func (s *GeofenceHardwareStub) OnTransaction(
 				_arg_callback = NewGeofenceHardwareMonitorCallbackProxy(_callbackBinder)
 			}
 		}
-		_result, _err := s.Impl.UnregisterForMonitorStateChangeCallback(ctx, _arg_monitoringType, _arg_callback)
+		var _result bool
+		_result, _err = s.Impl.UnregisterForMonitorStateChangeCallback(ctx, _arg_monitoringType, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

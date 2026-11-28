@@ -204,7 +204,7 @@ type ILocationManager interface {
 	SetTestProviderLocation(ctx context.Context, provider string, location Location, packageName string) error
 	SetTestProviderEnabled(ctx context.Context, provider string, enabled bool, packageName string) error
 	GetGnssTimeMillis(ctx context.Context) (LocationTime, error)
-	SendExtraCommand(ctx context.Context, provider string, command string, extras *os.Bundle) error
+	SendExtraCommand(ctx context.Context, provider string, command string, extras os.Bundle) (os.Bundle, error)
 	GetBackgroundThrottlingWhitelist(ctx context.Context) ([]string, error)
 	GetIgnoreSettingsAllowlist(ctx context.Context) (os.PackageTagsList, error)
 	GetAdasAllowlist(ctx context.Context) (os.PackageTagsList, error)
@@ -4468,11 +4468,9 @@ func (p *LocationManagerProxy) SendExtraCommand(
 	ctx context.Context,
 	provider string,
 	command string,
-	extras *os.Bundle,
-) (_err error) {
-	if extras == nil {
-		return fmt.Errorf("%s: nil extras destination", DescriptorILocationManager+"."+MethodILocationManagerSendExtraCommand)
-	}
+	extras os.Bundle,
+) (_outExtras os.Bundle, _err error) {
+	_outExtras = extras
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -4496,8 +4494,8 @@ func (p *LocationManagerProxy) SendExtraCommand(
 		_data.WriteString16(provider)
 		_data.WriteString16(command)
 		_data.WriteInt32(1)
-		if _err := (*extras).MarshalParcel(ctx, _data); _err != nil {
-			return _err
+		if _err := _outExtras.MarshalParcel(ctx, _data); _err != nil {
+			return _outExtras, _err
 		}
 	} else {
 		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
@@ -4505,7 +4503,7 @@ func (p *LocationManagerProxy) SendExtraCommand(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
-					return fmt.Errorf("%s: device parameter %d: %w", DescriptorILocationManager+"."+MethodILocationManagerSendExtraCommand, _di, _err)
+					return _outExtras, fmt.Errorf("%s: device parameter %d: %w", DescriptorILocationManager+"."+MethodILocationManagerSendExtraCommand, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(provider)
@@ -4513,8 +4511,8 @@ func (p *LocationManagerProxy) SendExtraCommand(
 				_data.WriteString16(command)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := (*extras).MarshalParcel(ctx, _data); _err != nil {
-					return _err
+				if _err := _outExtras.MarshalParcel(ctx, _data); _err != nil {
+					return _outExtras, _err
 				}
 			}
 		}
@@ -4522,7 +4520,7 @@ func (p *LocationManagerProxy) SendExtraCommand(
 
 	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationManager, MethodILocationManagerSendExtraCommand)
 	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorILocationManager, MethodILocationManagerSendExtraCommand, _err)
+		return _outExtras, fmt.Errorf("resolving %s.%s: %w", DescriptorILocationManager, MethodILocationManagerSendExtraCommand, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
@@ -4535,10 +4533,10 @@ func (p *LocationManagerProxy) SendExtraCommand(
 		}()
 	}
 	if _err != nil {
-		return _err
+		return _outExtras, _err
 	}
 	if !_replyOwned {
-		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerSendExtraCommand)
+		return _outExtras, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorILocationManager+"."+MethodILocationManagerSendExtraCommand)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -4550,17 +4548,17 @@ func (p *LocationManagerProxy) SendExtraCommand(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _err
+		return _outExtras, _err
 	}
 	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _err
+				return _outExtras, _err
 			}
 			if _nullInd != 0 {
-				if _err = (*extras).UnmarshalParcel(_reply); _err != nil {
-					return _err
+				if _err = _outExtras.UnmarshalParcel(_reply); _err != nil {
+					return _outExtras, _err
 				}
 			}
 		}
@@ -4571,11 +4569,11 @@ func (p *LocationManagerProxy) SendExtraCommand(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _err
+						return _outExtras, _err
 					}
 					if _nullInd != 0 {
-						if _err = (*extras).UnmarshalParcel(_reply); _err != nil {
-							return _err
+						if _err = _outExtras.UnmarshalParcel(_reply); _err != nil {
+							return _outExtras, _err
 						}
 					}
 				}
@@ -4583,7 +4581,7 @@ func (p *LocationManagerProxy) SendExtraCommand(
 		}
 	}
 
-	return nil
+	return _outExtras, nil
 }
 
 func (p *LocationManagerProxy) GetBackgroundThrottlingWhitelist(
@@ -4788,7 +4786,8 @@ func (s *LocationManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetLastLocation(ctx, _arg_provider, _arg_request, _arg_packageName)
+		var _result Location
+		_result, _err = s.Impl.GetLastLocation(ctx, _arg_provider, _arg_request, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4838,7 +4837,8 @@ func (s *LocationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetCurrentLocation(ctx, _arg_provider, _arg_request, _arg_callback, _arg_packageName, _arg_listenerId)
+		var _result os.ICancellationSignal
+		_result, _err = s.Impl.GetCurrentLocation(ctx, _arg_provider, _arg_request, _arg_callback, _arg_packageName, _arg_listenerId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4930,7 +4930,8 @@ func (s *LocationManagerStub) OnTransaction(
 				_arg_listener = NewLocationListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.UnregisterLocationListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.UnregisterLocationListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5019,7 +5020,8 @@ func (s *LocationManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.UnregisterLocationPendingIntent(ctx, _arg_pendingIntent)
+		var _err error
+		_err = s.Impl.UnregisterLocationPendingIntent(ctx, _arg_pendingIntent)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5052,7 +5054,8 @@ func (s *LocationManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.InjectLocation(ctx, _arg_location)
+		var _err error
+		_err = s.Impl.InjectLocation(ctx, _arg_location)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5205,7 +5208,8 @@ func (s *LocationManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.RemoveGeofence(ctx, _arg_intent)
+		var _err error
+		_err = s.Impl.RemoveGeofence(ctx, _arg_intent)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5226,7 +5230,9 @@ func (s *LocationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionILocationManagerIsGeocodeAvailable:
-		_result, _err := s.Impl.IsGeocodeAvailable(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsGeocodeAvailable(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5258,7 +5264,8 @@ func (s *LocationManagerStub) OnTransaction(
 				_arg_callback = locationProvider.NewGeocodeCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.ReverseGeocode(ctx, _arg_request, _arg_callback)
+		var _err error
+		_err = s.Impl.ReverseGeocode(ctx, _arg_request, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5301,7 +5308,8 @@ func (s *LocationManagerStub) OnTransaction(
 				_arg_callback = locationProvider.NewGeocodeCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.ForwardGeocode(ctx, _arg_request, _arg_callback)
+		var _err error
+		_err = s.Impl.ForwardGeocode(ctx, _arg_request, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5322,7 +5330,9 @@ func (s *LocationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionILocationManagerGetGnssCapabilities:
-		_result, _err := s.Impl.GetGnssCapabilities(ctx)
+		var _result GnssCapabilities
+		var _err error
+		_result, _err = s.Impl.GetGnssCapabilities(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5335,7 +5345,9 @@ func (s *LocationManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionILocationManagerGetGnssYearOfHardware:
-		_result, _err := s.Impl.GetGnssYearOfHardware(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetGnssYearOfHardware(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5345,7 +5357,9 @@ func (s *LocationManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionILocationManagerGetGnssHardwareModelName:
-		_result, _err := s.Impl.GetGnssHardwareModelName(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetGnssHardwareModelName(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5355,7 +5369,9 @@ func (s *LocationManagerStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionILocationManagerGetGnssAntennaInfos:
-		_result, _err := s.Impl.GetGnssAntennaInfos(ctx)
+		var _result []GnssAntennaInfo
+		var _err error
+		_result, _err = s.Impl.GetGnssAntennaInfos(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5427,7 +5443,8 @@ func (s *LocationManagerStub) OnTransaction(
 				_arg_callback = NewGnssStatusListenerProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.UnregisterGnssStatusCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.UnregisterGnssStatusCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5500,7 +5517,8 @@ func (s *LocationManagerStub) OnTransaction(
 				_arg_callback = NewGnssNmeaListenerProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.UnregisterGnssNmeaCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.UnregisterGnssNmeaCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5585,7 +5603,8 @@ func (s *LocationManagerStub) OnTransaction(
 				_arg_listener = NewGnssMeasurementsListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.RemoveGnssMeasurementsListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.RemoveGnssMeasurementsListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5618,7 +5637,8 @@ func (s *LocationManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.InjectGnssMeasurementCorrections(ctx, _arg_corrections)
+		var _err error
+		_err = s.Impl.InjectGnssMeasurementCorrections(ctx, _arg_corrections)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5679,7 +5699,8 @@ func (s *LocationManagerStub) OnTransaction(
 				_arg_listener = NewGnssNavigationMessageListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.RemoveGnssNavigationMessageListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.RemoveGnssNavigationMessageListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5752,7 +5773,8 @@ func (s *LocationManagerStub) OnTransaction(
 				_arg_listener = NewGnssAntennaInfoListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.RemoveGnssAntennaInfoListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.RemoveGnssAntennaInfoListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5783,7 +5805,8 @@ func (s *LocationManagerStub) OnTransaction(
 				_arg_listener = locationProvider.NewProviderRequestListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.AddProviderRequestListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.AddProviderRequestListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5814,7 +5837,8 @@ func (s *LocationManagerStub) OnTransaction(
 				_arg_listener = locationProvider.NewProviderRequestListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.RemoveProviderRequestListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.RemoveProviderRequestListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5835,7 +5859,9 @@ func (s *LocationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionILocationManagerGetGnssBatchSize:
-		_result, _err := s.Impl.GetGnssBatchSize(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetGnssBatchSize(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5891,7 +5917,8 @@ func (s *LocationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionILocationManagerFlushGnssBatch:
-		_err := s.Impl.FlushGnssBatch(ctx)
+		var _err error
+		_err = s.Impl.FlushGnssBatch(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5900,7 +5927,8 @@ func (s *LocationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionILocationManagerStopGnssBatch:
-		_err := s.Impl.StopGnssBatch(ctx)
+		var _err error
+		_err = s.Impl.StopGnssBatch(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5913,7 +5941,8 @@ func (s *LocationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.HasProvider(ctx, _arg_provider)
+		var _result bool
+		_result, _err = s.Impl.HasProvider(ctx, _arg_provider)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5923,7 +5952,9 @@ func (s *LocationManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionILocationManagerGetAllProviders:
-		_result, _err := s.Impl.GetAllProviders(ctx)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.GetAllProviders(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5956,7 +5987,8 @@ func (s *LocationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetProviders(ctx, _arg_criteria, _arg_enabledOnly)
+		var _result []string
+		_result, _err = s.Impl.GetProviders(ctx, _arg_criteria, _arg_enabledOnly)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5989,7 +6021,8 @@ func (s *LocationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetBestProvider(ctx, _arg_criteria, _arg_enabledOnly)
+		var _result string
+		_result, _err = s.Impl.GetBestProvider(ctx, _arg_criteria, _arg_enabledOnly)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6003,7 +6036,8 @@ func (s *LocationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetProviderProperties(ctx, _arg_provider)
+		var _result locationProvider.ProviderProperties
+		_result, _err = s.Impl.GetProviderProperties(ctx, _arg_provider)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6027,7 +6061,8 @@ func (s *LocationManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsProviderPackage(ctx, _arg_provider, _arg_packageName)
+		var _result bool
+		_result, _err = s.Impl.IsProviderPackage(ctx, _arg_provider, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6041,7 +6076,8 @@ func (s *LocationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetProviderPackages(ctx, _arg_provider)
+		var _result []string
+		_result, _err = s.Impl.GetProviderPackages(ctx, _arg_provider)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6071,7 +6107,9 @@ func (s *LocationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionILocationManagerGetExtraLocationControllerPackage:
-		_result, _err := s.Impl.GetExtraLocationControllerPackage(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetExtraLocationControllerPackage(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6094,7 +6132,9 @@ func (s *LocationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionILocationManagerIsExtraLocationControllerPackageEnabled:
-		_result, _err := s.Impl.IsExtraLocationControllerPackageEnabled(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsExtraLocationControllerPackageEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6111,7 +6151,8 @@ func (s *LocationManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsProviderEnabledForUser(ctx, _arg_provider)
+		var _result bool
+		_result, _err = s.Impl.IsProviderEnabledForUser(ctx, _arg_provider)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6124,7 +6165,9 @@ func (s *LocationManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsLocationEnabledForUser(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsLocationEnabledForUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6153,7 +6196,9 @@ func (s *LocationManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsAdasGnssLocationEnabledForUser(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsAdasGnssLocationEnabledForUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6179,7 +6224,9 @@ func (s *LocationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionILocationManagerIsAutomotiveGnssSuspended:
-		_result, _err := s.Impl.IsAutomotiveGnssSuspended(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsAutomotiveGnssSuspended(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6329,7 +6376,9 @@ func (s *LocationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionILocationManagerGetGnssTimeMillis:
-		_result, _err := s.Impl.GetGnssTimeMillis(ctx)
+		var _result LocationTime
+		var _err error
+		_result, _err = s.Impl.GetGnssTimeMillis(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6362,7 +6411,7 @@ func (s *LocationManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err = s.Impl.SendExtraCommand(ctx, _arg_provider, _arg_command, &_arg_extras)
+		_arg_extras, _err = s.Impl.SendExtraCommand(ctx, _arg_provider, _arg_command, _arg_extras)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6387,7 +6436,9 @@ func (s *LocationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionILocationManagerGetBackgroundThrottlingWhitelist:
-		_result, _err := s.Impl.GetBackgroundThrottlingWhitelist(ctx)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.GetBackgroundThrottlingWhitelist(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6404,7 +6455,9 @@ func (s *LocationManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionILocationManagerGetIgnoreSettingsAllowlist:
-		_result, _err := s.Impl.GetIgnoreSettingsAllowlist(ctx)
+		var _result os.PackageTagsList
+		var _err error
+		_result, _err = s.Impl.GetIgnoreSettingsAllowlist(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6417,7 +6470,9 @@ func (s *LocationManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionILocationManagerGetAdasAllowlist:
-		_result, _err := s.Impl.GetAdasAllowlist(ctx)
+		var _result os.PackageTagsList
+		var _err error
+		_result, _err = s.Impl.GetAdasAllowlist(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6496,7 +6551,7 @@ type ILocationManagerServer interface {
 	SetTestProviderLocation(ctx context.Context, provider string, location Location, packageName string) error
 	SetTestProviderEnabled(ctx context.Context, provider string, enabled bool, packageName string) error
 	GetGnssTimeMillis(ctx context.Context) (LocationTime, error)
-	SendExtraCommand(ctx context.Context, provider string, command string, extras *os.Bundle) error
+	SendExtraCommand(ctx context.Context, provider string, command string, extras os.Bundle) (os.Bundle, error)
 	GetBackgroundThrottlingWhitelist(ctx context.Context) ([]string, error)
 	GetIgnoreSettingsAllowlist(ctx context.Context) (os.PackageTagsList, error)
 	GetAdasAllowlist(ctx context.Context) (os.PackageTagsList, error)
@@ -6952,8 +7007,8 @@ func (w *locationManagerStubWrapper) SendExtraCommand(
 	ctx context.Context,
 	provider string,
 	command string,
-	extras *os.Bundle,
-) error {
+	extras os.Bundle,
+) (os.Bundle, error) {
 	return w.impl.SendExtraCommand(ctx, provider, command, extras)
 }
 

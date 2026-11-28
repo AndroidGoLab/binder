@@ -363,7 +363,8 @@ func (s *RemoteTransitionStub) OnTransaction(
 				_arg_finishCallback = NewRemoteTransitionFinishedCallbackProxy(_finishCallbackBinder)
 			}
 		}
-		_err := s.Impl.StartAnimation(ctx, _arg_token, _arg_info, _arg_t, _arg_finishCallback)
+		var _err error
+		_err = s.Impl.StartAnimation(ctx, _arg_token, _arg_info, _arg_t, _arg_finishCallback)
 		return nil, _err
 	case TransactionIRemoteTransitionMergeAnimation:
 		var _arg_transition binder.IBinder
@@ -416,7 +417,8 @@ func (s *RemoteTransitionStub) OnTransaction(
 				_arg_finishCallback = NewRemoteTransitionFinishedCallbackProxy(_finishCallbackBinder)
 			}
 		}
-		_err := s.Impl.MergeAnimation(ctx, _arg_transition, _arg_info, _arg_t, _arg_mergeTarget, _arg_finishCallback)
+		var _err error
+		_err = s.Impl.MergeAnimation(ctx, _arg_transition, _arg_info, _arg_t, _arg_mergeTarget, _arg_finishCallback)
 		return nil, _err
 	case TransactionIRemoteTransitionOnTransitionConsumed:
 		var _arg_transition binder.IBinder

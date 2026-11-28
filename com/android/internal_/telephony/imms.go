@@ -1504,7 +1504,8 @@ func (s *MmsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ImportTextMessage(ctx, _arg_callingPkg, _arg_address, _arg_type_, _arg_text, _arg_timestampMillis, _arg_seen, _arg_read)
+		var _result types.Uri
+		_result, _err = s.Impl.ImportTextMessage(ctx, _arg_callingPkg, _arg_address, _arg_type_, _arg_text, _arg_timestampMillis, _arg_seen, _arg_read)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1561,7 +1562,8 @@ func (s *MmsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ImportMultimediaMessage(ctx, _arg_callingPkg, _arg_contentUri, _arg_messageId, _arg_timestampSecs, _arg_seen, _arg_read)
+		var _result types.Uri
+		_result, _err = s.Impl.ImportMultimediaMessage(ctx, _arg_callingPkg, _arg_contentUri, _arg_messageId, _arg_timestampSecs, _arg_seen, _arg_read)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1602,7 +1604,8 @@ func (s *MmsStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.DeleteStoredMessage(ctx, _arg_callingPkg, _arg_messageUri)
+		var _result bool
+		_result, _err = s.Impl.DeleteStoredMessage(ctx, _arg_callingPkg, _arg_messageUri)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1632,7 +1635,8 @@ func (s *MmsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.DeleteStoredConversation(ctx, _arg_callingPkg, _arg_conversationId)
+		var _result bool
+		_result, _err = s.Impl.DeleteStoredConversation(ctx, _arg_callingPkg, _arg_conversationId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1670,7 +1674,8 @@ func (s *MmsStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.UpdateStoredMessageStatus(ctx, _arg_callingPkg, _arg_messageUri, _arg_statusValues)
+		var _result bool
+		_result, _err = s.Impl.UpdateStoredMessageStatus(ctx, _arg_callingPkg, _arg_messageUri, _arg_statusValues)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1704,7 +1709,8 @@ func (s *MmsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ArchiveStoredConversation(ctx, _arg_callingPkg, _arg_conversationId, _arg_archived)
+		var _result bool
+		_result, _err = s.Impl.ArchiveStoredConversation(ctx, _arg_callingPkg, _arg_conversationId, _arg_archived)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1726,7 +1732,8 @@ func (s *MmsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.AddTextMessageDraft(ctx, _arg_callingPkg, _arg_address, _arg_text)
+		var _result types.Uri
+		_result, _err = s.Impl.AddTextMessageDraft(ctx, _arg_callingPkg, _arg_address, _arg_text)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1767,7 +1774,8 @@ func (s *MmsStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.AddMultimediaMessageDraft(ctx, _arg_callingPkg, _arg_contentUri)
+		var _result types.Uri
+		_result, _err = s.Impl.AddMultimediaMessageDraft(ctx, _arg_callingPkg, _arg_contentUri)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1874,7 +1882,9 @@ func (s *MmsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIMmsGetAutoPersisting:
-		_result, _err := s.Impl.GetAutoPersisting(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.GetAutoPersisting(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

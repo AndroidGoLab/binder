@@ -16,8 +16,7 @@ func readBatteryProperty(
 	registrar genOs.IBatteryPropertiesRegistrar,
 	id int32,
 ) (int64, error) {
-	var prop genOs.BatteryProperty
-	status, err := registrar.GetProperty(ctx, id, &prop)
+	status, prop, err := registrar.GetProperty(ctx, id)
 	if err != nil {
 		return 0, err
 	}

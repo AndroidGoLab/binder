@@ -159,7 +159,8 @@ func (s *SystemSuspendStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.AcquireWakeLock(ctx, _arg_type_, _arg_name)
+		var _result IWakeLock
+		_result, _err = s.Impl.AcquireWakeLock(ctx, _arg_type_, _arg_name)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

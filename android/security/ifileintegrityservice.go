@@ -361,7 +361,9 @@ func (s *FileIntegrityServiceStub) OnTransaction(
 
 	switch code {
 	case TransactionIFileIntegrityServiceIsApkVeritySupported:
-		_result, _err := s.Impl.IsApkVeritySupported(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsApkVeritySupported(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -383,7 +385,8 @@ func (s *FileIntegrityServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsAppSourceCertificateTrusted(ctx, _arg_certificateBytes, _arg_packageName)
+		var _result bool
+		_result, _err = s.Impl.IsAppSourceCertificateTrusted(ctx, _arg_certificateBytes, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -397,7 +400,8 @@ func (s *FileIntegrityServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CreateAuthToken(ctx, _arg_authFd)
+		var _result os.IInstalldIFsveritySetupAuthToken
+		_result, _err = s.Impl.CreateAuthToken(ctx, _arg_authFd)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -439,7 +443,8 @@ func (s *FileIntegrityServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetupFsverity(ctx, _arg_authToken, _arg_filePath, _arg_packageName)
+		var _result int32
+		_result, _err = s.Impl.SetupFsverity(ctx, _arg_authToken, _arg_filePath, _arg_packageName)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

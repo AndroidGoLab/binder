@@ -143,7 +143,8 @@ func (s *PlayerCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnSessionChanged(ctx, _arg_session)
+		var _err error
+		_err = s.Impl.OnSessionChanged(ctx, _arg_session)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

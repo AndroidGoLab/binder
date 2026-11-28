@@ -904,7 +904,8 @@ func (s *NetworkStatsSessionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetDeviceSummaryForNetwork(ctx, _arg_template, _arg_start, _arg_end)
+		var _result *NetworkStats
+		_result, _err = s.Impl.GetDeviceSummaryForNetwork(ctx, _arg_template, _arg_start, _arg_end)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -935,7 +936,8 @@ func (s *NetworkStatsSessionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetSummaryForNetwork(ctx, _arg_template, _arg_start, _arg_end)
+		var _result *NetworkStats
+		_result, _err = s.Impl.GetSummaryForNetwork(ctx, _arg_template, _arg_start, _arg_end)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -962,7 +964,8 @@ func (s *NetworkStatsSessionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetHistoryForNetwork(ctx, _arg_template, _arg_fields)
+		var _result *NetworkStatsHistory
+		_result, _err = s.Impl.GetHistoryForNetwork(ctx, _arg_template, _arg_fields)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -997,7 +1000,8 @@ func (s *NetworkStatsSessionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetHistoryIntervalForNetwork(ctx, _arg_template, _arg_fields, _arg_start, _arg_end)
+		var _result *NetworkStatsHistory
+		_result, _err = s.Impl.GetHistoryIntervalForNetwork(ctx, _arg_template, _arg_fields, _arg_start, _arg_end)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1032,7 +1036,8 @@ func (s *NetworkStatsSessionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetSummaryForAllUid(ctx, _arg_template, _arg_start, _arg_end, _arg_includeTags)
+		var _result *NetworkStats
+		_result, _err = s.Impl.GetSummaryForAllUid(ctx, _arg_template, _arg_start, _arg_end, _arg_includeTags)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1063,7 +1068,8 @@ func (s *NetworkStatsSessionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetTaggedSummaryForAllUid(ctx, _arg_template, _arg_start, _arg_end)
+		var _result *NetworkStats
+		_result, _err = s.Impl.GetTaggedSummaryForAllUid(ctx, _arg_template, _arg_start, _arg_end)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1102,7 +1108,8 @@ func (s *NetworkStatsSessionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetHistoryForUid(ctx, _arg_template, _arg_uid, _arg_set, _arg_tag, _arg_fields)
+		var _result *NetworkStatsHistory
+		_result, _err = s.Impl.GetHistoryForUid(ctx, _arg_template, _arg_uid, _arg_set, _arg_tag, _arg_fields)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1149,7 +1156,8 @@ func (s *NetworkStatsSessionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetHistoryIntervalForUid(ctx, _arg_template, _arg_uid, _arg_set, _arg_tag, _arg_fields, _arg_start, _arg_end)
+		var _result *NetworkStatsHistory
+		_result, _err = s.Impl.GetHistoryIntervalForUid(ctx, _arg_template, _arg_uid, _arg_set, _arg_tag, _arg_fields, _arg_start, _arg_end)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1162,7 +1170,9 @@ func (s *NetworkStatsSessionStub) OnTransaction(
 		_reply.WriteInt32(0)
 		return _reply, nil
 	case TransactionINetworkStatsSessionGetRelevantUids:
-		_result, _err := s.Impl.GetRelevantUids(ctx)
+		var _result []int32
+		var _err error
+		_result, _err = s.Impl.GetRelevantUids(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1179,7 +1189,8 @@ func (s *NetworkStatsSessionStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionINetworkStatsSessionClose:
-		_err := s.Impl.Close(ctx)
+		var _err error
+		_err = s.Impl.Close(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

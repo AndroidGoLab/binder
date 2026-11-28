@@ -230,7 +230,8 @@ func (s *AudioConfigChangedCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnPlaybackConfigChanged(ctx, _arg_configs)
+		var _err error
+		_err = s.Impl.OnPlaybackConfigChanged(ctx, _arg_configs)
 		return nil, _err
 	case TransactionIAudioConfigChangedCallbackOnRecordingConfigChanged:
 		var _arg_configs []media.AudioRecordingConfiguration
@@ -257,7 +258,8 @@ func (s *AudioConfigChangedCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnRecordingConfigChanged(ctx, _arg_configs)
+		var _err error
+		_err = s.Impl.OnRecordingConfigChanged(ctx, _arg_configs)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

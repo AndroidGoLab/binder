@@ -1444,7 +1444,8 @@ func (s *ImsUtStub) OnTransaction(
 
 	switch code {
 	case TransactionIImsUtClose:
-		_err := s.Impl.Close(ctx)
+		var _err error
+		_err = s.Impl.Close(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1457,7 +1458,8 @@ func (s *ImsUtStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.QueryCallBarring(ctx, _arg_cbType)
+		var _result int32
+		_result, _err = s.Impl.QueryCallBarring(ctx, _arg_cbType)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1475,7 +1477,8 @@ func (s *ImsUtStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.QueryCallForward(ctx, _arg_condition, _arg_number)
+		var _result int32
+		_result, _err = s.Impl.QueryCallForward(ctx, _arg_condition, _arg_number)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1485,7 +1488,9 @@ func (s *ImsUtStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIImsUtQueryCallWaiting:
-		_result, _err := s.Impl.QueryCallWaiting(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.QueryCallWaiting(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1495,7 +1500,9 @@ func (s *ImsUtStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIImsUtQueryCLIR:
-		_result, _err := s.Impl.QueryCLIR(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.QueryCLIR(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1505,7 +1512,9 @@ func (s *ImsUtStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIImsUtQueryCLIP:
-		_result, _err := s.Impl.QueryCLIP(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.QueryCLIP(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1515,7 +1524,9 @@ func (s *ImsUtStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIImsUtQueryCOLR:
-		_result, _err := s.Impl.QueryCOLR(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.QueryCOLR(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1525,7 +1536,9 @@ func (s *ImsUtStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIImsUtQueryCOLP:
-		_result, _err := s.Impl.QueryCOLP(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.QueryCOLP(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1547,7 +1560,9 @@ func (s *ImsUtStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.Transact(ctx, _arg_ssInfo)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.Transact(ctx, _arg_ssInfo)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1596,7 +1611,8 @@ func (s *ImsUtStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.UpdateCallBarring(ctx, _arg_cbType, _arg_action, _arg_barrList)
+		var _result int32
+		_result, _err = s.Impl.UpdateCallBarring(ctx, _arg_cbType, _arg_action, _arg_barrList)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1626,7 +1642,8 @@ func (s *ImsUtStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.UpdateCallForward(ctx, _arg_action, _arg_condition, _arg_number, _arg_serviceClass, _arg_timeSeconds)
+		var _result int32
+		_result, _err = s.Impl.UpdateCallForward(ctx, _arg_action, _arg_condition, _arg_number, _arg_serviceClass, _arg_timeSeconds)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1644,7 +1661,8 @@ func (s *ImsUtStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.UpdateCallWaiting(ctx, _arg_enable, _arg_serviceClass)
+		var _result int32
+		_result, _err = s.Impl.UpdateCallWaiting(ctx, _arg_enable, _arg_serviceClass)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1658,7 +1676,8 @@ func (s *ImsUtStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.UpdateCLIR(ctx, _arg_clirMode)
+		var _result int32
+		_result, _err = s.Impl.UpdateCLIR(ctx, _arg_clirMode)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1672,7 +1691,8 @@ func (s *ImsUtStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.UpdateCLIP(ctx, _arg_enable)
+		var _result int32
+		_result, _err = s.Impl.UpdateCLIP(ctx, _arg_enable)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1686,7 +1706,8 @@ func (s *ImsUtStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.UpdateCOLR(ctx, _arg_presentation)
+		var _result int32
+		_result, _err = s.Impl.UpdateCOLR(ctx, _arg_presentation)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1700,7 +1721,8 @@ func (s *ImsUtStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.UpdateCOLP(ctx, _arg_enable)
+		var _result int32
+		_result, _err = s.Impl.UpdateCOLP(ctx, _arg_enable)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1720,7 +1742,8 @@ func (s *ImsUtStub) OnTransaction(
 				_arg_listener = NewImsUtListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.SetListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.SetListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1749,7 +1772,8 @@ func (s *ImsUtStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.QueryCallBarringForServiceClass(ctx, _arg_cbType, _arg_serviceClass)
+		var _result int32
+		_result, _err = s.Impl.QueryCallBarringForServiceClass(ctx, _arg_cbType, _arg_serviceClass)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1790,7 +1814,8 @@ func (s *ImsUtStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.UpdateCallBarringForServiceClass(ctx, _arg_cbType, _arg_action, _arg_barrList, _arg_serviceClass)
+		var _result int32
+		_result, _err = s.Impl.UpdateCallBarringForServiceClass(ctx, _arg_cbType, _arg_action, _arg_barrList, _arg_serviceClass)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1835,7 +1860,8 @@ func (s *ImsUtStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.UpdateCallBarringWithPassword(ctx, _arg_cbType, _arg_action, _arg_barrList, _arg_serviceClass, _arg_password)
+		var _result int32
+		_result, _err = s.Impl.UpdateCallBarringWithPassword(ctx, _arg_cbType, _arg_action, _arg_barrList, _arg_serviceClass, _arg_password)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

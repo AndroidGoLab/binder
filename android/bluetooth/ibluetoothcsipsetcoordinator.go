@@ -1127,7 +1127,9 @@ func (s *BluetoothCsipSetCoordinatorStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetConnectedDevices(ctx, _arg_attributionSource)
+		var _result []BluetoothDevice
+		var _err error
+		_result, _err = s.Impl.GetConnectedDevices(ctx, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1190,7 +1192,9 @@ func (s *BluetoothCsipSetCoordinatorStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetDevicesMatchingConnectionStates(ctx, _arg_states, _arg_attributionSource)
+		var _result []BluetoothDevice
+		var _err error
+		_result, _err = s.Impl.GetDevicesMatchingConnectionStates(ctx, _arg_states, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1246,7 +1250,9 @@ func (s *BluetoothCsipSetCoordinatorStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetConnectionState(ctx, _arg_device, _arg_attributionSource)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetConnectionState(ctx, _arg_device, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1296,7 +1302,8 @@ func (s *BluetoothCsipSetCoordinatorStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.SetConnectionPolicy(ctx, _arg_device, _arg_connectionPolicy, _arg_attributionSource)
+		var _result bool
+		_result, _err = s.Impl.SetConnectionPolicy(ctx, _arg_device, _arg_connectionPolicy, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1342,7 +1349,9 @@ func (s *BluetoothCsipSetCoordinatorStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetConnectionPolicy(ctx, _arg_device, _arg_attributionSource)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetConnectionPolicy(ctx, _arg_device, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1388,7 +1397,9 @@ func (s *BluetoothCsipSetCoordinatorStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetAllGroupIds(ctx, _arg_uuid, _arg_attributionSource)
+		var _result []any
+		var _err error
+		_result, _err = s.Impl.GetAllGroupIds(ctx, _arg_uuid, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1438,7 +1449,9 @@ func (s *BluetoothCsipSetCoordinatorStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetGroupUuidMapByDevice(ctx, _arg_device, _arg_attributionSource)
+		var _result map[any]any
+		var _err error
+		_result, _err = s.Impl.GetGroupUuidMapByDevice(ctx, _arg_device, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1484,7 +1497,8 @@ func (s *BluetoothCsipSetCoordinatorStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetDesiredGroupSize(ctx, _arg_group_id, _arg_attributionSource)
+		var _result int32
+		_result, _err = s.Impl.GetDesiredGroupSize(ctx, _arg_group_id, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1532,7 +1546,8 @@ func (s *BluetoothCsipSetCoordinatorStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.LockGroup(ctx, _arg_groupId, _arg_callback, _arg_attributionSource)
+		var _result os.ParcelUuid
+		_result, _err = s.Impl.LockGroup(ctx, _arg_groupId, _arg_callback, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1581,7 +1596,8 @@ func (s *BluetoothCsipSetCoordinatorStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.UnlockGroup(ctx, _arg_lockUuid, _arg_attributionSource)
+		var _err error
+		_err = s.Impl.UnlockGroup(ctx, _arg_lockUuid, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

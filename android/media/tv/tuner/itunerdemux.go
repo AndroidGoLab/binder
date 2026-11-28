@@ -780,7 +780,8 @@ func (s *TunerDemuxStub) OnTransaction(
 				_arg_frontend = NewTunerFrontendProxy(_frontendBinder)
 			}
 		}
-		_err := s.Impl.SetFrontendDataSource(ctx, _arg_frontend)
+		var _err error
+		_err = s.Impl.SetFrontendDataSource(ctx, _arg_frontend)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -840,7 +841,8 @@ func (s *TunerDemuxStub) OnTransaction(
 				_arg_cb = NewTunerFilterCallbackProxy(_cbBinder)
 			}
 		}
-		_result, _err := s.Impl.OpenFilter(ctx, _arg_type_, _arg_bufferSize, _arg_cb)
+		var _result ITunerFilter
+		_result, _err = s.Impl.OpenFilter(ctx, _arg_type_, _arg_bufferSize, _arg_cb)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -864,7 +866,9 @@ func (s *TunerDemuxStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITunerDemuxOpenTimeFilter:
-		_result, _err := s.Impl.OpenTimeFilter(ctx)
+		var _result ITunerTimeFilter
+		var _err error
+		_result, _err = s.Impl.OpenTimeFilter(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -898,7 +902,9 @@ func (s *TunerDemuxStub) OnTransaction(
 				_arg_tunerFilter = NewTunerFilterProxy(_tunerFilterBinder)
 			}
 		}
-		_result, _err := s.Impl.GetAvSyncHwId(ctx, _arg_tunerFilter)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetAvSyncHwId(ctx, _arg_tunerFilter)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -924,7 +930,8 @@ func (s *TunerDemuxStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAvSyncTime(ctx, _arg_avSyncHwId)
+		var _result int64
+		_result, _err = s.Impl.GetAvSyncTime(ctx, _arg_avSyncHwId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -953,7 +960,8 @@ func (s *TunerDemuxStub) OnTransaction(
 				_arg_cb = NewTunerDvrCallbackProxy(_cbBinder)
 			}
 		}
-		_result, _err := s.Impl.OpenDvr(ctx, _arg_dvbType, _arg_bufferSize, _arg_cb)
+		var _result ITunerDvr
+		_result, _err = s.Impl.OpenDvr(ctx, _arg_dvbType, _arg_bufferSize, _arg_cb)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -990,7 +998,8 @@ func (s *TunerDemuxStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerDemuxDisconnectCiCam:
-		_err := s.Impl.DisconnectCiCam(ctx)
+		var _err error
+		_err = s.Impl.DisconnectCiCam(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -999,7 +1008,8 @@ func (s *TunerDemuxStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerDemuxClose:
-		_err := s.Impl.Close(ctx)
+		var _err error
+		_err = s.Impl.Close(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

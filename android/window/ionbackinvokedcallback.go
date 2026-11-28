@@ -251,7 +251,8 @@ func (s *OnBackInvokedCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnBackStarted(ctx, _arg_backMotionEvent)
+		var _err error
+		_err = s.Impl.OnBackStarted(ctx, _arg_backMotionEvent)
 		return nil, _err
 	case TransactionIOnBackInvokedCallbackOnBackProgressed:
 		var _arg_backMotionEvent BackMotionEvent
@@ -266,13 +267,16 @@ func (s *OnBackInvokedCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnBackProgressed(ctx, _arg_backMotionEvent)
+		var _err error
+		_err = s.Impl.OnBackProgressed(ctx, _arg_backMotionEvent)
 		return nil, _err
 	case TransactionIOnBackInvokedCallbackOnBackCancelled:
-		_err := s.Impl.OnBackCancelled(ctx)
+		var _err error
+		_err = s.Impl.OnBackCancelled(ctx)
 		return nil, _err
 	case TransactionIOnBackInvokedCallbackOnBackInvoked:
-		_err := s.Impl.OnBackInvoked(ctx)
+		var _err error
+		_err = s.Impl.OnBackInvoked(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

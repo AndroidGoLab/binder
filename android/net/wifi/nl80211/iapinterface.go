@@ -209,7 +209,9 @@ func (s *ApInterfaceStub) OnTransaction(
 				_arg_callback = NewApInterfaceEventCallbackProxy(_callbackBinder)
 			}
 		}
-		_result, _err := s.Impl.RegisterCallback(ctx, _arg_callback)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.RegisterCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -231,7 +233,9 @@ func (s *ApInterfaceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIApInterfaceGetInterfaceName:
-		_result, _err := s.Impl.GetInterfaceName(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetInterfaceName(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

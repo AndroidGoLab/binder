@@ -232,7 +232,8 @@ func (s *SaveCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnSuccess(ctx, _arg_intentSender)
+		var _err error
+		_err = s.Impl.OnSuccess(ctx, _arg_intentSender)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

@@ -258,7 +258,8 @@ func (s *ImsMediaStub) OnTransaction(
 				_arg_mediaListener = NewImsMediaListenerProxy(_mediaListenerBinder)
 			}
 		}
-		_err := s.Impl.SetListener(ctx, _arg_mediaListener)
+		var _err error
+		_err = s.Impl.SetListener(ctx, _arg_mediaListener)
 		return nil, _err
 	case TransactionIImsMediaOpenSession:
 		_arg_sessionId, _err := _data.ReadInt32()

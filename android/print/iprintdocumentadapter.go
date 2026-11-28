@@ -442,10 +442,12 @@ func (s *PrintDocumentAdapterStub) OnTransaction(
 				_arg_observer = NewPrintDocumentAdapterObserverProxy(_observerBinder)
 			}
 		}
-		_err := s.Impl.SetObserver(ctx, _arg_observer)
+		var _err error
+		_err = s.Impl.SetObserver(ctx, _arg_observer)
 		return nil, _err
 	case TransactionIPrintDocumentAdapterStart:
-		_err := s.Impl.Start(ctx)
+		var _err error
+		_err = s.Impl.Start(ctx)
 		return nil, _err
 	case TransactionIPrintDocumentAdapterLayout:
 		var _arg_oldAttributes PrintAttributes
@@ -546,7 +548,8 @@ func (s *PrintDocumentAdapterStub) OnTransaction(
 		_err = s.Impl.Write(ctx, _arg_pages, _arg_fd, _arg_callback, _arg_sequence)
 		return nil, _err
 	case TransactionIPrintDocumentAdapterFinish:
-		_err := s.Impl.Finish(ctx)
+		var _err error
+		_err = s.Impl.Finish(ctx)
 		return nil, _err
 	case TransactionIPrintDocumentAdapterKill:
 		_arg_reason, _err := _data.ReadString16()

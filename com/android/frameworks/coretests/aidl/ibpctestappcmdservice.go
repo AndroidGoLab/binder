@@ -496,7 +496,8 @@ func (s *BpcTestAppCmdServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBpcTestAppCmdServiceReleaseAllBinders:
-		_err := s.Impl.ReleaseAllBinders(ctx)
+		var _err error
+		_err = s.Impl.ReleaseAllBinders(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -505,7 +506,9 @@ func (s *BpcTestAppCmdServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBpcTestAppCmdServiceBindToTestService:
-		_result, _err := s.Impl.BindToTestService(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.BindToTestService(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -515,7 +518,8 @@ func (s *BpcTestAppCmdServiceStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIBpcTestAppCmdServiceUnbindFromTestService:
-		_err := s.Impl.UnbindFromTestService(ctx)
+		var _err error
+		_err = s.Impl.UnbindFromTestService(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

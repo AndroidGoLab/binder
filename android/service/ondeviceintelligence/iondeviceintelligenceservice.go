@@ -617,7 +617,8 @@ func (s *OnDeviceIntelligenceServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.GetVersion(ctx, _arg_remoteCallback)
+		var _err error
+		_err = s.Impl.GetVersion(ctx, _arg_remoteCallback)
 		return nil, _err
 	case TransactionIOnDeviceIntelligenceServiceGetFeature:
 		_arg_featureId, _err := _data.ReadInt32()
@@ -647,7 +648,8 @@ func (s *OnDeviceIntelligenceServiceStub) OnTransaction(
 				_arg_listFeaturesCallback = appOndeviceintelligence.NewListFeaturesCallbackProxy(_listFeaturesCallbackBinder)
 			}
 		}
-		_err := s.Impl.ListFeatures(ctx, _arg_listFeaturesCallback)
+		var _err error
+		_err = s.Impl.ListFeatures(ctx, _arg_listFeaturesCallback)
 		return nil, _err
 	case TransactionIOnDeviceIntelligenceServiceGetFeatureDetails:
 		var _arg_feature appOndeviceintelligence.Feature
@@ -672,7 +674,8 @@ func (s *OnDeviceIntelligenceServiceStub) OnTransaction(
 				_arg_featureDetailsCallback = appOndeviceintelligence.NewFeatureDetailsCallbackProxy(_featureDetailsCallbackBinder)
 			}
 		}
-		_err := s.Impl.GetFeatureDetails(ctx, _arg_feature, _arg_featureDetailsCallback)
+		var _err error
+		_err = s.Impl.GetFeatureDetails(ctx, _arg_feature, _arg_featureDetailsCallback)
 		return nil, _err
 	case TransactionIOnDeviceIntelligenceServiceGetReadOnlyFileDescriptor:
 		_arg_fileName, _err := _data.ReadString16()
@@ -718,7 +721,8 @@ func (s *OnDeviceIntelligenceServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.GetReadOnlyFeatureFileDescriptorMap(ctx, _arg_feature, _arg_remoteCallback)
+		var _err error
+		_err = s.Impl.GetReadOnlyFeatureFileDescriptorMap(ctx, _arg_feature, _arg_remoteCallback)
 		return nil, _err
 	case TransactionIOnDeviceIntelligenceServiceRequestFeatureDownload:
 		var _arg_feature appOndeviceintelligence.Feature
@@ -753,7 +757,8 @@ func (s *OnDeviceIntelligenceServiceStub) OnTransaction(
 				_arg_downloadCallback = appOndeviceintelligence.NewDownloadCallbackProxy(_downloadCallbackBinder)
 			}
 		}
-		_err := s.Impl.RequestFeatureDownload(ctx, _arg_feature, _arg_cancellationSignal, _arg_downloadCallback)
+		var _err error
+		_err = s.Impl.RequestFeatureDownload(ctx, _arg_feature, _arg_cancellationSignal, _arg_downloadCallback)
 		return nil, _err
 	case TransactionIOnDeviceIntelligenceServiceRegisterRemoteServices:
 		var _arg_remoteProcessingService IRemoteProcessingService
@@ -766,7 +771,8 @@ func (s *OnDeviceIntelligenceServiceStub) OnTransaction(
 				_arg_remoteProcessingService = NewRemoteProcessingServiceProxy(_remoteProcessingServiceBinder)
 			}
 		}
-		_err := s.Impl.RegisterRemoteServices(ctx, _arg_remoteProcessingService)
+		var _err error
+		_err = s.Impl.RegisterRemoteServices(ctx, _arg_remoteProcessingService)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

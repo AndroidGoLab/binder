@@ -456,7 +456,8 @@ func (s *TvInteractiveAppServiceStub) OnTransaction(
 				_arg_callback = NewTvInteractiveAppServiceCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.RegisterCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.RegisterCallback(ctx, _arg_callback)
 		return nil, _err
 	case TransactionITvInteractiveAppServiceUnregisterCallback:
 		var _arg_callback ITvInteractiveAppServiceCallback
@@ -469,7 +470,8 @@ func (s *TvInteractiveAppServiceStub) OnTransaction(
 				_arg_callback = NewTvInteractiveAppServiceCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.UnregisterCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.UnregisterCallback(ctx, _arg_callback)
 		return nil, _err
 	case TransactionITvInteractiveAppServiceCreateSession:
 		var _arg_channel view.InputChannel
@@ -517,7 +519,8 @@ func (s *TvInteractiveAppServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.RegisterAppLinkInfo(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.RegisterAppLinkInfo(ctx, _arg_info)
 		return nil, _err
 	case TransactionITvInteractiveAppServiceUnregisterAppLinkInfo:
 		var _arg_info AppLinkInfo
@@ -532,7 +535,8 @@ func (s *TvInteractiveAppServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.UnregisterAppLinkInfo(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.UnregisterAppLinkInfo(ctx, _arg_info)
 		return nil, _err
 	case TransactionITvInteractiveAppServiceSendAppLinkCommand:
 		var _arg_command os.Bundle
@@ -547,7 +551,8 @@ func (s *TvInteractiveAppServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SendAppLinkCommand(ctx, _arg_command)
+		var _err error
+		_err = s.Impl.SendAppLinkCommand(ctx, _arg_command)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

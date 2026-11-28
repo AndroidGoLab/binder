@@ -215,7 +215,8 @@ func (s *SurfaceControlViewHostParentStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.UpdateParams(ctx, _arg_childAttrs)
+		var _err error
+		_err = s.Impl.UpdateParams(ctx, _arg_childAttrs)
 		return nil, _err
 	case TransactionISurfaceControlViewHostParentForwardBackKeyToParent:
 		var _arg_keyEvent KeyEvent
@@ -230,7 +231,8 @@ func (s *SurfaceControlViewHostParentStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ForwardBackKeyToParent(ctx, _arg_keyEvent)
+		var _err error
+		_err = s.Impl.ForwardBackKeyToParent(ctx, _arg_keyEvent)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

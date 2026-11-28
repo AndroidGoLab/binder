@@ -1466,7 +1466,9 @@ func (s *KeyMintDeviceStub) OnTransaction(
 
 	switch code {
 	case TransactionIKeyMintDeviceGetHardwareInfo:
-		_result, _err := s.Impl.GetHardwareInfo(ctx)
+		var _result KeyMintHardwareInfo
+		var _err error
+		_result, _err = s.Impl.GetHardwareInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1487,7 +1489,8 @@ func (s *KeyMintDeviceStub) OnTransaction(
 			}
 			_arg_data = _bytes
 		}
-		_err := s.Impl.AddRngEntropy(ctx, _arg_data)
+		var _err error
+		_err = s.Impl.AddRngEntropy(ctx, _arg_data)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1533,7 +1536,9 @@ func (s *KeyMintDeviceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GenerateKey(ctx, _arg_keyParams, _arg_attestationKey)
+		var _result KeyCreationResult
+		var _err error
+		_result, _err = s.Impl.GenerateKey(ctx, _arg_keyParams, _arg_attestationKey)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1596,7 +1601,8 @@ func (s *KeyMintDeviceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.ImportKey(ctx, _arg_keyParams, _arg_keyFormat, _arg_keyData, _arg_attestationKey)
+		var _result KeyCreationResult
+		_result, _err = s.Impl.ImportKey(ctx, _arg_keyParams, _arg_keyFormat, _arg_keyData, _arg_attestationKey)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1665,7 +1671,8 @@ func (s *KeyMintDeviceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ImportWrappedKey(ctx, _arg_wrappedKeyData, _arg_wrappingKeyBlob, _arg_maskingKey, _arg_unwrappingParams, _arg_passwordSid, _arg_biometricSid)
+		var _result KeyCreationResult
+		_result, _err = s.Impl.ImportWrappedKey(ctx, _arg_wrappedKeyData, _arg_wrappingKeyBlob, _arg_maskingKey, _arg_unwrappingParams, _arg_passwordSid, _arg_biometricSid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1710,7 +1717,9 @@ func (s *KeyMintDeviceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.UpgradeKey(ctx, _arg_keyBlobToUpgrade, _arg_upgradeParams)
+		var _result []byte
+		var _err error
+		_result, _err = s.Impl.UpgradeKey(ctx, _arg_keyBlobToUpgrade, _arg_upgradeParams)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1732,7 +1741,8 @@ func (s *KeyMintDeviceStub) OnTransaction(
 			}
 			_arg_keyBlob = _bytes
 		}
-		_err := s.Impl.DeleteKey(ctx, _arg_keyBlob)
+		var _err error
+		_err = s.Impl.DeleteKey(ctx, _arg_keyBlob)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1741,7 +1751,8 @@ func (s *KeyMintDeviceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIKeyMintDeviceDeleteAllKeys:
-		_err := s.Impl.DeleteAllKeys(ctx)
+		var _err error
+		_err = s.Impl.DeleteAllKeys(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1750,7 +1761,8 @@ func (s *KeyMintDeviceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIKeyMintDeviceDestroyAttestationIds:
-		_err := s.Impl.DestroyAttestationIds(ctx)
+		var _err error
+		_err = s.Impl.DestroyAttestationIds(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1809,7 +1821,8 @@ func (s *KeyMintDeviceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.Begin(ctx, _arg_purpose, _arg_keyBlob, _arg_params, _arg_authToken)
+		var _result BeginResult
+		_result, _err = s.Impl.Begin(ctx, _arg_purpose, _arg_keyBlob, _arg_params, _arg_authToken)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1860,7 +1873,8 @@ func (s *KeyMintDeviceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIKeyMintDeviceEarlyBootEnded:
-		_err := s.Impl.EarlyBootEnded(ctx)
+		var _err error
+		_err = s.Impl.EarlyBootEnded(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1877,7 +1891,9 @@ func (s *KeyMintDeviceStub) OnTransaction(
 			}
 			_arg_storageKeyBlob = _bytes
 		}
-		_result, _err := s.Impl.ConvertStorageKeyToEphemeral(ctx, _arg_storageKeyBlob)
+		var _result []byte
+		var _err error
+		_result, _err = s.Impl.ConvertStorageKeyToEphemeral(ctx, _arg_storageKeyBlob)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1915,7 +1931,9 @@ func (s *KeyMintDeviceStub) OnTransaction(
 			}
 			_arg_appData = _bytes
 		}
-		_result, _err := s.Impl.GetKeyCharacteristics(ctx, _arg_keyBlob, _arg_appId, _arg_appData)
+		var _result []KeyCharacteristics
+		var _err error
+		_result, _err = s.Impl.GetKeyCharacteristics(ctx, _arg_keyBlob, _arg_appId, _arg_appData)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1933,7 +1951,9 @@ func (s *KeyMintDeviceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIKeyMintDeviceGetRootOfTrustChallenge:
-		_result, _err := s.Impl.GetRootOfTrustChallenge(ctx)
+		var _result []byte
+		var _err error
+		_result, _err = s.Impl.GetRootOfTrustChallenge(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1955,7 +1975,9 @@ func (s *KeyMintDeviceStub) OnTransaction(
 			}
 			_arg_challenge = _bytes
 		}
-		_result, _err := s.Impl.GetRootOfTrust(ctx, _arg_challenge)
+		var _result []byte
+		var _err error
+		_result, _err = s.Impl.GetRootOfTrust(ctx, _arg_challenge)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1977,7 +1999,8 @@ func (s *KeyMintDeviceStub) OnTransaction(
 			}
 			_arg_rootOfTrust = _bytes
 		}
-		_err := s.Impl.SendRootOfTrust(ctx, _arg_rootOfTrust)
+		var _err error
+		_err = s.Impl.SendRootOfTrust(ctx, _arg_rootOfTrust)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

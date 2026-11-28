@@ -1030,7 +1030,8 @@ func (s *CrossProfileAppsStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.StartActivityAsUserByIntent(ctx, _arg_caller, _arg_intent, _arg_callingActivity, _arg_options)
+		var _err error
+		_err = s.Impl.StartActivityAsUserByIntent(ctx, _arg_caller, _arg_intent, _arg_callingActivity, _arg_options)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1054,7 +1055,9 @@ func (s *CrossProfileAppsStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetTargetUserProfiles(ctx)
+		var _result []os.UserHandle
+		var _err error
+		_result, _err = s.Impl.GetTargetUserProfiles(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1077,7 +1080,9 @@ func (s *CrossProfileAppsStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CanInteractAcrossProfiles(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.CanInteractAcrossProfiles(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1090,7 +1095,9 @@ func (s *CrossProfileAppsStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CanRequestInteractAcrossProfiles(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.CanRequestInteractAcrossProfiles(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1127,7 +1134,8 @@ func (s *CrossProfileAppsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CanConfigureInteractAcrossProfiles(ctx, _arg_packageName)
+		var _result bool
+		_result, _err = s.Impl.CanConfigureInteractAcrossProfiles(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1144,7 +1152,8 @@ func (s *CrossProfileAppsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CanUserAttemptToConfigureInteractAcrossProfiles(ctx, _arg_packageName)
+		var _result bool
+		_result, _err = s.Impl.CanUserAttemptToConfigureInteractAcrossProfiles(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1176,7 +1185,8 @@ func (s *CrossProfileAppsStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ResetInteractAcrossProfilesAppOps(ctx, _arg_packageNames)
+		var _err error
+		_err = s.Impl.ResetInteractAcrossProfilesAppOps(ctx, _arg_packageNames)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1188,7 +1198,8 @@ func (s *CrossProfileAppsStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.ClearInteractAcrossProfilesAppOps(ctx)
+		var _err error
+		_err = s.Impl.ClearInteractAcrossProfilesAppOps(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

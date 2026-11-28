@@ -188,7 +188,8 @@ func (s *AudioGainCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnAudioDeviceGainsChanged(ctx, _arg_reasons, _arg_gains)
+		var _err error
+		_err = s.Impl.OnAudioDeviceGainsChanged(ctx, _arg_reasons, _arg_gains)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

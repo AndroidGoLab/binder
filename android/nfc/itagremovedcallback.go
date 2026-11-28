@@ -92,7 +92,8 @@ func (s *TagRemovedCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionITagRemovedCallbackOnTagRemoved:
-		_err := s.Impl.OnTagRemoved(ctx)
+		var _err error
+		_err = s.Impl.OnTagRemoved(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

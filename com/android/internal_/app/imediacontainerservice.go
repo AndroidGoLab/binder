@@ -397,7 +397,8 @@ func (s *MediaContainerServiceStub) OnTransaction(
 				_arg_target = os.NewParcelFileDescriptorFactoryProxy(_targetBinder)
 			}
 		}
-		_result, _err := s.Impl.CopyPackage(ctx, _arg_packagePath, _arg_target)
+		var _result int32
+		_result, _err = s.Impl.CopyPackage(ctx, _arg_packagePath, _arg_target)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -431,7 +432,8 @@ func (s *MediaContainerServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetMinimalPackageInfo(ctx, _arg_packagePath, _arg_flags, _arg_abiOverride)
+		var _result types.PackageInfoLite
+		_result, _err = s.Impl.GetMinimalPackageInfo(ctx, _arg_packagePath, _arg_flags, _arg_abiOverride)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -448,7 +450,8 @@ func (s *MediaContainerServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetObbInfo(ctx, _arg_filename)
+		var _result res.ObbInfo
+		_result, _err = s.Impl.GetObbInfo(ctx, _arg_filename)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -469,7 +472,8 @@ func (s *MediaContainerServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CalculateInstalledSize(ctx, _arg_packagePath, _arg_abiOverride)
+		var _result int64
+		_result, _err = s.Impl.CalculateInstalledSize(ctx, _arg_packagePath, _arg_abiOverride)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

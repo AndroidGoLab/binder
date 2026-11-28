@@ -1137,7 +1137,9 @@ func (s *ContextHubStub) OnTransaction(
 
 	switch code {
 	case TransactionIContextHubGetContextHubs:
-		_result, _err := s.Impl.GetContextHubs(ctx)
+		var _result []ContextHubInfo
+		var _err error
+		_result, _err = s.Impl.GetContextHubs(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1350,7 +1352,8 @@ func (s *ContextHubStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnHostEndpointConnected(ctx, _arg_hostEndpointInfo)
+		var _err error
+		_err = s.Impl.OnHostEndpointConnected(ctx, _arg_hostEndpointInfo)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1377,7 +1380,8 @@ func (s *ContextHubStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetPreloadedNanoappIds(ctx, _arg_contextHubId)
+		var _result []int64
+		_result, _err = s.Impl.GetPreloadedNanoappIds(ctx, _arg_contextHubId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1404,7 +1408,8 @@ func (s *ContextHubStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnNanSessionStateChanged(ctx, _arg_update)
+		var _err error
+		_err = s.Impl.OnNanSessionStateChanged(ctx, _arg_update)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

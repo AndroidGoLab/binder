@@ -442,7 +442,9 @@ func (s *ContextHubClientStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.SendMessageToNanoApp(ctx, _arg_message)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.SendMessageToNanoApp(ctx, _arg_message)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -452,7 +454,8 @@ func (s *ContextHubClientStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIContextHubClientClose:
-		_err := s.Impl.Close(ctx)
+		var _err error
+		_err = s.Impl.Close(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -461,7 +464,9 @@ func (s *ContextHubClientStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIContextHubClientGetId:
-		_result, _err := s.Impl.GetId(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -471,7 +476,8 @@ func (s *ContextHubClientStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIContextHubClientCallbackFinished:
-		_err := s.Impl.CallbackFinished(ctx)
+		var _err error
+		_err = s.Impl.CallbackFinished(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -519,7 +525,9 @@ func (s *ContextHubClientStub) OnTransaction(
 				_arg_transactionCallback = NewContextHubTransactionCallbackProxy(_transactionCallbackBinder)
 			}
 		}
-		_result, _err := s.Impl.SendReliableMessageToNanoApp(ctx, _arg_message, _arg_transactionCallback)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.SendReliableMessageToNanoApp(ctx, _arg_message, _arg_transactionCallback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

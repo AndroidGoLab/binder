@@ -2050,7 +2050,8 @@ func (s *SplitScreenStub) OnTransaction(
 				_arg_listener = NewSplitScreenListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.RegisterSplitScreenListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.RegisterSplitScreenListener(ctx, _arg_listener)
 		return nil, _err
 	case TransactionISplitScreenUnregisterSplitScreenListener:
 		var _arg_listener ISplitScreenListener
@@ -2063,7 +2064,8 @@ func (s *SplitScreenStub) OnTransaction(
 				_arg_listener = NewSplitScreenListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.UnregisterSplitScreenListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.UnregisterSplitScreenListener(ctx, _arg_listener)
 		return nil, _err
 	case TransactionISplitScreenRegisterSplitSelectListener:
 		var _arg_listener ISplitSelectListener
@@ -2076,7 +2078,8 @@ func (s *SplitScreenStub) OnTransaction(
 				_arg_listener = NewSplitSelectListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.RegisterSplitSelectListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.RegisterSplitSelectListener(ctx, _arg_listener)
 		return nil, _err
 	case TransactionISplitScreenUnregisterSplitSelectListener:
 		var _arg_listener ISplitSelectListener
@@ -2089,7 +2092,8 @@ func (s *SplitScreenStub) OnTransaction(
 				_arg_listener = NewSplitSelectListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.UnregisterSplitSelectListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.UnregisterSplitSelectListener(ctx, _arg_listener)
 		return nil, _err
 	case TransactionISplitScreenRemoveFromSideStage:
 		_arg_taskId, _err := _data.ReadInt32()
@@ -2941,7 +2945,9 @@ func (s *SplitScreenStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.OnGoingToRecentsLegacy(ctx, _arg_appTargets)
+		var _result []view.RemoteAnimationTarget
+		var _err error
+		_result, _err = s.Impl.OnGoingToRecentsLegacy(ctx, _arg_appTargets)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2985,7 +2991,9 @@ func (s *SplitScreenStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.OnStartingSplitLegacy(ctx, _arg_appTargets)
+		var _result []view.RemoteAnimationTarget
+		var _err error
+		_result, _err = s.Impl.OnStartingSplitLegacy(ctx, _arg_appTargets)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3005,7 +3013,8 @@ func (s *SplitScreenStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISplitScreenSwitchSplitPosition:
-		_err := s.Impl.SwitchSplitPosition(ctx)
+		var _err error
+		_err = s.Impl.SwitchSplitPosition(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

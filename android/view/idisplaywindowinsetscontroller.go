@@ -450,7 +450,8 @@ func (s *DisplayWindowInsetsControllerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.InsetsChanged(ctx, _arg_insetsState)
+		var _err error
+		_err = s.Impl.InsetsChanged(ctx, _arg_insetsState)
 		return nil, _err
 	case TransactionIDisplayWindowInsetsControllerInsetsControlChanged:
 		var _arg_insetsState InsetsState
@@ -489,7 +490,8 @@ func (s *DisplayWindowInsetsControllerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.InsetsControlChanged(ctx, _arg_insetsState, _arg_activeControls)
+		var _err error
+		_err = s.Impl.InsetsControlChanged(ctx, _arg_insetsState, _arg_activeControls)
 		return nil, _err
 	case TransactionIDisplayWindowInsetsControllerShowInsets:
 		_arg_types, _err := _data.ReadInt32()

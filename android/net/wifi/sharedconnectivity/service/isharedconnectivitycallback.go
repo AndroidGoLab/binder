@@ -397,7 +397,8 @@ func (s *SharedConnectivityCallbackStub) OnTransaction(
 				_arg_networks = []app.HotspotNetwork{}
 			}
 		}
-		_err := s.Impl.OnHotspotNetworksUpdated(ctx, _arg_networks)
+		var _err error
+		_err = s.Impl.OnHotspotNetworksUpdated(ctx, _arg_networks)
 		return nil, _err
 	case TransactionISharedConnectivityCallbackOnHotspotNetworkConnectionStatusChanged:
 		var _arg_status *app.HotspotNetworkConnectionStatus
@@ -410,7 +411,8 @@ func (s *SharedConnectivityCallbackStub) OnTransaction(
 				return nil, fmt.Errorf("android.net.wifi.sharedconnectivity.app.HotspotNetworkConnectionStatus _arg_status: %w", parcel.ErrIncompleteCodec)
 			}
 		}
-		_err := s.Impl.OnHotspotNetworkConnectionStatusChanged(ctx, _arg_status)
+		var _err error
+		_err = s.Impl.OnHotspotNetworkConnectionStatusChanged(ctx, _arg_status)
 		return nil, _err
 	case TransactionISharedConnectivityCallbackOnKnownNetworksUpdated:
 		var _arg_networks []app.KnownNetwork
@@ -426,7 +428,8 @@ func (s *SharedConnectivityCallbackStub) OnTransaction(
 				_arg_networks = []app.KnownNetwork{}
 			}
 		}
-		_err := s.Impl.OnKnownNetworksUpdated(ctx, _arg_networks)
+		var _err error
+		_err = s.Impl.OnKnownNetworksUpdated(ctx, _arg_networks)
 		return nil, _err
 	case TransactionISharedConnectivityCallbackOnKnownNetworkConnectionStatusChanged:
 		var _arg_status *app.KnownNetworkConnectionStatus
@@ -439,7 +442,8 @@ func (s *SharedConnectivityCallbackStub) OnTransaction(
 				return nil, fmt.Errorf("android.net.wifi.sharedconnectivity.app.KnownNetworkConnectionStatus _arg_status: %w", parcel.ErrIncompleteCodec)
 			}
 		}
-		_err := s.Impl.OnKnownNetworkConnectionStatusChanged(ctx, _arg_status)
+		var _err error
+		_err = s.Impl.OnKnownNetworkConnectionStatusChanged(ctx, _arg_status)
 		return nil, _err
 	case TransactionISharedConnectivityCallbackOnSharedConnectivitySettingsChanged:
 		var _arg_state *app.SharedConnectivitySettingsState
@@ -452,10 +456,12 @@ func (s *SharedConnectivityCallbackStub) OnTransaction(
 				return nil, fmt.Errorf("android.net.wifi.sharedconnectivity.app.SharedConnectivitySettingsState _arg_state: %w", parcel.ErrIncompleteCodec)
 			}
 		}
-		_err := s.Impl.OnSharedConnectivitySettingsChanged(ctx, _arg_state)
+		var _err error
+		_err = s.Impl.OnSharedConnectivitySettingsChanged(ctx, _arg_state)
 		return nil, _err
 	case TransactionISharedConnectivityCallbackOnServiceConnected:
-		_err := s.Impl.OnServiceConnected(ctx)
+		var _err error
+		_err = s.Impl.OnServiceConnected(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

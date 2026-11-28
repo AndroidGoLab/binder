@@ -2057,7 +2057,7 @@ func newCmdAndroidMediaTvTunerITunerFilter_GetAvSharedHandle() *cobra.Command {
 			svcProxy := tuner.NewTunerFilterProxy(svc)
 
 			var flagAvMemory common.NativeHandle
-			result, err := svcProxy.GetAvSharedHandle(ctx, &flagAvMemory)
+			result, flagAvMemory, err := svcProxy.GetAvSharedHandle(ctx)
 			if err != nil {
 				return fmt.Errorf("android.media.tv.tuner.ITunerFilter.GetAvSharedHandle: %w", err)
 			}
@@ -4740,11 +4740,9 @@ func newCmdAndroidMediaTvTunerITunerService_GetFrontendIds() *cobra.Command {
 
 			svcProxy := tuner.NewTunerServiceProxy(svc)
 
+			flagIdsLen, _ := cmd.Flags().GetInt32("ids-length")
 			var flagIds []int32
-			if _n, _ := cmd.Flags().GetInt32("ids-length"); _n > 0 {
-				flagIds = make([]int32, _n)
-			}
-			err = svcProxy.GetFrontendIds(ctx, &flagIds)
+			flagIds, err = svcProxy.GetFrontendIds(ctx, int(flagIdsLen))
 			if err != nil {
 				return fmt.Errorf("android.media.tv.tuner.ITunerService.GetFrontendIds: %w", err)
 			}

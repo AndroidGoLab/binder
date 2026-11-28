@@ -539,7 +539,8 @@ func (s *SessionControllerCallbackStub) OnTransaction(
 		_err = s.Impl.OnEvent(ctx, _arg_event, _arg_extras)
 		return nil, _err
 	case TransactionISessionControllerCallbackOnSessionDestroyed:
-		_err := s.Impl.OnSessionDestroyed(ctx)
+		var _err error
+		_err = s.Impl.OnSessionDestroyed(ctx)
 		return nil, _err
 	case TransactionISessionControllerCallbackOnPlaybackStateChanged:
 		var _arg_state PlaybackState
@@ -554,7 +555,8 @@ func (s *SessionControllerCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnPlaybackStateChanged(ctx, _arg_state)
+		var _err error
+		_err = s.Impl.OnPlaybackStateChanged(ctx, _arg_state)
 		return nil, _err
 	case TransactionISessionControllerCallbackOnMetadataChanged:
 		var _arg_metadata types.MediaMetadata
@@ -569,7 +571,8 @@ func (s *SessionControllerCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnMetadataChanged(ctx, _arg_metadata)
+		var _err error
+		_err = s.Impl.OnMetadataChanged(ctx, _arg_metadata)
 		return nil, _err
 	case TransactionISessionControllerCallbackOnQueueChanged:
 		var _arg_queue pmTypes.ParceledListSlice
@@ -584,7 +587,8 @@ func (s *SessionControllerCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnQueueChanged(ctx, _arg_queue)
+		var _err error
+		_err = s.Impl.OnQueueChanged(ctx, _arg_queue)
 		return nil, _err
 	case TransactionISessionControllerCallbackOnQueueTitleChanged:
 		_arg_title, _err := _data.ReadString16()
@@ -606,7 +610,8 @@ func (s *SessionControllerCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnExtrasChanged(ctx, _arg_extras)
+		var _err error
+		_err = s.Impl.OnExtrasChanged(ctx, _arg_extras)
 		return nil, _err
 	case TransactionISessionControllerCallbackOnVolumeInfoChanged:
 		var _arg_info MediaControllerPlaybackInfo
@@ -621,7 +626,8 @@ func (s *SessionControllerCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnVolumeInfoChanged(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.OnVolumeInfoChanged(ctx, _arg_info)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

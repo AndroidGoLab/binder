@@ -481,7 +481,8 @@ func (s *LauncherUnlockAnimationControllerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionILauncherUnlockAnimationControllerDispatchSmartspaceStateToSysui:
-		_err := s.Impl.DispatchSmartspaceStateToSysui(ctx)
+		var _err error
+		_err = s.Impl.DispatchSmartspaceStateToSysui(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

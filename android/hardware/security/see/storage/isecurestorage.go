@@ -173,7 +173,9 @@ func (s *SecureStorageStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.StartSession(ctx, _arg_properties)
+		var _result IStorageSession
+		var _err error
+		_result, _err = s.Impl.StartSession(ctx, _arg_properties)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

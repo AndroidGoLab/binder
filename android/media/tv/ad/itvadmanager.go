@@ -2142,7 +2142,9 @@ func (s *TvAdManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetTvAdServiceList(ctx)
+		var _result []TvAdServiceInfo
+		var _err error
+		_result, _err = s.Impl.GetTvAdServiceList(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2271,7 +2273,8 @@ func (s *TvAdManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.ReleaseSession(ctx, _arg_sessionToken)
+		var _err error
+		_err = s.Impl.ReleaseSession(ctx, _arg_sessionToken)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2303,7 +2306,8 @@ func (s *TvAdManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.StartAdService(ctx, _arg_sessionToken)
+		var _err error
+		_err = s.Impl.StartAdService(ctx, _arg_sessionToken)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2335,7 +2339,8 @@ func (s *TvAdManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.StopAdService(ctx, _arg_sessionToken)
+		var _err error
+		_err = s.Impl.StopAdService(ctx, _arg_sessionToken)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2367,7 +2372,8 @@ func (s *TvAdManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.ResetAdService(ctx, _arg_sessionToken)
+		var _err error
+		_err = s.Impl.ResetAdService(ctx, _arg_sessionToken)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2411,7 +2417,8 @@ func (s *TvAdManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.SetSurface(ctx, _arg_sessionToken, _arg_surface)
+		var _err error
+		_err = s.Impl.SetSurface(ctx, _arg_sessionToken, _arg_surface)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2499,7 +2506,8 @@ func (s *TvAdManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.SendCurrentVideoBounds(ctx, _arg_sessionToken, _arg_bounds)
+		var _err error
+		_err = s.Impl.SendCurrentVideoBounds(ctx, _arg_sessionToken, _arg_bounds)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2543,7 +2551,8 @@ func (s *TvAdManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.SendCurrentChannelUri(ctx, _arg_sessionToken, _arg_channelUri)
+		var _err error
+		_err = s.Impl.SendCurrentChannelUri(ctx, _arg_sessionToken, _arg_channelUri)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2599,7 +2608,8 @@ func (s *TvAdManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.SendTrackInfoList(ctx, _arg_sessionToken, _arg_tracks)
+		var _err error
+		_err = s.Impl.SendTrackInfoList(ctx, _arg_sessionToken, _arg_tracks)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2809,7 +2819,8 @@ func (s *TvAdManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.RegisterCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.RegisterCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2843,7 +2854,8 @@ func (s *TvAdManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.UnregisterCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.UnregisterCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2895,7 +2907,8 @@ func (s *TvAdManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.CreateMediaView(ctx, _arg_sessionToken, _arg_windowToken, _arg_frame)
+		var _err error
+		_err = s.Impl.CreateMediaView(ctx, _arg_sessionToken, _arg_windowToken, _arg_frame)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2939,7 +2952,8 @@ func (s *TvAdManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.RelayoutMediaView(ctx, _arg_sessionToken, _arg_frame)
+		var _err error
+		_err = s.Impl.RelayoutMediaView(ctx, _arg_sessionToken, _arg_frame)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2971,7 +2985,8 @@ func (s *TvAdManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.RemoveMediaView(ctx, _arg_sessionToken)
+		var _err error
+		_err = s.Impl.RemoveMediaView(ctx, _arg_sessionToken)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

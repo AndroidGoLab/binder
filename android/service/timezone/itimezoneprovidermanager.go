@@ -136,7 +136,8 @@ func (s *TimeZoneProviderManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnTimeZoneProviderEvent(ctx, _arg_timeZoneProviderEvent)
+		var _err error
+		_err = s.Impl.OnTimeZoneProviderEvent(ctx, _arg_timeZoneProviderEvent)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

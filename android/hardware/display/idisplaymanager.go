@@ -2990,7 +2990,7 @@ func (p *DisplayManagerProxy) GetUserPreferredDisplayMode(
 	if _nullIndicator != 0 {
 		_value := new(view.DisplayMode)
 		if _err = _value.UnmarshalParcel(_reply); _err != nil {
-			return nil, _err
+			return _result, _err
 		}
 		_result = _value
 	}
@@ -3062,7 +3062,7 @@ func (p *DisplayManagerProxy) GetSystemPreferredDisplayMode(
 	if _nullIndicator != 0 {
 		_value := new(view.DisplayMode)
 		if _err = _value.UnmarshalParcel(_reply); _err != nil {
-			return nil, _err
+			return _result, _err
 		}
 		_result = _value
 	}
@@ -3848,7 +3848,8 @@ func (s *DisplayManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetDisplayInfo(ctx, _arg_displayId)
+		var _result view.DisplayInfo
+		_result, _err = s.Impl.GetDisplayInfo(ctx, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3865,7 +3866,8 @@ func (s *DisplayManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetDisplayIds(ctx, _arg_includeDisabled)
+		var _result []int32
+		_result, _err = s.Impl.GetDisplayIds(ctx, _arg_includeDisabled)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3890,7 +3892,8 @@ func (s *DisplayManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsUidPresentOnDisplay(ctx, _arg_uid, _arg_displayId)
+		var _result bool
+		_result, _err = s.Impl.IsUidPresentOnDisplay(ctx, _arg_uid, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3910,7 +3913,8 @@ func (s *DisplayManagerStub) OnTransaction(
 				_arg_callback = NewDisplayManagerCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.RegisterCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.RegisterCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3966,7 +3970,8 @@ func (s *DisplayManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIDisplayManagerStartWifiDisplayScan:
-		_err := s.Impl.StartWifiDisplayScan(ctx)
+		var _err error
+		_err = s.Impl.StartWifiDisplayScan(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3975,7 +3980,8 @@ func (s *DisplayManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDisplayManagerStopWifiDisplayScan:
-		_err := s.Impl.StopWifiDisplayScan(ctx)
+		var _err error
+		_err = s.Impl.StopWifiDisplayScan(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3997,7 +4003,8 @@ func (s *DisplayManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDisplayManagerDisconnectWifiDisplay:
-		_err := s.Impl.DisconnectWifiDisplay(ctx)
+		var _err error
+		_err = s.Impl.DisconnectWifiDisplay(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4036,7 +4043,8 @@ func (s *DisplayManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDisplayManagerPauseWifiDisplay:
-		_err := s.Impl.PauseWifiDisplay(ctx)
+		var _err error
+		_err = s.Impl.PauseWifiDisplay(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4045,7 +4053,8 @@ func (s *DisplayManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDisplayManagerResumeWifiDisplay:
-		_err := s.Impl.ResumeWifiDisplay(ctx)
+		var _err error
+		_err = s.Impl.ResumeWifiDisplay(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4054,7 +4063,9 @@ func (s *DisplayManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDisplayManagerGetWifiDisplayStatus:
-		_result, _err := s.Impl.GetWifiDisplayStatus(ctx)
+		var _result WifiDisplayStatus
+		var _err error
+		_result, _err = s.Impl.GetWifiDisplayStatus(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4086,7 +4097,8 @@ func (s *DisplayManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetUserDisabledHdrTypes(ctx, _arg_userDisabledTypes)
+		var _err error
+		_err = s.Impl.SetUserDisabledHdrTypes(ctx, _arg_userDisabledTypes)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4108,7 +4120,9 @@ func (s *DisplayManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDisplayManagerAreUserDisabledHdrTypesAllowed:
-		_result, _err := s.Impl.AreUserDisabledHdrTypesAllowed(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.AreUserDisabledHdrTypesAllowed(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4118,7 +4132,9 @@ func (s *DisplayManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIDisplayManagerGetUserDisabledHdrTypes:
-		_result, _err := s.Impl.GetUserDisabledHdrTypes(ctx)
+		var _result []int32
+		var _err error
+		_result, _err = s.Impl.GetUserDisabledHdrTypes(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4220,7 +4236,8 @@ func (s *DisplayManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CreateVirtualDisplay(ctx, _arg_virtualDisplayConfig, _arg_callback, _arg_projectionToken, _arg_packageName)
+		var _result int32
+		_result, _err = s.Impl.CreateVirtualDisplay(ctx, _arg_virtualDisplayConfig, _arg_callback, _arg_projectionToken, _arg_packageName)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4307,7 +4324,8 @@ func (s *DisplayManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetVirtualDisplaySurface(ctx, _arg_token, _arg_surface)
+		var _err error
+		_err = s.Impl.SetVirtualDisplaySurface(ctx, _arg_token, _arg_surface)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4338,7 +4356,8 @@ func (s *DisplayManagerStub) OnTransaction(
 				_arg_token = NewVirtualDisplayCallbackProxy(_tokenBinder)
 			}
 		}
-		_err := s.Impl.ReleaseVirtualDisplay(ctx, _arg_token)
+		var _err error
+		_err = s.Impl.ReleaseVirtualDisplay(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4394,7 +4413,9 @@ func (s *DisplayManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIDisplayManagerGetStableDisplaySize:
-		_result, _err := s.Impl.GetStableDisplaySize(ctx)
+		var _result graphics.Point
+		var _err error
+		_result, _err = s.Impl.GetStableDisplaySize(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4410,7 +4431,9 @@ func (s *DisplayManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetBrightnessEvents(ctx)
+		var _result pm.ParceledListSlice
+		var _err error
+		_result, _err = s.Impl.GetBrightnessEvents(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4423,7 +4446,9 @@ func (s *DisplayManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDisplayManagerGetAmbientBrightnessStats:
-		_result, _err := s.Impl.GetAmbientBrightnessStats(ctx)
+		var _result pm.ParceledListSlice
+		var _err error
+		_result, _err = s.Impl.GetAmbientBrightnessStats(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4503,7 +4528,8 @@ func (s *DisplayManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetBrightnessConfigurationForDisplay(ctx, _arg_uniqueDisplayId)
+		var _result BrightnessConfiguration
+		_result, _err = s.Impl.GetBrightnessConfigurationForDisplay(ctx, _arg_uniqueDisplayId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4519,7 +4545,9 @@ func (s *DisplayManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetBrightnessConfigurationForUser(ctx)
+		var _result BrightnessConfiguration
+		var _err error
+		_result, _err = s.Impl.GetBrightnessConfigurationForUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4532,7 +4560,9 @@ func (s *DisplayManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDisplayManagerGetDefaultBrightnessConfiguration:
-		_result, _err := s.Impl.GetDefaultBrightnessConfiguration(ctx)
+		var _result BrightnessConfiguration
+		var _err error
+		_result, _err = s.Impl.GetDefaultBrightnessConfiguration(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4549,7 +4579,8 @@ func (s *DisplayManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsMinimalPostProcessingRequested(ctx, _arg_displayId)
+		var _result bool
+		_result, _err = s.Impl.IsMinimalPostProcessingRequested(ctx, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4597,7 +4628,8 @@ func (s *DisplayManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetBrightness(ctx, _arg_displayId)
+		var _result float32
+		_result, _err = s.Impl.GetBrightness(ctx, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4620,7 +4652,9 @@ func (s *DisplayManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDisplayManagerGetMinimumBrightnessCurve:
-		_result, _err := s.Impl.GetMinimumBrightnessCurve(ctx)
+		var _result Curve
+		var _err error
+		_result, _err = s.Impl.GetMinimumBrightnessCurve(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4637,7 +4671,8 @@ func (s *DisplayManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetBrightnessInfo(ctx, _arg_displayId)
+		var _result BrightnessInfo
+		_result, _err = s.Impl.GetBrightnessInfo(ctx, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4650,7 +4685,9 @@ func (s *DisplayManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDisplayManagerGetPreferredWideGamutColorSpaceId:
-		_result, _err := s.Impl.GetPreferredWideGamutColorSpaceId(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetPreferredWideGamutColorSpaceId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4690,7 +4727,8 @@ func (s *DisplayManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetUserPreferredDisplayMode(ctx, _arg_displayId)
+		var _result *view.DisplayMode
+		_result, _err = s.Impl.GetUserPreferredDisplayMode(ctx, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4711,7 +4749,8 @@ func (s *DisplayManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetSystemPreferredDisplayMode(ctx, _arg_displayId)
+		var _result *view.DisplayMode
+		_result, _err = s.Impl.GetSystemPreferredDisplayMode(ctx, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4740,7 +4779,8 @@ func (s *DisplayManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetHdrConversionMode(ctx, _arg_hdrConversionMode)
+		var _err error
+		_err = s.Impl.SetHdrConversionMode(ctx, _arg_hdrConversionMode)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4749,7 +4789,9 @@ func (s *DisplayManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDisplayManagerGetHdrConversionModeSetting:
-		_result, _err := s.Impl.GetHdrConversionModeSetting(ctx)
+		var _result HdrConversionMode
+		var _err error
+		_result, _err = s.Impl.GetHdrConversionModeSetting(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4762,7 +4804,9 @@ func (s *DisplayManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDisplayManagerGetHdrConversionMode:
-		_result, _err := s.Impl.GetHdrConversionMode(ctx)
+		var _result HdrConversionMode
+		var _err error
+		_result, _err = s.Impl.GetHdrConversionMode(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4775,7 +4819,9 @@ func (s *DisplayManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDisplayManagerGetSupportedHdrOutputTypes:
-		_result, _err := s.Impl.GetSupportedHdrOutputTypes(ctx)
+		var _result []int32
+		var _err error
+		_result, _err = s.Impl.GetSupportedHdrOutputTypes(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4805,7 +4851,9 @@ func (s *DisplayManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDisplayManagerShouldAlwaysRespectAppRequestedMode:
-		_result, _err := s.Impl.ShouldAlwaysRespectAppRequestedMode(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.ShouldAlwaysRespectAppRequestedMode(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4828,7 +4876,9 @@ func (s *DisplayManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDisplayManagerGetRefreshRateSwitchingType:
-		_result, _err := s.Impl.GetRefreshRateSwitchingType(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetRefreshRateSwitchingType(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4842,7 +4892,8 @@ func (s *DisplayManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetDisplayDecorationSupport(ctx, _arg_displayId)
+		var _result common.DisplayDecorationSupport
+		_result, _err = s.Impl.GetDisplayDecorationSupport(ctx, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4888,7 +4939,9 @@ func (s *DisplayManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIDisplayManagerGetOverlaySupport:
-		_result, _err := s.Impl.GetOverlaySupport(ctx)
+		var _result hardware.OverlayProperties
+		var _err error
+		_result, _err = s.Impl.GetOverlaySupport(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

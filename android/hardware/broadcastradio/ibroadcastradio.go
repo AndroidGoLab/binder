@@ -1238,7 +1238,9 @@ func (s *BroadcastRadioStub) OnTransaction(
 
 	switch code {
 	case TransactionIBroadcastRadioGetProperties:
-		_result, _err := s.Impl.GetProperties(ctx)
+		var _result Properties
+		var _err error
+		_result, _err = s.Impl.GetProperties(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1255,7 +1257,8 @@ func (s *BroadcastRadioStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAmFmRegionConfig(ctx, _arg_full)
+		var _result AmFmRegionConfig
+		_result, _err = s.Impl.GetAmFmRegionConfig(ctx, _arg_full)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1268,7 +1271,9 @@ func (s *BroadcastRadioStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIBroadcastRadioGetDabRegionConfig:
-		_result, _err := s.Impl.GetDabRegionConfig(ctx)
+		var _result []DabTableEntry
+		var _err error
+		_result, _err = s.Impl.GetDabRegionConfig(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1296,7 +1301,8 @@ func (s *BroadcastRadioStub) OnTransaction(
 				_arg_callback = NewTunerCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.SetTunerCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.SetTunerCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1317,7 +1323,8 @@ func (s *BroadcastRadioStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIBroadcastRadioUnsetTunerCallback:
-		_err := s.Impl.UnsetTunerCallback(ctx)
+		var _err error
+		_err = s.Impl.UnsetTunerCallback(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1338,7 +1345,8 @@ func (s *BroadcastRadioStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.Tune(ctx, _arg_program)
+		var _err error
+		_err = s.Impl.Tune(ctx, _arg_program)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1377,7 +1385,8 @@ func (s *BroadcastRadioStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBroadcastRadioCancel:
-		_err := s.Impl.Cancel(ctx)
+		var _err error
+		_err = s.Impl.Cancel(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1398,7 +1407,8 @@ func (s *BroadcastRadioStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.StartProgramListUpdates(ctx, _arg_filter)
+		var _err error
+		_err = s.Impl.StartProgramListUpdates(ctx, _arg_filter)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1407,7 +1417,8 @@ func (s *BroadcastRadioStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBroadcastRadioStopProgramListUpdates:
-		_err := s.Impl.StopProgramListUpdates(ctx)
+		var _err error
+		_err = s.Impl.StopProgramListUpdates(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1421,7 +1432,8 @@ func (s *BroadcastRadioStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_flag := ConfigFlag(_raw_flag)
-		_result, _err := s.Impl.IsConfigFlagSet(ctx, _arg_flag)
+		var _result bool
+		_result, _err = s.Impl.IsConfigFlagSet(ctx, _arg_flag)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1473,7 +1485,9 @@ func (s *BroadcastRadioStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.SetParameters(ctx, _arg_parameters)
+		var _result []VendorKeyValue
+		var _err error
+		_result, _err = s.Impl.SetParameters(ctx, _arg_parameters)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1510,7 +1524,9 @@ func (s *BroadcastRadioStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetParameters(ctx, _arg_keys)
+		var _result []VendorKeyValue
+		var _err error
+		_result, _err = s.Impl.GetParameters(ctx, _arg_keys)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1532,7 +1548,8 @@ func (s *BroadcastRadioStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetImage(ctx, _arg_id)
+		var _result []byte
+		_result, _err = s.Impl.GetImage(ctx, _arg_id)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1576,7 +1593,9 @@ func (s *BroadcastRadioStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.RegisterAnnouncementListener(ctx, _arg_listener, _arg_enabled)
+		var _result ICloseHandle
+		var _err error
+		_result, _err = s.Impl.RegisterAnnouncementListener(ctx, _arg_listener, _arg_enabled)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

@@ -3540,7 +3540,8 @@ func (s *ComposerClientStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CreateLayer(ctx, _arg_display, _arg_bufferSlotCount)
+		var _result int64
+		_result, _err = s.Impl.CreateLayer(ctx, _arg_display, _arg_bufferSlotCount)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3567,7 +3568,8 @@ func (s *ComposerClientStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CreateVirtualDisplay(ctx, _arg_width, _arg_height, _arg_formatHint, _arg_outputBufferSlotCount)
+		var _result VirtualDisplay
+		_result, _err = s.Impl.CreateVirtualDisplay(ctx, _arg_width, _arg_height, _arg_formatHint, _arg_outputBufferSlotCount)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3634,7 +3636,9 @@ func (s *ComposerClientStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.ExecuteCommands(ctx, _arg_commands)
+		var _result []CommandResultPayload
+		var _err error
+		_result, _err = s.Impl.ExecuteCommands(ctx, _arg_commands)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3656,7 +3660,8 @@ func (s *ComposerClientStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetActiveConfig(ctx, _arg_display)
+		var _result int32
+		_result, _err = s.Impl.GetActiveConfig(ctx, _arg_display)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3670,7 +3675,8 @@ func (s *ComposerClientStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetColorModes(ctx, _arg_display)
+		var _result []ColorMode
+		_result, _err = s.Impl.GetColorModes(ctx, _arg_display)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3690,7 +3696,8 @@ func (s *ComposerClientStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_dataspace := common.Dataspace(_raw_dataspace)
-		_result, _err := s.Impl.GetDataspaceSaturationMatrix(ctx, _arg_dataspace)
+		var _result []float32
+		_result, _err = s.Impl.GetDataspaceSaturationMatrix(ctx, _arg_dataspace)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3718,7 +3725,8 @@ func (s *ComposerClientStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_attribute := DisplayAttribute(_raw_attribute)
-		_result, _err := s.Impl.GetDisplayAttribute(ctx, _arg_display, _arg_config, _arg_attribute)
+		var _result int32
+		_result, _err = s.Impl.GetDisplayAttribute(ctx, _arg_display, _arg_config, _arg_attribute)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3732,7 +3740,8 @@ func (s *ComposerClientStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetDisplayCapabilities(ctx, _arg_display)
+		var _result []DisplayCapability
+		_result, _err = s.Impl.GetDisplayCapabilities(ctx, _arg_display)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3751,7 +3760,8 @@ func (s *ComposerClientStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetDisplayConfigs(ctx, _arg_display)
+		var _result []int32
+		_result, _err = s.Impl.GetDisplayConfigs(ctx, _arg_display)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3770,7 +3780,8 @@ func (s *ComposerClientStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetDisplayConnectionType(ctx, _arg_display)
+		var _result DisplayConnectionType
+		_result, _err = s.Impl.GetDisplayConnectionType(ctx, _arg_display)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3784,7 +3795,8 @@ func (s *ComposerClientStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetDisplayIdentificationData(ctx, _arg_display)
+		var _result DisplayIdentification
+		_result, _err = s.Impl.GetDisplayIdentificationData(ctx, _arg_display)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3801,7 +3813,8 @@ func (s *ComposerClientStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetDisplayName(ctx, _arg_display)
+		var _result string
+		_result, _err = s.Impl.GetDisplayName(ctx, _arg_display)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3815,7 +3828,8 @@ func (s *ComposerClientStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetDisplayVsyncPeriod(ctx, _arg_display)
+		var _result int32
+		_result, _err = s.Impl.GetDisplayVsyncPeriod(ctx, _arg_display)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3837,7 +3851,8 @@ func (s *ComposerClientStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetDisplayedContentSample(ctx, _arg_display, _arg_maxFrames, _arg_timestamp)
+		var _result DisplayContentSample
+		_result, _err = s.Impl.GetDisplayedContentSample(ctx, _arg_display, _arg_maxFrames, _arg_timestamp)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3854,7 +3869,8 @@ func (s *ComposerClientStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetDisplayedContentSamplingAttributes(ctx, _arg_display)
+		var _result DisplayContentSamplingAttributes
+		_result, _err = s.Impl.GetDisplayedContentSamplingAttributes(ctx, _arg_display)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3871,7 +3887,8 @@ func (s *ComposerClientStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetDisplayPhysicalOrientation(ctx, _arg_display)
+		var _result common.Transform
+		_result, _err = s.Impl.GetDisplayPhysicalOrientation(ctx, _arg_display)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3885,7 +3902,8 @@ func (s *ComposerClientStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetHdrCapabilities(ctx, _arg_display)
+		var _result HdrCapabilities
+		_result, _err = s.Impl.GetHdrCapabilities(ctx, _arg_display)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3898,7 +3916,9 @@ func (s *ComposerClientStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIComposerClientGetMaxVirtualDisplayCount:
-		_result, _err := s.Impl.GetMaxVirtualDisplayCount(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetMaxVirtualDisplayCount(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3912,7 +3932,8 @@ func (s *ComposerClientStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetPerFrameMetadataKeys(ctx, _arg_display)
+		var _result []PerFrameMetadataKey
+		_result, _err = s.Impl.GetPerFrameMetadataKeys(ctx, _arg_display)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3931,7 +3952,8 @@ func (s *ComposerClientStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetReadbackBufferAttributes(ctx, _arg_display)
+		var _result ReadbackBufferAttributes
+		_result, _err = s.Impl.GetReadbackBufferAttributes(ctx, _arg_display)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3948,7 +3970,8 @@ func (s *ComposerClientStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetReadbackBufferFence(ctx, _arg_display)
+		var _result int32
+		_result, _err = s.Impl.GetReadbackBufferFence(ctx, _arg_display)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3967,7 +3990,8 @@ func (s *ComposerClientStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_mode := ColorMode(_raw_mode)
-		_result, _err := s.Impl.GetRenderIntents(ctx, _arg_display, _arg_mode)
+		var _result []RenderIntent
+		_result, _err = s.Impl.GetRenderIntents(ctx, _arg_display, _arg_mode)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3986,7 +4010,8 @@ func (s *ComposerClientStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetSupportedContentTypes(ctx, _arg_display)
+		var _result []ContentType
+		_result, _err = s.Impl.GetSupportedContentTypes(ctx, _arg_display)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4005,7 +4030,8 @@ func (s *ComposerClientStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetDisplayDecorationSupport(ctx, _arg_display)
+		var _result common.DisplayDecorationSupport
+		_result, _err = s.Impl.GetDisplayDecorationSupport(ctx, _arg_display)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4028,7 +4054,8 @@ func (s *ComposerClientStub) OnTransaction(
 				_arg_callback = NewComposerCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.RegisterCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.RegisterCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4086,7 +4113,8 @@ func (s *ComposerClientStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.SetActiveConfigWithConstraints(ctx, _arg_display, _arg_config, _arg_vsyncPeriodChangeConstraints)
+		var _result VsyncPeriodChangeTimeline
+		_result, _err = s.Impl.SetActiveConfigWithConstraints(ctx, _arg_display, _arg_config, _arg_vsyncPeriodChangeConstraints)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4133,7 +4161,8 @@ func (s *ComposerClientStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetPreferredBootDisplayConfig(ctx, _arg_display)
+		var _result int32
+		_result, _err = s.Impl.GetPreferredBootDisplayConfig(ctx, _arg_display)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4326,7 +4355,9 @@ func (s *ComposerClientStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIComposerClientGetOverlaySupport:
-		_result, _err := s.Impl.GetOverlaySupport(ctx)
+		var _result OverlayProperties
+		var _err error
+		_result, _err = s.Impl.GetOverlaySupport(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4339,7 +4370,9 @@ func (s *ComposerClientStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIComposerClientGetHdrConversionCapabilities:
-		_result, _err := s.Impl.GetHdrConversionCapabilities(ctx)
+		var _result []common.HdrConversionCapability
+		var _err error
+		_result, _err = s.Impl.GetHdrConversionCapabilities(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4369,7 +4402,9 @@ func (s *ComposerClientStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.SetHdrConversionStrategy(ctx, _arg_conversionStrategy)
+		var _result common.Hdr
+		var _err error
+		_result, _err = s.Impl.SetHdrConversionStrategy(ctx, _arg_conversionStrategy)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4404,7 +4439,8 @@ func (s *ComposerClientStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetDisplayConfigurations(ctx, _arg_display, _arg_maxFrameIntervalNs)
+		var _result []DisplayConfiguration
+		_result, _err = s.Impl.GetDisplayConfigurations(ctx, _arg_display, _arg_maxFrameIntervalNs)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

@@ -298,7 +298,8 @@ func (s *DreamOverlayClientStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIDreamOverlayClientWakeUp:
-		_err := s.Impl.WakeUp(ctx)
+		var _err error
+		_err = s.Impl.WakeUp(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -307,7 +308,8 @@ func (s *DreamOverlayClientStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDreamOverlayClientEndDream:
-		_err := s.Impl.EndDream(ctx)
+		var _err error
+		_err = s.Impl.EndDream(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

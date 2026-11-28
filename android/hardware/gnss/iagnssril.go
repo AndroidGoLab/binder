@@ -438,7 +438,8 @@ func (s *AGnssRilStub) OnTransaction(
 				_arg_callback = NewAGnssRilCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.SetCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.SetCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -471,7 +472,8 @@ func (s *AGnssRilStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetRefLocation(ctx, _arg_agnssReflocation)
+		var _err error
+		_err = s.Impl.SetRefLocation(ctx, _arg_agnssReflocation)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -510,7 +512,8 @@ func (s *AGnssRilStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.UpdateNetworkState(ctx, _arg_attributes)
+		var _err error
+		_err = s.Impl.UpdateNetworkState(ctx, _arg_attributes)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

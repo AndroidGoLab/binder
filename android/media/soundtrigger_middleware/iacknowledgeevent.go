@@ -92,7 +92,8 @@ func (s *AcknowledgeEventStub) OnTransaction(
 
 	switch code {
 	case TransactionIAcknowledgeEventEventReceived:
-		_err := s.Impl.EventReceived(ctx)
+		var _err error
+		_err = s.Impl.EventReceived(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

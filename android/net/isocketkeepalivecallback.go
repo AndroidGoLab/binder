@@ -268,10 +268,12 @@ func (s *SocketKeepaliveCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionISocketKeepaliveCallbackOnStarted:
-		_err := s.Impl.OnStarted(ctx)
+		var _err error
+		_err = s.Impl.OnStarted(ctx)
 		return nil, _err
 	case TransactionISocketKeepaliveCallbackOnStopped:
-		_err := s.Impl.OnStopped(ctx)
+		var _err error
+		_err = s.Impl.OnStopped(ctx)
 		return nil, _err
 	case TransactionISocketKeepaliveCallbackOnError:
 		_arg_error_, _err := _data.ReadInt32()
@@ -281,13 +283,16 @@ func (s *SocketKeepaliveCallbackStub) OnTransaction(
 		_err = s.Impl.OnError(ctx, _arg_error_)
 		return nil, _err
 	case TransactionISocketKeepaliveCallbackOnDataReceived:
-		_err := s.Impl.OnDataReceived(ctx)
+		var _err error
+		_err = s.Impl.OnDataReceived(ctx)
 		return nil, _err
 	case TransactionISocketKeepaliveCallbackOnPaused:
-		_err := s.Impl.OnPaused(ctx)
+		var _err error
+		_err = s.Impl.OnPaused(ctx)
 		return nil, _err
 	case TransactionISocketKeepaliveCallbackOnResumed:
-		_err := s.Impl.OnResumed(ctx)
+		var _err error
+		_err = s.Impl.OnResumed(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

@@ -2741,7 +2741,8 @@ func (s *SessionControllerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.SendMediaButton(ctx, _arg_packageName, _arg_mediaButton)
+		var _result bool
+		_result, _err = s.Impl.SendMediaButton(ctx, _arg_packageName, _arg_mediaButton)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2796,7 +2797,8 @@ func (s *SessionControllerStub) OnTransaction(
 				_arg_cb = NewSessionControllerCallbackProxy(_cbBinder)
 			}
 		}
-		_err := s.Impl.UnregisterCallback(ctx, _arg_cb)
+		var _err error
+		_err = s.Impl.UnregisterCallback(ctx, _arg_cb)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2817,7 +2819,9 @@ func (s *SessionControllerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionControllerGetPackageName:
-		_result, _err := s.Impl.GetPackageName(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetPackageName(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2827,7 +2831,9 @@ func (s *SessionControllerStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionISessionControllerGetTag:
-		_result, _err := s.Impl.GetTag(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetTag(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2837,7 +2843,9 @@ func (s *SessionControllerStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionISessionControllerGetSessionInfo:
-		_result, _err := s.Impl.GetSessionInfo(ctx)
+		var _result os.Bundle
+		var _err error
+		_result, _err = s.Impl.GetSessionInfo(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2862,7 +2870,9 @@ func (s *SessionControllerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionControllerGetLaunchPendingIntent:
-		_result, _err := s.Impl.GetLaunchPendingIntent(ctx)
+		var _result types.PendingIntent
+		var _err error
+		_result, _err = s.Impl.GetLaunchPendingIntent(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2887,7 +2897,9 @@ func (s *SessionControllerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionControllerGetFlags:
-		_result, _err := s.Impl.GetFlags(ctx)
+		var _result int64
+		var _err error
+		_result, _err = s.Impl.GetFlags(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2897,7 +2909,9 @@ func (s *SessionControllerStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionISessionControllerGetVolumeAttributes:
-		_result, _err := s.Impl.GetVolumeAttributes(ctx)
+		var _result MediaControllerPlaybackInfo
+		var _err error
+		_result, _err = s.Impl.GetVolumeAttributes(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3441,7 +3455,9 @@ func (s *SessionControllerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionControllerGetMetadata:
-		_result, _err := s.Impl.GetMetadata(ctx)
+		var _result mediaTypes.MediaMetadata
+		var _err error
+		_result, _err = s.Impl.GetMetadata(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3454,7 +3470,9 @@ func (s *SessionControllerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISessionControllerGetPlaybackState:
-		_result, _err := s.Impl.GetPlaybackState(ctx)
+		var _result PlaybackState
+		var _err error
+		_result, _err = s.Impl.GetPlaybackState(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3479,7 +3497,9 @@ func (s *SessionControllerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionControllerGetQueue:
-		_result, _err := s.Impl.GetQueue(ctx)
+		var _result pmTypes.ParceledListSlice
+		var _err error
+		_result, _err = s.Impl.GetQueue(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3492,7 +3512,9 @@ func (s *SessionControllerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISessionControllerGetQueueTitle:
-		_result, _err := s.Impl.GetQueueTitle(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetQueueTitle(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3514,7 +3536,9 @@ func (s *SessionControllerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionControllerGetExtras:
-		_result, _err := s.Impl.GetExtras(ctx)
+		var _result os.Bundle
+		var _err error
+		_result, _err = s.Impl.GetExtras(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3539,7 +3563,9 @@ func (s *SessionControllerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionControllerGetRatingType:
-		_result, _err := s.Impl.GetRatingType(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetRatingType(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

@@ -499,7 +499,8 @@ func (s *RadioImsResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetSrvccCallInfoResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.SetSrvccCallInfoResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioImsResponseUpdateImsRegistrationInfoResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -514,7 +515,8 @@ func (s *RadioImsResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.UpdateImsRegistrationInfoResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.UpdateImsRegistrationInfoResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioImsResponseStartImsTrafficResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -542,7 +544,8 @@ func (s *RadioImsResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.StartImsTrafficResponse(ctx, _arg_info, _arg_failureInfo)
+		var _err error
+		_err = s.Impl.StartImsTrafficResponse(ctx, _arg_info, _arg_failureInfo)
 		return nil, _err
 	case TransactionIRadioImsResponseStopImsTrafficResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -557,7 +560,8 @@ func (s *RadioImsResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.StopImsTrafficResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.StopImsTrafficResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioImsResponseTriggerEpsFallbackResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -572,7 +576,8 @@ func (s *RadioImsResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.TriggerEpsFallbackResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.TriggerEpsFallbackResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioImsResponseSendAnbrQueryResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -587,7 +592,8 @@ func (s *RadioImsResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SendAnbrQueryResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.SendAnbrQueryResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioImsResponseUpdateImsCallStatusResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -602,7 +608,8 @@ func (s *RadioImsResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.UpdateImsCallStatusResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.UpdateImsCallStatusResponse(ctx, _arg_info)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

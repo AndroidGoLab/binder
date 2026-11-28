@@ -132,7 +132,8 @@ func (s *ImsServiceControllerListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnUpdateSupportedImsFeatures(ctx, _arg_c)
+		var _err error
+		_err = s.Impl.OnUpdateSupportedImsFeatures(ctx, _arg_c)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

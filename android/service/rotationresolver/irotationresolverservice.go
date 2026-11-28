@@ -155,7 +155,8 @@ func (s *RotationResolverServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ResolveRotation(ctx, _arg_callback, _arg_request)
+		var _err error
+		_err = s.Impl.ResolveRotation(ctx, _arg_callback, _arg_request)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

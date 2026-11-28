@@ -309,7 +309,8 @@ func (s *BluetoothAudioProviderFactoryStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_sessionType := SessionType(_raw_sessionType)
-		_result, _err := s.Impl.GetProviderCapabilities(ctx, _arg_sessionType)
+		var _result []AudioCapabilities
+		_result, _err = s.Impl.GetProviderCapabilities(ctx, _arg_sessionType)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -332,7 +333,8 @@ func (s *BluetoothAudioProviderFactoryStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_sessionType := SessionType(_raw_sessionType)
-		_result, _err := s.Impl.OpenProvider(ctx, _arg_sessionType)
+		var _result IBluetoothAudioProvider
+		_result, _err = s.Impl.OpenProvider(ctx, _arg_sessionType)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -361,7 +363,8 @@ func (s *BluetoothAudioProviderFactoryStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_sessionType := SessionType(_raw_sessionType)
-		_result, _err := s.Impl.GetProviderInfo(ctx, _arg_sessionType)
+		var _result IBluetoothAudioProviderFactoryProviderInfo
+		_result, _err = s.Impl.GetProviderInfo(ctx, _arg_sessionType)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

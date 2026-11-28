@@ -210,7 +210,8 @@ func (s *DataShareReadAdapterStub) OnTransaction(
 		_err = s.Impl.Error(ctx, _arg_errorCode)
 		return nil, _err
 	case TransactionIDataShareReadAdapterFinish:
-		_err := s.Impl.Finish(ctx)
+		var _err error
+		_err = s.Impl.Finish(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

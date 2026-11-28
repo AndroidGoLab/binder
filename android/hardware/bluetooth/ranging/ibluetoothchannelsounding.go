@@ -334,7 +334,9 @@ func (s *BluetoothChannelSoundingStub) OnTransaction(
 
 	switch code {
 	case TransactionIBluetoothChannelSoundingGetVendorSpecificData:
-		_result, _err := s.Impl.GetVendorSpecificData(ctx)
+		var _result []VendorSpecificData
+		var _err error
+		_result, _err = s.Impl.GetVendorSpecificData(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -352,7 +354,9 @@ func (s *BluetoothChannelSoundingStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIBluetoothChannelSoundingGetSupportedSessionTypes:
-		_result, _err := s.Impl.GetSupportedSessionTypes(ctx)
+		var _result []SessionType
+		var _err error
+		_result, _err = s.Impl.GetSupportedSessionTypes(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -367,7 +371,9 @@ func (s *BluetoothChannelSoundingStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIBluetoothChannelSoundingGetMaxSupportedCsSecurityLevel:
-		_result, _err := s.Impl.GetMaxSupportedCsSecurityLevel(ctx)
+		var _result CsSecurityLevel
+		var _err error
+		_result, _err = s.Impl.GetMaxSupportedCsSecurityLevel(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -399,7 +405,9 @@ func (s *BluetoothChannelSoundingStub) OnTransaction(
 				_arg_callback = NewBluetoothChannelSoundingSessionCallbackProxy(_callbackBinder)
 			}
 		}
-		_result, _err := s.Impl.OpenSession(ctx, _arg_params, _arg_callback)
+		var _result IBluetoothChannelSoundingSession
+		var _err error
+		_result, _err = s.Impl.OpenSession(ctx, _arg_params, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

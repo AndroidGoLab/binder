@@ -250,7 +250,8 @@ func (s *SchedulingPolicyServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.RequestPriority(ctx, _arg_pid, _arg_tid, _arg_prio, _arg_isForApp)
+		var _result int32
+		_result, _err = s.Impl.RequestPriority(ctx, _arg_pid, _arg_tid, _arg_prio, _arg_isForApp)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -272,7 +273,8 @@ func (s *SchedulingPolicyServiceStub) OnTransaction(
 			}
 			_arg_client = _clientBinder
 		}
-		_result, _err := s.Impl.RequestCpusetBoost(ctx, _arg_enable, _arg_client)
+		var _result int32
+		_result, _err = s.Impl.RequestCpusetBoost(ctx, _arg_enable, _arg_client)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

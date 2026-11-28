@@ -175,7 +175,8 @@ func (s *UnfoldTransitionListenerStub) OnTransaction(
 
 	switch code {
 	case TransactionIUnfoldTransitionListenerOnTransitionStarted:
-		_err := s.Impl.OnTransitionStarted(ctx)
+		var _err error
+		_err = s.Impl.OnTransitionStarted(ctx)
 		return nil, _err
 	case TransactionIUnfoldTransitionListenerOnTransitionProgress:
 		_arg_progress, _err := _data.ReadFloat32()
@@ -185,7 +186,8 @@ func (s *UnfoldTransitionListenerStub) OnTransaction(
 		_err = s.Impl.OnTransitionProgress(ctx, _arg_progress)
 		return nil, _err
 	case TransactionIUnfoldTransitionListenerOnTransitionFinished:
-		_err := s.Impl.OnTransitionFinished(ctx)
+		var _err error
+		_err = s.Impl.OnTransitionFinished(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

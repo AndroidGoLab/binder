@@ -75,7 +75,7 @@ func newCmdAndroidGuiIDisplayEventConnection_StealReceiveChannel() *cobra.Comman
 			svcProxy := gui.NewDisplayEventConnectionProxy(svc)
 
 			var flagOutChannel gui.BitTube
-			err = svcProxy.StealReceiveChannel(ctx, &flagOutChannel)
+			flagOutChannel, err = svcProxy.StealReceiveChannel(ctx)
 			if err != nil {
 				return fmt.Errorf("android.gui.IDisplayEventConnection.StealReceiveChannel: %w", err)
 			}

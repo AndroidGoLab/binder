@@ -226,7 +226,8 @@ func (s *MemtrackStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_type_ := MemtrackType(_raw_type_)
-		_result, _err := s.Impl.GetMemory(ctx, _arg_pid, _arg_type_)
+		var _result []MemtrackRecord
+		_result, _err = s.Impl.GetMemory(ctx, _arg_pid, _arg_type_)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -244,7 +245,9 @@ func (s *MemtrackStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIMemtrackGetGpuDeviceInfo:
-		_result, _err := s.Impl.GetGpuDeviceInfo(ctx)
+		var _result []DeviceInfo
+		var _err error
+		_result, _err = s.Impl.GetGpuDeviceInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

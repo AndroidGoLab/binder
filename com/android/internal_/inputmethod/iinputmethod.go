@@ -1226,7 +1226,8 @@ func (s *InputMethodStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.InitializeInternal(ctx, _arg_params)
+		var _err error
+		_err = s.Impl.InitializeInternal(ctx, _arg_params)
 		return nil, _err
 	case TransactionIInputMethodOnCreateInlineSuggestionsRequest:
 		var _arg_requestInfo InlineSuggestionsRequestInfo
@@ -1251,7 +1252,8 @@ func (s *InputMethodStub) OnTransaction(
 				_arg_cb = NewInlineSuggestionsRequestCallbackProxy(_cbBinder)
 			}
 		}
-		_err := s.Impl.OnCreateInlineSuggestionsRequest(ctx, _arg_requestInfo, _arg_cb)
+		var _err error
+		_err = s.Impl.OnCreateInlineSuggestionsRequest(ctx, _arg_requestInfo, _arg_cb)
 		return nil, _err
 	case TransactionIInputMethodBindInput:
 		var _arg_binding viewInputmethod.InputBinding
@@ -1266,10 +1268,12 @@ func (s *InputMethodStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.BindInput(ctx, _arg_binding)
+		var _err error
+		_err = s.Impl.BindInput(ctx, _arg_binding)
 		return nil, _err
 	case TransactionIInputMethodUnbindInput:
-		_err := s.Impl.UnbindInput(ctx)
+		var _err error
+		_err = s.Impl.UnbindInput(ctx)
 		return nil, _err
 	case TransactionIInputMethodStartInput:
 		var _arg_params IInputMethodStartInputParams
@@ -1284,7 +1288,8 @@ func (s *InputMethodStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.StartInput(ctx, _arg_params)
+		var _err error
+		_err = s.Impl.StartInput(ctx, _arg_params)
 		return nil, _err
 	case TransactionIInputMethodOnNavButtonFlagsChanged:
 		_arg_navButtonFlags, _err := _data.ReadInt32()
@@ -1316,7 +1321,8 @@ func (s *InputMethodStub) OnTransaction(
 				_arg_callback = NewInputMethodSessionCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.CreateSession(ctx, _arg_channel, _arg_callback)
+		var _err error
+		_err = s.Impl.CreateSession(ctx, _arg_channel, _arg_callback)
 		return nil, _err
 	case TransactionIInputMethodSetSessionEnabled:
 		var _arg_session IInputMethodSession
@@ -1433,7 +1439,8 @@ func (s *InputMethodStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ChangeInputMethodSubtype(ctx, _arg_subtype)
+		var _err error
+		_err = s.Impl.ChangeInputMethodSubtype(ctx, _arg_subtype)
 		return nil, _err
 	case TransactionIInputMethodCanStartStylusHandwriting:
 		_arg_requestId, _err := _data.ReadInt32()
@@ -1512,19 +1519,24 @@ func (s *InputMethodStub) OnTransaction(
 		_err = s.Impl.StartStylusHandwriting(ctx, _arg_requestId, _arg_channel, _arg_events)
 		return nil, _err
 	case TransactionIInputMethodCommitHandwritingDelegationTextIfAvailable:
-		_err := s.Impl.CommitHandwritingDelegationTextIfAvailable(ctx)
+		var _err error
+		_err = s.Impl.CommitHandwritingDelegationTextIfAvailable(ctx)
 		return nil, _err
 	case TransactionIInputMethodDiscardHandwritingDelegationText:
-		_err := s.Impl.DiscardHandwritingDelegationText(ctx)
+		var _err error
+		_err = s.Impl.DiscardHandwritingDelegationText(ctx)
 		return nil, _err
 	case TransactionIInputMethodInitInkWindow:
-		_err := s.Impl.InitInkWindow(ctx)
+		var _err error
+		_err = s.Impl.InitInkWindow(ctx)
 		return nil, _err
 	case TransactionIInputMethodFinishStylusHandwriting:
-		_err := s.Impl.FinishStylusHandwriting(ctx)
+		var _err error
+		_err = s.Impl.FinishStylusHandwriting(ctx)
 		return nil, _err
 	case TransactionIInputMethodRemoveStylusHandwritingWindow:
-		_err := s.Impl.RemoveStylusHandwritingWindow(ctx)
+		var _err error
+		_err = s.Impl.RemoveStylusHandwritingWindow(ctx)
 		return nil, _err
 	case TransactionIInputMethodSetStylusWindowIdleTimeoutForTest:
 		_arg_timeout, _err := _data.ReadInt64()

@@ -92,7 +92,8 @@ func (s *ScreenCaptureObserverStub) OnTransaction(
 
 	switch code {
 	case TransactionIScreenCaptureObserverOnScreenCaptured:
-		_err := s.Impl.OnScreenCaptured(ctx)
+		var _err error
+		_err = s.Impl.OnScreenCaptured(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

@@ -103,7 +103,8 @@ func (s *SoundTriggerHwGlobalCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionISoundTriggerHwGlobalCallbackOnResourcesAvailable:
-		_err := s.Impl.OnResourcesAvailable(ctx)
+		var _err error
+		_err = s.Impl.OnResourcesAvailable(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

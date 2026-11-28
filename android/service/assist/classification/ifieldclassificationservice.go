@@ -232,7 +232,8 @@ func (s *FieldClassificationServiceStub) OnTransaction(
 		_err = s.Impl.OnConnected(ctx, _arg_debug, _arg_verbose)
 		return nil, _err
 	case TransactionIFieldClassificationServiceOnDisconnected:
-		_err := s.Impl.OnDisconnected(ctx)
+		var _err error
+		_err = s.Impl.OnDisconnected(ctx)
 		return nil, _err
 	case TransactionIFieldClassificationServiceOnFieldClassificationRequest:
 		var _arg_request FieldClassificationRequest
@@ -257,7 +258,8 @@ func (s *FieldClassificationServiceStub) OnTransaction(
 				_arg_callback = NewFieldClassificationCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.OnFieldClassificationRequest(ctx, _arg_request, _arg_callback)
+		var _err error
+		_err = s.Impl.OnFieldClassificationRequest(ctx, _arg_request, _arg_callback)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

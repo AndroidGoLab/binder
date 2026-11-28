@@ -215,10 +215,12 @@ func (s *InlineContentCallbackStub) OnTransaction(
 		_err = s.Impl.OnContent(ctx, _arg_content, _arg_width, _arg_height)
 		return nil, _err
 	case TransactionIInlineContentCallbackOnClick:
-		_err := s.Impl.OnClick(ctx)
+		var _err error
+		_err = s.Impl.OnClick(ctx)
 		return nil, _err
 	case TransactionIInlineContentCallbackOnLongClick:
-		_err := s.Impl.OnLongClick(ctx)
+		var _err error
+		_err = s.Impl.OnLongClick(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

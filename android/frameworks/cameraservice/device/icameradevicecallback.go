@@ -456,7 +456,8 @@ func (s *CameraDeviceCallbackStub) OnTransaction(
 		_err = s.Impl.OnDeviceError(ctx, _arg_errorCode, _arg_resultExtras)
 		return nil, _err
 	case TransactionICameraDeviceCallbackOnDeviceIdle:
-		_err := s.Impl.OnDeviceIdle(ctx)
+		var _err error
+		_err = s.Impl.OnDeviceIdle(ctx)
 		return nil, _err
 	case TransactionICameraDeviceCallbackOnPrepared:
 		_arg_streamId, _err := _data.ReadInt32()
@@ -525,7 +526,8 @@ func (s *CameraDeviceCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnResultReceived(ctx, _arg_result, _arg_resultExtras, _arg_physicalCaptureResultInfos)
+		var _err error
+		_err = s.Impl.OnResultReceived(ctx, _arg_result, _arg_resultExtras, _arg_physicalCaptureResultInfos)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

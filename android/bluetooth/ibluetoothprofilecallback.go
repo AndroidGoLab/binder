@@ -130,7 +130,8 @@ func (s *BluetoothProfileCallbackStub) OnTransaction(
 			}
 			_arg_binder_ = _binderBinder
 		}
-		_err := s.Impl.GetProfileReply(ctx, _arg_binder_)
+		var _err error
+		_err = s.Impl.GetProfileReply(ctx, _arg_binder_)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

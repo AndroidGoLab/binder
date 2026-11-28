@@ -690,7 +690,9 @@ func (s *BootControlStub) OnTransaction(
 
 	switch code {
 	case TransactionIBootControlGetActiveBootSlot:
-		_result, _err := s.Impl.GetActiveBootSlot(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetActiveBootSlot(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -700,7 +702,9 @@ func (s *BootControlStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIBootControlGetCurrentSlot:
-		_result, _err := s.Impl.GetCurrentSlot(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetCurrentSlot(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -710,7 +714,9 @@ func (s *BootControlStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIBootControlGetNumberSlots:
-		_result, _err := s.Impl.GetNumberSlots(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetNumberSlots(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -720,7 +726,9 @@ func (s *BootControlStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIBootControlGetSnapshotMergeStatus:
-		_result, _err := s.Impl.GetSnapshotMergeStatus(ctx)
+		var _result MergeStatus
+		var _err error
+		_result, _err = s.Impl.GetSnapshotMergeStatus(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -734,7 +742,8 @@ func (s *BootControlStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetSuffix(ctx, _arg_slot)
+		var _result string
+		_result, _err = s.Impl.GetSuffix(ctx, _arg_slot)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -748,7 +757,8 @@ func (s *BootControlStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsSlotBootable(ctx, _arg_slot)
+		var _result bool
+		_result, _err = s.Impl.IsSlotBootable(ctx, _arg_slot)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -762,7 +772,8 @@ func (s *BootControlStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsSlotMarkedSuccessful(ctx, _arg_slot)
+		var _result bool
+		_result, _err = s.Impl.IsSlotMarkedSuccessful(ctx, _arg_slot)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -772,7 +783,8 @@ func (s *BootControlStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIBootControlMarkBootSuccessful:
-		_err := s.Impl.MarkBootSuccessful(ctx)
+		var _err error
+		_err = s.Impl.MarkBootSuccessful(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

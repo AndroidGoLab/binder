@@ -608,7 +608,9 @@ func (s *RollbackManagerStub) OnTransaction(
 
 	switch code {
 	case TransactionIRollbackManagerGetAvailableRollbacks:
-		_result, _err := s.Impl.GetAvailableRollbacks(ctx)
+		var _result pm.ParceledListSlice
+		var _err error
+		_result, _err = s.Impl.GetAvailableRollbacks(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -621,7 +623,9 @@ func (s *RollbackManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIRollbackManagerGetRecentlyCommittedRollbacks:
-		_result, _err := s.Impl.GetRecentlyCommittedRollbacks(ctx)
+		var _result pm.ParceledListSlice
+		var _err error
+		_result, _err = s.Impl.GetRecentlyCommittedRollbacks(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -735,7 +739,8 @@ func (s *RollbackManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIRollbackManagerReloadPersistedData:
-		_err := s.Impl.ReloadPersistedData(ctx)
+		var _err error
+		_err = s.Impl.ReloadPersistedData(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -761,7 +766,8 @@ func (s *RollbackManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.NotifyStagedSession(ctx, _arg_sessionId)
+		var _result int32
+		_result, _err = s.Impl.NotifyStagedSession(ctx, _arg_sessionId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

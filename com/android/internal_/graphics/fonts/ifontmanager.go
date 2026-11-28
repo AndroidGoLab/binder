@@ -208,7 +208,9 @@ func (s *FontManagerStub) OnTransaction(
 
 	switch code {
 	case TransactionIFontManagerGetFontConfig:
-		_result, _err := s.Impl.GetFontConfig(ctx)
+		var _result text.FontConfig
+		var _err error
+		_result, _err = s.Impl.GetFontConfig(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -249,7 +251,8 @@ func (s *FontManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.UpdateFontFamily(ctx, _arg_request, _arg_baseVersion)
+		var _result int32
+		_result, _err = s.Impl.UpdateFontFamily(ctx, _arg_request, _arg_baseVersion)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

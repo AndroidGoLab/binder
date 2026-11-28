@@ -151,7 +151,8 @@ func (s *TransportStatusCallbackStub) OnTransaction(
 		_err = s.Impl.OnOperationCompleteWithStatus(ctx, _arg_status)
 		return nil, _err
 	case TransactionITransportStatusCallbackOnOperationComplete:
-		_err := s.Impl.OnOperationComplete(ctx)
+		var _err error
+		_err = s.Impl.OnOperationComplete(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

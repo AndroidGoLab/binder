@@ -1012,7 +1012,8 @@ func (s *ImsUtListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnSupplementaryServiceIndication(ctx, _arg_ssData)
+		var _err error
+		_err = s.Impl.OnSupplementaryServiceIndication(ctx, _arg_ssData)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

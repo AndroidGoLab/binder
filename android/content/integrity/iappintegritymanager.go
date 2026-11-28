@@ -416,7 +416,9 @@ func (s *AppIntegrityManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAppIntegrityManagerGetCurrentRuleSetVersion:
-		_result, _err := s.Impl.GetCurrentRuleSetVersion(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetCurrentRuleSetVersion(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -426,7 +428,9 @@ func (s *AppIntegrityManagerStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIAppIntegrityManagerGetCurrentRuleSetProvider:
-		_result, _err := s.Impl.GetCurrentRuleSetProvider(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetCurrentRuleSetProvider(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -436,7 +440,9 @@ func (s *AppIntegrityManagerStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIAppIntegrityManagerGetCurrentRules:
-		_result, _err := s.Impl.GetCurrentRules(ctx)
+		var _result pm.ParceledListSlice
+		var _err error
+		_result, _err = s.Impl.GetCurrentRules(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -449,7 +455,9 @@ func (s *AppIntegrityManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAppIntegrityManagerGetWhitelistedRuleProviders:
-		_result, _err := s.Impl.GetWhitelistedRuleProviders(ctx)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.GetWhitelistedRuleProviders(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

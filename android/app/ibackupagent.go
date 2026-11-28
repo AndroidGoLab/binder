@@ -1190,7 +1190,8 @@ func (s *BackupAgentStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.GetLoggerResults(ctx, _arg_resultsFuture)
+		var _err error
+		_err = s.Impl.GetLoggerResults(ctx, _arg_resultsFuture)
 		return nil, _err
 	case TransactionIBackupAgentGetOperationType:
 		var _arg_operationTypeFuture infra.AndroidFuture
@@ -1205,10 +1206,12 @@ func (s *BackupAgentStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.GetOperationType(ctx, _arg_operationTypeFuture)
+		var _err error
+		_err = s.Impl.GetOperationType(ctx, _arg_operationTypeFuture)
 		return nil, _err
 	case TransactionIBackupAgentClearBackupRestoreEventLogger:
-		_err := s.Impl.ClearBackupRestoreEventLogger(ctx)
+		var _err error
+		_err = s.Impl.ClearBackupRestoreEventLogger(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

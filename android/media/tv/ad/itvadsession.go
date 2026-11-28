@@ -977,16 +977,20 @@ func (s *TvAdSessionStub) OnTransaction(
 
 	switch code {
 	case TransactionITvAdSessionRelease:
-		_err := s.Impl.Release(ctx)
+		var _err error
+		_err = s.Impl.Release(ctx)
 		return nil, _err
 	case TransactionITvAdSessionStartAdService:
-		_err := s.Impl.StartAdService(ctx)
+		var _err error
+		_err = s.Impl.StartAdService(ctx)
 		return nil, _err
 	case TransactionITvAdSessionStopAdService:
-		_err := s.Impl.StopAdService(ctx)
+		var _err error
+		_err = s.Impl.StopAdService(ctx)
 		return nil, _err
 	case TransactionITvAdSessionResetAdService:
-		_err := s.Impl.ResetAdService(ctx)
+		var _err error
+		_err = s.Impl.ResetAdService(ctx)
 		return nil, _err
 	case TransactionITvAdSessionSetSurface:
 		var _arg_surface view.Surface
@@ -1001,7 +1005,8 @@ func (s *TvAdSessionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetSurface(ctx, _arg_surface)
+		var _err error
+		_err = s.Impl.SetSurface(ctx, _arg_surface)
 		return nil, _err
 	case TransactionITvAdSessionDispatchSurfaceChanged:
 		_arg_format, _err := _data.ReadInt32()
@@ -1031,7 +1036,8 @@ func (s *TvAdSessionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SendCurrentVideoBounds(ctx, _arg_bounds)
+		var _err error
+		_err = s.Impl.SendCurrentVideoBounds(ctx, _arg_bounds)
 		return nil, _err
 	case TransactionITvAdSessionSendCurrentChannelUri:
 		var _arg_channelUri net.Uri
@@ -1046,7 +1052,8 @@ func (s *TvAdSessionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SendCurrentChannelUri(ctx, _arg_channelUri)
+		var _err error
+		_err = s.Impl.SendCurrentChannelUri(ctx, _arg_channelUri)
 		return nil, _err
 	case TransactionITvAdSessionSendTrackInfoList:
 		var _arg_tracks []tv.TvTrackInfo
@@ -1073,7 +1080,8 @@ func (s *TvAdSessionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SendTrackInfoList(ctx, _arg_tracks)
+		var _err error
+		_err = s.Impl.SendTrackInfoList(ctx, _arg_tracks)
 		return nil, _err
 	case TransactionITvAdSessionSendCurrentTvInputId:
 		_arg_inputId, _err := _data.ReadString16()
@@ -1156,7 +1164,8 @@ func (s *TvAdSessionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.CreateMediaView(ctx, _arg_windowToken, _arg_frame)
+		var _err error
+		_err = s.Impl.CreateMediaView(ctx, _arg_windowToken, _arg_frame)
 		return nil, _err
 	case TransactionITvAdSessionRelayoutMediaView:
 		var _arg_frame graphics.Rect
@@ -1171,10 +1180,12 @@ func (s *TvAdSessionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.RelayoutMediaView(ctx, _arg_frame)
+		var _err error
+		_err = s.Impl.RelayoutMediaView(ctx, _arg_frame)
 		return nil, _err
 	case TransactionITvAdSessionRemoveMediaView:
-		_err := s.Impl.RemoveMediaView(ctx)
+		var _err error
+		_err = s.Impl.RemoveMediaView(ctx)
 		return nil, _err
 	case TransactionITvAdSessionNotifyTvInputSessionData:
 		_arg_type_, _err := _data.ReadString16()

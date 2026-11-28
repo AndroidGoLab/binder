@@ -286,7 +286,8 @@ func (s *RegistrationStub) OnTransaction(
 				_arg_callback = NewGetKeyCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.CancelGetKey(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.CancelGetKey(ctx, _arg_callback)
 		return nil, _err
 	case TransactionIRegistrationStoreUpgradedKeyAsync:
 		var _arg_oldKeyBlob []byte
@@ -315,7 +316,8 @@ func (s *RegistrationStub) OnTransaction(
 				_arg_callback = NewStoreUpgradedKeyCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.StoreUpgradedKeyAsync(ctx, _arg_oldKeyBlob, _arg_newKeyBlob, _arg_callback)
+		var _err error
+		_err = s.Impl.StoreUpgradedKeyAsync(ctx, _arg_oldKeyBlob, _arg_newKeyBlob, _arg_callback)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

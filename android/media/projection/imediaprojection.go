@@ -794,7 +794,8 @@ func (s *MediaProjectionStub) OnTransaction(
 				_arg_callback = NewMediaProjectionCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.Start(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.Start(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -815,7 +816,8 @@ func (s *MediaProjectionStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaProjectionStop:
-		_err := s.Impl.Stop(ctx)
+		var _err error
+		_err = s.Impl.Stop(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -824,7 +826,9 @@ func (s *MediaProjectionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIMediaProjectionCanProjectAudio:
-		_result, _err := s.Impl.CanProjectAudio(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.CanProjectAudio(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -834,7 +838,9 @@ func (s *MediaProjectionStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIMediaProjectionCanProjectVideo:
-		_result, _err := s.Impl.CanProjectVideo(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.CanProjectVideo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -844,7 +850,9 @@ func (s *MediaProjectionStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIMediaProjectionCanProjectSecureVideo:
-		_result, _err := s.Impl.CanProjectSecureVideo(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.CanProjectSecureVideo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -858,7 +866,8 @@ func (s *MediaProjectionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ApplyVirtualDisplayFlags(ctx, _arg_flags)
+		var _result int32
+		_result, _err = s.Impl.ApplyVirtualDisplayFlags(ctx, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -878,7 +887,8 @@ func (s *MediaProjectionStub) OnTransaction(
 				_arg_callback = NewMediaProjectionCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.RegisterCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.RegisterCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -909,7 +919,8 @@ func (s *MediaProjectionStub) OnTransaction(
 				_arg_callback = NewMediaProjectionCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.UnregisterCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.UnregisterCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -930,7 +941,9 @@ func (s *MediaProjectionStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaProjectionGetLaunchCookie:
-		_result, _err := s.Impl.GetLaunchCookie(ctx)
+		var _result types.ActivityOptionsLaunchCookie
+		var _err error
+		_result, _err = s.Impl.GetLaunchCookie(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -955,7 +968,8 @@ func (s *MediaProjectionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetLaunchCookie(ctx, _arg_launchCookie)
+		var _err error
+		_err = s.Impl.SetLaunchCookie(ctx, _arg_launchCookie)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -964,7 +978,9 @@ func (s *MediaProjectionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIMediaProjectionIsValid:
-		_result, _err := s.Impl.IsValid(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsValid(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

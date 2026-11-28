@@ -550,7 +550,8 @@ func (s *AmbientContextManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.RegisterObserver(ctx, _arg_request, _arg_resultPendingIntent, _arg_statusCallback)
+		var _err error
+		_err = s.Impl.RegisterObserver(ctx, _arg_request, _arg_resultPendingIntent, _arg_statusCallback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -621,7 +622,8 @@ func (s *AmbientContextManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.UnregisterObserver(ctx)
+		var _err error
+		_err = s.Impl.UnregisterObserver(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -664,7 +666,8 @@ func (s *AmbientContextManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.QueryServiceStatus(ctx, _arg_eventTypes, _arg_statusCallback)
+		var _err error
+		_err = s.Impl.QueryServiceStatus(ctx, _arg_eventTypes, _arg_statusCallback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -707,7 +710,8 @@ func (s *AmbientContextManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.StartConsentActivity(ctx, _arg_eventTypes)
+		var _err error
+		_err = s.Impl.StartConsentActivity(ctx, _arg_eventTypes)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

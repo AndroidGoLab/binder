@@ -379,13 +379,16 @@ func (s *PlayerStub) OnTransaction(
 
 	switch code {
 	case TransactionIPlayerStart:
-		_err := s.Impl.Start(ctx)
+		var _err error
+		_err = s.Impl.Start(ctx)
 		return nil, _err
 	case TransactionIPlayerPause:
-		_err := s.Impl.Pause(ctx)
+		var _err error
+		_err = s.Impl.Pause(ctx)
 		return nil, _err
 	case TransactionIPlayerStop:
-		_err := s.Impl.Stop(ctx)
+		var _err error
+		_err = s.Impl.Stop(ctx)
 		return nil, _err
 	case TransactionIPlayerSetVolume:
 		_arg_vol, _err := _data.ReadFloat32()
@@ -433,7 +436,8 @@ func (s *PlayerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ApplyVolumeShaper(ctx, _arg_configuration, _arg_operation)
+		var _err error
+		_err = s.Impl.ApplyVolumeShaper(ctx, _arg_configuration, _arg_operation)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

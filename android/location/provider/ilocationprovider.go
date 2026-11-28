@@ -290,7 +290,8 @@ func (s *LocationProviderStub) OnTransaction(
 				_arg_manager = NewLocationProviderManagerProxy(_managerBinder)
 			}
 		}
-		_err := s.Impl.SetLocationProviderManager(ctx, _arg_manager)
+		var _err error
+		_err = s.Impl.SetLocationProviderManager(ctx, _arg_manager)
 		return nil, _err
 	case TransactionILocationProviderSetRequest:
 		var _arg_request ProviderRequest
@@ -305,10 +306,12 @@ func (s *LocationProviderStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetRequest(ctx, _arg_request)
+		var _err error
+		_err = s.Impl.SetRequest(ctx, _arg_request)
 		return nil, _err
 	case TransactionILocationProviderFlush:
-		_err := s.Impl.Flush(ctx)
+		var _err error
+		_err = s.Impl.Flush(ctx)
 		return nil, _err
 	case TransactionILocationProviderSendExtraCommand:
 		_arg_command, _err := _data.ReadString16()

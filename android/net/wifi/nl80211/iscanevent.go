@@ -175,10 +175,12 @@ func (s *ScanEventStub) OnTransaction(
 
 	switch code {
 	case TransactionIScanEventOnScanResultReady:
-		_err := s.Impl.OnScanResultReady(ctx)
+		var _err error
+		_err = s.Impl.OnScanResultReady(ctx)
 		return nil, _err
 	case TransactionIScanEventOnScanFailed:
-		_err := s.Impl.OnScanFailed(ctx)
+		var _err error
+		_err = s.Impl.OnScanFailed(ctx)
 		return nil, _err
 	case TransactionIScanEventOnScanRequestFailed:
 		_arg_errorCode, _err := _data.ReadInt32()

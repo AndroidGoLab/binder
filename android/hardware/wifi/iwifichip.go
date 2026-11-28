@@ -3345,7 +3345,9 @@ func (s *WifiChipStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWifiChipCreateApIface:
-		_result, _err := s.Impl.CreateApIface(ctx)
+		var _result IWifiApIface
+		var _err error
+		_result, _err = s.Impl.CreateApIface(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3369,7 +3371,9 @@ func (s *WifiChipStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWifiChipCreateBridgedApIface:
-		_result, _err := s.Impl.CreateBridgedApIface(ctx)
+		var _result IWifiApIface
+		var _err error
+		_result, _err = s.Impl.CreateBridgedApIface(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3393,7 +3397,9 @@ func (s *WifiChipStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWifiChipCreateNanIface:
-		_result, _err := s.Impl.CreateNanIface(ctx)
+		var _result IWifiNanIface
+		var _err error
+		_result, _err = s.Impl.CreateNanIface(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3417,7 +3423,9 @@ func (s *WifiChipStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWifiChipCreateP2pIface:
-		_result, _err := s.Impl.CreateP2pIface(ctx)
+		var _result IWifiP2pIface
+		var _err error
+		_result, _err = s.Impl.CreateP2pIface(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3451,7 +3459,9 @@ func (s *WifiChipStub) OnTransaction(
 				_arg_boundIface = NewWifiStaIfaceProxy(_boundIfaceBinder)
 			}
 		}
-		_result, _err := s.Impl.CreateRttController(ctx, _arg_boundIface)
+		var _result IWifiRttController
+		var _err error
+		_result, _err = s.Impl.CreateRttController(ctx, _arg_boundIface)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3475,7 +3485,9 @@ func (s *WifiChipStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWifiChipCreateStaIface:
-		_result, _err := s.Impl.CreateStaIface(ctx)
+		var _result IWifiStaIface
+		var _err error
+		_result, _err = s.Impl.CreateStaIface(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3512,7 +3524,8 @@ func (s *WifiChipStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWifiChipFlushRingBufferToFile:
-		_err := s.Impl.FlushRingBufferToFile(ctx)
+		var _err error
+		_err = s.Impl.FlushRingBufferToFile(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3538,7 +3551,8 @@ func (s *WifiChipStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetApIface(ctx, _arg_ifname)
+		var _result IWifiApIface
+		_result, _err = s.Impl.GetApIface(ctx, _arg_ifname)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3562,7 +3576,9 @@ func (s *WifiChipStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWifiChipGetApIfaceNames:
-		_result, _err := s.Impl.GetApIfaceNames(ctx)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.GetApIfaceNames(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3577,7 +3593,9 @@ func (s *WifiChipStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWifiChipGetAvailableModes:
-		_result, _err := s.Impl.GetAvailableModes(ctx)
+		var _result []IWifiChipChipMode
+		var _err error
+		_result, _err = s.Impl.GetAvailableModes(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3595,7 +3613,9 @@ func (s *WifiChipStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWifiChipGetFeatureSet:
-		_result, _err := s.Impl.GetFeatureSet(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetFeatureSet(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3605,7 +3625,9 @@ func (s *WifiChipStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIWifiChipGetDebugHostWakeReasonStats:
-		_result, _err := s.Impl.GetDebugHostWakeReasonStats(ctx)
+		var _result WifiDebugHostWakeReasonStats
+		var _err error
+		_result, _err = s.Impl.GetDebugHostWakeReasonStats(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3618,7 +3640,9 @@ func (s *WifiChipStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWifiChipGetDebugRingBuffersStatus:
-		_result, _err := s.Impl.GetDebugRingBuffersStatus(ctx)
+		var _result []WifiDebugRingBufferStatus
+		var _err error
+		_result, _err = s.Impl.GetDebugRingBuffersStatus(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3636,7 +3660,9 @@ func (s *WifiChipStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWifiChipGetId:
-		_result, _err := s.Impl.GetId(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3646,7 +3672,9 @@ func (s *WifiChipStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIWifiChipGetMode:
-		_result, _err := s.Impl.GetMode(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetMode(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3660,7 +3688,8 @@ func (s *WifiChipStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetNanIface(ctx, _arg_ifname)
+		var _result IWifiNanIface
+		_result, _err = s.Impl.GetNanIface(ctx, _arg_ifname)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3684,7 +3713,9 @@ func (s *WifiChipStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWifiChipGetNanIfaceNames:
-		_result, _err := s.Impl.GetNanIfaceNames(ctx)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.GetNanIfaceNames(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3703,7 +3734,8 @@ func (s *WifiChipStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetP2pIface(ctx, _arg_ifname)
+		var _result IWifiP2pIface
+		_result, _err = s.Impl.GetP2pIface(ctx, _arg_ifname)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3727,7 +3759,9 @@ func (s *WifiChipStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWifiChipGetP2pIfaceNames:
-		_result, _err := s.Impl.GetP2pIfaceNames(ctx)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.GetP2pIfaceNames(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3746,7 +3780,8 @@ func (s *WifiChipStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetStaIface(ctx, _arg_ifname)
+		var _result IWifiStaIface
+		_result, _err = s.Impl.GetStaIface(ctx, _arg_ifname)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3770,7 +3805,9 @@ func (s *WifiChipStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWifiChipGetStaIfaceNames:
-		_result, _err := s.Impl.GetStaIfaceNames(ctx)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.GetStaIfaceNames(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3785,7 +3822,9 @@ func (s *WifiChipStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWifiChipGetSupportedRadioCombinations:
-		_result, _err := s.Impl.GetSupportedRadioCombinations(ctx)
+		var _result []WifiRadioCombination
+		var _err error
+		_result, _err = s.Impl.GetSupportedRadioCombinations(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3803,7 +3842,9 @@ func (s *WifiChipStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWifiChipGetWifiChipCapabilities:
-		_result, _err := s.Impl.GetWifiChipCapabilities(ctx)
+		var _result WifiChipCapabilities
+		var _err error
+		_result, _err = s.Impl.GetWifiChipCapabilities(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3829,7 +3870,8 @@ func (s *WifiChipStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetUsableChannels(ctx, _arg_band, _arg_ifaceModeMask, _arg_filterMask)
+		var _result []WifiUsableChannel
+		_result, _err = s.Impl.GetUsableChannels(ctx, _arg_band, _arg_ifaceModeMask, _arg_filterMask)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3859,7 +3901,8 @@ func (s *WifiChipStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetAfcChannelAllowance(ctx, _arg_afcChannelAllowance)
+		var _err error
+		_err = s.Impl.SetAfcChannelAllowance(ctx, _arg_afcChannelAllowance)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3878,7 +3921,8 @@ func (s *WifiChipStub) OnTransaction(
 				_arg_callback = NewWifiChipEventCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.RegisterEventCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.RegisterEventCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3968,7 +4012,9 @@ func (s *WifiChipStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWifiChipRequestChipDebugInfo:
-		_result, _err := s.Impl.RequestChipDebugInfo(ctx)
+		var _result IWifiChipChipDebugInfo
+		var _err error
+		_result, _err = s.Impl.RequestChipDebugInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3981,7 +4027,9 @@ func (s *WifiChipStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWifiChipRequestDriverDebugDump:
-		_result, _err := s.Impl.RequestDriverDebugDump(ctx)
+		var _result []byte
+		var _err error
+		_result, _err = s.Impl.RequestDriverDebugDump(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3995,7 +4043,9 @@ func (s *WifiChipStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWifiChipRequestFirmwareDebugDump:
-		_result, _err := s.Impl.RequestFirmwareDebugDump(ctx)
+		var _result []byte
+		var _err error
+		_result, _err = s.Impl.RequestFirmwareDebugDump(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4009,7 +4059,8 @@ func (s *WifiChipStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWifiChipResetTxPowerScenario:
-		_err := s.Impl.ResetTxPowerScenario(ctx)
+		var _err error
+		_err = s.Impl.ResetTxPowerScenario(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4077,7 +4128,8 @@ func (s *WifiChipStub) OnTransaction(
 			}
 			_arg_code = _bytes
 		}
-		_err := s.Impl.SetCountryCode(ctx, _arg_code)
+		var _err error
+		_err = s.Impl.SetCountryCode(ctx, _arg_code)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4153,7 +4205,8 @@ func (s *WifiChipStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWifiChipStopLoggingToDebugRingBuffer:
-		_err := s.Impl.StopLoggingToDebugRingBuffer(ctx)
+		var _err error
+		_err = s.Impl.StopLoggingToDebugRingBuffer(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4162,7 +4215,8 @@ func (s *WifiChipStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWifiChipTriggerSubsystemRestart:
-		_err := s.Impl.TriggerSubsystemRestart(ctx)
+		var _err error
+		_err = s.Impl.TriggerSubsystemRestart(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4227,7 +4281,8 @@ func (s *WifiChipStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.CreateApOrBridgedApIface(ctx, _arg_iface, _arg_vendorData)
+		var _result IWifiApIface
+		_result, _err = s.Impl.CreateApOrBridgedApIface(ctx, _arg_iface, _arg_vendorData)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

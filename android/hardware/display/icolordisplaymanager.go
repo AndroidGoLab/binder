@@ -1489,7 +1489,9 @@ func (s *ColorDisplayManagerStub) OnTransaction(
 
 	switch code {
 	case TransactionIColorDisplayManagerIsDeviceColorManaged:
-		_result, _err := s.Impl.IsDeviceColorManaged(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsDeviceColorManaged(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1503,7 +1505,8 @@ func (s *ColorDisplayManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetSaturationLevel(ctx, _arg_saturationLevel)
+		var _result bool
+		_result, _err = s.Impl.SetSaturationLevel(ctx, _arg_saturationLevel)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1521,7 +1524,8 @@ func (s *ColorDisplayManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetAppSaturationLevel(ctx, _arg_packageName, _arg_saturationLevel)
+		var _result bool
+		_result, _err = s.Impl.SetAppSaturationLevel(ctx, _arg_packageName, _arg_saturationLevel)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1531,7 +1535,9 @@ func (s *ColorDisplayManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIColorDisplayManagerIsSaturationActivated:
-		_result, _err := s.Impl.IsSaturationActivated(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsSaturationActivated(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1541,7 +1547,9 @@ func (s *ColorDisplayManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIColorDisplayManagerGetTransformCapabilities:
-		_result, _err := s.Impl.GetTransformCapabilities(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetTransformCapabilities(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1551,7 +1559,9 @@ func (s *ColorDisplayManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIColorDisplayManagerIsNightDisplayActivated:
-		_result, _err := s.Impl.IsNightDisplayActivated(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsNightDisplayActivated(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1565,7 +1575,8 @@ func (s *ColorDisplayManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetNightDisplayActivated(ctx, _arg_activated)
+		var _result bool
+		_result, _err = s.Impl.SetNightDisplayActivated(ctx, _arg_activated)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1575,7 +1586,9 @@ func (s *ColorDisplayManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIColorDisplayManagerGetNightDisplayColorTemperature:
-		_result, _err := s.Impl.GetNightDisplayColorTemperature(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetNightDisplayColorTemperature(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1589,7 +1602,8 @@ func (s *ColorDisplayManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetNightDisplayColorTemperature(ctx, _arg_temperature)
+		var _result bool
+		_result, _err = s.Impl.SetNightDisplayColorTemperature(ctx, _arg_temperature)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1599,7 +1613,9 @@ func (s *ColorDisplayManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIColorDisplayManagerGetNightDisplayAutoMode:
-		_result, _err := s.Impl.GetNightDisplayAutoMode(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetNightDisplayAutoMode(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1609,7 +1625,9 @@ func (s *ColorDisplayManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIColorDisplayManagerGetNightDisplayAutoModeRaw:
-		_result, _err := s.Impl.GetNightDisplayAutoModeRaw(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetNightDisplayAutoModeRaw(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1623,7 +1641,8 @@ func (s *ColorDisplayManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetNightDisplayAutoMode(ctx, _arg_autoMode)
+		var _result bool
+		_result, _err = s.Impl.SetNightDisplayAutoMode(ctx, _arg_autoMode)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1633,7 +1652,9 @@ func (s *ColorDisplayManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIColorDisplayManagerGetNightDisplayCustomStartTime:
-		_result, _err := s.Impl.GetNightDisplayCustomStartTime(ctx)
+		var _result Time
+		var _err error
+		_result, _err = s.Impl.GetNightDisplayCustomStartTime(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1658,7 +1679,9 @@ func (s *ColorDisplayManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.SetNightDisplayCustomStartTime(ctx, _arg_time)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.SetNightDisplayCustomStartTime(ctx, _arg_time)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1668,7 +1691,9 @@ func (s *ColorDisplayManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIColorDisplayManagerGetNightDisplayCustomEndTime:
-		_result, _err := s.Impl.GetNightDisplayCustomEndTime(ctx)
+		var _result Time
+		var _err error
+		_result, _err = s.Impl.GetNightDisplayCustomEndTime(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1693,7 +1718,9 @@ func (s *ColorDisplayManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.SetNightDisplayCustomEndTime(ctx, _arg_time)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.SetNightDisplayCustomEndTime(ctx, _arg_time)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1703,7 +1730,9 @@ func (s *ColorDisplayManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIColorDisplayManagerGetColorMode:
-		_result, _err := s.Impl.GetColorMode(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetColorMode(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1726,7 +1755,9 @@ func (s *ColorDisplayManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIColorDisplayManagerIsDisplayWhiteBalanceEnabled:
-		_result, _err := s.Impl.IsDisplayWhiteBalanceEnabled(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsDisplayWhiteBalanceEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1740,7 +1771,8 @@ func (s *ColorDisplayManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetDisplayWhiteBalanceEnabled(ctx, _arg_enabled)
+		var _result bool
+		_result, _err = s.Impl.SetDisplayWhiteBalanceEnabled(ctx, _arg_enabled)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1750,7 +1782,9 @@ func (s *ColorDisplayManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIColorDisplayManagerIsReduceBrightColorsActivated:
-		_result, _err := s.Impl.IsReduceBrightColorsActivated(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsReduceBrightColorsActivated(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1764,7 +1798,8 @@ func (s *ColorDisplayManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetReduceBrightColorsActivated(ctx, _arg_activated)
+		var _result bool
+		_result, _err = s.Impl.SetReduceBrightColorsActivated(ctx, _arg_activated)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1774,7 +1809,9 @@ func (s *ColorDisplayManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIColorDisplayManagerGetReduceBrightColorsStrength:
-		_result, _err := s.Impl.GetReduceBrightColorsStrength(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetReduceBrightColorsStrength(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1788,7 +1825,8 @@ func (s *ColorDisplayManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetReduceBrightColorsStrength(ctx, _arg_strength)
+		var _result bool
+		_result, _err = s.Impl.SetReduceBrightColorsStrength(ctx, _arg_strength)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1798,7 +1836,9 @@ func (s *ColorDisplayManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIColorDisplayManagerGetReduceBrightColorsOffsetFactor:
-		_result, _err := s.Impl.GetReduceBrightColorsOffsetFactor(ctx)
+		var _result float32
+		var _err error
+		_result, _err = s.Impl.GetReduceBrightColorsOffsetFactor(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

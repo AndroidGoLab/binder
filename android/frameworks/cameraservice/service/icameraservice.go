@@ -487,7 +487,9 @@ func (s *CameraServiceStub) OnTransaction(
 				_arg_listener = NewCameraServiceListenerProxy(_listenerBinder)
 			}
 		}
-		_result, _err := s.Impl.AddListener(ctx, _arg_listener)
+		var _result []CameraStatusAndId
+		var _err error
+		_result, _err = s.Impl.AddListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -531,7 +533,8 @@ func (s *CameraServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ConnectDevice(ctx, _arg_callback, _arg_cameraId)
+		var _result device.ICameraDeviceUser
+		_result, _err = s.Impl.ConnectDevice(ctx, _arg_callback, _arg_cameraId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -559,7 +562,8 @@ func (s *CameraServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetCameraCharacteristics(ctx, _arg_cameraId)
+		var _result device.CameraMetadata
+		_result, _err = s.Impl.GetCameraCharacteristics(ctx, _arg_cameraId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -572,7 +576,9 @@ func (s *CameraServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionICameraServiceGetCameraVendorTagSections:
-		_result, _err := s.Impl.GetCameraVendorTagSections(ctx)
+		var _result []common.ProviderIdAndVendorTagSections
+		var _err error
+		_result, _err = s.Impl.GetCameraVendorTagSections(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -600,7 +606,8 @@ func (s *CameraServiceStub) OnTransaction(
 				_arg_listener = NewCameraServiceListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.RemoveListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.RemoveListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

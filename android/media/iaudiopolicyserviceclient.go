@@ -448,10 +448,12 @@ func (s *AudioPolicyServiceClientStub) OnTransaction(
 		_err = s.Impl.OnAudioVolumeGroupChanged(ctx, _arg_group, _arg_flags)
 		return nil, _err
 	case TransactionIAudioPolicyServiceClientOnAudioPortListUpdate:
-		_err := s.Impl.OnAudioPortListUpdate(ctx)
+		var _err error
+		_err = s.Impl.OnAudioPortListUpdate(ctx)
 		return nil, _err
 	case TransactionIAudioPolicyServiceClientOnAudioPatchListUpdate:
-		_err := s.Impl.OnAudioPatchListUpdate(ctx)
+		var _err error
+		_err = s.Impl.OnAudioPatchListUpdate(ctx)
 		return nil, _err
 	case TransactionIAudioPolicyServiceClientOnDynamicPolicyMixStateUpdate:
 		_arg_regId, _err := _data.ReadString16()
@@ -565,10 +567,12 @@ func (s *AudioPolicyServiceClientStub) OnTransaction(
 		_err = s.Impl.OnRecordingConfigurationUpdate(ctx, _arg_event, _arg_clientInfo, _arg_clientConfig, _arg_clientEffects, _arg_deviceConfig, _arg_effects, _arg_patchHandle, _arg_source)
 		return nil, _err
 	case TransactionIAudioPolicyServiceClientOnRoutingUpdated:
-		_err := s.Impl.OnRoutingUpdated(ctx)
+		var _err error
+		_err = s.Impl.OnRoutingUpdated(ctx)
 		return nil, _err
 	case TransactionIAudioPolicyServiceClientOnVolumeRangeInitRequest:
-		_err := s.Impl.OnVolumeRangeInitRequest(ctx)
+		var _err error
+		_err = s.Impl.OnVolumeRangeInitRequest(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

@@ -478,7 +478,9 @@ func (s *CarPowerPolicyServerStub) OnTransaction(
 
 	switch code {
 	case TransactionICarPowerPolicyServerGetCurrentPowerPolicy:
-		_result, _err := s.Impl.GetCurrentPowerPolicy(ctx)
+		var _result CarPowerPolicy
+		var _err error
+		_result, _err = s.Impl.GetCurrentPowerPolicy(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -496,7 +498,8 @@ func (s *CarPowerPolicyServerStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_componentId := PowerComponent(_raw_componentId)
-		_result, _err := s.Impl.GetPowerComponentState(ctx, _arg_componentId)
+		var _result bool
+		_result, _err = s.Impl.GetPowerComponentState(ctx, _arg_componentId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -528,7 +531,8 @@ func (s *CarPowerPolicyServerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.RegisterPowerPolicyChangeCallback(ctx, _arg_callback, _arg_filter)
+		var _err error
+		_err = s.Impl.RegisterPowerPolicyChangeCallback(ctx, _arg_callback, _arg_filter)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -559,7 +563,8 @@ func (s *CarPowerPolicyServerStub) OnTransaction(
 				_arg_callback = NewCarPowerPolicyChangeCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.UnregisterPowerPolicyChangeCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.UnregisterPowerPolicyChangeCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

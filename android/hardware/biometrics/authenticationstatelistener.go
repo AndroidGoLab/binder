@@ -333,7 +333,8 @@ func (s *AuthenticationStateListenerStub) OnTransaction(
 		_err = s.Impl.OnAuthenticationStarted(ctx, _arg_requestReason)
 		return nil, _err
 	case TransactionAuthenticationStateListenerOnAuthenticationStopped:
-		_err := s.Impl.OnAuthenticationStopped(ctx)
+		var _err error
+		_err = s.Impl.OnAuthenticationStopped(ctx)
 		return nil, _err
 	case TransactionAuthenticationStateListenerOnAuthenticationSucceeded:
 		_arg_requestReason, _err := _data.ReadInt32()

@@ -298,7 +298,8 @@ func (s *InputFilterIInputFilterCallbacksStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SendKeyEvent(ctx, _arg_event)
+		var _err error
+		_err = s.Impl.SendKeyEvent(ctx, _arg_event)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -334,7 +335,9 @@ func (s *InputFilterIInputFilterCallbacksStub) OnTransaction(
 				_arg_callback = NewInputThreadIInputThreadCallbackProxy(_callbackBinder)
 			}
 		}
-		_result, _err := s.Impl.CreateInputFilterThread(ctx, _arg_callback)
+		var _result IInputThread
+		var _err error
+		_result, _err = s.Impl.CreateInputFilterThread(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

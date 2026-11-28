@@ -146,7 +146,8 @@ func (s *InputDevicesChangedListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnInputDevicesChanged(ctx, _arg_deviceIdAndGeneration)
+		var _err error
+		_err = s.Impl.OnInputDevicesChanged(ctx, _arg_deviceIdAndGeneration)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

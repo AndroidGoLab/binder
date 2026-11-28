@@ -92,7 +92,8 @@ func (s *PrintServicesChangeListenerStub) OnTransaction(
 
 	switch code {
 	case TransactionIPrintServicesChangeListenerOnPrintServicesChanged:
-		_err := s.Impl.OnPrintServicesChanged(ctx)
+		var _err error
+		_err = s.Impl.OnPrintServicesChanged(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

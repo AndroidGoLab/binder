@@ -158,7 +158,8 @@ func (s *SrvccStartedCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnSrvccCallNotified(ctx, _arg_profiles)
+		var _err error
+		_err = s.Impl.OnSrvccCallNotified(ctx, _arg_profiles)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

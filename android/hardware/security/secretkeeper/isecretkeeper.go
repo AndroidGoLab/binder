@@ -328,7 +328,9 @@ func (s *SecretkeeperStub) OnTransaction(
 
 	switch code {
 	case TransactionISecretkeeperGetAuthGraphKe:
-		_result, _err := s.Impl.GetAuthGraphKe(ctx)
+		var _result authgraph.IAuthGraphKeyExchange
+		var _err error
+		_result, _err = s.Impl.GetAuthGraphKe(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -360,7 +362,9 @@ func (s *SecretkeeperStub) OnTransaction(
 			}
 			_arg_request = _bytes
 		}
-		_result, _err := s.Impl.ProcessSecretManagementRequest(ctx, _arg_request)
+		var _result []byte
+		var _err error
+		_result, _err = s.Impl.ProcessSecretManagementRequest(ctx, _arg_request)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -398,7 +402,8 @@ func (s *SecretkeeperStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.DeleteIds(ctx, _arg_ids)
+		var _err error
+		_err = s.Impl.DeleteIds(ctx, _arg_ids)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -407,7 +412,8 @@ func (s *SecretkeeperStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISecretkeeperDeleteAll:
-		_err := s.Impl.DeleteAll(ctx)
+		var _err error
+		_err = s.Impl.DeleteAll(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

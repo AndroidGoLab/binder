@@ -103,7 +103,8 @@ func (s *VoiceInteractorRequestStub) OnTransaction(
 
 	switch code {
 	case TransactionIVoiceInteractorRequestCancel:
-		_err := s.Impl.Cancel(ctx)
+		var _err error
+		_err = s.Impl.Cancel(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

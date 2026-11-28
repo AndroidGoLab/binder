@@ -5427,7 +5427,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CheckOperation(ctx, _arg_code, _arg_uid, _arg_packageName)
+		var _result int32
+		_result, _err = s.Impl.CheckOperation(ctx, _arg_code, _arg_uid, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5464,7 +5465,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.NoteOperation(ctx, _arg_code, _arg_uid, _arg_packageName, _arg_shouldCollectAsyncNotedOp, _arg_message, _arg_shouldCollectMessage)
+		var _result types.SyncNotedAppOp
+		_result, _err = s.Impl.NoteOperation(ctx, _arg_code, _arg_uid, _arg_packageName, _arg_shouldCollectAsyncNotedOp, _arg_message, _arg_shouldCollectMessage)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5524,7 +5526,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.StartOperation(ctx, _arg_clientId, _arg_code, _arg_uid, _arg_packageName, _arg_startIfModeDefault, _arg_shouldCollectAsyncNotedOp, _arg_message, _arg_shouldCollectMessage, _arg_attributionFlags, _arg_attributionChainId)
+		var _result types.SyncNotedAppOp
+		_result, _err = s.Impl.StartOperation(ctx, _arg_clientId, _arg_code, _arg_uid, _arg_packageName, _arg_startIfModeDefault, _arg_shouldCollectAsyncNotedOp, _arg_message, _arg_shouldCollectMessage, _arg_attributionFlags, _arg_attributionChainId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5642,7 +5645,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 				_arg_callback = NewAppOpsCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.StopWatchingMode(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.StopWatchingMode(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5667,7 +5671,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.PermissionToOpCode(ctx, _arg_permission)
+		var _result int32
+		_result, _err = s.Impl.PermissionToOpCode(ctx, _arg_permission)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5693,7 +5698,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CheckAudioOperation(ctx, _arg_code, _arg_usage, _arg_uid, _arg_packageName)
+		var _result int32
+		_result, _err = s.Impl.CheckAudioOperation(ctx, _arg_code, _arg_usage, _arg_uid, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5707,7 +5713,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ShouldCollectNotes(ctx, _arg_opCode)
+		var _result bool
+		_result, _err = s.Impl.ShouldCollectNotes(ctx, _arg_opCode)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5805,7 +5812,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.NoteProxyOperation(ctx, _arg_code, _arg_attributionSource, _arg_shouldCollectAsyncNotedOp, _arg_message, _arg_shouldCollectMessage, _arg_skipProxyOperation)
+		var _result types.SyncNotedAppOp
+		_result, _err = s.Impl.NoteProxyOperation(ctx, _arg_code, _arg_attributionSource, _arg_shouldCollectAsyncNotedOp, _arg_message, _arg_shouldCollectMessage, _arg_skipProxyOperation)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5886,7 +5894,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.StartProxyOperation(ctx, _arg_clientId, _arg_code, _arg_attributionSource, _arg_startIfModeDefault, _arg_shouldCollectAsyncNotedOp, _arg_message, _arg_shouldCollectMessage, _arg_skipProxyOperation, _arg_proxyAttributionFlags, _arg_proxiedAttributionFlags, _arg_attributionChainId)
+		var _result types.SyncNotedAppOp
+		_result, _err = s.Impl.StartProxyOperation(ctx, _arg_clientId, _arg_code, _arg_attributionSource, _arg_startIfModeDefault, _arg_shouldCollectAsyncNotedOp, _arg_message, _arg_shouldCollectMessage, _arg_skipProxyOperation, _arg_proxyAttributionFlags, _arg_proxiedAttributionFlags, _arg_attributionChainId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5968,7 +5977,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CheckPackage(ctx, _arg_uid, _arg_packageName)
+		var _result int32
+		_result, _err = s.Impl.CheckPackage(ctx, _arg_uid, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5978,7 +5988,9 @@ func (s *AppOpsServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAppOpsServiceCollectRuntimeAppOpAccessMessage:
-		_result, _err := s.Impl.CollectRuntimeAppOpAccessMessage(ctx)
+		var _result types.RuntimeAppOpAccessMessage
+		var _err error
+		_result, _err = s.Impl.CollectRuntimeAppOpAccessMessage(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6011,7 +6023,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ReportRuntimeAppOpAccessMessageAndGetConfig(ctx, _arg_packageName, _arg_appOp, _arg_message)
+		var _result MessageSamplingConfig
+		_result, _err = s.Impl.ReportRuntimeAppOpAccessMessageAndGetConfig(ctx, _arg_packageName, _arg_appOp, _arg_message)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6043,7 +6056,9 @@ func (s *AppOpsServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetPackagesForOps(ctx, _arg_ops)
+		var _result []types.AppOpsManagerPackageOps
+		var _err error
+		_result, _err = s.Impl.GetPackagesForOps(ctx, _arg_ops)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6102,7 +6117,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetOpsForPackage(ctx, _arg_uid, _arg_packageName, _arg_ops)
+		var _result []types.AppOpsManagerPackageOps
+		_result, _err = s.Impl.GetOpsForPackage(ctx, _arg_uid, _arg_packageName, _arg_ops)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6346,7 +6362,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.AddHistoricalOps(ctx, _arg_ops)
+		var _err error
+		_err = s.Impl.AddHistoricalOps(ctx, _arg_ops)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6355,7 +6372,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAppOpsServiceResetHistoryParameters:
-		_err := s.Impl.ResetHistoryParameters(ctx)
+		var _err error
+		_err = s.Impl.ResetHistoryParameters(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6377,7 +6395,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAppOpsServiceClearHistory:
-		_err := s.Impl.ClearHistory(ctx)
+		var _err error
+		_err = s.Impl.ClearHistory(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6422,7 +6441,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetUidOps(ctx, _arg_uid, _arg_ops)
+		var _result []types.AppOpsManagerPackageOps
+		_result, _err = s.Impl.GetUidOps(ctx, _arg_uid, _arg_ops)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6584,7 +6604,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.SetUserRestrictions(ctx, _arg_restrictions, _arg_token)
+		var _err error
+		_err = s.Impl.SetUserRestrictions(ctx, _arg_restrictions, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6660,7 +6681,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.RemoveUser(ctx)
+		var _err error
+		_err = s.Impl.RemoveUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6698,7 +6720,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 				_arg_callback = NewAppOpsActiveCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.StartWatchingActive(ctx, _arg_ops, _arg_callback)
+		var _err error
+		_err = s.Impl.StartWatchingActive(ctx, _arg_ops, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6729,7 +6752,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 				_arg_callback = NewAppOpsActiveCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.StopWatchingActive(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.StopWatchingActive(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6762,7 +6786,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsOperationActive(ctx, _arg_code, _arg_uid, _arg_packageName)
+		var _result bool
+		_result, _err = s.Impl.IsOperationActive(ctx, _arg_code, _arg_uid, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6792,7 +6817,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsProxying(ctx, _arg_op, _arg_proxyPackageName, _arg_proxyAttributionTag, _arg_proxiedUid, _arg_proxiedPackageName)
+		var _result bool
+		_result, _err = s.Impl.IsProxying(ctx, _arg_op, _arg_proxyPackageName, _arg_proxyAttributionTag, _arg_proxiedUid, _arg_proxiedPackageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6831,7 +6857,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 				_arg_callback = NewAppOpsStartedCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.StartWatchingStarted(ctx, _arg_ops, _arg_callback)
+		var _err error
+		_err = s.Impl.StartWatchingStarted(ctx, _arg_ops, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6862,7 +6889,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 				_arg_callback = NewAppOpsStartedCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.StopWatchingStarted(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.StopWatchingStarted(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6912,7 +6940,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 				_arg_callback = NewAppOpsNotedCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.StartWatchingNoted(ctx, _arg_ops, _arg_callback)
+		var _err error
+		_err = s.Impl.StartWatchingNoted(ctx, _arg_ops, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6943,7 +6972,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 				_arg_callback = NewAppOpsNotedCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.StopWatchingNoted(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.StopWatchingNoted(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -7038,7 +7068,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ExtractAsyncOps(ctx, _arg_packageName)
+		var _result []types.AsyncNotedAppOp
+		_result, _err = s.Impl.ExtractAsyncOps(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7073,7 +7104,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CheckOperationRaw(ctx, _arg_code, _arg_uid, _arg_packageName)
+		var _result int32
+		_result, _err = s.Impl.CheckOperationRaw(ctx, _arg_code, _arg_uid, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7083,7 +7115,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAppOpsServiceReloadNonHistoricalState:
-		_err := s.Impl.ReloadNonHistoricalState(ctx)
+		var _err error
+		_err = s.Impl.ReloadNonHistoricalState(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7149,7 +7182,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.NoteProxyOperationWithState(ctx, _arg_code, _arg_attributionSourceStateState, _arg_shouldCollectAsyncNotedOp, _arg_message, _arg_shouldCollectMessage, _arg_skipProxyOperation)
+		var _result types.SyncNotedAppOp
+		_result, _err = s.Impl.NoteProxyOperationWithState(ctx, _arg_code, _arg_attributionSourceStateState, _arg_shouldCollectAsyncNotedOp, _arg_message, _arg_shouldCollectMessage, _arg_skipProxyOperation)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -7230,7 +7264,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.StartProxyOperationWithState(ctx, _arg_clientId, _arg_code, _arg_attributionSourceStateState, _arg_startIfModeDefault, _arg_shouldCollectAsyncNotedOp, _arg_message, _arg_shouldCollectMessage, _arg_skipProxyOperation, _arg_proxyAttributionFlags, _arg_proxiedAttributionFlags, _arg_attributionChainId)
+		var _result types.SyncNotedAppOp
+		_result, _err = s.Impl.StartProxyOperationWithState(ctx, _arg_clientId, _arg_code, _arg_attributionSourceStateState, _arg_startIfModeDefault, _arg_shouldCollectAsyncNotedOp, _arg_message, _arg_shouldCollectMessage, _arg_skipProxyOperation, _arg_proxyAttributionFlags, _arg_proxiedAttributionFlags, _arg_attributionChainId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -7323,7 +7358,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CheckOperationRawForDevice(ctx, _arg_code, _arg_uid, _arg_packageName, _arg_virtualDeviceId)
+		var _result int32
+		_result, _err = s.Impl.CheckOperationRawForDevice(ctx, _arg_code, _arg_uid, _arg_packageName, _arg_virtualDeviceId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7349,7 +7385,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CheckOperationForDevice(ctx, _arg_code, _arg_uid, _arg_packageName, _arg_virtualDeviceId)
+		var _result int32
+		_result, _err = s.Impl.CheckOperationForDevice(ctx, _arg_code, _arg_uid, _arg_packageName, _arg_virtualDeviceId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7390,7 +7427,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.NoteOperationForDevice(ctx, _arg_code, _arg_uid, _arg_packageName, _arg_virtualDeviceId, _arg_shouldCollectAsyncNotedOp, _arg_message, _arg_shouldCollectMessage)
+		var _result types.SyncNotedAppOp
+		_result, _err = s.Impl.NoteOperationForDevice(ctx, _arg_code, _arg_uid, _arg_packageName, _arg_virtualDeviceId, _arg_shouldCollectAsyncNotedOp, _arg_message, _arg_shouldCollectMessage)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7454,7 +7492,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.StartOperationForDevice(ctx, _arg_clientId, _arg_code, _arg_uid, _arg_packageName, _arg_virtualDeviceId, _arg_startIfModeDefault, _arg_shouldCollectAsyncNotedOp, _arg_message, _arg_shouldCollectMessage, _arg_attributionFlags, _arg_attributionChainId)
+		var _result types.SyncNotedAppOp
+		_result, _err = s.Impl.StartOperationForDevice(ctx, _arg_clientId, _arg_code, _arg_uid, _arg_packageName, _arg_virtualDeviceId, _arg_startIfModeDefault, _arg_shouldCollectAsyncNotedOp, _arg_message, _arg_shouldCollectMessage, _arg_attributionFlags, _arg_attributionChainId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -7550,7 +7589,8 @@ func (s *AppOpsServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetPackagesForOpsForDevice(ctx, _arg_ops, _arg_persistentDeviceId)
+		var _result []types.AppOpsManagerPackageOps
+		_result, _err = s.Impl.GetPackagesForOpsForDevice(ctx, _arg_ops, _arg_persistentDeviceId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

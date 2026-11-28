@@ -303,7 +303,9 @@ func (s *SuggestionServiceStub) OnTransaction(
 
 	switch code {
 	case TransactionISuggestionServiceGetSuggestions:
-		_result, _err := s.Impl.GetSuggestions(ctx)
+		var _result []Suggestion
+		var _err error
+		_result, _err = s.Impl.GetSuggestions(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -347,7 +349,8 @@ func (s *SuggestionServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.DismissSuggestion(ctx, _arg_suggestion)
+		var _err error
+		_err = s.Impl.DismissSuggestion(ctx, _arg_suggestion)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -380,7 +383,8 @@ func (s *SuggestionServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.LaunchSuggestion(ctx, _arg_suggestion)
+		var _err error
+		_err = s.Impl.LaunchSuggestion(ctx, _arg_suggestion)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

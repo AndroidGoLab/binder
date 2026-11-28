@@ -186,7 +186,8 @@ func (s *UwbClientCallbackStub) OnTransaction(
 			}
 			_arg_data = _bytes
 		}
-		_err := s.Impl.OnUciMessage(ctx, _arg_data)
+		var _err error
+		_err = s.Impl.OnUciMessage(ctx, _arg_data)
 		return nil, _err
 	case TransactionIUwbClientCallbackOnHalEvent:
 		_raw_event, _err := _data.ReadInt32()

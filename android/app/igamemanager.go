@@ -108,7 +108,9 @@ func (s *GameManagerStub) OnTransaction(
 
 	switch code {
 	case TransactionIGameManagerGetGameMode:
-		_result, _err := s.Impl.GetGameMode(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetGameMode(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

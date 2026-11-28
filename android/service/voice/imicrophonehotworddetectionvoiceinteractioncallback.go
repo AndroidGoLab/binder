@@ -295,7 +295,8 @@ func (s *MicrophoneHotwordDetectionVoiceInteractionCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnHotwordDetectionServiceFailure(ctx, _arg_hotwordDetectionServiceFailure)
+		var _err error
+		_err = s.Impl.OnHotwordDetectionServiceFailure(ctx, _arg_hotwordDetectionServiceFailure)
 		return nil, _err
 	case TransactionIMicrophoneHotwordDetectionVoiceInteractionCallbackOnRejected:
 		var _arg_hotwordRejectedResult HotwordRejectedResult
@@ -310,7 +311,8 @@ func (s *MicrophoneHotwordDetectionVoiceInteractionCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnRejected(ctx, _arg_hotwordRejectedResult)
+		var _err error
+		_err = s.Impl.OnRejected(ctx, _arg_hotwordRejectedResult)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

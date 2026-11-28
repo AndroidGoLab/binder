@@ -2216,7 +2216,8 @@ func (s *PrintManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetPrintJobInfos(ctx, _arg_appId)
+		var _result []PrintJobInfo
+		_result, _err = s.Impl.GetPrintJobInfos(ctx, _arg_appId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2255,7 +2256,8 @@ func (s *PrintManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetPrintJobInfo(ctx, _arg_printJobId, _arg_appId)
+		var _result PrintJobInfo
+		_result, _err = s.Impl.GetPrintJobInfo(ctx, _arg_printJobId, _arg_appId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2305,7 +2307,8 @@ func (s *PrintManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.Print(ctx, _arg_printJobName, _arg_printAdapter, _arg_attributes, _arg_packageName, _arg_appId)
+		var _result os.Bundle
+		_result, _err = s.Impl.Print(ctx, _arg_printJobName, _arg_printAdapter, _arg_attributes, _arg_packageName, _arg_appId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2437,7 +2440,8 @@ func (s *PrintManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.RemovePrintJobStateChangeListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.RemovePrintJobStateChangeListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2471,7 +2475,8 @@ func (s *PrintManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.AddPrintServicesChangeListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.AddPrintServicesChangeListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2505,7 +2510,8 @@ func (s *PrintManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.RemovePrintServicesChangeListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.RemovePrintServicesChangeListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2533,7 +2539,8 @@ func (s *PrintManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetPrintServices(ctx, _arg_selectionFlags)
+		var _result []printservice.PrintServiceInfo
+		_result, _err = s.Impl.GetPrintServices(ctx, _arg_selectionFlags)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2608,7 +2615,9 @@ func (s *PrintManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsPrintServiceEnabled(ctx, _arg_service)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsPrintServiceEnabled(ctx, _arg_service)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2631,7 +2640,8 @@ func (s *PrintManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.AddPrintServiceRecommendationsChangeListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.AddPrintServiceRecommendationsChangeListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2665,7 +2675,8 @@ func (s *PrintManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.RemovePrintServiceRecommendationsChangeListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.RemovePrintServiceRecommendationsChangeListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2689,7 +2700,9 @@ func (s *PrintManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetPrintServiceRecommendations(ctx)
+		var _result []recommendation.RecommendationInfo
+		var _err error
+		_result, _err = s.Impl.GetPrintServiceRecommendations(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2722,7 +2735,8 @@ func (s *PrintManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.CreatePrinterDiscoverySession(ctx, _arg_observer)
+		var _err error
+		_err = s.Impl.CreatePrinterDiscoverySession(ctx, _arg_observer)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2780,7 +2794,8 @@ func (s *PrintManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.StartPrinterDiscovery(ctx, _arg_observer, _arg_priorityList)
+		var _err error
+		_err = s.Impl.StartPrinterDiscovery(ctx, _arg_observer, _arg_priorityList)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2814,7 +2829,8 @@ func (s *PrintManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.StopPrinterDiscovery(ctx, _arg_observer)
+		var _err error
+		_err = s.Impl.StopPrinterDiscovery(ctx, _arg_observer)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2862,7 +2878,8 @@ func (s *PrintManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.ValidatePrinters(ctx, _arg_printerIds)
+		var _err error
+		_err = s.Impl.ValidatePrinters(ctx, _arg_printerIds)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2886,7 +2903,8 @@ func (s *PrintManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.StartPrinterStateTracking(ctx, _arg_printerId)
+		var _err error
+		_err = s.Impl.StartPrinterStateTracking(ctx, _arg_printerId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2910,7 +2928,9 @@ func (s *PrintManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetCustomPrinterIcon(ctx, _arg_printerId)
+		var _result drawable.Icon
+		var _err error
+		_result, _err = s.Impl.GetCustomPrinterIcon(ctx, _arg_printerId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2938,7 +2958,8 @@ func (s *PrintManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.StopPrinterStateTracking(ctx, _arg_printerId)
+		var _err error
+		_err = s.Impl.StopPrinterStateTracking(ctx, _arg_printerId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2960,7 +2981,8 @@ func (s *PrintManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.DestroyPrinterDiscoverySession(ctx, _arg_observer)
+		var _err error
+		_err = s.Impl.DestroyPrinterDiscoverySession(ctx, _arg_observer)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2984,7 +3006,9 @@ func (s *PrintManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetBindInstantServiceAllowed(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.GetBindInstantServiceAllowed(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

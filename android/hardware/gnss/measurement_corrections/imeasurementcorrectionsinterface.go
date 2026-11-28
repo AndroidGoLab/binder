@@ -222,7 +222,8 @@ func (s *MeasurementCorrectionsInterfaceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetCorrections(ctx, _arg_corrections)
+		var _err error
+		_err = s.Impl.SetCorrections(ctx, _arg_corrections)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -241,7 +242,8 @@ func (s *MeasurementCorrectionsInterfaceStub) OnTransaction(
 				_arg_callback = NewMeasurementCorrectionsCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.SetCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.SetCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

@@ -223,16 +223,20 @@ func (s *BluetoothManagerCallbackStub) OnTransaction(
 			}
 			_arg_bluetoothService = _bluetoothServiceBinder
 		}
-		_err := s.Impl.OnBluetoothServiceUp(ctx, _arg_bluetoothService)
+		var _err error
+		_err = s.Impl.OnBluetoothServiceUp(ctx, _arg_bluetoothService)
 		return nil, _err
 	case TransactionIBluetoothManagerCallbackOnBluetoothServiceDown:
-		_err := s.Impl.OnBluetoothServiceDown(ctx)
+		var _err error
+		_err = s.Impl.OnBluetoothServiceDown(ctx)
 		return nil, _err
 	case TransactionIBluetoothManagerCallbackOnBluetoothOn:
-		_err := s.Impl.OnBluetoothOn(ctx)
+		var _err error
+		_err = s.Impl.OnBluetoothOn(ctx)
 		return nil, _err
 	case TransactionIBluetoothManagerCallbackOnBluetoothOff:
-		_err := s.Impl.OnBluetoothOff(ctx)
+		var _err error
+		_err = s.Impl.OnBluetoothOff(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

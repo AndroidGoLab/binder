@@ -996,7 +996,9 @@ func (s *TaskOrganizerControllerStub) OnTransaction(
 				_arg_organizer = NewTaskOrganizerProxy(_organizerBinder)
 			}
 		}
-		_result, _err := s.Impl.RegisterTaskOrganizer(ctx, _arg_organizer)
+		var _result types.ParceledListSlice
+		var _err error
+		_result, _err = s.Impl.RegisterTaskOrganizer(ctx, _arg_organizer)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1031,7 +1033,8 @@ func (s *TaskOrganizerControllerStub) OnTransaction(
 				_arg_organizer = NewTaskOrganizerProxy(_organizerBinder)
 			}
 		}
-		_err := s.Impl.UnregisterTaskOrganizer(ctx, _arg_organizer)
+		var _err error
+		_err = s.Impl.UnregisterTaskOrganizer(ctx, _arg_organizer)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1105,7 +1108,9 @@ func (s *TaskOrganizerControllerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.DeleteRootTask(ctx, _arg_task)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.DeleteRootTask(ctx, _arg_task)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1158,7 +1163,9 @@ func (s *TaskOrganizerControllerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetChildTasks(ctx, _arg_parent, _arg_activityTypes)
+		var _result []appTypes.ActivityManagerRunningTaskInfo
+		var _err error
+		_result, _err = s.Impl.GetChildTasks(ctx, _arg_parent, _arg_activityTypes)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1213,7 +1220,8 @@ func (s *TaskOrganizerControllerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetRootTasks(ctx, _arg_displayId, _arg_activityTypes)
+		var _result []appTypes.ActivityManagerRunningTaskInfo
+		_result, _err = s.Impl.GetRootTasks(ctx, _arg_displayId, _arg_activityTypes)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1237,7 +1245,8 @@ func (s *TaskOrganizerControllerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetImeTarget(ctx, _arg_display)
+		var _result WindowContainerToken
+		_result, _err = s.Impl.GetImeTarget(ctx, _arg_display)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1311,7 +1320,8 @@ func (s *TaskOrganizerControllerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.RestartTaskTopActivityProcessIfVisible(ctx, _arg_task)
+		var _err error
+		_err = s.Impl.RestartTaskTopActivityProcessIfVisible(ctx, _arg_task)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

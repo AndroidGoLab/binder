@@ -1377,7 +1377,8 @@ func (s *TextToSpeechServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.Speak(ctx, _arg_callingInstance, _arg_text, _arg_queueMode, _arg_params, _arg_utteranceId)
+		var _result int32
+		_result, _err = s.Impl.Speak(ctx, _arg_callingInstance, _arg_text, _arg_queueMode, _arg_params, _arg_utteranceId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1431,7 +1432,8 @@ func (s *TextToSpeechServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SynthesizeToFileDescriptor(ctx, _arg_callingInstance, _arg_text, _arg_fileDescriptor, _arg_params, _arg_utteranceId)
+		var _result int32
+		_result, _err = s.Impl.SynthesizeToFileDescriptor(ctx, _arg_callingInstance, _arg_text, _arg_fileDescriptor, _arg_params, _arg_utteranceId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1493,7 +1495,8 @@ func (s *TextToSpeechServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.PlayAudio(ctx, _arg_callingInstance, _arg_audioUri, _arg_queueMode, _arg_params, _arg_utteranceId)
+		var _result int32
+		_result, _err = s.Impl.PlayAudio(ctx, _arg_callingInstance, _arg_audioUri, _arg_queueMode, _arg_params, _arg_utteranceId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1535,7 +1538,8 @@ func (s *TextToSpeechServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.PlaySilence(ctx, _arg_callingInstance, _arg_duration, _arg_queueMode, _arg_utteranceId)
+		var _result int32
+		_result, _err = s.Impl.PlaySilence(ctx, _arg_callingInstance, _arg_duration, _arg_queueMode, _arg_utteranceId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1557,7 +1561,9 @@ func (s *TextToSpeechServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITextToSpeechServiceIsSpeaking:
-		_result, _err := s.Impl.IsSpeaking(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsSpeaking(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1575,7 +1581,9 @@ func (s *TextToSpeechServiceStub) OnTransaction(
 			}
 			_arg_callingInstance = _callingInstanceBinder
 		}
-		_result, _err := s.Impl.Stop(ctx, _arg_callingInstance)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.Stop(ctx, _arg_callingInstance)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1597,7 +1605,9 @@ func (s *TextToSpeechServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITextToSpeechServiceGetLanguage:
-		_result, _err := s.Impl.GetLanguage(ctx)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.GetLanguage(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1614,7 +1624,9 @@ func (s *TextToSpeechServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionITextToSpeechServiceGetClientDefaultLanguage:
-		_result, _err := s.Impl.GetClientDefaultLanguage(ctx)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.GetClientDefaultLanguage(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1643,7 +1655,8 @@ func (s *TextToSpeechServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsLanguageAvailable(ctx, _arg_lang, _arg_country, _arg_variant)
+		var _result int32
+		_result, _err = s.Impl.IsLanguageAvailable(ctx, _arg_lang, _arg_country, _arg_variant)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1665,7 +1678,8 @@ func (s *TextToSpeechServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetFeaturesForLanguage(ctx, _arg_lang, _arg_country, _arg_variant)
+		var _result []string
+		_result, _err = s.Impl.GetFeaturesForLanguage(ctx, _arg_lang, _arg_country, _arg_variant)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1702,7 +1716,8 @@ func (s *TextToSpeechServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.LoadLanguage(ctx, _arg_caller, _arg_lang, _arg_country, _arg_variant)
+		var _result int32
+		_result, _err = s.Impl.LoadLanguage(ctx, _arg_caller, _arg_lang, _arg_country, _arg_variant)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1742,7 +1757,8 @@ func (s *TextToSpeechServiceStub) OnTransaction(
 				_arg_cb = NewTextToSpeechCallbackProxy(_cbBinder)
 			}
 		}
-		_err := s.Impl.SetCallback(ctx, _arg_caller, _arg_cb)
+		var _err error
+		_err = s.Impl.SetCallback(ctx, _arg_caller, _arg_cb)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1763,7 +1779,9 @@ func (s *TextToSpeechServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITextToSpeechServiceGetVoices:
-		_result, _err := s.Impl.GetVoices(ctx)
+		var _result []Voice
+		var _err error
+		_result, _err = s.Impl.GetVoices(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1795,7 +1813,8 @@ func (s *TextToSpeechServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.LoadVoice(ctx, _arg_caller, _arg_voiceName)
+		var _result int32
+		_result, _err = s.Impl.LoadVoice(ctx, _arg_caller, _arg_voiceName)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1829,7 +1848,8 @@ func (s *TextToSpeechServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetDefaultVoiceNameFor(ctx, _arg_lang, _arg_country, _arg_variant)
+		var _result string
+		_result, _err = s.Impl.GetDefaultVoiceNameFor(ctx, _arg_lang, _arg_country, _arg_variant)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

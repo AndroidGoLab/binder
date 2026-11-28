@@ -150,7 +150,8 @@ func (s *SoundDoseFactoryStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetSoundDose(ctx, _arg_module)
+		var _result coreSounddose.ISoundDose
+		_result, _err = s.Impl.GetSoundDose(ctx, _arg_module)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

@@ -1137,7 +1137,8 @@ func (s *RadioDataStub) OnTransaction(
 		_err = s.Impl.ReleasePduSessionId(ctx, _arg_serial, _arg_id)
 		return nil, _err
 	case TransactionIRadioDataResponseAcknowledgement:
-		_err := s.Impl.ResponseAcknowledgement(ctx)
+		var _err error
+		_err = s.Impl.ResponseAcknowledgement(ctx)
 		return nil, _err
 	case TransactionIRadioDataSetDataAllowed:
 		_arg_serial, _err := _data.ReadInt32()
@@ -1238,7 +1239,8 @@ func (s *RadioDataStub) OnTransaction(
 				_arg_radioDataIndication = NewRadioDataIndicationProxy(_radioDataIndicationBinder)
 			}
 		}
-		_err := s.Impl.SetResponseFunctions(ctx, _arg_radioDataResponse, _arg_radioDataIndication)
+		var _err error
+		_err = s.Impl.SetResponseFunctions(ctx, _arg_radioDataResponse, _arg_radioDataIndication)
 		return nil, _err
 	case TransactionIRadioDataSetupDataCall:
 		_arg_serial, _err := _data.ReadInt32()

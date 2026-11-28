@@ -420,7 +420,8 @@ func (s *WifiStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetChip(ctx, _arg_chipId)
+		var _result IWifiChip
+		_result, _err = s.Impl.GetChip(ctx, _arg_chipId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -444,7 +445,9 @@ func (s *WifiStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWifiGetChipIds:
-		_result, _err := s.Impl.GetChipIds(ctx)
+		var _result []int32
+		var _err error
+		_result, _err = s.Impl.GetChipIds(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -459,7 +462,9 @@ func (s *WifiStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWifiIsStarted:
-		_result, _err := s.Impl.IsStarted(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsStarted(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -479,7 +484,8 @@ func (s *WifiStub) OnTransaction(
 				_arg_callback = NewWifiEventCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.RegisterEventCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.RegisterEventCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -500,7 +506,8 @@ func (s *WifiStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWifiStart:
-		_err := s.Impl.Start(ctx)
+		var _err error
+		_err = s.Impl.Start(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -509,7 +516,8 @@ func (s *WifiStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWifiStop:
-		_err := s.Impl.Stop(ctx)
+		var _err error
+		_err = s.Impl.Stop(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

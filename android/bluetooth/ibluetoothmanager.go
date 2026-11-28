@@ -1455,7 +1455,9 @@ func (s *BluetoothManagerStub) OnTransaction(
 				_arg_callback = NewBluetoothManagerCallbackProxy(_callbackBinder)
 			}
 		}
-		_result, _err := s.Impl.RegisterAdapter(ctx, _arg_callback)
+		var _result binder.IBinder
+		var _err error
+		_result, _err = s.Impl.RegisterAdapter(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1489,7 +1491,8 @@ func (s *BluetoothManagerStub) OnTransaction(
 				_arg_callback = NewBluetoothManagerCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.UnregisterAdapter(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.UnregisterAdapter(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1510,7 +1513,9 @@ func (s *BluetoothManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIBluetoothManagerGetState:
-		_result, _err := s.Impl.GetState(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetState(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1532,7 +1537,9 @@ func (s *BluetoothManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetAddress(ctx, _arg_attributionSource)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetAddress(ctx, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1566,7 +1573,9 @@ func (s *BluetoothManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetName(ctx, _arg_attributionSource)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetName(ctx, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1588,7 +1597,9 @@ func (s *BluetoothManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIBluetoothManagerIsHearingAidProfileSupported:
-		_result, _err := s.Impl.IsHearingAidProfileSupported(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsHearingAidProfileSupported(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1598,7 +1609,9 @@ func (s *BluetoothManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIBluetoothManagerIsBleScanAvailable:
-		_result, _err := s.Impl.IsBleScanAvailable(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsBleScanAvailable(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1620,7 +1633,9 @@ func (s *BluetoothManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.Enable(ctx, _arg_attributionSource)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.Enable(ctx, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1662,7 +1677,9 @@ func (s *BluetoothManagerStub) OnTransaction(
 			}
 			_arg_b = _bBinder
 		}
-		_result, _err := s.Impl.EnableBle(ctx, _arg_attributionSource, _arg_b)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.EnableBle(ctx, _arg_attributionSource, _arg_b)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1696,7 +1713,9 @@ func (s *BluetoothManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.EnableNoAutoConnect(ctx, _arg_attributionSource)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.EnableNoAutoConnect(ctx, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1734,7 +1753,8 @@ func (s *BluetoothManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.Disable(ctx, _arg_attributionSource, _arg_persist)
+		var _result bool
+		_result, _err = s.Impl.Disable(ctx, _arg_attributionSource, _arg_persist)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1776,7 +1796,9 @@ func (s *BluetoothManagerStub) OnTransaction(
 			}
 			_arg_b = _bBinder
 		}
-		_result, _err := s.Impl.DisableBle(ctx, _arg_attributionSource, _arg_b)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.DisableBle(ctx, _arg_attributionSource, _arg_b)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1810,7 +1832,9 @@ func (s *BluetoothManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.FactoryReset(ctx, _arg_attributionSource)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.FactoryReset(ctx, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1836,7 +1860,8 @@ func (s *BluetoothManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetBtHciSnoopLogMode(ctx, _arg_mode)
+		var _result int32
+		_result, _err = s.Impl.SetBtHciSnoopLogMode(ctx, _arg_mode)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1846,7 +1871,9 @@ func (s *BluetoothManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIBluetoothManagerGetBtHciSnoopLogMode:
-		_result, _err := s.Impl.GetBtHciSnoopLogMode(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetBtHciSnoopLogMode(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1856,7 +1883,9 @@ func (s *BluetoothManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIBluetoothManagerIsAutoOnSupported:
-		_result, _err := s.Impl.IsAutoOnSupported(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsAutoOnSupported(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1866,7 +1895,9 @@ func (s *BluetoothManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIBluetoothManagerIsAutoOnEnabled:
-		_result, _err := s.Impl.IsAutoOnEnabled(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsAutoOnEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1889,7 +1920,9 @@ func (s *BluetoothManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBluetoothManagerGetServiceMessenger:
-		_result, _err := s.Impl.GetServiceMessenger(ctx)
+		var _result os.Messenger
+		var _err error
+		_result, _err = s.Impl.GetServiceMessenger(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

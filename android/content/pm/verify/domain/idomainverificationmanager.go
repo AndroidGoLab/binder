@@ -802,7 +802,9 @@ func (s *DomainVerificationManagerStub) OnTransaction(
 
 	switch code {
 	case TransactionIDomainVerificationManagerQueryValidVerificationPackageNames:
-		_result, _err := s.Impl.QueryValidVerificationPackageNames(ctx)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.QueryValidVerificationPackageNames(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -823,7 +825,8 @@ func (s *DomainVerificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetDomainVerificationInfo(ctx, _arg_packageName)
+		var _result DomainVerificationInfo
+		_result, _err = s.Impl.GetDomainVerificationInfo(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -843,7 +846,8 @@ func (s *DomainVerificationManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetDomainVerificationUserState(ctx, _arg_packageName)
+		var _result DomainVerificationUserState
+		_result, _err = s.Impl.GetDomainVerificationUserState(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -863,7 +867,8 @@ func (s *DomainVerificationManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetOwnersForDomain(ctx, _arg_domain)
+		var _result []DomainOwner
+		_result, _err = s.Impl.GetOwnersForDomain(ctx, _arg_domain)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -903,7 +908,8 @@ func (s *DomainVerificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetDomainVerificationStatus(ctx, _arg_domainSetId, _arg_domains, _arg_state)
+		var _result int32
+		_result, _err = s.Impl.SetDomainVerificationStatus(ctx, _arg_domainSetId, _arg_domains, _arg_state)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -956,7 +962,8 @@ func (s *DomainVerificationManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetDomainVerificationUserSelection(ctx, _arg_domainSetId, _arg_domains, _arg_enabled)
+		var _result int32
+		_result, _err = s.Impl.SetDomainVerificationUserSelection(ctx, _arg_domainSetId, _arg_domains, _arg_enabled)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1026,7 +1033,8 @@ func (s *DomainVerificationManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetUriRelativeFilterGroups(ctx, _arg_packageName, _arg_domains)
+		var _result os.Bundle
+		_result, _err = s.Impl.GetUriRelativeFilterGroups(ctx, _arg_packageName, _arg_domains)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

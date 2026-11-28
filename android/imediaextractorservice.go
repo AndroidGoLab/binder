@@ -322,7 +322,8 @@ func (s *MediaExtractorServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.MakeExtractor(ctx, _arg_source, _arg_mime)
+		var _result IMediaExtractor
+		_result, _err = s.Impl.MakeExtractor(ctx, _arg_source, _arg_mime)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -358,7 +359,8 @@ func (s *MediaExtractorServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.MakeIDataSource(ctx, _arg_fd, _arg_offset, _arg_length)
+		var _result IDataSource
+		_result, _err = s.Impl.MakeIDataSource(ctx, _arg_fd, _arg_offset, _arg_length)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -382,7 +384,9 @@ func (s *MediaExtractorServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaExtractorServiceGetSupportedTypes:
-		_result, _err := s.Impl.GetSupportedTypes(ctx)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.GetSupportedTypes(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

@@ -233,7 +233,8 @@ func (s *AudioDeviceVolumeDispatcherStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.DispatchDeviceVolumeChanged(ctx, _arg_device, _arg_vol)
+		var _err error
+		_err = s.Impl.DispatchDeviceVolumeChanged(ctx, _arg_device, _arg_vol)
 		return nil, _err
 	case TransactionIAudioDeviceVolumeDispatcherDispatchDeviceVolumeAdjusted:
 		var _arg_device AudioDeviceAttributes

@@ -157,7 +157,8 @@ func (s *RecommendationServiceCallbacksStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnRecommendationsUpdated(ctx, _arg_recommendations)
+		var _err error
+		_err = s.Impl.OnRecommendationsUpdated(ctx, _arg_recommendations)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

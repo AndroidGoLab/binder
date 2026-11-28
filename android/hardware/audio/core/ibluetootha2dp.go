@@ -297,7 +297,9 @@ func (s *BluetoothA2dpStub) OnTransaction(
 
 	switch code {
 	case TransactionIBluetoothA2dpIsEnabled:
-		_result, _err := s.Impl.IsEnabled(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -320,7 +322,9 @@ func (s *BluetoothA2dpStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBluetoothA2dpSupportsOffloadReconfiguration:
-		_result, _err := s.Impl.SupportsOffloadReconfiguration(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.SupportsOffloadReconfiguration(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -354,7 +358,8 @@ func (s *BluetoothA2dpStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ReconfigureOffload(ctx, _arg_parameters)
+		var _err error
+		_err = s.Impl.ReconfigureOffload(ctx, _arg_parameters)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

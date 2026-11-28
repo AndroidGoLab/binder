@@ -277,16 +277,20 @@ func (s *QSTileServiceStub) OnTransaction(
 
 	switch code {
 	case TransactionIQSTileServiceOnTileAdded:
-		_err := s.Impl.OnTileAdded(ctx)
+		var _err error
+		_err = s.Impl.OnTileAdded(ctx)
 		return nil, _err
 	case TransactionIQSTileServiceOnTileRemoved:
-		_err := s.Impl.OnTileRemoved(ctx)
+		var _err error
+		_err = s.Impl.OnTileRemoved(ctx)
 		return nil, _err
 	case TransactionIQSTileServiceOnStartListening:
-		_err := s.Impl.OnStartListening(ctx)
+		var _err error
+		_err = s.Impl.OnStartListening(ctx)
 		return nil, _err
 	case TransactionIQSTileServiceOnStopListening:
-		_err := s.Impl.OnStopListening(ctx)
+		var _err error
+		_err = s.Impl.OnStopListening(ctx)
 		return nil, _err
 	case TransactionIQSTileServiceOnClick:
 		var _arg_wtoken binder.IBinder
@@ -297,10 +301,12 @@ func (s *QSTileServiceStub) OnTransaction(
 			}
 			_arg_wtoken = _wtokenBinder
 		}
-		_err := s.Impl.OnClick(ctx, _arg_wtoken)
+		var _err error
+		_err = s.Impl.OnClick(ctx, _arg_wtoken)
 		return nil, _err
 	case TransactionIQSTileServiceOnUnlockComplete:
-		_err := s.Impl.OnUnlockComplete(ctx)
+		var _err error
+		_err = s.Impl.OnUnlockComplete(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

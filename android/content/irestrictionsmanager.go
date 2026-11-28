@@ -526,7 +526,8 @@ func (s *RestrictionsManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetApplicationRestrictions(ctx, _arg_packageName)
+		var _result os.Bundle
+		_result, _err = s.Impl.GetApplicationRestrictions(ctx, _arg_packageName)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -558,7 +559,8 @@ func (s *RestrictionsManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetApplicationRestrictionsPerAdminForUser(ctx, _arg_packageName)
+		var _result []os.Bundle
+		_result, _err = s.Impl.GetApplicationRestrictionsPerAdminForUser(ctx, _arg_packageName)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -590,7 +592,9 @@ func (s *RestrictionsManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIRestrictionsManagerHasRestrictionsProvider:
-		_result, _err := s.Impl.HasRestrictionsProvider(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.HasRestrictionsProvider(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -658,7 +662,9 @@ func (s *RestrictionsManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIRestrictionsManagerCreateLocalApprovalIntent:
-		_result, _err := s.Impl.CreateLocalApprovalIntent(ctx)
+		var _result Intent
+		var _err error
+		_result, _err = s.Impl.CreateLocalApprovalIntent(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

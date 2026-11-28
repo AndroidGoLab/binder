@@ -213,7 +213,8 @@ func (s *MusicRecognitionServiceCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnRecognitionSucceeded(ctx, _arg_result, _arg_extras)
+		var _err error
+		_err = s.Impl.OnRecognitionSucceeded(ctx, _arg_result, _arg_extras)
 		return nil, _err
 	case TransactionIMusicRecognitionServiceCallbackOnRecognitionFailed:
 		_arg_failureCode, _err := _data.ReadInt32()

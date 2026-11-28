@@ -364,7 +364,8 @@ func (s *AllocatorStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.Allocate(ctx, _arg_descriptor, _arg_count)
+		var _result AllocationResult
+		_result, _err = s.Impl.Allocate(ctx, _arg_descriptor, _arg_count)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -393,7 +394,8 @@ func (s *AllocatorStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.Allocate2(ctx, _arg_descriptor, _arg_count)
+		var _result AllocationResult
+		_result, _err = s.Impl.Allocate2(ctx, _arg_descriptor, _arg_count)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -418,7 +420,9 @@ func (s *AllocatorStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.IsSupported(ctx, _arg_descriptor)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsSupported(ctx, _arg_descriptor)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -428,7 +432,9 @@ func (s *AllocatorStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIAllocatorGetIMapperLibrarySuffix:
-		_result, _err := s.Impl.GetIMapperLibrarySuffix(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetIMapperLibrarySuffix(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

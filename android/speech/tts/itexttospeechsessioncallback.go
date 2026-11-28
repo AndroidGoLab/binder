@@ -232,10 +232,12 @@ func (s *TextToSpeechSessionCallbackStub) OnTransaction(
 			}
 			_arg_serviceBinder = _serviceBinderBinder
 		}
-		_err := s.Impl.OnConnected(ctx, _arg_session, _arg_serviceBinder)
+		var _err error
+		_err = s.Impl.OnConnected(ctx, _arg_session, _arg_serviceBinder)
 		return nil, _err
 	case TransactionITextToSpeechSessionCallbackOnDisconnected:
-		_err := s.Impl.OnDisconnected(ctx)
+		var _err error
+		_err = s.Impl.OnDisconnected(ctx)
 		return nil, _err
 	case TransactionITextToSpeechSessionCallbackOnError:
 		_arg_errorInfo, _err := _data.ReadString16()

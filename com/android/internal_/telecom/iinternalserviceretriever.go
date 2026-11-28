@@ -124,7 +124,9 @@ func (s *InternalServiceRetrieverStub) OnTransaction(
 
 	switch code {
 	case TransactionIInternalServiceRetrieverGetDeviceIdleController:
-		_result, _err := s.Impl.GetDeviceIdleController(ctx)
+		var _result IDeviceIdleControllerAdapter
+		var _err error
+		_result, _err = s.Impl.GetDeviceIdleController(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

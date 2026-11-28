@@ -621,7 +621,8 @@ func (s *CallDiagnosticServiceStub) OnTransaction(
 				_arg_adapter = NewCallDiagnosticServiceAdapterProxy(_adapterBinder)
 			}
 		}
-		_err := s.Impl.SetAdapter(ctx, _arg_adapter)
+		var _err error
+		_err = s.Impl.SetAdapter(ctx, _arg_adapter)
 		return nil, _err
 	case TransactionICallDiagnosticServiceInitializeDiagnosticCall:
 		var _arg_call androidTelecom.ParcelableCall
@@ -636,7 +637,8 @@ func (s *CallDiagnosticServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.InitializeDiagnosticCall(ctx, _arg_call)
+		var _err error
+		_err = s.Impl.InitializeDiagnosticCall(ctx, _arg_call)
 		return nil, _err
 	case TransactionICallDiagnosticServiceUpdateCall:
 		var _arg_call androidTelecom.ParcelableCall
@@ -651,7 +653,8 @@ func (s *CallDiagnosticServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.UpdateCall(ctx, _arg_call)
+		var _err error
+		_err = s.Impl.UpdateCall(ctx, _arg_call)
 		return nil, _err
 	case TransactionICallDiagnosticServiceUpdateCallAudioState:
 		var _arg_callAudioState androidTelecom.CallAudioState
@@ -666,7 +669,8 @@ func (s *CallDiagnosticServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.UpdateCallAudioState(ctx, _arg_callAudioState)
+		var _err error
+		_err = s.Impl.UpdateCallAudioState(ctx, _arg_callAudioState)
 		return nil, _err
 	case TransactionICallDiagnosticServiceRemoveDiagnosticCall:
 		_arg_callId, _err := _data.ReadString16()
@@ -722,7 +726,8 @@ func (s *CallDiagnosticServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ReceiveBluetoothCallQualityReport(ctx, _arg_qualityReport)
+		var _err error
+		_err = s.Impl.ReceiveBluetoothCallQualityReport(ctx, _arg_qualityReport)
 		return nil, _err
 	case TransactionICallDiagnosticServiceNotifyCallDisconnected:
 		_arg_callId, _err := _data.ReadString16()

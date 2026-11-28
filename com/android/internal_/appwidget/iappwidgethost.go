@@ -367,7 +367,8 @@ func (s *AppWidgetHostStub) OnTransaction(
 		_err = s.Impl.ProviderChanged(ctx, _arg_appWidgetId, _arg_info)
 		return nil, _err
 	case TransactionIAppWidgetHostProvidersChanged:
-		_err := s.Impl.ProvidersChanged(ctx)
+		var _err error
+		_err = s.Impl.ProvidersChanged(ctx)
 		return nil, _err
 	case TransactionIAppWidgetHostViewDataChanged:
 		_arg_appWidgetId, _err := _data.ReadInt32()

@@ -518,7 +518,8 @@ func (s *AudioPolicyCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.NotifyAudioFocusAbandon(ctx, _arg_afi)
+		var _err error
+		_err = s.Impl.NotifyAudioFocusAbandon(ctx, _arg_afi)
 		return nil, _err
 	case TransactionIAudioPolicyCallbackNotifyMixStateUpdate:
 		_arg_regId, _err := _data.ReadString16()
@@ -539,7 +540,8 @@ func (s *AudioPolicyCallbackStub) OnTransaction(
 		_err = s.Impl.NotifyVolumeAdjust(ctx, _arg_adjustment)
 		return nil, _err
 	case TransactionIAudioPolicyCallbackNotifyUnregistration:
-		_err := s.Impl.NotifyUnregistration(ctx)
+		var _err error
+		_err = s.Impl.NotifyUnregistration(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

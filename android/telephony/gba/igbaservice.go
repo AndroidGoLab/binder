@@ -131,7 +131,8 @@ func (s *GbaServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.AuthenticationRequest(ctx, _arg_request)
+		var _err error
+		_err = s.Impl.AuthenticationRequest(ctx, _arg_request)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

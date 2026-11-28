@@ -284,7 +284,8 @@ func (s *BackAnimationStub) OnTransaction(
 				_arg_runner = view.NewRemoteAnimationRunnerProxy(_runnerBinder)
 			}
 		}
-		_err := s.Impl.SetBackToLauncherCallback(ctx, _arg_callback, _arg_runner)
+		var _err error
+		_err = s.Impl.SetBackToLauncherCallback(ctx, _arg_callback, _arg_runner)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -305,7 +306,8 @@ func (s *BackAnimationStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIBackAnimationClearBackToLauncherCallback:
-		_err := s.Impl.ClearBackToLauncherCallback(ctx)
+		var _err error
+		_err = s.Impl.ClearBackToLauncherCallback(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -326,7 +328,8 @@ func (s *BackAnimationStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.CustomizeStatusBarAppearance(ctx, _arg_appearance)
+		var _err error
+		_err = s.Impl.CustomizeStatusBarAppearance(ctx, _arg_appearance)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

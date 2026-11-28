@@ -969,7 +969,8 @@ func (s *TvRemoteServiceInputStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_err := s.Impl.CloseInputBridge(ctx, _arg_token)
+		var _err error
+		_err = s.Impl.CloseInputBridge(ctx, _arg_token)
 		return nil, _err
 	case TransactionITvRemoteServiceInputClearInputBridge:
 		var _arg_token binder.IBinder
@@ -980,7 +981,8 @@ func (s *TvRemoteServiceInputStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_err := s.Impl.ClearInputBridge(ctx, _arg_token)
+		var _err error
+		_err = s.Impl.ClearInputBridge(ctx, _arg_token)
 		return nil, _err
 	case TransactionITvRemoteServiceInputSendTimestamp:
 		var _arg_token binder.IBinder
@@ -1074,7 +1076,8 @@ func (s *TvRemoteServiceInputStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_err := s.Impl.SendPointerSync(ctx, _arg_token)
+		var _err error
+		_err = s.Impl.SendPointerSync(ctx, _arg_token)
 		return nil, _err
 	case TransactionITvRemoteServiceInputOpenGamepadBridge:
 		var _arg_token binder.IBinder

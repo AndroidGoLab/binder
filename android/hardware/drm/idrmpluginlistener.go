@@ -436,7 +436,8 @@ func (s *DrmPluginListenerStub) OnTransaction(
 			}
 			_arg_sessionId = _bytes
 		}
-		_err := s.Impl.OnSessionLostState(ctx, _arg_sessionId)
+		var _err error
+		_err = s.Impl.OnSessionLostState(ctx, _arg_sessionId)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

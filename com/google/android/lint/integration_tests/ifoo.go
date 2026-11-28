@@ -103,7 +103,8 @@ func (s *FooStub) OnTransaction(
 
 	switch code {
 	case TransactionIFooMethod:
-		_err := s.Impl.Method(ctx)
+		var _err error
+		_err = s.Impl.Method(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

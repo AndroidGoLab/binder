@@ -849,7 +849,8 @@ func (s *NetworkManagementEventObserverStub) OnTransaction(
 				return nil, fmt.Errorf("android.net.RouteInfo _arg_route: %w", parcel.ErrIncompleteCodec)
 			}
 		}
-		_err := s.Impl.RouteUpdated(ctx, _arg_route)
+		var _err error
+		_err = s.Impl.RouteUpdated(ctx, _arg_route)
 		return nil, _err
 	case TransactionINetworkManagementEventObserverRouteRemoved:
 		var _arg_route *RouteInfo
@@ -862,7 +863,8 @@ func (s *NetworkManagementEventObserverStub) OnTransaction(
 				return nil, fmt.Errorf("android.net.RouteInfo _arg_route: %w", parcel.ErrIncompleteCodec)
 			}
 		}
-		_err := s.Impl.RouteRemoved(ctx, _arg_route)
+		var _err error
+		_err = s.Impl.RouteRemoved(ctx, _arg_route)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

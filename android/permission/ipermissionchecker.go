@@ -420,7 +420,8 @@ func (s *PermissionCheckerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CheckPermission(ctx, _arg_permission, _arg_attributionSource, _arg_message, _arg_forDataDelivery, _arg_startDataDelivery, _arg_fromDatasource, _arg_attributedOp)
+		var _result int32
+		_result, _err = s.Impl.CheckPermission(ctx, _arg_permission, _arg_attributionSource, _arg_message, _arg_forDataDelivery, _arg_startDataDelivery, _arg_fromDatasource, _arg_attributedOp)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -511,7 +512,8 @@ func (s *PermissionCheckerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CheckOp(ctx, _arg_op, _arg_attributionSource, _arg_message, _arg_forDataDelivery, _arg_startDataDelivery)
+		var _result int32
+		_result, _err = s.Impl.CheckOp(ctx, _arg_op, _arg_attributionSource, _arg_message, _arg_forDataDelivery, _arg_startDataDelivery)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

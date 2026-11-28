@@ -1101,7 +1101,8 @@ func (s *BlobStoreManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CreateSession(ctx, _arg_handle, _arg_packageName)
+		var _result int64
+		_result, _err = s.Impl.CreateSession(ctx, _arg_handle, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1119,7 +1120,8 @@ func (s *BlobStoreManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.OpenSession(ctx, _arg_sessionId, _arg_packageName)
+		var _result IBlobStoreSession
+		_result, _err = s.Impl.OpenSession(ctx, _arg_sessionId, _arg_packageName)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1159,7 +1161,8 @@ func (s *BlobStoreManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.OpenBlob(ctx, _arg_handle, _arg_packageName)
+		var _result int32
+		_result, _err = s.Impl.OpenBlob(ctx, _arg_handle, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1277,7 +1280,8 @@ func (s *BlobStoreManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetRemainingLeaseQuotaBytes(ctx, _arg_packageName)
+		var _result int64
+		_result, _err = s.Impl.GetRemainingLeaseQuotaBytes(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1299,7 +1303,8 @@ func (s *BlobStoreManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.WaitForIdle(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.WaitForIdle(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1323,7 +1328,9 @@ func (s *BlobStoreManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.QueryBlobsForUser(ctx)
+		var _result []BlobInfo
+		var _err error
+		_result, _err = s.Impl.QueryBlobsForUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1360,7 +1367,8 @@ func (s *BlobStoreManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetLeasedBlobs(ctx, _arg_packageName)
+		var _result []BlobHandle
+		_result, _err = s.Impl.GetLeasedBlobs(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1396,7 +1404,8 @@ func (s *BlobStoreManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetLeaseInfo(ctx, _arg_blobHandle, _arg_packageName)
+		var _result LeaseInfo
+		_result, _err = s.Impl.GetLeaseInfo(ctx, _arg_blobHandle, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

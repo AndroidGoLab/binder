@@ -168,13 +168,15 @@ func (s *TestSessionCallbackStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.OnCleanupStarted(ctx)
+		var _err error
+		_err = s.Impl.OnCleanupStarted(ctx)
 		return nil, _err
 	case TransactionITestSessionCallbackOnCleanupFinished:
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.OnCleanupFinished(ctx)
+		var _err error
+		_err = s.Impl.OnCleanupFinished(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

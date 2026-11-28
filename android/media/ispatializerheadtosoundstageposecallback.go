@@ -146,7 +146,8 @@ func (s *SpatializerHeadToSoundStagePoseCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.DispatchPoseChanged(ctx, _arg_pose)
+		var _err error
+		_err = s.Impl.DispatchPoseChanged(ctx, _arg_pose)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

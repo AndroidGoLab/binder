@@ -144,7 +144,8 @@ func (s *StoreUpgradedKeyCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIStoreUpgradedKeyCallbackOnSuccess:
-		_err := s.Impl.OnSuccess(ctx)
+		var _err error
+		_err = s.Impl.OnSuccess(ctx)
 		return nil, _err
 	case TransactionIStoreUpgradedKeyCallbackOnError:
 		_arg_error_, _err := _data.ReadString16()

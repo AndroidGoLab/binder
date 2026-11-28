@@ -1435,7 +1435,8 @@ func (s *TaskStackListenerStub) OnTransaction(
 
 	switch code {
 	case TransactionITaskStackListenerOnTaskStackChanged:
-		_err := s.Impl.OnTaskStackChanged(ctx)
+		var _err error
+		_err = s.Impl.OnTaskStackChanged(ctx)
 		return nil, _err
 	case TransactionITaskStackListenerOnActivityPinned:
 		_arg_packageName, _err := _data.ReadString16()
@@ -1456,7 +1457,8 @@ func (s *TaskStackListenerStub) OnTransaction(
 		_err = s.Impl.OnActivityPinned(ctx, _arg_packageName, _arg_taskId, _arg_stackId)
 		return nil, _err
 	case TransactionITaskStackListenerOnActivityUnpinned:
-		_err := s.Impl.OnActivityUnpinned(ctx)
+		var _err error
+		_err = s.Impl.OnActivityUnpinned(ctx)
 		return nil, _err
 	case TransactionITaskStackListenerOnActivityRestartAttempt:
 		var _arg_task ActivityManagerRunningTaskInfo
@@ -1501,7 +1503,8 @@ func (s *TaskStackListenerStub) OnTransaction(
 		_err = s.Impl.OnActivityForcedResizable(ctx, _arg_packageName, _arg_taskId, _arg_reason)
 		return nil, _err
 	case TransactionITaskStackListenerOnActivityDismissingDockedTask:
-		_err := s.Impl.OnActivityDismissingDockedTask(ctx)
+		var _err error
+		_err = s.Impl.OnActivityDismissingDockedTask(ctx)
 		return nil, _err
 	case TransactionITaskStackListenerOnActivityLaunchOnSecondaryDisplayFailed:
 		var _arg_taskInfo ActivityManagerRunningTaskInfo
@@ -1580,7 +1583,8 @@ func (s *TaskStackListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnTaskMovedToFront(ctx, _arg_taskInfo)
+		var _err error
+		_err = s.Impl.OnTaskMovedToFront(ctx, _arg_taskInfo)
 		return nil, _err
 	case TransactionITaskStackListenerOnTaskDescriptionChanged:
 		var _arg_taskInfo ActivityManagerRunningTaskInfo
@@ -1595,7 +1599,8 @@ func (s *TaskStackListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnTaskDescriptionChanged(ctx, _arg_taskInfo)
+		var _err error
+		_err = s.Impl.OnTaskDescriptionChanged(ctx, _arg_taskInfo)
 		return nil, _err
 	case TransactionITaskStackListenerOnActivityRequestedOrientationChanged:
 		_arg_taskId, _err := _data.ReadInt32()
@@ -1621,7 +1626,8 @@ func (s *TaskStackListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnTaskRemovalStarted(ctx, _arg_taskInfo)
+		var _err error
+		_err = s.Impl.OnTaskRemovalStarted(ctx, _arg_taskInfo)
 		return nil, _err
 	case TransactionITaskStackListenerOnTaskProfileLocked:
 		var _arg_taskInfo ActivityManagerRunningTaskInfo
@@ -1639,7 +1645,8 @@ func (s *TaskStackListenerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.OnTaskProfileLocked(ctx, _arg_taskInfo)
+		var _err error
+		_err = s.Impl.OnTaskProfileLocked(ctx, _arg_taskInfo)
 		return nil, _err
 	case TransactionITaskStackListenerOnTaskSnapshotChanged:
 		_arg_taskId, _err := _data.ReadInt32()
@@ -1673,7 +1680,8 @@ func (s *TaskStackListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnBackPressedOnTaskRoot(ctx, _arg_taskInfo)
+		var _err error
+		_err = s.Impl.OnBackPressedOnTaskRoot(ctx, _arg_taskInfo)
 		return nil, _err
 	case TransactionITaskStackListenerOnTaskDisplayChanged:
 		_arg_taskId, _err := _data.ReadInt32()
@@ -1687,7 +1695,8 @@ func (s *TaskStackListenerStub) OnTransaction(
 		_err = s.Impl.OnTaskDisplayChanged(ctx, _arg_taskId, _arg_newDisplayId)
 		return nil, _err
 	case TransactionITaskStackListenerOnRecentTaskListUpdated:
-		_err := s.Impl.OnRecentTaskListUpdated(ctx)
+		var _err error
+		_err = s.Impl.OnRecentTaskListUpdated(ctx)
 		return nil, _err
 	case TransactionITaskStackListenerOnRecentTaskListFrozenChanged:
 		_arg_frozen, _err := _data.ReadBool()
@@ -1738,7 +1747,8 @@ func (s *TaskStackListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnTaskMovedToBack(ctx, _arg_taskInfo)
+		var _err error
+		_err = s.Impl.OnTaskMovedToBack(ctx, _arg_taskInfo)
 		return nil, _err
 	case TransactionITaskStackListenerOnLockTaskModeChanged:
 		_arg_mode, _err := _data.ReadInt32()

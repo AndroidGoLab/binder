@@ -335,7 +335,8 @@ func (s *CarTelemetryStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.Write(ctx, _arg_dataList)
+		var _err error
+		_err = s.Impl.Write(ctx, _arg_dataList)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -366,7 +367,8 @@ func (s *CarTelemetryStub) OnTransaction(
 				_arg_callback = NewCarTelemetryCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.AddCallback(ctx, _arg_config, _arg_callback)
+		var _err error
+		_err = s.Impl.AddCallback(ctx, _arg_config, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -397,7 +399,8 @@ func (s *CarTelemetryStub) OnTransaction(
 				_arg_callback = NewCarTelemetryCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.RemoveCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.RemoveCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

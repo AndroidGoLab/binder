@@ -322,7 +322,8 @@ func (s *RemoteAnimationRunnerStub) OnTransaction(
 		_err = s.Impl.OnAnimationStart(ctx, _arg_transit, _arg_apps, _arg_wallpapers, _arg_nonApps, _arg_finishedCallback)
 		return nil, _err
 	case TransactionIRemoteAnimationRunnerOnAnimationCancelled:
-		_err := s.Impl.OnAnimationCancelled(ctx)
+		var _err error
+		_err = s.Impl.OnAnimationCancelled(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

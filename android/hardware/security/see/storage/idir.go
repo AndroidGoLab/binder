@@ -146,7 +146,8 @@ func (s *DirStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ReadNextFilenames(ctx, _arg_maxCount)
+		var _result []string
+		_result, _err = s.Impl.ReadNextFilenames(ctx, _arg_maxCount)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

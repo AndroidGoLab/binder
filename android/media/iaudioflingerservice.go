@@ -5070,7 +5070,9 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.CreateTrack(ctx, _arg_request)
+		var _result CreateTrackResponse
+		var _err error
+		_result, _err = s.Impl.CreateTrack(ctx, _arg_request)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5107,7 +5109,9 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.CreateRecord(ctx, _arg_request)
+		var _result CreateRecordResponse
+		var _err error
+		_result, _err = s.Impl.CreateRecord(ctx, _arg_request)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5136,7 +5140,8 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SampleRate(ctx, _arg_ioHandle)
+		var _result int32
+		_result, _err = s.Impl.SampleRate(ctx, _arg_ioHandle)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5150,7 +5155,8 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.Format(ctx, _arg_output)
+		var _result common.AudioFormatDescription
+		_result, _err = s.Impl.Format(ctx, _arg_output)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5167,7 +5173,8 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.FrameCount(ctx, _arg_ioHandle)
+		var _result int64
+		_result, _err = s.Impl.FrameCount(ctx, _arg_ioHandle)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5181,7 +5188,8 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.Latency(ctx, _arg_output)
+		var _result int32
+		_result, _err = s.Impl.Latency(ctx, _arg_output)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5217,7 +5225,9 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioFlingerServiceMasterVolume:
-		_result, _err := s.Impl.MasterVolume(ctx)
+		var _result float32
+		var _err error
+		_result, _err = s.Impl.MasterVolume(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5227,7 +5237,9 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		_reply.WriteFloat32(_result)
 		return _reply, nil
 	case TransactionIAudioFlingerServiceMasterMute:
-		_result, _err := s.Impl.MasterMute(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.MasterMute(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5250,7 +5262,9 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioFlingerServiceGetMasterBalance:
-		_result, _err := s.Impl.GetMasterBalance(ctx)
+		var _result float32
+		var _err error
+		_result, _err = s.Impl.GetMasterBalance(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5309,7 +5323,8 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.StreamVolume(ctx, _arg_stream, _arg_output)
+		var _result float32
+		_result, _err = s.Impl.StreamVolume(ctx, _arg_stream, _arg_output)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5324,7 +5339,8 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_stream := common.AudioStreamType(_raw_stream)
-		_result, _err := s.Impl.StreamMute(ctx, _arg_stream)
+		var _result bool
+		_result, _err = s.Impl.StreamMute(ctx, _arg_stream)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5361,7 +5377,9 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioFlingerServiceGetMicMute:
-		_result, _err := s.Impl.GetMicMute(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.GetMicMute(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5413,7 +5431,8 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetParameters(ctx, _arg_ioHandle, _arg_keys)
+		var _result string
+		_result, _err = s.Impl.GetParameters(ctx, _arg_ioHandle, _arg_keys)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5433,7 +5452,8 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 				_arg_client = NewAudioFlingerClientProxy(_clientBinder)
 			}
 		}
-		_err := s.Impl.RegisterClient(ctx, _arg_client)
+		var _err error
+		_err = s.Impl.RegisterClient(ctx, _arg_client)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5482,7 +5502,8 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetInputBufferSize(ctx, _arg_sampleRate, _arg_format, _arg_channelMask)
+		var _result int64
+		_result, _err = s.Impl.GetInputBufferSize(ctx, _arg_sampleRate, _arg_format, _arg_channelMask)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5504,7 +5525,9 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.OpenOutput(ctx, _arg_request)
+		var _result OpenOutputResponse
+		var _err error
+		_result, _err = s.Impl.OpenOutput(ctx, _arg_request)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5525,7 +5548,8 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.OpenDuplicateOutput(ctx, _arg_output1, _arg_output2)
+		var _result int32
+		_result, _err = s.Impl.OpenDuplicateOutput(ctx, _arg_output1, _arg_output2)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5586,7 +5610,9 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.OpenInput(ctx, _arg_request)
+		var _result OpenInputResponse
+		var _err error
+		_result, _err = s.Impl.OpenInput(ctx, _arg_request)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5629,7 +5655,8 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetRenderPosition(ctx, _arg_output)
+		var _result RenderPosition
+		_result, _err = s.Impl.GetRenderPosition(ctx, _arg_output)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5646,7 +5673,8 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetInputFramesLost(ctx, _arg_ioHandle)
+		var _result int32
+		_result, _err = s.Impl.GetInputFramesLost(ctx, _arg_ioHandle)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5661,7 +5689,8 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_use := AudioUniqueIdUse(_raw_use)
-		_result, _err := s.Impl.NewAudioUniqueId(ctx, _arg_use)
+		var _result int32
+		_result, _err = s.Impl.NewAudioUniqueId(ctx, _arg_use)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5709,7 +5738,9 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioFlingerServiceQueryNumberEffects:
-		_result, _err := s.Impl.QueryNumberEffects(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.QueryNumberEffects(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5723,7 +5754,8 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.QueryEffect(ctx, _arg_index)
+		var _result EffectDescriptor
+		_result, _err = s.Impl.QueryEffect(ctx, _arg_index)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5764,7 +5796,8 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetEffectDescriptor(ctx, _arg_effectUUID, _arg_typeUUID, _arg_preferredTypeFlag)
+		var _result EffectDescriptor
+		_result, _err = s.Impl.GetEffectDescriptor(ctx, _arg_effectUUID, _arg_typeUUID, _arg_preferredTypeFlag)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5789,7 +5822,9 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.CreateEffect(ctx, _arg_request)
+		var _result CreateEffectResponse
+		var _err error
+		_result, _err = s.Impl.CreateEffect(ctx, _arg_request)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5860,7 +5895,8 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.LoadHwModule(ctx, _arg_name)
+		var _result int32
+		_result, _err = s.Impl.LoadHwModule(ctx, _arg_name)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5870,7 +5906,9 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAudioFlingerServiceGetPrimaryOutputSamplingRate:
-		_result, _err := s.Impl.GetPrimaryOutputSamplingRate(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetPrimaryOutputSamplingRate(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5880,7 +5918,9 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAudioFlingerServiceGetPrimaryOutputFrameCount:
-		_result, _err := s.Impl.GetPrimaryOutputFrameCount(ctx)
+		var _result int64
+		var _err error
+		_result, _err = s.Impl.GetPrimaryOutputFrameCount(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5919,7 +5959,9 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetAudioPort(ctx, _arg_port)
+		var _result AudioPortFw
+		var _err error
+		_result, _err = s.Impl.GetAudioPort(ctx, _arg_port)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5944,7 +5986,9 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.CreateAudioPatch(ctx, _arg_patch)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.CreateAudioPatch(ctx, _arg_patch)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5971,7 +6015,8 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ListAudioPatches(ctx, _arg_maxCount)
+		var _result []AudioPatchFw
+		_result, _err = s.Impl.ListAudioPatches(ctx, _arg_maxCount)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6001,7 +6046,8 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetAudioPortConfig(ctx, _arg_config)
+		var _err error
+		_err = s.Impl.SetAudioPortConfig(ctx, _arg_config)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6014,7 +6060,8 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAudioHwSyncForSession(ctx, _arg_sessionId)
+		var _result int32
+		_result, _err = s.Impl.GetAudioHwSyncForSession(ctx, _arg_sessionId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6024,17 +6071,20 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAudioFlingerServiceSystemReady:
-		_err := s.Impl.SystemReady(ctx)
+		var _err error
+		_err = s.Impl.SystemReady(ctx)
 		return nil, _err
 	case TransactionIAudioFlingerServiceAudioPolicyReady:
-		_err := s.Impl.AudioPolicyReady(ctx)
+		var _err error
+		_err = s.Impl.AudioPolicyReady(ctx)
 		return nil, _err
 	case TransactionIAudioFlingerServiceFrameCountHAL:
 		_arg_ioHandle, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.FrameCountHAL(ctx, _arg_ioHandle)
+		var _result int64
+		_result, _err = s.Impl.FrameCountHAL(ctx, _arg_ioHandle)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6044,7 +6094,9 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIAudioFlingerServiceGetMicrophones:
-		_result, _err := s.Impl.GetMicrophones(ctx)
+		var _result []MicrophoneInfoFw
+		var _err error
+		_result, _err = s.Impl.GetMicrophones(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6081,7 +6133,8 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetAudioHalPids(ctx, _arg_pids)
+		var _err error
+		_err = s.Impl.SetAudioHalPids(ctx, _arg_pids)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6114,7 +6167,8 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetVibratorInfos(ctx, _arg_vibratorInfos)
+		var _err error
+		_err = s.Impl.SetVibratorInfos(ctx, _arg_vibratorInfos)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6147,7 +6201,8 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.UpdateSecondaryOutputs(ctx, _arg_trackSecondaryOutputInfos)
+		var _err error
+		_err = s.Impl.UpdateSecondaryOutputs(ctx, _arg_trackSecondaryOutputInfos)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6161,7 +6216,8 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_policyType := common.AudioMMapPolicyType(_raw_policyType)
-		_result, _err := s.Impl.GetMmapPolicyInfos(ctx, _arg_policyType)
+		var _result []common.AudioMMapPolicyInfo
+		_result, _err = s.Impl.GetMmapPolicyInfos(ctx, _arg_policyType)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6179,7 +6235,9 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAudioFlingerServiceGetAAudioMixerBurstCount:
-		_result, _err := s.Impl.GetAAudioMixerBurstCount(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetAAudioMixerBurstCount(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6189,7 +6247,9 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAudioFlingerServiceGetAAudioHardwareBurstMinUsec:
-		_result, _err := s.Impl.GetAAudioHardwareBurstMinUsec(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetAAudioHardwareBurstMinUsec(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6260,7 +6320,8 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetSupportedLatencyModes(ctx, _arg_output)
+		var _result []common.AudioLatencyMode
+		_result, _err = s.Impl.GetSupportedLatencyModes(ctx, _arg_output)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6275,7 +6336,9 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAudioFlingerServiceSupportsBluetoothVariableLatency:
-		_result, _err := s.Impl.SupportsBluetoothVariableLatency(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.SupportsBluetoothVariableLatency(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6298,7 +6361,9 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioFlingerServiceIsBluetoothVariableLatencyEnabled:
-		_result, _err := s.Impl.IsBluetoothVariableLatencyEnabled(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsBluetoothVariableLatencyEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6318,7 +6383,9 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 				_arg_callback = NewSoundDoseCallbackProxy(_callbackBinder)
 			}
 		}
-		_result, _err := s.Impl.GetSoundDoseInterface(ctx, _arg_callback)
+		var _result ISoundDose
+		var _err error
+		_result, _err = s.Impl.GetSoundDoseInterface(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6361,7 +6428,8 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.InvalidateTracks(ctx, _arg_portIds)
+		var _err error
+		_err = s.Impl.InvalidateTracks(ctx, _arg_portIds)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6370,7 +6438,9 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioFlingerServiceGetAudioPolicyConfig:
-		_result, _err := s.Impl.GetAudioPolicyConfig(ctx)
+		var _result AudioPolicyConfig
+		var _err error
+		_result, _err = s.Impl.GetAudioPolicyConfig(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6407,7 +6477,9 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetAudioMixPort(ctx, _arg_devicePort, _arg_mixPort)
+		var _result AudioPortFw
+		var _err error
+		_result, _err = s.Impl.GetAudioMixPort(ctx, _arg_devicePort, _arg_mixPort)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

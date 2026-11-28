@@ -151,7 +151,8 @@ func (s *DreamOverlayStub) OnTransaction(
 				_arg_callback = NewDreamOverlayClientCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.GetClient(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.GetClient(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

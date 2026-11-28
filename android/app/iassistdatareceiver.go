@@ -196,7 +196,8 @@ func (s *AssistDataReceiverStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnHandleAssistData(ctx, _arg_resultData)
+		var _err error
+		_err = s.Impl.OnHandleAssistData(ctx, _arg_resultData)
 		return nil, _err
 	case TransactionIAssistDataReceiverOnHandleAssistScreenshot:
 		var _arg_screenshot graphics.Bitmap
@@ -211,7 +212,8 @@ func (s *AssistDataReceiverStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnHandleAssistScreenshot(ctx, _arg_screenshot)
+		var _err error
+		_err = s.Impl.OnHandleAssistScreenshot(ctx, _arg_screenshot)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

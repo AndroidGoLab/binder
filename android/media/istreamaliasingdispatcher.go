@@ -92,7 +92,8 @@ func (s *StreamAliasingDispatcherStub) OnTransaction(
 
 	switch code {
 	case TransactionIStreamAliasingDispatcherDispatchStreamAliasingChanged:
-		_err := s.Impl.DispatchStreamAliasingChanged(ctx)
+		var _err error
+		_err = s.Impl.DispatchStreamAliasingChanged(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

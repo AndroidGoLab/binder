@@ -216,7 +216,8 @@ func (s *PackageInstallObserver2Stub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnUserActionRequired(ctx, _arg_intent)
+		var _err error
+		_err = s.Impl.OnUserActionRequired(ctx, _arg_intent)
 		return nil, _err
 	case TransactionIPackageInstallObserver2OnPackageInstalled:
 		_arg_basePackageName, _err := _data.ReadString16()

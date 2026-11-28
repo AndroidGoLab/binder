@@ -1187,7 +1187,8 @@ func (s *RadioModemStub) OnTransaction(
 		_err = s.Impl.RequestShutdown(ctx, _arg_serial)
 		return nil, _err
 	case TransactionIRadioModemResponseAcknowledgement:
-		_err := s.Impl.ResponseAcknowledgement(ctx)
+		var _err error
+		_err = s.Impl.ResponseAcknowledgement(ctx)
 		return nil, _err
 	case TransactionIRadioModemSendDeviceState:
 		_arg_serial, _err := _data.ReadInt32()
@@ -1264,7 +1265,8 @@ func (s *RadioModemStub) OnTransaction(
 				_arg_radioModemIndication = NewRadioModemIndicationProxy(_radioModemIndicationBinder)
 			}
 		}
-		_err := s.Impl.SetResponseFunctions(ctx, _arg_radioModemResponse, _arg_radioModemIndication)
+		var _err error
+		_err = s.Impl.SetResponseFunctions(ctx, _arg_radioModemResponse, _arg_radioModemIndication)
 		return nil, _err
 	case TransactionIRadioModemGetImei:
 		_arg_serial, _err := _data.ReadInt32()

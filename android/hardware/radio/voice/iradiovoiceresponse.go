@@ -2370,7 +2370,8 @@ func (s *RadioVoiceResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.AcceptCallResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.AcceptCallResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioVoiceResponseAcknowledgeRequest:
 		_arg_serial, _err := _data.ReadInt32()
@@ -2392,7 +2393,8 @@ func (s *RadioVoiceResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.CancelPendingUssdResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.CancelPendingUssdResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioVoiceResponseConferenceResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -2407,7 +2409,8 @@ func (s *RadioVoiceResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ConferenceResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.ConferenceResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioVoiceResponseDialResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -2422,7 +2425,8 @@ func (s *RadioVoiceResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.DialResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.DialResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioVoiceResponseEmergencyDialResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -2437,7 +2441,8 @@ func (s *RadioVoiceResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.EmergencyDialResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.EmergencyDialResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioVoiceResponseExitEmergencyCallbackModeResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -2452,7 +2457,8 @@ func (s *RadioVoiceResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ExitEmergencyCallbackModeResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.ExitEmergencyCallbackModeResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioVoiceResponseExplicitCallTransferResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -2467,7 +2473,8 @@ func (s *RadioVoiceResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ExplicitCallTransferResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.ExplicitCallTransferResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioVoiceResponseGetCallForwardStatusResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -2506,7 +2513,8 @@ func (s *RadioVoiceResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.GetCallForwardStatusResponse(ctx, _arg_info, _arg_callForwardInfos)
+		var _err error
+		_err = s.Impl.GetCallForwardStatusResponse(ctx, _arg_info, _arg_callForwardInfos)
 		return nil, _err
 	case TransactionIRadioVoiceResponseGetCallWaitingResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -2611,7 +2619,8 @@ func (s *RadioVoiceResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.GetCurrentCallsResponse(ctx, _arg_info, _arg_calls)
+		var _err error
+		_err = s.Impl.GetCurrentCallsResponse(ctx, _arg_info, _arg_calls)
 		return nil, _err
 	case TransactionIRadioVoiceResponseGetLastCallFailCauseResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -2638,7 +2647,8 @@ func (s *RadioVoiceResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.GetLastCallFailCauseResponse(ctx, _arg_info, _arg_failCauseinfo)
+		var _err error
+		_err = s.Impl.GetLastCallFailCauseResponse(ctx, _arg_info, _arg_failCauseinfo)
 		return nil, _err
 	case TransactionIRadioVoiceResponseGetMuteResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -2711,7 +2721,8 @@ func (s *RadioVoiceResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.HandleStkCallSetupRequestFromSimResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.HandleStkCallSetupRequestFromSimResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioVoiceResponseHangupConnectionResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -2726,7 +2737,8 @@ func (s *RadioVoiceResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.HangupConnectionResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.HangupConnectionResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioVoiceResponseHangupForegroundResumeBackgroundResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -2741,7 +2753,8 @@ func (s *RadioVoiceResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.HangupForegroundResumeBackgroundResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.HangupForegroundResumeBackgroundResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioVoiceResponseHangupWaitingOrBackgroundResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -2756,7 +2769,8 @@ func (s *RadioVoiceResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.HangupWaitingOrBackgroundResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.HangupWaitingOrBackgroundResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioVoiceResponseIsVoNrEnabledResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -2790,7 +2804,8 @@ func (s *RadioVoiceResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.RejectCallResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.RejectCallResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioVoiceResponseSendBurstDtmfResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -2805,7 +2820,8 @@ func (s *RadioVoiceResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SendBurstDtmfResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.SendBurstDtmfResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioVoiceResponseSendCdmaFeatureCodeResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -2820,7 +2836,8 @@ func (s *RadioVoiceResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SendCdmaFeatureCodeResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.SendCdmaFeatureCodeResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioVoiceResponseSendDtmfResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -2835,7 +2852,8 @@ func (s *RadioVoiceResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SendDtmfResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.SendDtmfResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioVoiceResponseSendUssdResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -2850,7 +2868,8 @@ func (s *RadioVoiceResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SendUssdResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.SendUssdResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioVoiceResponseSeparateConnectionResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -2865,7 +2884,8 @@ func (s *RadioVoiceResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SeparateConnectionResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.SeparateConnectionResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioVoiceResponseSetCallForwardResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -2880,7 +2900,8 @@ func (s *RadioVoiceResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetCallForwardResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.SetCallForwardResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioVoiceResponseSetCallWaitingResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -2895,7 +2916,8 @@ func (s *RadioVoiceResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetCallWaitingResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.SetCallWaitingResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioVoiceResponseSetClirResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -2910,7 +2932,8 @@ func (s *RadioVoiceResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetClirResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.SetClirResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioVoiceResponseSetMuteResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -2925,7 +2948,8 @@ func (s *RadioVoiceResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetMuteResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.SetMuteResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioVoiceResponseSetPreferredVoicePrivacyResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -2940,7 +2964,8 @@ func (s *RadioVoiceResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetPreferredVoicePrivacyResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.SetPreferredVoicePrivacyResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioVoiceResponseSetTtyModeResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -2955,7 +2980,8 @@ func (s *RadioVoiceResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetTtyModeResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.SetTtyModeResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioVoiceResponseSetVoNrEnabledResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -2970,7 +2996,8 @@ func (s *RadioVoiceResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetVoNrEnabledResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.SetVoNrEnabledResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioVoiceResponseStartDtmfResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -2985,7 +3012,8 @@ func (s *RadioVoiceResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.StartDtmfResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.StartDtmfResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioVoiceResponseStopDtmfResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -3000,7 +3028,8 @@ func (s *RadioVoiceResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.StopDtmfResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.StopDtmfResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioVoiceResponseSwitchWaitingOrHoldingAndActiveResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -3015,7 +3044,8 @@ func (s *RadioVoiceResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SwitchWaitingOrHoldingAndActiveResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.SwitchWaitingOrHoldingAndActiveResponse(ctx, _arg_info)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

@@ -984,7 +984,8 @@ func (s *WearableSensingServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ProvideData(ctx, _arg_data, _arg_sharedMemory, _arg_callback)
+		var _err error
+		_err = s.Impl.ProvideData(ctx, _arg_data, _arg_sharedMemory, _arg_callback)
 		return nil, _err
 	case TransactionIWearableSensingServiceRegisterDataRequestObserver:
 		_arg_dataType, _err := _data.ReadInt32()
@@ -1077,7 +1078,8 @@ func (s *WearableSensingServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.StartHotwordRecognition(ctx, _arg_wearableHotwordCallback, _arg_statusCallback)
+		var _err error
+		_err = s.Impl.StartHotwordRecognition(ctx, _arg_wearableHotwordCallback, _arg_statusCallback)
 		return nil, _err
 	case TransactionIWearableSensingServiceStopHotwordRecognition:
 		var _arg_statusCallback os.RemoteCallback
@@ -1092,13 +1094,16 @@ func (s *WearableSensingServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.StopHotwordRecognition(ctx, _arg_statusCallback)
+		var _err error
+		_err = s.Impl.StopHotwordRecognition(ctx, _arg_statusCallback)
 		return nil, _err
 	case TransactionIWearableSensingServiceOnValidatedByHotwordDetectionService:
-		_err := s.Impl.OnValidatedByHotwordDetectionService(ctx)
+		var _err error
+		_err = s.Impl.OnValidatedByHotwordDetectionService(ctx)
 		return nil, _err
 	case TransactionIWearableSensingServiceStopActiveHotwordAudio:
-		_err := s.Impl.StopActiveHotwordAudio(ctx)
+		var _err error
+		_err = s.Impl.StopActiveHotwordAudio(ctx)
 		return nil, _err
 	case TransactionIWearableSensingServiceStartDetection:
 		var _arg_request ambientcontext.AmbientContextEventRequest
@@ -1189,7 +1194,8 @@ func (s *WearableSensingServiceStub) OnTransaction(
 		_err = s.Impl.QueryServiceStatus(ctx, _arg_eventTypes, _arg_packageName, _arg_callback)
 		return nil, _err
 	case TransactionIWearableSensingServiceKillProcess:
-		_err := s.Impl.KillProcess(ctx)
+		var _err error
+		_err = s.Impl.KillProcess(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

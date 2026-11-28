@@ -92,7 +92,8 @@ func (s *VoidConsumerStub) OnTransaction(
 
 	switch code {
 	case TransactionIVoidConsumerAccept:
-		_err := s.Impl.Accept(ctx)
+		var _err error
+		_err = s.Impl.Accept(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

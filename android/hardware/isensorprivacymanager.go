@@ -1231,7 +1231,8 @@ func (s *SensorPrivacyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SupportsSensorToggle(ctx, _arg_toggleType, _arg_sensor)
+		var _result bool
+		_result, _err = s.Impl.SupportsSensorToggle(ctx, _arg_toggleType, _arg_sensor)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1251,7 +1252,8 @@ func (s *SensorPrivacyManagerStub) OnTransaction(
 				_arg_listener = NewSensorPrivacyListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.AddSensorPrivacyListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.AddSensorPrivacyListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1282,7 +1284,8 @@ func (s *SensorPrivacyManagerStub) OnTransaction(
 				_arg_listener = NewSensorPrivacyListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.AddToggleSensorPrivacyListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.AddToggleSensorPrivacyListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1313,7 +1316,8 @@ func (s *SensorPrivacyManagerStub) OnTransaction(
 				_arg_listener = NewSensorPrivacyListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.RemoveSensorPrivacyListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.RemoveSensorPrivacyListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1344,7 +1348,8 @@ func (s *SensorPrivacyManagerStub) OnTransaction(
 				_arg_listener = NewSensorPrivacyListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.RemoveToggleSensorPrivacyListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.RemoveToggleSensorPrivacyListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1365,7 +1370,9 @@ func (s *SensorPrivacyManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISensorPrivacyManagerIsSensorPrivacyEnabled:
-		_result, _err := s.Impl.IsSensorPrivacyEnabled(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsSensorPrivacyEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1379,7 +1386,8 @@ func (s *SensorPrivacyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsCombinedToggleSensorPrivacyEnabled(ctx, _arg_sensor)
+		var _result bool
+		_result, _err = s.Impl.IsCombinedToggleSensorPrivacyEnabled(ctx, _arg_sensor)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1397,7 +1405,8 @@ func (s *SensorPrivacyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsToggleSensorPrivacyEnabled(ctx, _arg_toggleType, _arg_sensor)
+		var _result bool
+		_result, _err = s.Impl.IsToggleSensorPrivacyEnabled(ctx, _arg_toggleType, _arg_sensor)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1468,7 +1477,9 @@ func (s *SensorPrivacyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISensorPrivacyManagerGetCameraPrivacyAllowlist:
-		_result, _err := s.Impl.GetCameraPrivacyAllowlist(ctx)
+		var _result []CameraPrivacyAllowlistEntry
+		var _err error
+		_result, _err = s.Impl.GetCameraPrivacyAllowlist(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1496,7 +1507,8 @@ func (s *SensorPrivacyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetToggleSensorPrivacyState(ctx, _arg_toggleType, _arg_sensor)
+		var _result int32
+		_result, _err = s.Impl.GetToggleSensorPrivacyState(ctx, _arg_toggleType, _arg_sensor)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1558,7 +1570,8 @@ func (s *SensorPrivacyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsCameraPrivacyEnabled(ctx, _arg_packageName)
+		var _result bool
+		_result, _err = s.Impl.IsCameraPrivacyEnabled(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

@@ -451,7 +451,8 @@ func (s *PermissionControllerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CheckPermission(ctx, _arg_permission, _arg_pid, _arg_uid)
+		var _result bool
+		_result, _err = s.Impl.CheckPermission(ctx, _arg_permission, _arg_pid, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -473,7 +474,8 @@ func (s *PermissionControllerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.NoteOp(ctx, _arg_op, _arg_uid, _arg_packageName)
+		var _result int32
+		_result, _err = s.Impl.NoteOp(ctx, _arg_op, _arg_uid, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -487,7 +489,8 @@ func (s *PermissionControllerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetPackagesForUid(ctx, _arg_uid)
+		var _result []string
+		_result, _err = s.Impl.GetPackagesForUid(ctx, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -508,7 +511,8 @@ func (s *PermissionControllerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsRuntimePermission(ctx, _arg_permission)
+		var _result bool
+		_result, _err = s.Impl.IsRuntimePermission(ctx, _arg_permission)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -526,7 +530,8 @@ func (s *PermissionControllerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetPackageUid(ctx, _arg_packageName, _arg_flags)
+		var _result int32
+		_result, _err = s.Impl.GetPackageUid(ctx, _arg_packageName, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

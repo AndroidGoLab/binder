@@ -255,7 +255,8 @@ func (s *RecognitionServiceManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetTemporaryComponent(ctx, _arg_componentName)
+		var _err error
+		_err = s.Impl.SetTemporaryComponent(ctx, _arg_componentName)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

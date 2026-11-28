@@ -401,7 +401,8 @@ func (s *FileStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.Read(ctx, _arg_size, _arg_offset)
+		var _result []byte
+		_result, _err = s.Impl.Read(ctx, _arg_size, _arg_offset)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -427,7 +428,8 @@ func (s *FileStub) OnTransaction(
 			}
 			_arg_buffer = _bytes
 		}
-		_result, _err := s.Impl.Write(ctx, _arg_offset, _arg_buffer)
+		var _result int64
+		_result, _err = s.Impl.Write(ctx, _arg_offset, _arg_buffer)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -437,7 +439,9 @@ func (s *FileStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIFileGetSize:
-		_result, _err := s.Impl.GetSize(ctx)
+		var _result int64
+		var _err error
+		_result, _err = s.Impl.GetSize(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

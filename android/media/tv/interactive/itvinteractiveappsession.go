@@ -2855,13 +2855,16 @@ func (s *TvInteractiveAppSessionStub) OnTransaction(
 
 	switch code {
 	case TransactionITvInteractiveAppSessionStartInteractiveApp:
-		_err := s.Impl.StartInteractiveApp(ctx)
+		var _err error
+		_err = s.Impl.StartInteractiveApp(ctx)
 		return nil, _err
 	case TransactionITvInteractiveAppSessionStopInteractiveApp:
-		_err := s.Impl.StopInteractiveApp(ctx)
+		var _err error
+		_err = s.Impl.StopInteractiveApp(ctx)
 		return nil, _err
 	case TransactionITvInteractiveAppSessionResetInteractiveApp:
-		_err := s.Impl.ResetInteractiveApp(ctx)
+		var _err error
+		_err = s.Impl.ResetInteractiveApp(ctx)
 		return nil, _err
 	case TransactionITvInteractiveAppSessionCreateBiInteractiveApp:
 		var _arg_biIAppUri net.Uri
@@ -2888,7 +2891,8 @@ func (s *TvInteractiveAppSessionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.CreateBiInteractiveApp(ctx, _arg_biIAppUri, _arg_params)
+		var _err error
+		_err = s.Impl.CreateBiInteractiveApp(ctx, _arg_biIAppUri, _arg_params)
 		return nil, _err
 	case TransactionITvInteractiveAppSessionDestroyBiInteractiveApp:
 		_arg_biIAppId, _err := _data.ReadString16()
@@ -2917,7 +2921,8 @@ func (s *TvInteractiveAppSessionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SendCurrentVideoBounds(ctx, _arg_bounds)
+		var _err error
+		_err = s.Impl.SendCurrentVideoBounds(ctx, _arg_bounds)
 		return nil, _err
 	case TransactionITvInteractiveAppSessionSendCurrentChannelUri:
 		var _arg_channelUri net.Uri
@@ -2932,7 +2937,8 @@ func (s *TvInteractiveAppSessionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SendCurrentChannelUri(ctx, _arg_channelUri)
+		var _err error
+		_err = s.Impl.SendCurrentChannelUri(ctx, _arg_channelUri)
 		return nil, _err
 	case TransactionITvInteractiveAppSessionSendCurrentChannelLcn:
 		_arg_lcn, _err := _data.ReadInt32()
@@ -2973,7 +2979,8 @@ func (s *TvInteractiveAppSessionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SendTrackInfoList(ctx, _arg_tracks)
+		var _err error
+		_err = s.Impl.SendTrackInfoList(ctx, _arg_tracks)
 		return nil, _err
 	case TransactionITvInteractiveAppSessionSendCurrentTvInputId:
 		_arg_inputId, _err := _data.ReadString16()
@@ -3009,7 +3016,8 @@ func (s *TvInteractiveAppSessionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SendAvailableSpeeds(ctx, _arg_speeds)
+		var _err error
+		_err = s.Impl.SendAvailableSpeeds(ctx, _arg_speeds)
 		return nil, _err
 	case TransactionITvInteractiveAppSessionSendSigningResult:
 		_arg_signingId, _err := _data.ReadString16()
@@ -3062,7 +3070,8 @@ func (s *TvInteractiveAppSessionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SendTvRecordingInfo(ctx, _arg_recordingInfo)
+		var _err error
+		_err = s.Impl.SendTvRecordingInfo(ctx, _arg_recordingInfo)
 		return nil, _err
 	case TransactionITvInteractiveAppSessionSendTvRecordingInfoList:
 		var _arg_recordingInfoList []tv.TvRecordingInfo
@@ -3089,7 +3098,8 @@ func (s *TvInteractiveAppSessionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SendTvRecordingInfoList(ctx, _arg_recordingInfoList)
+		var _err error
+		_err = s.Impl.SendTvRecordingInfoList(ctx, _arg_recordingInfoList)
 		return nil, _err
 	case TransactionITvInteractiveAppSessionNotifyError:
 		_arg_errMsg, _err := _data.ReadString16()
@@ -3123,7 +3133,8 @@ func (s *TvInteractiveAppSessionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.NotifyTimeShiftPlaybackParams(ctx, _arg_params)
+		var _err error
+		_err = s.Impl.NotifyTimeShiftPlaybackParams(ctx, _arg_params)
 		return nil, _err
 	case TransactionITvInteractiveAppSessionNotifyTimeShiftStatusChanged:
 		_arg_inputId, _err := _data.ReadString16()
@@ -3222,7 +3233,8 @@ func (s *TvInteractiveAppSessionStub) OnTransaction(
 		_err = s.Impl.NotifyRecordingScheduled(ctx, _arg_recordingId, _arg_requestId)
 		return nil, _err
 	case TransactionITvInteractiveAppSessionRelease:
-		_err := s.Impl.Release(ctx)
+		var _err error
+		_err = s.Impl.Release(ctx)
 		return nil, _err
 	case TransactionITvInteractiveAppSessionNotifyTuned:
 		var _arg_channelUri net.Uri
@@ -3237,7 +3249,8 @@ func (s *TvInteractiveAppSessionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.NotifyTuned(ctx, _arg_channelUri)
+		var _err error
+		_err = s.Impl.NotifyTuned(ctx, _arg_channelUri)
 		return nil, _err
 	case TransactionITvInteractiveAppSessionNotifyTrackSelected:
 		_arg_type_, _err := _data.ReadInt32()
@@ -3275,10 +3288,12 @@ func (s *TvInteractiveAppSessionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.NotifyTracksChanged(ctx, _arg_tracks)
+		var _err error
+		_err = s.Impl.NotifyTracksChanged(ctx, _arg_tracks)
 		return nil, _err
 	case TransactionITvInteractiveAppSessionNotifyVideoAvailable:
-		_err := s.Impl.NotifyVideoAvailable(ctx)
+		var _err error
+		_err = s.Impl.NotifyVideoAvailable(ctx)
 		return nil, _err
 	case TransactionITvInteractiveAppSessionNotifyVideoUnavailable:
 		_arg_reason, _err := _data.ReadInt32()
@@ -3295,7 +3310,8 @@ func (s *TvInteractiveAppSessionStub) OnTransaction(
 		_err = s.Impl.NotifyVideoFreezeUpdated(ctx, _arg_isFrozen)
 		return nil, _err
 	case TransactionITvInteractiveAppSessionNotifyContentAllowed:
-		_err := s.Impl.NotifyContentAllowed(ctx)
+		var _err error
+		_err = s.Impl.NotifyContentAllowed(ctx)
 		return nil, _err
 	case TransactionITvInteractiveAppSessionNotifyContentBlocked:
 		_arg_rating, _err := _data.ReadString16()
@@ -3361,7 +3377,8 @@ func (s *TvInteractiveAppSessionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetSurface(ctx, _arg_surface)
+		var _err error
+		_err = s.Impl.SetSurface(ctx, _arg_surface)
 		return nil, _err
 	case TransactionITvInteractiveAppSessionDispatchSurfaceChanged:
 		_arg_format, _err := _data.ReadInt32()
@@ -3391,7 +3408,8 @@ func (s *TvInteractiveAppSessionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.NotifyBroadcastInfoResponse(ctx, _arg_response)
+		var _err error
+		_err = s.Impl.NotifyBroadcastInfoResponse(ctx, _arg_response)
 		return nil, _err
 	case TransactionITvInteractiveAppSessionNotifyAdResponse:
 		var _arg_response tv.AdResponse
@@ -3406,7 +3424,8 @@ func (s *TvInteractiveAppSessionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.NotifyAdResponse(ctx, _arg_response)
+		var _err error
+		_err = s.Impl.NotifyAdResponse(ctx, _arg_response)
 		return nil, _err
 	case TransactionITvInteractiveAppSessionNotifyAdBufferConsumed:
 		var _arg_buffer tv.AdBuffer
@@ -3421,7 +3440,8 @@ func (s *TvInteractiveAppSessionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.NotifyAdBufferConsumed(ctx, _arg_buffer)
+		var _err error
+		_err = s.Impl.NotifyAdBufferConsumed(ctx, _arg_buffer)
 		return nil, _err
 	case TransactionITvInteractiveAppSessionSendSelectedTrackInfo:
 		var _arg_tracks []tv.TvTrackInfo
@@ -3448,7 +3468,8 @@ func (s *TvInteractiveAppSessionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SendSelectedTrackInfo(ctx, _arg_tracks)
+		var _err error
+		_err = s.Impl.SendSelectedTrackInfo(ctx, _arg_tracks)
 		return nil, _err
 	case TransactionITvInteractiveAppSessionCreateMediaView:
 		var _arg_windowToken binder.IBinder
@@ -3471,7 +3492,8 @@ func (s *TvInteractiveAppSessionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.CreateMediaView(ctx, _arg_windowToken, _arg_frame)
+		var _err error
+		_err = s.Impl.CreateMediaView(ctx, _arg_windowToken, _arg_frame)
 		return nil, _err
 	case TransactionITvInteractiveAppSessionRelayoutMediaView:
 		var _arg_frame graphics.Rect
@@ -3486,10 +3508,12 @@ func (s *TvInteractiveAppSessionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.RelayoutMediaView(ctx, _arg_frame)
+		var _err error
+		_err = s.Impl.RelayoutMediaView(ctx, _arg_frame)
 		return nil, _err
 	case TransactionITvInteractiveAppSessionRemoveMediaView:
-		_err := s.Impl.RemoveMediaView(ctx)
+		var _err error
+		_err = s.Impl.RemoveMediaView(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

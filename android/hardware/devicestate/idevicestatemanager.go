@@ -520,7 +520,9 @@ func (s *DeviceStateManagerStub) OnTransaction(
 
 	switch code {
 	case TransactionIDeviceStateManagerGetDeviceStateInfo:
-		_result, _err := s.Impl.GetDeviceStateInfo(ctx)
+		var _result DeviceStateInfo
+		var _err error
+		_result, _err = s.Impl.GetDeviceStateInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -543,7 +545,8 @@ func (s *DeviceStateManagerStub) OnTransaction(
 				_arg_callback = NewDeviceStateManagerCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.RegisterCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.RegisterCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -601,7 +604,8 @@ func (s *DeviceStateManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIDeviceStateManagerCancelStateRequest:
-		_err := s.Impl.CancelStateRequest(ctx)
+		var _err error
+		_err = s.Impl.CancelStateRequest(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -647,7 +651,8 @@ func (s *DeviceStateManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIDeviceStateManagerCancelBaseStateOverride:
-		_err := s.Impl.CancelBaseStateOverride(ctx)
+		var _err error
+		_err = s.Impl.CancelBaseStateOverride(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

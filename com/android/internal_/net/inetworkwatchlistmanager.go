@@ -286,7 +286,9 @@ func (s *NetworkWatchlistManagerStub) OnTransaction(
 
 	switch code {
 	case TransactionINetworkWatchlistManagerStartWatchlistLogging:
-		_result, _err := s.Impl.StartWatchlistLogging(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.StartWatchlistLogging(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -296,7 +298,9 @@ func (s *NetworkWatchlistManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINetworkWatchlistManagerStopWatchlistLogging:
-		_result, _err := s.Impl.StopWatchlistLogging(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.StopWatchlistLogging(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -306,7 +310,8 @@ func (s *NetworkWatchlistManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINetworkWatchlistManagerReloadWatchlist:
-		_err := s.Impl.ReloadWatchlist(ctx)
+		var _err error
+		_err = s.Impl.ReloadWatchlist(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -315,7 +320,8 @@ func (s *NetworkWatchlistManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINetworkWatchlistManagerReportWatchlistIfNecessary:
-		_err := s.Impl.ReportWatchlistIfNecessary(ctx)
+		var _err error
+		_err = s.Impl.ReportWatchlistIfNecessary(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -324,7 +330,9 @@ func (s *NetworkWatchlistManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINetworkWatchlistManagerGetWatchlistConfigHash:
-		_result, _err := s.Impl.GetWatchlistConfigHash(ctx)
+		var _result []byte
+		var _err error
+		_result, _err = s.Impl.GetWatchlistConfigHash(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

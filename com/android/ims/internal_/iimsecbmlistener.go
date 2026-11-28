@@ -123,10 +123,12 @@ func (s *ImsEcbmListenerStub) OnTransaction(
 
 	switch code {
 	case TransactionIImsEcbmListenerEnteredECBM:
-		_err := s.Impl.EnteredECBM(ctx)
+		var _err error
+		_err = s.Impl.EnteredECBM(ctx)
 		return nil, _err
 	case TransactionIImsEcbmListenerExitedECBM:
-		_err := s.Impl.ExitedECBM(ctx)
+		var _err error
+		_err = s.Impl.ExitedECBM(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

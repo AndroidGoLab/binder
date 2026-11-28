@@ -123,10 +123,12 @@ func (s *TransientNotificationCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionITransientNotificationCallbackOnToastShown:
-		_err := s.Impl.OnToastShown(ctx)
+		var _err error
+		_err = s.Impl.OnToastShown(ctx)
 		return nil, _err
 	case TransactionITransientNotificationCallbackOnToastHidden:
-		_err := s.Impl.OnToastHidden(ctx)
+		var _err error
+		_err = s.Impl.OnToastHidden(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

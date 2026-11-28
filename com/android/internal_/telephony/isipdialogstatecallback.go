@@ -158,7 +158,8 @@ func (s *SipDialogStateCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnActiveSipDialogsChanged(ctx, _arg_dialogs)
+		var _err error
+		_err = s.Impl.OnActiveSipDialogsChanged(ctx, _arg_dialogs)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

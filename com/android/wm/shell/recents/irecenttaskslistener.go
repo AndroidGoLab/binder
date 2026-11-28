@@ -209,7 +209,8 @@ func (s *RecentTasksListenerStub) OnTransaction(
 
 	switch code {
 	case TransactionIRecentTasksListenerOnRecentTasksChanged:
-		_err := s.Impl.OnRecentTasksChanged(ctx)
+		var _err error
+		_err = s.Impl.OnRecentTasksChanged(ctx)
 		return nil, _err
 	case TransactionIRecentTasksListenerOnRunningTaskAppeared:
 		var _arg_taskInfo app.ActivityManagerRunningTaskInfo
@@ -224,7 +225,8 @@ func (s *RecentTasksListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnRunningTaskAppeared(ctx, _arg_taskInfo)
+		var _err error
+		_err = s.Impl.OnRunningTaskAppeared(ctx, _arg_taskInfo)
 		return nil, _err
 	case TransactionIRecentTasksListenerOnRunningTaskVanished:
 		var _arg_taskInfo app.ActivityManagerRunningTaskInfo
@@ -239,7 +241,8 @@ func (s *RecentTasksListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnRunningTaskVanished(ctx, _arg_taskInfo)
+		var _err error
+		_err = s.Impl.OnRunningTaskVanished(ctx, _arg_taskInfo)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

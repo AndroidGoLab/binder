@@ -1039,7 +1039,9 @@ func (s *DeviceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.Allocate(ctx, _arg_desc, _arg_preparedModels, _arg_inputRoles, _arg_outputRoles)
+		var _result DeviceBuffer
+		var _err error
+		_result, _err = s.Impl.Allocate(ctx, _arg_desc, _arg_preparedModels, _arg_inputRoles, _arg_outputRoles)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1064,7 +1066,9 @@ func (s *DeviceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIDeviceGetCapabilities:
-		_result, _err := s.Impl.GetCapabilities(ctx)
+		var _result Capabilities
+		var _err error
+		_result, _err = s.Impl.GetCapabilities(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1077,7 +1081,9 @@ func (s *DeviceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDeviceGetNumberOfCacheFilesNeeded:
-		_result, _err := s.Impl.GetNumberOfCacheFilesNeeded(ctx)
+		var _result NumberOfCacheFiles
+		var _err error
+		_result, _err = s.Impl.GetNumberOfCacheFilesNeeded(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1090,7 +1096,9 @@ func (s *DeviceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDeviceGetSupportedExtensions:
-		_result, _err := s.Impl.GetSupportedExtensions(ctx)
+		var _result []Extension
+		var _err error
+		_result, _err = s.Impl.GetSupportedExtensions(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1120,7 +1128,9 @@ func (s *DeviceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetSupportedOperations(ctx, _arg_model)
+		var _result []bool
+		var _err error
+		_result, _err = s.Impl.GetSupportedOperations(ctx, _arg_model)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1135,7 +1145,9 @@ func (s *DeviceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDeviceGetType:
-		_result, _err := s.Impl.GetType(ctx)
+		var _result DeviceType
+		var _err error
+		_result, _err = s.Impl.GetType(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1145,7 +1157,9 @@ func (s *DeviceStub) OnTransaction(
 		_reply.WriteInt32(int32(_result))
 		return _reply, nil
 	case TransactionIDeviceGetVersionString:
-		_result, _err := s.Impl.GetVersionString(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetVersionString(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1373,7 +1387,8 @@ func (s *DeviceStub) OnTransaction(
 				_arg_callback = NewPreparedModelCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.PrepareModelWithConfig(ctx, _arg_model, _arg_config, _arg_callback)
+		var _err error
+		_err = s.Impl.PrepareModelWithConfig(ctx, _arg_model, _arg_config, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

@@ -228,7 +228,8 @@ func (s *WalletContextualLocationsServiceStub) OnTransaction(
 				_arg_listener = NewWalletCardsUpdatedListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.AddWalletCardsUpdatedListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.AddWalletCardsUpdatedListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -268,7 +269,8 @@ func (s *WalletContextualLocationsServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnWalletContextualLocationsStateUpdated(ctx, _arg_storeLocations)
+		var _err error
+		_err = s.Impl.OnWalletContextualLocationsStateUpdated(ctx, _arg_storeLocations)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

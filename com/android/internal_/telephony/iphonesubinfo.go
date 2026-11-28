@@ -2880,7 +2880,9 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetDeviceId(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetDeviceId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2896,7 +2898,9 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetDeviceIdWithFeature(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetDeviceIdWithFeature(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2916,7 +2920,8 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetNaiForSubscriber(ctx, _arg_subId)
+		var _result string
+		_result, _err = s.Impl.GetNaiForSubscriber(ctx, _arg_subId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2936,7 +2941,8 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetDeviceIdForPhone(ctx, _arg_phoneId)
+		var _result string
+		_result, _err = s.Impl.GetDeviceIdForPhone(ctx, _arg_phoneId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2956,7 +2962,8 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetImeiForSubscriber(ctx, _arg_subId)
+		var _result string
+		_result, _err = s.Impl.GetImeiForSubscriber(ctx, _arg_subId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2972,7 +2979,9 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetDeviceSvn(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetDeviceSvn(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2992,7 +3001,8 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetDeviceSvnUsingSubId(ctx, _arg_subId)
+		var _result string
+		_result, _err = s.Impl.GetDeviceSvnUsingSubId(ctx, _arg_subId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3005,7 +3015,9 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetSubscriberId(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetSubscriberId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3022,7 +3034,8 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetSubscriberIdWithFeature(ctx, _arg_callingComponenId)
+		var _result string
+		_result, _err = s.Impl.GetSubscriberIdWithFeature(ctx, _arg_callingComponenId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3042,7 +3055,8 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetSubscriberIdForSubscriber(ctx, _arg_subId)
+		var _result string
+		_result, _err = s.Impl.GetSubscriberIdForSubscriber(ctx, _arg_subId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3062,7 +3076,8 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetGroupIdLevel1ForSubscriber(ctx, _arg_subId)
+		var _result string
+		_result, _err = s.Impl.GetGroupIdLevel1ForSubscriber(ctx, _arg_subId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3075,7 +3090,9 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetIccSerialNumber(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetIccSerialNumber(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3091,7 +3108,9 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetIccSerialNumberWithFeature(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetIccSerialNumberWithFeature(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3111,7 +3130,8 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetIccSerialNumberForSubscriber(ctx, _arg_subId)
+		var _result string
+		_result, _err = s.Impl.GetIccSerialNumberForSubscriber(ctx, _arg_subId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3127,7 +3147,9 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetLine1Number(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetLine1Number(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3147,7 +3169,8 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetLine1NumberForSubscriber(ctx, _arg_subId)
+		var _result string
+		_result, _err = s.Impl.GetLine1NumberForSubscriber(ctx, _arg_subId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3163,7 +3186,9 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetLine1AlphaTag(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetLine1AlphaTag(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3183,7 +3208,8 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetLine1AlphaTagForSubscriber(ctx, _arg_subId)
+		var _result string
+		_result, _err = s.Impl.GetLine1AlphaTagForSubscriber(ctx, _arg_subId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3199,7 +3225,9 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetMsisdn(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetMsisdn(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3219,7 +3247,8 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetMsisdnForSubscriber(ctx, _arg_subId)
+		var _result string
+		_result, _err = s.Impl.GetMsisdnForSubscriber(ctx, _arg_subId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3235,7 +3264,9 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetVoiceMailNumber(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetVoiceMailNumber(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3255,7 +3286,8 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetVoiceMailNumberForSubscriber(ctx, _arg_subId)
+		var _result string
+		_result, _err = s.Impl.GetVoiceMailNumberForSubscriber(ctx, _arg_subId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3276,7 +3308,8 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetCarrierInfoForImsiEncryption(ctx, _arg_subId, _arg_keyType)
+		var _result androidTelephony.ImsiEncryptionInfo
+		_result, _err = s.Impl.GetCarrierInfoForImsiEncryption(ctx, _arg_subId, _arg_keyType)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3339,7 +3372,9 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetVoiceMailAlphaTag(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetVoiceMailAlphaTag(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3359,7 +3394,8 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetVoiceMailAlphaTagForSubscriber(ctx, _arg_subId)
+		var _result string
+		_result, _err = s.Impl.GetVoiceMailAlphaTagForSubscriber(ctx, _arg_subId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3373,7 +3409,8 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetIsimImpi(ctx, _arg_subId)
+		var _result string
+		_result, _err = s.Impl.GetIsimImpi(ctx, _arg_subId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3393,7 +3430,8 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetImsPrivateUserIdentity(ctx, _arg_subId)
+		var _result string
+		_result, _err = s.Impl.GetImsPrivateUserIdentity(ctx, _arg_subId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3407,7 +3445,8 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetIsimDomain(ctx, _arg_subId)
+		var _result string
+		_result, _err = s.Impl.GetIsimDomain(ctx, _arg_subId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3421,7 +3460,8 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetIsimImpu(ctx, _arg_subId)
+		var _result []string
+		_result, _err = s.Impl.GetIsimImpu(ctx, _arg_subId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3448,7 +3488,8 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetImsPublicUserIdentities(ctx, _arg_subId)
+		var _result []types.Uri
+		_result, _err = s.Impl.GetImsPublicUserIdentities(ctx, _arg_subId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3484,7 +3525,8 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetIsimIst(ctx, _arg_subId)
+		var _result string
+		_result, _err = s.Impl.GetIsimIst(ctx, _arg_subId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3498,7 +3540,8 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetIsimPcscf(ctx, _arg_subId)
+		var _result []string
+		_result, _err = s.Impl.GetIsimPcscf(ctx, _arg_subId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3537,7 +3580,8 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetIccSimChallengeResponse(ctx, _arg_subId, _arg_appType, _arg_authType, _arg_data)
+		var _result string
+		_result, _err = s.Impl.GetIccSimChallengeResponse(ctx, _arg_subId, _arg_appType, _arg_authType, _arg_data)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3555,7 +3599,8 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetSmscIdentity(ctx, _arg_subId, _arg_appType)
+		var _result types.Uri
+		_result, _err = s.Impl.GetSmscIdentity(ctx, _arg_subId, _arg_appType)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3588,7 +3633,8 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetSimServiceTable(ctx, _arg_subId, _arg_appType)
+		var _result string
+		_result, _err = s.Impl.GetSimServiceTable(ctx, _arg_subId, _arg_appType)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

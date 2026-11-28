@@ -269,7 +269,9 @@ func (s *SoundDoseStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISoundDoseGetOutputRs2UpperBound:
-		_result, _err := s.Impl.GetOutputRs2UpperBound(ctx)
+		var _result float32
+		var _err error
+		_result, _err = s.Impl.GetOutputRs2UpperBound(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -289,7 +291,8 @@ func (s *SoundDoseStub) OnTransaction(
 				_arg_callback = NewSoundDoseIHalSoundDoseCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.RegisterSoundDoseCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.RegisterSoundDoseCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

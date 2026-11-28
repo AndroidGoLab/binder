@@ -3771,7 +3771,8 @@ func (s *LauncherAppsStub) OnTransaction(
 				_arg_listener = NewOnAppsChangedListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.AddOnAppsChangedListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.AddOnAppsChangedListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3802,7 +3803,8 @@ func (s *LauncherAppsStub) OnTransaction(
 				_arg_listener = NewOnAppsChangedListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.RemoveOnAppsChangedListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.RemoveOnAppsChangedListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3842,7 +3844,8 @@ func (s *LauncherAppsStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetLauncherActivities(ctx, _arg_packageName, _arg_user)
+		var _result ParceledListSlice
+		_result, _err = s.Impl.GetLauncherActivities(ctx, _arg_packageName, _arg_user)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3882,7 +3885,9 @@ func (s *LauncherAppsStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.ResolveLauncherActivityInternal(ctx, _arg_component, _arg_user)
+		var _result LauncherActivityInfoInternal
+		var _err error
+		_result, _err = s.Impl.ResolveLauncherActivityInternal(ctx, _arg_component, _arg_user)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3959,7 +3964,8 @@ func (s *LauncherAppsStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.StartSessionDetailsActivityAsUser(ctx, _arg_caller, _arg_sessionInfo, _arg_sourceBounds, _arg_opts, _arg_user)
+		var _err error
+		_err = s.Impl.StartSessionDetailsActivityAsUser(ctx, _arg_caller, _arg_sessionInfo, _arg_sourceBounds, _arg_opts, _arg_user)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4044,7 +4050,8 @@ func (s *LauncherAppsStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.StartActivityAsUser(ctx, _arg_caller, _arg_component, _arg_sourceBounds, _arg_opts, _arg_user)
+		var _err error
+		_err = s.Impl.StartActivityAsUser(ctx, _arg_caller, _arg_component, _arg_sourceBounds, _arg_opts, _arg_user)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4092,7 +4099,9 @@ func (s *LauncherAppsStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetActivityLaunchIntent(ctx, _arg_component, _arg_user)
+		var _result app.PendingIntent
+		var _err error
+		_result, _err = s.Impl.GetActivityLaunchIntent(ctx, _arg_component, _arg_user)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4129,7 +4138,9 @@ func (s *LauncherAppsStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetLauncherUserInfo(ctx, _arg_user)
+		var _result LauncherUserInfo
+		var _err error
+		_result, _err = s.Impl.GetLauncherUserInfo(ctx, _arg_user)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4154,7 +4165,9 @@ func (s *LauncherAppsStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetPreInstalledSystemPackages(ctx, _arg_user)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.GetPreInstalledSystemPackages(ctx, _arg_user)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4190,7 +4203,8 @@ func (s *LauncherAppsStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetAppMarketActivityIntent(ctx, _arg_packageName, _arg_user)
+		var _result content.IntentSender
+		_result, _err = s.Impl.GetAppMarketActivityIntent(ctx, _arg_packageName, _arg_user)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4215,7 +4229,9 @@ func (s *LauncherAppsStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionILauncherAppsGetPrivateSpaceSettingsIntent:
-		_result, _err := s.Impl.GetPrivateSpaceSettingsIntent(ctx)
+		var _result content.IntentSender
+		var _err error
+		_result, _err = s.Impl.GetPrivateSpaceSettingsIntent(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4304,7 +4320,8 @@ func (s *LauncherAppsStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ShowAppDetailsAsUser(ctx, _arg_caller, _arg_component, _arg_sourceBounds, _arg_opts, _arg_user)
+		var _err error
+		_err = s.Impl.ShowAppDetailsAsUser(ctx, _arg_caller, _arg_component, _arg_sourceBounds, _arg_opts, _arg_user)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4344,7 +4361,8 @@ func (s *LauncherAppsStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.IsPackageEnabled(ctx, _arg_packageName, _arg_user)
+		var _result bool
+		_result, _err = s.Impl.IsPackageEnabled(ctx, _arg_packageName, _arg_user)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4370,7 +4388,8 @@ func (s *LauncherAppsStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetSuspendedPackageLauncherExtras(ctx, _arg_packageName, _arg_user)
+		var _result os.Bundle
+		_result, _err = s.Impl.GetSuspendedPackageLauncherExtras(ctx, _arg_packageName, _arg_user)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4422,7 +4441,9 @@ func (s *LauncherAppsStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.IsActivityEnabled(ctx, _arg_component, _arg_user)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsActivityEnabled(ctx, _arg_component, _arg_user)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4455,7 +4476,8 @@ func (s *LauncherAppsStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetApplicationInfo(ctx, _arg_packageName, _arg_flags, _arg_user)
+		var _result ApplicationInfo
+		_result, _err = s.Impl.GetApplicationInfo(ctx, _arg_packageName, _arg_flags, _arg_user)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4487,7 +4509,8 @@ func (s *LauncherAppsStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetAppUsageLimit(ctx, _arg_packageName, _arg_user)
+		var _result LauncherAppsAppUsageLimit
+		_result, _err = s.Impl.GetAppUsageLimit(ctx, _arg_packageName, _arg_user)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4527,7 +4550,9 @@ func (s *LauncherAppsStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetShortcuts(ctx, _arg_query, _arg_user)
+		var _result ParceledListSlice
+		var _err error
+		_result, _err = s.Impl.GetShortcuts(ctx, _arg_query, _arg_user)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4579,7 +4604,8 @@ func (s *LauncherAppsStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.GetShortcutsAsync(ctx, _arg_query, _arg_user, _arg_cb)
+		var _err error
+		_err = s.Impl.GetShortcutsAsync(ctx, _arg_query, _arg_user, _arg_cb)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4677,7 +4703,8 @@ func (s *LauncherAppsStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.StartShortcut(ctx, _arg_packageName, _arg_featureId, _arg_id, _arg_sourceBounds, _arg_startActivityOptions)
+		var _result bool
+		_result, _err = s.Impl.StartShortcut(ctx, _arg_packageName, _arg_featureId, _arg_id, _arg_sourceBounds, _arg_startActivityOptions)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4713,7 +4740,8 @@ func (s *LauncherAppsStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetShortcutIconResId(ctx, _arg_packageName, _arg_id)
+		var _result int32
+		_result, _err = s.Impl.GetShortcutIconResId(ctx, _arg_packageName, _arg_id)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4737,7 +4765,8 @@ func (s *LauncherAppsStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetShortcutIconFd(ctx, _arg_packageName, _arg_id)
+		var _result int32
+		_result, _err = s.Impl.GetShortcutIconFd(ctx, _arg_packageName, _arg_id)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4750,7 +4779,9 @@ func (s *LauncherAppsStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.HasShortcutHostPermission(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.HasShortcutHostPermission(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4776,7 +4807,8 @@ func (s *LauncherAppsStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.ShouldHideFromSuggestions(ctx, _arg_packageName, _arg_user)
+		var _result bool
+		_result, _err = s.Impl.ShouldHideFromSuggestions(ctx, _arg_packageName, _arg_user)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4805,7 +4837,8 @@ func (s *LauncherAppsStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetShortcutConfigActivities(ctx, _arg_packageName, _arg_user)
+		var _result ParceledListSlice
+		_result, _err = s.Impl.GetShortcutConfigActivities(ctx, _arg_packageName, _arg_user)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4845,7 +4878,9 @@ func (s *LauncherAppsStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetShortcutConfigActivityIntent(ctx, _arg_component, _arg_user)
+		var _result content.IntentSender
+		var _err error
+		_result, _err = s.Impl.GetShortcutConfigActivityIntent(ctx, _arg_component, _arg_user)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4905,7 +4940,8 @@ func (s *LauncherAppsStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetShortcutIntent(ctx, _arg_packageName, _arg_shortcutId, _arg_opts, _arg_user)
+		var _result app.PendingIntent
+		_result, _err = s.Impl.GetShortcutIntent(ctx, _arg_packageName, _arg_shortcutId, _arg_opts, _arg_user)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4943,7 +4979,8 @@ func (s *LauncherAppsStub) OnTransaction(
 				_arg_callback = NewPackageInstallerCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.RegisterPackageInstallerCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.RegisterPackageInstallerCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4967,7 +5004,9 @@ func (s *LauncherAppsStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAllSessions(ctx)
+		var _result ParceledListSlice
+		var _err error
+		_result, _err = s.Impl.GetAllSessions(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5005,7 +5044,8 @@ func (s *LauncherAppsStub) OnTransaction(
 				_arg_callback = NewShortcutChangeCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.RegisterShortcutChangeCallback(ctx, _arg_query, _arg_callback)
+		var _err error
+		_err = s.Impl.RegisterShortcutChangeCallback(ctx, _arg_query, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5039,7 +5079,8 @@ func (s *LauncherAppsStub) OnTransaction(
 				_arg_callback = NewShortcutChangeCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.UnregisterShortcutChangeCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.UnregisterShortcutChangeCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5176,7 +5217,8 @@ func (s *LauncherAppsStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetShortcutIconUri(ctx, _arg_packageName, _arg_shortcutId)
+		var _result string
+		_result, _err = s.Impl.GetShortcutIconUri(ctx, _arg_packageName, _arg_shortcutId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5192,7 +5234,9 @@ func (s *LauncherAppsStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetActivityOverrides(ctx)
+		var _result map[string]LauncherActivityInfoInternal
+		var _err error
+		_result, _err = s.Impl.GetActivityOverrides(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5223,7 +5267,8 @@ func (s *LauncherAppsStub) OnTransaction(
 				_arg_cb = window.NewDumpCallbackProxy(_cbBinder)
 			}
 		}
-		_err := s.Impl.RegisterDumpCallback(ctx, _arg_cb)
+		var _err error
+		_err = s.Impl.RegisterDumpCallback(ctx, _arg_cb)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5254,7 +5299,8 @@ func (s *LauncherAppsStub) OnTransaction(
 				_arg_cb = window.NewDumpCallbackProxy(_cbBinder)
 			}
 		}
-		_err := s.Impl.UnRegisterDumpCallback(ctx, _arg_cb)
+		var _err error
+		_err = s.Impl.UnRegisterDumpCallback(ctx, _arg_cb)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5292,7 +5338,9 @@ func (s *LauncherAppsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionILauncherAppsGetUserProfiles:
-		_result, _err := s.Impl.GetUserProfiles(ctx)
+		var _result []os.UserHandle
+		var _err error
+		_result, _err = s.Impl.GetUserProfiles(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

@@ -2493,7 +2493,8 @@ func (s *RadioVoiceStub) OnTransaction(
 		_err = s.Impl.RejectCall(ctx, _arg_serial)
 		return nil, _err
 	case TransactionIRadioVoiceResponseAcknowledgement:
-		_err := s.Impl.ResponseAcknowledgement(ctx)
+		var _err error
+		_err = s.Impl.ResponseAcknowledgement(ctx)
 		return nil, _err
 	case TransactionIRadioVoiceSendBurstDtmf:
 		_arg_serial, _err := _data.ReadInt32()
@@ -2646,7 +2647,8 @@ func (s *RadioVoiceStub) OnTransaction(
 				_arg_radioVoiceIndication = NewRadioVoiceIndicationProxy(_radioVoiceIndicationBinder)
 			}
 		}
-		_err := s.Impl.SetResponseFunctions(ctx, _arg_radioVoiceResponse, _arg_radioVoiceIndication)
+		var _err error
+		_err = s.Impl.SetResponseFunctions(ctx, _arg_radioVoiceResponse, _arg_radioVoiceIndication)
 		return nil, _err
 	case TransactionIRadioVoiceSetTtyMode:
 		_arg_serial, _err := _data.ReadInt32()

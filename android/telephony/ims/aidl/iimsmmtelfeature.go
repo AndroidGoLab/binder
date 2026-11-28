@@ -1954,7 +1954,8 @@ func (s *ImsMmTelFeatureStub) OnTransaction(
 				_arg_l = NewImsMmTelListenerProxy(_lBinder)
 			}
 		}
-		_err := s.Impl.SetListener(ctx, _arg_l)
+		var _err error
+		_err = s.Impl.SetListener(ctx, _arg_l)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1975,7 +1976,9 @@ func (s *ImsMmTelFeatureStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsMmTelFeatureGetFeatureState:
-		_result, _err := s.Impl.GetFeatureState(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetFeatureState(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1993,7 +1996,8 @@ func (s *ImsMmTelFeatureStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CreateCallProfile(ctx, _arg_callSessionType, _arg_callType)
+		var _result ims.ImsCallProfile
+		_result, _err = s.Impl.CreateCallProfile(ctx, _arg_callSessionType, _arg_callType)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2030,7 +2034,8 @@ func (s *ImsMmTelFeatureStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ChangeOfferedRtpHeaderExtensionTypes(ctx, _arg_types)
+		var _err error
+		_err = s.Impl.ChangeOfferedRtpHeaderExtensionTypes(ctx, _arg_types)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2063,7 +2068,9 @@ func (s *ImsMmTelFeatureStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.CreateCallSession(ctx, _arg_profile)
+		var _result internal.IImsCallSession
+		var _err error
+		_result, _err = s.Impl.CreateCallSession(ctx, _arg_profile)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2106,7 +2113,9 @@ func (s *ImsMmTelFeatureStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.ShouldProcessCall(ctx, _arg_uris)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.ShouldProcessCall(ctx, _arg_uris)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2116,7 +2125,9 @@ func (s *ImsMmTelFeatureStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIImsMmTelFeatureGetUtInterface:
-		_result, _err := s.Impl.GetUtInterface(ctx)
+		var _result internal.IImsUt
+		var _err error
+		_result, _err = s.Impl.GetUtInterface(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2140,7 +2151,9 @@ func (s *ImsMmTelFeatureStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsMmTelFeatureGetEcbmInterface:
-		_result, _err := s.Impl.GetEcbmInterface(ctx)
+		var _result internal.IImsEcbm
+		var _err error
+		_result, _err = s.Impl.GetEcbmInterface(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2189,7 +2202,9 @@ func (s *ImsMmTelFeatureStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIImsMmTelFeatureGetMultiEndpointInterface:
-		_result, _err := s.Impl.GetMultiEndpointInterface(ctx)
+		var _result internal.IImsMultiEndpoint
+		var _err error
+		_result, _err = s.Impl.GetMultiEndpointInterface(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2213,7 +2228,9 @@ func (s *ImsMmTelFeatureStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsMmTelFeatureQueryCapabilityStatus:
-		_result, _err := s.Impl.QueryCapabilityStatus(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.QueryCapabilityStatus(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2246,7 +2263,8 @@ func (s *ImsMmTelFeatureStub) OnTransaction(
 				_arg_c = NewImsCapabilityCallbackProxy(_cBinder)
 			}
 		}
-		_err := s.Impl.AddCapabilityCallback(ctx, _arg_c)
+		var _err error
+		_err = s.Impl.AddCapabilityCallback(ctx, _arg_c)
 		return nil, _err
 	case TransactionIImsMmTelFeatureRemoveCapabilityCallback:
 		var _arg_c IImsCapabilityCallback
@@ -2259,7 +2277,8 @@ func (s *ImsMmTelFeatureStub) OnTransaction(
 				_arg_c = NewImsCapabilityCallbackProxy(_cBinder)
 			}
 		}
-		_err := s.Impl.RemoveCapabilityCallback(ctx, _arg_c)
+		var _err error
+		_err = s.Impl.RemoveCapabilityCallback(ctx, _arg_c)
 		return nil, _err
 	case TransactionIImsMmTelFeatureChangeCapabilitiesConfiguration:
 		var _arg_request feature.CapabilityChangeRequest
@@ -2284,7 +2303,8 @@ func (s *ImsMmTelFeatureStub) OnTransaction(
 				_arg_c = NewImsCapabilityCallbackProxy(_cBinder)
 			}
 		}
-		_err := s.Impl.ChangeCapabilitiesConfiguration(ctx, _arg_request, _arg_c)
+		var _err error
+		_err = s.Impl.ChangeCapabilitiesConfiguration(ctx, _arg_request, _arg_c)
 		return nil, _err
 	case TransactionIImsMmTelFeatureQueryCapabilityConfiguration:
 		_arg_capability, _err := _data.ReadInt32()
@@ -2318,16 +2338,20 @@ func (s *ImsMmTelFeatureStub) OnTransaction(
 				_arg_cb = NewSrvccStartedCallbackProxy(_cbBinder)
 			}
 		}
-		_err := s.Impl.NotifySrvccStarted(ctx, _arg_cb)
+		var _err error
+		_err = s.Impl.NotifySrvccStarted(ctx, _arg_cb)
 		return nil, _err
 	case TransactionIImsMmTelFeatureNotifySrvccCompleted:
-		_err := s.Impl.NotifySrvccCompleted(ctx)
+		var _err error
+		_err = s.Impl.NotifySrvccCompleted(ctx)
 		return nil, _err
 	case TransactionIImsMmTelFeatureNotifySrvccFailed:
-		_err := s.Impl.NotifySrvccFailed(ctx)
+		var _err error
+		_err = s.Impl.NotifySrvccFailed(ctx)
 		return nil, _err
 	case TransactionIImsMmTelFeatureNotifySrvccCanceled:
-		_err := s.Impl.NotifySrvccCanceled(ctx)
+		var _err error
+		_err = s.Impl.NotifySrvccCanceled(ctx)
 		return nil, _err
 	case TransactionIImsMmTelFeatureSetMediaQualityThreshold:
 		_arg_mediaSessionType, _err := _data.ReadInt32()
@@ -2353,7 +2377,8 @@ func (s *ImsMmTelFeatureStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.QueryMediaQualityStatus(ctx, _arg_mediaSessionType)
+		var _result ims.MediaQualityStatus
+		_result, _err = s.Impl.QueryMediaQualityStatus(ctx, _arg_mediaSessionType)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2376,7 +2401,8 @@ func (s *ImsMmTelFeatureStub) OnTransaction(
 				_arg_l = NewImsSmsListenerProxy(_lBinder)
 			}
 		}
-		_err := s.Impl.SetSmsListener(ctx, _arg_l)
+		var _err error
+		_err = s.Impl.SetSmsListener(ctx, _arg_l)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2488,7 +2514,9 @@ func (s *ImsMmTelFeatureStub) OnTransaction(
 		_err = s.Impl.AcknowledgeSmsReport(ctx, _arg_token, _arg_messageRef, _arg_result)
 		return nil, _err
 	case TransactionIImsMmTelFeatureGetSmsFormat:
-		_result, _err := s.Impl.GetSmsFormat(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetSmsFormat(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2498,7 +2526,8 @@ func (s *ImsMmTelFeatureStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIImsMmTelFeatureOnSmsReady:
-		_err := s.Impl.OnSmsReady(ctx)
+		var _err error
+		_err = s.Impl.OnSmsReady(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

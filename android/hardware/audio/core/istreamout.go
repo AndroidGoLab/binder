@@ -937,7 +937,9 @@ func (s *StreamOutStub) OnTransaction(
 
 	switch code {
 	case TransactionIStreamOutGetStreamCommon:
-		_result, _err := s.Impl.GetStreamCommon(ctx)
+		var _result IStreamCommon
+		var _err error
+		_result, _err = s.Impl.GetStreamCommon(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -973,7 +975,8 @@ func (s *StreamOutStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.UpdateMetadata(ctx, _arg_sourceMetadata)
+		var _err error
+		_err = s.Impl.UpdateMetadata(ctx, _arg_sourceMetadata)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -994,7 +997,8 @@ func (s *StreamOutStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.UpdateOffloadMetadata(ctx, _arg_offloadMetadata)
+		var _err error
+		_err = s.Impl.UpdateOffloadMetadata(ctx, _arg_offloadMetadata)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1003,7 +1007,9 @@ func (s *StreamOutStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStreamOutGetHwVolume:
-		_result, _err := s.Impl.GetHwVolume(ctx)
+		var _result []float32
+		var _err error
+		_result, _err = s.Impl.GetHwVolume(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1037,7 +1043,8 @@ func (s *StreamOutStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetHwVolume(ctx, _arg_channelVolumes)
+		var _err error
+		_err = s.Impl.SetHwVolume(ctx, _arg_channelVolumes)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1046,7 +1053,9 @@ func (s *StreamOutStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStreamOutGetAudioDescriptionMixLevel:
-		_result, _err := s.Impl.GetAudioDescriptionMixLevel(ctx)
+		var _result float32
+		var _err error
+		_result, _err = s.Impl.GetAudioDescriptionMixLevel(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1069,7 +1078,9 @@ func (s *StreamOutStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStreamOutGetDualMonoMode:
-		_result, _err := s.Impl.GetDualMonoMode(ctx)
+		var _result audioCommon.AudioDualMonoMode
+		var _err error
+		_result, _err = s.Impl.GetDualMonoMode(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1093,7 +1104,9 @@ func (s *StreamOutStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStreamOutGetRecommendedLatencyModes:
-		_result, _err := s.Impl.GetRecommendedLatencyModes(ctx)
+		var _result []audioCommon.AudioLatencyMode
+		var _err error
+		_result, _err = s.Impl.GetRecommendedLatencyModes(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1122,7 +1135,9 @@ func (s *StreamOutStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStreamOutGetPlaybackRateParameters:
-		_result, _err := s.Impl.GetPlaybackRateParameters(ctx)
+		var _result audioCommon.AudioPlaybackRate
+		var _err error
+		_result, _err = s.Impl.GetPlaybackRateParameters(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1147,7 +1162,8 @@ func (s *StreamOutStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetPlaybackRateParameters(ctx, _arg_playbackRate)
+		var _err error
+		_err = s.Impl.SetPlaybackRateParameters(ctx, _arg_playbackRate)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

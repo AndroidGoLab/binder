@@ -366,7 +366,9 @@ func (s *BluetoothChannelSoundingSessionStub) OnTransaction(
 
 	switch code {
 	case TransactionIBluetoothChannelSoundingSessionGetVendorSpecificReplies:
-		_result, _err := s.Impl.GetVendorSpecificReplies(ctx)
+		var _result []VendorSpecificData
+		var _err error
+		_result, _err = s.Impl.GetVendorSpecificReplies(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -384,7 +386,9 @@ func (s *BluetoothChannelSoundingSessionStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIBluetoothChannelSoundingSessionGetSupportedResultTypes:
-		_result, _err := s.Impl.GetSupportedResultTypes(ctx)
+		var _result []ResultType
+		var _err error
+		_result, _err = s.Impl.GetSupportedResultTypes(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -399,7 +403,9 @@ func (s *BluetoothChannelSoundingSessionStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIBluetoothChannelSoundingSessionIsAbortedProcedureRequired:
-		_result, _err := s.Impl.IsAbortedProcedureRequired(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsAbortedProcedureRequired(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -421,7 +427,8 @@ func (s *BluetoothChannelSoundingSessionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.WriteRawData(ctx, _arg_rawData)
+		var _err error
+		_err = s.Impl.WriteRawData(ctx, _arg_rawData)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

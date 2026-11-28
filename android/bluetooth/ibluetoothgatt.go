@@ -4233,7 +4233,9 @@ func (s *BluetoothGattStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetDevicesMatchingConnectionStates(ctx, _arg_states, _arg_attributionSource)
+		var _result []BluetoothDevice
+		var _err error
+		_result, _err = s.Impl.GetDevicesMatchingConnectionStates(ctx, _arg_states, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5092,7 +5094,8 @@ func (s *BluetoothGattStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.WriteCharacteristic(ctx, _arg_clientIf, _arg_callback, _arg_address, _arg_device, _arg_handle, _arg_writeType, _arg_authReq, _arg_value, _arg_attributionSource)
+		var _result int32
+		_result, _err = s.Impl.WriteCharacteristic(ctx, _arg_clientIf, _arg_callback, _arg_address, _arg_device, _arg_handle, _arg_writeType, _arg_authReq, _arg_value, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5243,7 +5246,8 @@ func (s *BluetoothGattStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.WriteDescriptor(ctx, _arg_clientIf, _arg_callback, _arg_address, _arg_device, _arg_handle, _arg_authReq, _arg_value, _arg_attributionSource)
+		var _result int32
+		_result, _err = s.Impl.WriteDescriptor(ctx, _arg_clientIf, _arg_callback, _arg_address, _arg_device, _arg_handle, _arg_authReq, _arg_value, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6448,7 +6452,8 @@ func (s *BluetoothGattStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.SendNotification(ctx, _arg_serverIf, _arg_callback, _arg_address, _arg_device, _arg_handle, _arg_confirm, _arg_value, _arg_attributionSource)
+		var _result int32
+		_result, _err = s.Impl.SendNotification(ctx, _arg_serverIf, _arg_callback, _arg_address, _arg_device, _arg_handle, _arg_confirm, _arg_value, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6482,7 +6487,8 @@ func (s *BluetoothGattStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.DisconnectAll(ctx, _arg_attributionSource)
+		var _err error
+		_err = s.Impl.DisconnectAll(ctx, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6549,7 +6555,8 @@ func (s *BluetoothGattStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.SubrateModeRequest(ctx, _arg_clientIf, _arg_callback, _arg_address, _arg_device, _arg_subrateMode, _arg_attributionSource)
+		var _result int32
+		_result, _err = s.Impl.SubrateModeRequest(ctx, _arg_clientIf, _arg_callback, _arg_address, _arg_device, _arg_subrateMode, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

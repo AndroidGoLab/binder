@@ -842,7 +842,8 @@ func (s *CallControlStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.RequestCallEndpointChange(ctx, _arg_callEndpoint, _arg_callback)
+		var _err error
+		_err = s.Impl.RequestCallEndpointChange(ctx, _arg_callEndpoint, _arg_callback)
 		return nil, _err
 	case TransactionICallControlSetMuteState:
 		_arg_isMuted, _err := _data.ReadBool()

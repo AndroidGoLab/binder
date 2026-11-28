@@ -825,7 +825,9 @@ func (s *NetworkScoreServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.UpdateScores(ctx, _arg_networks)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.UpdateScores(ctx, _arg_networks)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -835,7 +837,9 @@ func (s *NetworkScoreServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINetworkScoreServiceClearScores:
-		_result, _err := s.Impl.ClearScores(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.ClearScores(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -849,7 +853,8 @@ func (s *NetworkScoreServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetActiveScorer(ctx, _arg_packageName)
+		var _result bool
+		_result, _err = s.Impl.SetActiveScorer(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -859,7 +864,8 @@ func (s *NetworkScoreServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINetworkScoreServiceDisableScoring:
-		_err := s.Impl.DisableScoring(ctx)
+		var _err error
+		_err = s.Impl.DisableScoring(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -966,7 +972,9 @@ func (s *NetworkScoreServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.RequestScores(ctx, _arg_networks)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.RequestScores(ctx, _arg_networks)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -979,7 +987,9 @@ func (s *NetworkScoreServiceStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsCallerActiveScorer(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsCallerActiveScorer(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -989,7 +999,9 @@ func (s *NetworkScoreServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINetworkScoreServiceGetActiveScorerPackage:
-		_result, _err := s.Impl.GetActiveScorerPackage(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetActiveScorerPackage(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -999,7 +1011,9 @@ func (s *NetworkScoreServiceStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionINetworkScoreServiceGetActiveScorer:
-		_result, _err := s.Impl.GetActiveScorer(ctx)
+		var _result NetworkScorerAppData
+		var _err error
+		_result, _err = s.Impl.GetActiveScorer(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1012,7 +1026,9 @@ func (s *NetworkScoreServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionINetworkScoreServiceGetAllValidScorers:
-		_result, _err := s.Impl.GetAllValidScorers(ctx)
+		var _result []NetworkScorerAppData
+		var _err error
+		_result, _err = s.Impl.GetAllValidScorers(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

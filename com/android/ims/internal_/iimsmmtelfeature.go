@@ -1249,7 +1249,9 @@ func (s *ImsMMTelFeatureStub) OnTransaction(
 				_arg_listener = NewImsRegistrationListenerProxy(_listenerBinder)
 			}
 		}
-		_result, _err := s.Impl.StartSession(ctx, _arg_incomingCallIntent, _arg_listener)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.StartSession(ctx, _arg_incomingCallIntent, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1292,7 +1294,8 @@ func (s *ImsMMTelFeatureStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsConnected(ctx, _arg_callSessionType, _arg_callType)
+		var _result bool
+		_result, _err = s.Impl.IsConnected(ctx, _arg_callSessionType, _arg_callType)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1302,7 +1305,9 @@ func (s *ImsMMTelFeatureStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIImsMMTelFeatureIsOpened:
-		_result, _err := s.Impl.IsOpened(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsOpened(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1312,7 +1317,9 @@ func (s *ImsMMTelFeatureStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIImsMMTelFeatureGetFeatureStatus:
-		_result, _err := s.Impl.GetFeatureStatus(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetFeatureStatus(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1332,7 +1339,8 @@ func (s *ImsMMTelFeatureStub) OnTransaction(
 				_arg_listener = NewImsRegistrationListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.AddRegistrationListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.AddRegistrationListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1363,7 +1371,8 @@ func (s *ImsMMTelFeatureStub) OnTransaction(
 				_arg_listener = NewImsRegistrationListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.RemoveRegistrationListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.RemoveRegistrationListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1396,7 +1405,8 @@ func (s *ImsMMTelFeatureStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CreateCallProfile(ctx, _arg_sessionId, _arg_callSessionType, _arg_callType)
+		var _result ims.ImsCallProfile
+		_result, _err = s.Impl.CreateCallProfile(ctx, _arg_sessionId, _arg_callSessionType, _arg_callType)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1425,7 +1435,8 @@ func (s *ImsMMTelFeatureStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.CreateCallSession(ctx, _arg_sessionId, _arg_profile)
+		var _result IImsCallSession
+		_result, _err = s.Impl.CreateCallSession(ctx, _arg_sessionId, _arg_profile)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1457,7 +1468,8 @@ func (s *ImsMMTelFeatureStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetPendingCallSession(ctx, _arg_sessionId, _arg_callId)
+		var _result IImsCallSession
+		_result, _err = s.Impl.GetPendingCallSession(ctx, _arg_sessionId, _arg_callId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1481,7 +1493,9 @@ func (s *ImsMMTelFeatureStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsMMTelFeatureGetUtInterface:
-		_result, _err := s.Impl.GetUtInterface(ctx)
+		var _result IImsUt
+		var _err error
+		_result, _err = s.Impl.GetUtInterface(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1505,7 +1519,9 @@ func (s *ImsMMTelFeatureStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsMMTelFeatureGetConfigInterface:
-		_result, _err := s.Impl.GetConfigInterface(ctx)
+		var _result IImsConfig
+		var _err error
+		_result, _err = s.Impl.GetConfigInterface(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1529,7 +1545,8 @@ func (s *ImsMMTelFeatureStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsMMTelFeatureTurnOnIms:
-		_err := s.Impl.TurnOnIms(ctx)
+		var _err error
+		_err = s.Impl.TurnOnIms(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1538,7 +1555,8 @@ func (s *ImsMMTelFeatureStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIImsMMTelFeatureTurnOffIms:
-		_err := s.Impl.TurnOffIms(ctx)
+		var _err error
+		_err = s.Impl.TurnOffIms(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1547,7 +1565,9 @@ func (s *ImsMMTelFeatureStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIImsMMTelFeatureGetEcbmInterface:
-		_result, _err := s.Impl.GetEcbmInterface(ctx)
+		var _result IImsEcbm
+		var _err error
+		_result, _err = s.Impl.GetEcbmInterface(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1596,7 +1616,9 @@ func (s *ImsMMTelFeatureStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIImsMMTelFeatureGetMultiEndpointInterface:
-		_result, _err := s.Impl.GetMultiEndpointInterface(ctx)
+		var _result IImsMultiEndpoint
+		var _err error
+		_result, _err = s.Impl.GetMultiEndpointInterface(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

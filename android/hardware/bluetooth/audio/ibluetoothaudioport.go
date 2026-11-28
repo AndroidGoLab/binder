@@ -462,7 +462,9 @@ func (s *BluetoothAudioPortStub) OnTransaction(
 
 	switch code {
 	case TransactionIBluetoothAudioPortGetPresentationPosition:
-		_result, _err := s.Impl.GetPresentationPosition(ctx)
+		var _result PresentationPosition
+		var _err error
+		_result, _err = s.Impl.GetPresentationPosition(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -488,7 +490,8 @@ func (s *BluetoothAudioPortStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBluetoothAudioPortStopStream:
-		_err := s.Impl.StopStream(ctx)
+		var _err error
+		_err = s.Impl.StopStream(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -497,7 +500,8 @@ func (s *BluetoothAudioPortStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBluetoothAudioPortSuspendStream:
-		_err := s.Impl.SuspendStream(ctx)
+		var _err error
+		_err = s.Impl.SuspendStream(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -518,7 +522,8 @@ func (s *BluetoothAudioPortStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.UpdateSourceMetadata(ctx, _arg_sourceMetadata)
+		var _err error
+		_err = s.Impl.UpdateSourceMetadata(ctx, _arg_sourceMetadata)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -539,7 +544,8 @@ func (s *BluetoothAudioPortStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.UpdateSinkMetadata(ctx, _arg_sinkMetadata)
+		var _err error
+		_err = s.Impl.UpdateSinkMetadata(ctx, _arg_sinkMetadata)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

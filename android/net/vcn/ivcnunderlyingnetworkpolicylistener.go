@@ -92,7 +92,8 @@ func (s *VcnUnderlyingNetworkPolicyListenerStub) OnTransaction(
 
 	switch code {
 	case TransactionIVcnUnderlyingNetworkPolicyListenerOnPolicyChanged:
-		_err := s.Impl.OnPolicyChanged(ctx)
+		var _err error
+		_err = s.Impl.OnPolicyChanged(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

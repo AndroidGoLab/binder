@@ -1279,7 +1279,8 @@ func (s *GameManagerServiceStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetGameMode(ctx, _arg_packageName)
+		var _result int32
+		_result, _err = s.Impl.GetGameMode(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1316,7 +1317,8 @@ func (s *GameManagerServiceStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAvailableGameModes(ctx, _arg_packageName)
+		var _result []int32
+		_result, _err = s.Impl.GetAvailableGameModes(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1340,7 +1342,8 @@ func (s *GameManagerServiceStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsAngleEnabled(ctx, _arg_packageName)
+		var _result bool
+		_result, _err = s.Impl.IsAngleEnabled(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1401,7 +1404,8 @@ func (s *GameManagerServiceStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetGameModeInfo(ctx, _arg_packageName)
+		var _result GameModeInfo
+		_result, _err = s.Impl.GetGameModeInfo(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1462,7 +1466,8 @@ func (s *GameManagerServiceStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetResolutionScalingFactor(ctx, _arg_packageName, _arg_gameMode)
+		var _result float32
+		_result, _err = s.Impl.GetResolutionScalingFactor(ctx, _arg_packageName, _arg_gameMode)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1510,7 +1515,8 @@ func (s *GameManagerServiceStub) OnTransaction(
 				_arg_gameModeListener = NewGameModeListenerProxy(_gameModeListenerBinder)
 			}
 		}
-		_err := s.Impl.AddGameModeListener(ctx, _arg_gameModeListener)
+		var _err error
+		_err = s.Impl.AddGameModeListener(ctx, _arg_gameModeListener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1541,7 +1547,8 @@ func (s *GameManagerServiceStub) OnTransaction(
 				_arg_gameModeListener = NewGameModeListenerProxy(_gameModeListenerBinder)
 			}
 		}
-		_err := s.Impl.RemoveGameModeListener(ctx, _arg_gameModeListener)
+		var _err error
+		_err = s.Impl.RemoveGameModeListener(ctx, _arg_gameModeListener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1572,7 +1579,8 @@ func (s *GameManagerServiceStub) OnTransaction(
 				_arg_gameStateListener = NewGameStateListenerProxy(_gameStateListenerBinder)
 			}
 		}
-		_err := s.Impl.AddGameStateListener(ctx, _arg_gameStateListener)
+		var _err error
+		_err = s.Impl.AddGameStateListener(ctx, _arg_gameStateListener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1603,7 +1611,8 @@ func (s *GameManagerServiceStub) OnTransaction(
 				_arg_gameStateListener = NewGameStateListenerProxy(_gameStateListenerBinder)
 			}
 		}
-		_err := s.Impl.RemoveGameStateListener(ctx, _arg_gameStateListener)
+		var _err error
+		_err = s.Impl.RemoveGameStateListener(ctx, _arg_gameStateListener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

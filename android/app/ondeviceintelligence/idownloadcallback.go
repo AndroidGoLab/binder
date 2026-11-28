@@ -341,7 +341,8 @@ func (s *DownloadCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnDownloadCompleted(ctx, _arg_downloadParams)
+		var _err error
+		_err = s.Impl.OnDownloadCompleted(ctx, _arg_downloadParams)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

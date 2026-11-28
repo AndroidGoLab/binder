@@ -168,10 +168,12 @@ func (s *TextClassifierCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnSuccess(ctx, _arg_result)
+		var _err error
+		_err = s.Impl.OnSuccess(ctx, _arg_result)
 		return nil, _err
 	case TransactionITextClassifierCallbackOnFailure:
-		_err := s.Impl.OnFailure(ctx)
+		var _err error
+		_err = s.Impl.OnFailure(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

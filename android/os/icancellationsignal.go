@@ -92,7 +92,8 @@ func (s *CancellationSignalStub) OnTransaction(
 
 	switch code {
 	case TransactionICancellationSignalCancel:
-		_err := s.Impl.Cancel(ctx)
+		var _err error
+		_err = s.Impl.Cancel(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

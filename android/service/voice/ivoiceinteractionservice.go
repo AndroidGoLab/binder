@@ -464,16 +464,20 @@ func (s *VoiceInteractionServiceStub) OnTransaction(
 
 	switch code {
 	case TransactionIVoiceInteractionServiceReady:
-		_err := s.Impl.Ready(ctx)
+		var _err error
+		_err = s.Impl.Ready(ctx)
 		return nil, _err
 	case TransactionIVoiceInteractionServiceSoundModelsChanged:
-		_err := s.Impl.SoundModelsChanged(ctx)
+		var _err error
+		_err = s.Impl.SoundModelsChanged(ctx)
 		return nil, _err
 	case TransactionIVoiceInteractionServiceShutdown:
-		_err := s.Impl.Shutdown(ctx)
+		var _err error
+		_err = s.Impl.Shutdown(ctx)
 		return nil, _err
 	case TransactionIVoiceInteractionServiceLaunchVoiceAssistFromKeyguard:
-		_err := s.Impl.LaunchVoiceAssistFromKeyguard(ctx)
+		var _err error
+		_err = s.Impl.LaunchVoiceAssistFromKeyguard(ctx)
 		return nil, _err
 	case TransactionIVoiceInteractionServiceGetActiveServiceSupportedActions:
 		var _arg_voiceActions []string
@@ -505,7 +509,8 @@ func (s *VoiceInteractionServiceStub) OnTransaction(
 				_arg_callback = app.NewVoiceActionCheckCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.GetActiveServiceSupportedActions(ctx, _arg_voiceActions, _arg_callback)
+		var _err error
+		_err = s.Impl.GetActiveServiceSupportedActions(ctx, _arg_voiceActions, _arg_callback)
 		return nil, _err
 	case TransactionIVoiceInteractionServicePrepareToShowSession:
 		var _arg_args os.Bundle
@@ -539,7 +544,8 @@ func (s *VoiceInteractionServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ShowSessionFailed(ctx, _arg_args)
+		var _err error
+		_err = s.Impl.ShowSessionFailed(ctx, _arg_args)
 		return nil, _err
 	case TransactionIVoiceInteractionServiceDetectorRemoteExceptionOccurred:
 		var _arg_token binder.IBinder

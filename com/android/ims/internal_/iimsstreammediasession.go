@@ -103,7 +103,8 @@ func (s *ImsStreamMediaSessionStub) OnTransaction(
 
 	switch code {
 	case TransactionIImsStreamMediaSessionClose:
-		_err := s.Impl.Close(ctx)
+		var _err error
+		_err = s.Impl.Close(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

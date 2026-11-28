@@ -738,7 +738,8 @@ func (s *DataServiceCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnDataCallListChanged(ctx, _arg_dataCallList)
+		var _err error
+		_err = s.Impl.OnDataCallListChanged(ctx, _arg_dataCallList)
 		return nil, _err
 	case TransactionIDataServiceCallbackOnHandoverStarted:
 		_arg_result, _err := _data.ReadInt32()
@@ -774,7 +775,8 @@ func (s *DataServiceCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnDataProfileUnthrottled(ctx, _arg_dp)
+		var _err error
+		_err = s.Impl.OnDataProfileUnthrottled(ctx, _arg_dp)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

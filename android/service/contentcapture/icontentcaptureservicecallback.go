@@ -395,7 +395,8 @@ func (s *ContentCaptureServiceCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetContentCaptureWhitelist(ctx, _arg_packages, _arg_activities)
+		var _err error
+		_err = s.Impl.SetContentCaptureWhitelist(ctx, _arg_packages, _arg_activities)
 		return nil, _err
 	case TransactionIContentCaptureServiceCallbackSetContentCaptureConditions:
 		_arg_packageName, _err := _data.ReadString16()
@@ -429,7 +430,8 @@ func (s *ContentCaptureServiceCallbackStub) OnTransaction(
 		_err = s.Impl.SetContentCaptureConditions(ctx, _arg_packageName, _arg_conditions)
 		return nil, _err
 	case TransactionIContentCaptureServiceCallbackDisableSelf:
-		_err := s.Impl.DisableSelf(ctx)
+		var _err error
+		_err = s.Impl.DisableSelf(ctx)
 		return nil, _err
 	case TransactionIContentCaptureServiceCallbackWriteSessionFlush:
 		_arg_sessionId, _err := _data.ReadInt32()

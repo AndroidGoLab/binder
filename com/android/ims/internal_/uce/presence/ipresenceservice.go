@@ -37,7 +37,7 @@ const (
 type IPresenceService interface {
 	AsBinder() binder.IBinder
 	GetVersion(ctx context.Context, presenceServiceHdl int32) (common.StatusCode, error)
-	AddListener(ctx context.Context, presenceServiceHdl int32, presenceServiceListener IPresenceListener, presenceServiceListenerHdl *common.UceLong) (common.StatusCode, error)
+	AddListener(ctx context.Context, presenceServiceHdl int32, presenceServiceListener IPresenceListener, presenceServiceListenerHdl common.UceLong) (common.StatusCode, common.UceLong, error)
 	RemoveListener(ctx context.Context, presenceServiceHdl int32, presenceServiceListenerHdl common.UceLong) (common.StatusCode, error)
 	ReenableService(ctx context.Context, presenceServiceHdl int32, userData int32) (common.StatusCode, error)
 	PublishMyCap(ctx context.Context, presenceServiceHdl int32, myCapInfo PresCapInfo, userData int32) (common.StatusCode, error)
@@ -136,11 +136,9 @@ func (p *PresenceServiceProxy) AddListener(
 	ctx context.Context,
 	presenceServiceHdl int32,
 	presenceServiceListener IPresenceListener,
-	presenceServiceListenerHdl *common.UceLong,
-) (_result common.StatusCode, _err error) {
-	if presenceServiceListenerHdl == nil {
-		return _result, fmt.Errorf("%s: nil presenceServiceListenerHdl destination", DescriptorIPresenceService+"."+MethodIPresenceServiceAddListener)
-	}
+	presenceServiceListenerHdl common.UceLong,
+) (_result common.StatusCode, _outPresenceServiceListenerHdl common.UceLong, _err error) {
+	_outPresenceServiceListenerHdl = presenceServiceListenerHdl
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -163,11 +161,11 @@ func (p *PresenceServiceProxy) AddListener(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(presenceServiceHdl)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(presenceServiceListener), p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _result, _outPresenceServiceListenerHdl, _err
 		}
 		_data.WriteInt32(1)
-		if _err := (*presenceServiceListenerHdl).MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+		if _err := _outPresenceServiceListenerHdl.MarshalParcel(ctx, _data); _err != nil {
+			return _result, _outPresenceServiceListenerHdl, _err
 		}
 	} else {
 		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
@@ -175,18 +173,18 @@ func (p *PresenceServiceProxy) AddListener(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPresenceService+"."+MethodIPresenceServiceAddListener, _di, _err)
+					return _result, _outPresenceServiceListenerHdl, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPresenceService+"."+MethodIPresenceServiceAddListener, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(presenceServiceHdl)
 			case 1:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(presenceServiceListener), p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _result, _outPresenceServiceListenerHdl, _err
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := (*presenceServiceListenerHdl).MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+				if _err := _outPresenceServiceListenerHdl.MarshalParcel(ctx, _data); _err != nil {
+					return _result, _outPresenceServiceListenerHdl, _err
 				}
 			}
 		}
@@ -194,7 +192,7 @@ func (p *PresenceServiceProxy) AddListener(
 
 	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPresenceService, MethodIPresenceServiceAddListener)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPresenceService, MethodIPresenceServiceAddListener, _err)
+		return _result, _outPresenceServiceListenerHdl, fmt.Errorf("resolving %s.%s: %w", DescriptorIPresenceService, MethodIPresenceServiceAddListener, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
@@ -207,10 +205,10 @@ func (p *PresenceServiceProxy) AddListener(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _result, _outPresenceServiceListenerHdl, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPresenceService+"."+MethodIPresenceServiceAddListener)
+		return _result, _outPresenceServiceListenerHdl, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPresenceService+"."+MethodIPresenceServiceAddListener)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -222,27 +220,27 @@ func (p *PresenceServiceProxy) AddListener(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _result, _outPresenceServiceListenerHdl, _err
 	}
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _result, _outPresenceServiceListenerHdl, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _result, _outPresenceServiceListenerHdl, _err
 		}
 	}
 	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _result, _outPresenceServiceListenerHdl, _err
 			}
 			if _nullInd != 0 {
-				if _err = (*presenceServiceListenerHdl).UnmarshalParcel(_reply); _err != nil {
-					return _result, _err
+				if _err = _outPresenceServiceListenerHdl.UnmarshalParcel(_reply); _err != nil {
+					return _result, _outPresenceServiceListenerHdl, _err
 				}
 			}
 		}
@@ -253,11 +251,11 @@ func (p *PresenceServiceProxy) AddListener(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _result, _err
+						return _result, _outPresenceServiceListenerHdl, _err
 					}
 					if _nullInd != 0 {
-						if _err = (*presenceServiceListenerHdl).UnmarshalParcel(_reply); _err != nil {
-							return _result, _err
+						if _err = _outPresenceServiceListenerHdl.UnmarshalParcel(_reply); _err != nil {
+							return _result, _outPresenceServiceListenerHdl, _err
 						}
 					}
 				}
@@ -265,7 +263,7 @@ func (p *PresenceServiceProxy) AddListener(
 		}
 	}
 
-	return _result, nil
+	return _result, _outPresenceServiceListenerHdl, nil
 }
 
 func (p *PresenceServiceProxy) RemoveListener(
@@ -803,7 +801,8 @@ func (s *PresenceServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetVersion(ctx, _arg_presenceServiceHdl)
+		var _result common.StatusCode
+		_result, _err = s.Impl.GetVersion(ctx, _arg_presenceServiceHdl)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -842,7 +841,8 @@ func (s *PresenceServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.AddListener(ctx, _arg_presenceServiceHdl, _arg_presenceServiceListener, &_arg_presenceServiceListenerHdl)
+		var _result common.StatusCode
+		_result, _arg_presenceServiceListenerHdl, _err = s.Impl.AddListener(ctx, _arg_presenceServiceHdl, _arg_presenceServiceListener, _arg_presenceServiceListenerHdl)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -887,7 +887,8 @@ func (s *PresenceServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.RemoveListener(ctx, _arg_presenceServiceHdl, _arg_presenceServiceListenerHdl)
+		var _result common.StatusCode
+		_result, _err = s.Impl.RemoveListener(ctx, _arg_presenceServiceHdl, _arg_presenceServiceListenerHdl)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -908,7 +909,8 @@ func (s *PresenceServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ReenableService(ctx, _arg_presenceServiceHdl, _arg_userData)
+		var _result common.StatusCode
+		_result, _err = s.Impl.ReenableService(ctx, _arg_presenceServiceHdl, _arg_userData)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -941,7 +943,8 @@ func (s *PresenceServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.PublishMyCap(ctx, _arg_presenceServiceHdl, _arg_myCapInfo, _arg_userData)
+		var _result common.StatusCode
+		_result, _err = s.Impl.PublishMyCap(ctx, _arg_presenceServiceHdl, _arg_myCapInfo, _arg_userData)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -966,7 +969,8 @@ func (s *PresenceServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetContactCap(ctx, _arg_presenceServiceHdl, _arg_remoteUri, _arg_userData)
+		var _result common.StatusCode
+		_result, _err = s.Impl.GetContactCap(ctx, _arg_presenceServiceHdl, _arg_remoteUri, _arg_userData)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1006,7 +1010,8 @@ func (s *PresenceServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetContactListCap(ctx, _arg_presenceServiceHdl, _arg_remoteUriList, _arg_userData)
+		var _result common.StatusCode
+		_result, _err = s.Impl.GetContactListCap(ctx, _arg_presenceServiceHdl, _arg_remoteUriList, _arg_userData)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1043,7 +1048,8 @@ func (s *PresenceServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetNewFeatureTag(ctx, _arg_presenceServiceHdl, _arg_featureTag, _arg_serviceInfo, _arg_userData)
+		var _result common.StatusCode
+		_result, _err = s.Impl.SetNewFeatureTag(ctx, _arg_presenceServiceHdl, _arg_featureTag, _arg_serviceInfo, _arg_userData)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1065,7 +1071,7 @@ func (s *PresenceServiceStub) OnTransaction(
 // without AsBinder (which is provided by the stub itself).
 type IPresenceServiceServer interface {
 	GetVersion(ctx context.Context, presenceServiceHdl int32) (common.StatusCode, error)
-	AddListener(ctx context.Context, presenceServiceHdl int32, presenceServiceListener IPresenceListener, presenceServiceListenerHdl *common.UceLong) (common.StatusCode, error)
+	AddListener(ctx context.Context, presenceServiceHdl int32, presenceServiceListener IPresenceListener, presenceServiceListenerHdl common.UceLong) (common.StatusCode, common.UceLong, error)
 	RemoveListener(ctx context.Context, presenceServiceHdl int32, presenceServiceListenerHdl common.UceLong) (common.StatusCode, error)
 	ReenableService(ctx context.Context, presenceServiceHdl int32, userData int32) (common.StatusCode, error)
 	PublishMyCap(ctx context.Context, presenceServiceHdl int32, myCapInfo PresCapInfo, userData int32) (common.StatusCode, error)
@@ -1094,8 +1100,8 @@ func (w *presenceServiceStubWrapper) AddListener(
 	ctx context.Context,
 	presenceServiceHdl int32,
 	presenceServiceListener IPresenceListener,
-	presenceServiceListenerHdl *common.UceLong,
-) (common.StatusCode, error) {
+	presenceServiceListenerHdl common.UceLong,
+) (common.StatusCode, common.UceLong, error) {
 	return w.impl.AddListener(ctx, presenceServiceHdl, presenceServiceListener, presenceServiceListenerHdl)
 }
 

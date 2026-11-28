@@ -639,7 +639,8 @@ func (s *SearchUiManagerStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_err := s.Impl.CreateSearchSession(ctx, _arg_context_, _arg_sessionId, _arg_token)
+		var _err error
+		_err = s.Impl.CreateSearchSession(ctx, _arg_context_, _arg_sessionId, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -694,7 +695,8 @@ func (s *SearchUiManagerStub) OnTransaction(
 				_arg_callback = NewSearchCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.Query(ctx, _arg_sessionId, _arg_input, _arg_callback)
+		var _err error
+		_err = s.Impl.Query(ctx, _arg_sessionId, _arg_input, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -751,7 +753,8 @@ func (s *SearchUiManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.NotifyEvent(ctx, _arg_sessionId, _arg_input, _arg_event)
+		var _err error
+		_err = s.Impl.NotifyEvent(ctx, _arg_sessionId, _arg_input, _arg_event)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -782,7 +785,8 @@ func (s *SearchUiManagerStub) OnTransaction(
 				_arg_callback = NewSearchCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.RegisterEmptyQueryResultUpdateCallback(ctx, _arg_sessionId, _arg_callback)
+		var _err error
+		_err = s.Impl.RegisterEmptyQueryResultUpdateCallback(ctx, _arg_sessionId, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -825,7 +829,8 @@ func (s *SearchUiManagerStub) OnTransaction(
 				_arg_callback = NewSearchCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.UnregisterEmptyQueryResultUpdateCallback(ctx, _arg_sessionId, _arg_callback)
+		var _err error
+		_err = s.Impl.UnregisterEmptyQueryResultUpdateCallback(ctx, _arg_sessionId, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -858,7 +863,8 @@ func (s *SearchUiManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.DestroySearchSession(ctx, _arg_sessionId)
+		var _err error
+		_err = s.Impl.DestroySearchSession(ctx, _arg_sessionId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

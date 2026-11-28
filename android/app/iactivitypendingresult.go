@@ -179,7 +179,8 @@ func (s *ActivityPendingResultStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.SendResult(ctx, _arg_code, _arg_data, _arg_ex)
+		var _result bool
+		_result, _err = s.Impl.SendResult(ctx, _arg_code, _arg_data, _arg_ex)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

@@ -219,10 +219,12 @@ func (s *GetKeyCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnSuccess(ctx, _arg_key)
+		var _err error
+		_err = s.Impl.OnSuccess(ctx, _arg_key)
 		return nil, _err
 	case TransactionIGetKeyCallbackOnCancel:
-		_err := s.Impl.OnCancel(ctx)
+		var _err error
+		_err = s.Impl.OnCancel(ctx)
 		return nil, _err
 	case TransactionIGetKeyCallbackOnError:
 		_raw_error_, _err := _data.ReadInt32()

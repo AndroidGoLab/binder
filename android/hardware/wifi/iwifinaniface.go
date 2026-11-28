@@ -1699,7 +1699,9 @@ func (s *WifiNanIfaceStub) OnTransaction(
 
 	switch code {
 	case TransactionIWifiNanIfaceGetName:
-		_result, _err := s.Impl.GetName(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetName(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1885,7 +1887,8 @@ func (s *WifiNanIfaceStub) OnTransaction(
 				_arg_callback = NewWifiNanIfaceEventCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.RegisterEventCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.RegisterEventCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

@@ -221,7 +221,8 @@ func (s *HciProxyStub) OnTransaction(
 				_arg_callbacks = NewHciProxyCallbacksProxy(_callbacksBinder)
 			}
 		}
-		_err := s.Impl.RegisterCallbacks(ctx, _arg_callbacks)
+		var _err error
+		_err = s.Impl.RegisterCallbacks(ctx, _arg_callbacks)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

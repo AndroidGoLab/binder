@@ -241,10 +241,12 @@ func (s *DataShareWriteAdapterStub) OnTransaction(
 		_err = s.Impl.Error(ctx, _arg_errorCode)
 		return nil, _err
 	case TransactionIDataShareWriteAdapterRejected:
-		_err := s.Impl.Rejected(ctx)
+		var _err error
+		_err = s.Impl.Rejected(ctx)
 		return nil, _err
 	case TransactionIDataShareWriteAdapterFinish:
-		_err := s.Impl.Finish(ctx)
+		var _err error
+		_err = s.Impl.Finish(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

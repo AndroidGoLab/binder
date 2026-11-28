@@ -645,7 +645,8 @@ func (s *RadioConfigResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.GetPhoneCapabilityResponse(ctx, _arg_info, _arg_phoneCapability)
+		var _err error
+		_err = s.Impl.GetPhoneCapabilityResponse(ctx, _arg_info, _arg_phoneCapability)
 		return nil, _err
 	case TransactionIRadioConfigResponseGetSimSlotsStatusResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -684,7 +685,8 @@ func (s *RadioConfigResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.GetSimSlotsStatusResponse(ctx, _arg_info, _arg_slotStatus)
+		var _err error
+		_err = s.Impl.GetSimSlotsStatusResponse(ctx, _arg_info, _arg_slotStatus)
 		return nil, _err
 	case TransactionIRadioConfigResponseSetNumOfLiveModemsResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -699,7 +701,8 @@ func (s *RadioConfigResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetNumOfLiveModemsResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.SetNumOfLiveModemsResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioConfigResponseSetPreferredDataModemResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -714,7 +717,8 @@ func (s *RadioConfigResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetPreferredDataModemResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.SetPreferredDataModemResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioConfigResponseSetSimSlotsMappingResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -729,7 +733,8 @@ func (s *RadioConfigResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetSimSlotsMappingResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.SetSimSlotsMappingResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioConfigResponseGetSimultaneousCallingSupportResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -763,7 +768,8 @@ func (s *RadioConfigResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.GetSimultaneousCallingSupportResponse(ctx, _arg_info, _arg_enabledLogicalSlots)
+		var _err error
+		_err = s.Impl.GetSimultaneousCallingSupportResponse(ctx, _arg_info, _arg_enabledLogicalSlots)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

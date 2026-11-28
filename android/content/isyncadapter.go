@@ -283,7 +283,8 @@ func (s *SyncAdapterStub) OnTransaction(
 				_arg_cb = NewSyncAdapterUnsyncableAccountCallbackProxy(_cbBinder)
 			}
 		}
-		_err := s.Impl.OnUnsyncableAccount(ctx, _arg_cb)
+		var _err error
+		_err = s.Impl.OnUnsyncableAccount(ctx, _arg_cb)
 		return nil, _err
 	case TransactionISyncAdapterStartSync:
 		var _arg_syncContext ISyncContext
@@ -337,7 +338,8 @@ func (s *SyncAdapterStub) OnTransaction(
 				_arg_syncContext = NewSyncContextProxy(_syncContextBinder)
 			}
 		}
-		_err := s.Impl.CancelSync(ctx, _arg_syncContext)
+		var _err error
+		_err = s.Impl.CancelSync(ctx, _arg_syncContext)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

@@ -659,7 +659,8 @@ func (s *VoiceInteractorCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.DeliverCompleteVoiceResult(ctx, _arg_request, _arg_result)
+		var _err error
+		_err = s.Impl.DeliverCompleteVoiceResult(ctx, _arg_request, _arg_result)
 		return nil, _err
 	case TransactionIVoiceInteractorCallbackDeliverAbortVoiceResult:
 		var _arg_request IVoiceInteractorRequest
@@ -684,7 +685,8 @@ func (s *VoiceInteractorCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.DeliverAbortVoiceResult(ctx, _arg_request, _arg_result)
+		var _err error
+		_err = s.Impl.DeliverAbortVoiceResult(ctx, _arg_request, _arg_result)
 		return nil, _err
 	case TransactionIVoiceInteractorCallbackDeliverCommandResult:
 		var _arg_request IVoiceInteractorRequest
@@ -726,10 +728,12 @@ func (s *VoiceInteractorCallbackStub) OnTransaction(
 				_arg_request = NewVoiceInteractorRequestProxy(_requestBinder)
 			}
 		}
-		_err := s.Impl.DeliverCancel(ctx, _arg_request)
+		var _err error
+		_err = s.Impl.DeliverCancel(ctx, _arg_request)
 		return nil, _err
 	case TransactionIVoiceInteractorCallbackDestroy:
-		_err := s.Impl.Destroy(ctx)
+		var _err error
+		_err = s.Impl.Destroy(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

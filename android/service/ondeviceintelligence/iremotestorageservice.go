@@ -244,7 +244,8 @@ func (s *RemoteStorageServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.GetReadOnlyFeatureFileDescriptorMap(ctx, _arg_feature, _arg_remoteCallback)
+		var _err error
+		_err = s.Impl.GetReadOnlyFeatureFileDescriptorMap(ctx, _arg_feature, _arg_remoteCallback)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

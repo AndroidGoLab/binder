@@ -132,7 +132,8 @@ func (s *TransportSelectorResultCallbackStub) OnTransaction(
 				_arg_cb = NewWwanSelectorCallbackProxy(_cbBinder)
 			}
 		}
-		_err := s.Impl.OnCompleted(ctx, _arg_cb)
+		var _err error
+		_err = s.Impl.OnCompleted(ctx, _arg_cb)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

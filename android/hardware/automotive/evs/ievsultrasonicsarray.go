@@ -379,7 +379,8 @@ func (s *EvsUltrasonicsArrayStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.DoneWithDataFrame(ctx, _arg_dataFrameDesc)
+		var _err error
+		_err = s.Impl.DoneWithDataFrame(ctx, _arg_dataFrameDesc)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -388,7 +389,9 @@ func (s *EvsUltrasonicsArrayStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIEvsUltrasonicsArrayGetUltrasonicArrayInfo:
-		_result, _err := s.Impl.GetUltrasonicArrayInfo(ctx)
+		var _result UltrasonicsArrayDesc
+		var _err error
+		_result, _err = s.Impl.GetUltrasonicArrayInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -424,7 +427,8 @@ func (s *EvsUltrasonicsArrayStub) OnTransaction(
 				_arg_stream = NewEvsUltrasonicsArrayStreamProxy(_streamBinder)
 			}
 		}
-		_err := s.Impl.StartStream(ctx, _arg_stream)
+		var _err error
+		_err = s.Impl.StartStream(ctx, _arg_stream)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -445,7 +449,8 @@ func (s *EvsUltrasonicsArrayStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIEvsUltrasonicsArrayStopStream:
-		_err := s.Impl.StopStream(ctx)
+		var _err error
+		_err = s.Impl.StopStream(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

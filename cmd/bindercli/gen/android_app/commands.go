@@ -10220,7 +10220,7 @@ func newCmdAndroidAppIActivityManager_GetMemoryInfo() *cobra.Command {
 			svcProxy := app.NewActivityManagerProxy(svc)
 
 			var flagOutInfo app.ActivityManagerMemoryInfo
-			err = svcProxy.GetMemoryInfo(ctx, &flagOutInfo)
+			flagOutInfo, err = svcProxy.GetMemoryInfo(ctx)
 			if err != nil {
 				return fmt.Errorf("android.app.IActivityManager.GetMemoryInfo: %w", err)
 			}
@@ -13239,7 +13239,7 @@ func newCmdAndroidAppIActivityManager_GetMyMemoryState() *cobra.Command {
 			svcProxy := app.NewActivityManagerProxy(svc)
 
 			var flagOutInfo app.ActivityManagerRunningAppProcessInfo
-			err = svcProxy.GetMyMemoryState(ctx, &flagOutInfo)
+			flagOutInfo, err = svcProxy.GetMyMemoryState(ctx)
 			if err != nil {
 				return fmt.Errorf("android.app.IActivityManager.GetMyMemoryState: %w", err)
 			}
@@ -33998,7 +33998,6 @@ func newCmdAndroidAppINotificationManager() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidAppINotificationManager_CanUseFullScreenIntent())
 	cmd.AddCommand(newCmdAndroidAppINotificationManager_SetPrivateNotificationsAllowed())
 	cmd.AddCommand(newCmdAndroidAppINotificationManager_GetPrivateNotificationsAllowed())
-	cmd.AddCommand(newCmdAndroidAppINotificationManager_PullStats())
 	cmd.AddCommand(newCmdAndroidAppINotificationManager_GetListenerFilter())
 	cmd.AddCommand(newCmdAndroidAppINotificationManager_SetListenerFilter())
 	cmd.AddCommand(newCmdAndroidAppINotificationManager_MigrateNotificationFilter())
@@ -42332,78 +42331,6 @@ func newCmdAndroidAppINotificationManager_GetPrivateNotificationsAllowed() *cobr
 	return cmd
 }
 
-func newCmdAndroidAppINotificationManager_PullStats() *cobra.Command {
-	cmd := &cobra.Command{
-		Use:   "pull-stats",
-		Short: "Call PullStats(startNs int64, report int32, doAgg bool, stats []int32) -> int64",
-		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := cmd.Context()
-
-			conn, err := conn.Open(ctx, cmd)
-			if err != nil {
-				return err
-			}
-			defer conn.Close(ctx)
-
-			serviceName, _ := cmd.Flags().GetString("service-name")
-			var svc binder.IBinder
-			if serviceName != "" {
-				svc, err = conn.GetService(ctx, serviceName)
-			} else {
-				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.INotificationManager")
-			}
-			if err != nil {
-				return err
-			}
-
-			svcProxy := app.NewNotificationManagerProxy(svc)
-
-			flagStartNs, err := cmd.Flags().GetInt64("startNs")
-			if err != nil {
-				return fmt.Errorf("reading flag startNs: %w", err)
-			}
-
-			flagReport, err := cmd.Flags().GetInt32("report")
-			if err != nil {
-				return fmt.Errorf("reading flag report: %w", err)
-			}
-
-			flagDoAgg, err := cmd.Flags().GetBool("doAgg")
-			if err != nil {
-				return fmt.Errorf("reading flag doAgg: %w", err)
-			}
-
-			var flagStats []int32
-			if _n, _ := cmd.Flags().GetInt32("stats-length"); _n > 0 {
-				flagStats = make([]int32, _n)
-			}
-			result, err := svcProxy.PullStats(ctx, flagStartNs, flagReport, flagDoAgg, &flagStats)
-			if err != nil {
-				return fmt.Errorf("android.app.INotificationManager.PullStats: %w", err)
-			}
-
-			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Result(map[string]any{
-				"result": result,
-				"stats":  flagStats,
-			})
-			return nil
-		},
-	}
-
-	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
-	cmd.Flags().Int64("startNs", 0, "startNs (int64)")
-	_ = cmd.MarkFlagRequired("startNs")
-	cmd.Flags().Int32("report", 0, "report (int32)")
-	_ = cmd.MarkFlagRequired("report")
-	cmd.Flags().Bool("doAgg", false, "doAgg (bool)")
-	_ = cmd.MarkFlagRequired("doAgg")
-	cmd.Flags().Int32("stats-length", 0, "number of stats elements to request (out array)")
-
-	return cmd
-}
-
 func newCmdAndroidAppINotificationManager_GetListenerFilter() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "get-listener-filter",
@@ -49152,7 +49079,6 @@ func newCmdAndroidAppIWallpaperManager_SetWallpaper() *cobra.Command {
 				return fmt.Errorf("reading flag allowBackup: %w", err)
 			}
 
-			var flagExtras os2.Bundle
 			flagWhich, err := cmd.Flags().GetInt32("which")
 			if err != nil {
 				return fmt.Errorf("reading flag which: %w", err)
@@ -49168,7 +49094,8 @@ func newCmdAndroidAppIWallpaperManager_SetWallpaper() *cobra.Command {
 			}
 			var flagCompletion app.IWallpaperManagerCallback = app.NewWallpaperManagerCallbackProxy(flagCompletionBinder)
 
-			result, err := svcProxy.SetWallpaper(ctx, flagName, flagScreenOrientations, flagCrops, flagAllowBackup, &flagExtras, flagWhich, flagCompletion)
+			var flagExtras os2.Bundle
+			result, flagExtras, err := svcProxy.SetWallpaper(ctx, flagName, flagScreenOrientations, flagCrops, flagAllowBackup, flagWhich, flagCompletion)
 			if err != nil {
 				return fmt.Errorf("android.app.IWallpaperManager.SetWallpaper: %w", err)
 			}
@@ -49344,7 +49271,7 @@ func newCmdAndroidAppIWallpaperManager_GetWallpaper() *cobra.Command {
 			}
 
 			var flagOutParams os2.Bundle
-			result, err := svcProxy.GetWallpaper(ctx, flagCallingPkg, flagCb, flagWhich, &flagOutParams)
+			result, flagOutParams, err := svcProxy.GetWallpaper(ctx, flagCallingPkg, flagCb, flagWhich)
 			if err != nil {
 				return fmt.Errorf("android.app.IWallpaperManager.GetWallpaper: %w", err)
 			}
@@ -49416,13 +49343,13 @@ func newCmdAndroidAppIWallpaperManager_GetWallpaperWithFeature() *cobra.Command 
 				return fmt.Errorf("reading flag which: %w", err)
 			}
 
-			var flagOutParams os2.Bundle
 			flagGetCropped, err := cmd.Flags().GetBool("getCropped")
 			if err != nil {
 				return fmt.Errorf("reading flag getCropped: %w", err)
 			}
 
-			result, err := svcProxy.GetWallpaperWithFeature(ctx, flagCallingPkg, flagCb, flagWhich, &flagOutParams, flagGetCropped)
+			var flagOutParams os2.Bundle
+			result, flagOutParams, err := svcProxy.GetWallpaperWithFeature(ctx, flagCallingPkg, flagCb, flagWhich, flagGetCropped)
 			if err != nil {
 				return fmt.Errorf("android.app.IWallpaperManager.GetWallpaperWithFeature: %w", err)
 			}

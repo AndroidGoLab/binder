@@ -123,10 +123,12 @@ func (s *IncidentAuthListenerStub) OnTransaction(
 
 	switch code {
 	case TransactionIIncidentAuthListenerOnReportApproved:
-		_err := s.Impl.OnReportApproved(ctx)
+		var _err error
+		_err = s.Impl.OnReportApproved(ctx)
 		return nil, _err
 	case TransactionIIncidentAuthListenerOnReportDenied:
-		_err := s.Impl.OnReportDenied(ctx)
+		var _err error
+		_err = s.Impl.OnReportDenied(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

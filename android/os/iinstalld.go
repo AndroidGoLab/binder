@@ -4344,7 +4344,8 @@ func (s *InstalldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIInstalldSetFirstBoot:
-		_err := s.Impl.SetFirstBoot(ctx)
+		var _err error
+		_err = s.Impl.SetFirstBoot(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4365,7 +4366,9 @@ func (s *InstalldStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.CreateAppData(ctx, _arg_args)
+		var _result CreateAppDataResult
+		var _err error
+		_result, _err = s.Impl.CreateAppData(ctx, _arg_args)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4402,7 +4405,9 @@ func (s *InstalldStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.CreateAppDataBatched(ctx, _arg_args)
+		var _result []CreateAppDataResult
+		var _err error
+		_result, _err = s.Impl.CreateAppDataBatched(ctx, _arg_args)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4432,7 +4437,8 @@ func (s *InstalldStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ReconcileSdkData(ctx, _arg_args)
+		var _err error
+		_err = s.Impl.ReconcileSdkData(ctx, _arg_args)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4642,7 +4648,8 @@ func (s *InstalldStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetAppSize(ctx, _arg_uuid, _arg_packageNames, _arg_flags, _arg_appId, _arg_ceDataInodes, _arg_codePaths)
+		var _result []int64
+		_result, _err = s.Impl.GetAppSize(ctx, _arg_uuid, _arg_packageNames, _arg_flags, _arg_appId, _arg_ceDataInodes, _arg_codePaths)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4687,7 +4694,8 @@ func (s *InstalldStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetUserSize(ctx, _arg_uuid, _arg_flags, _arg_appIds)
+		var _result []int64
+		_result, _err = s.Impl.GetUserSize(ctx, _arg_uuid, _arg_flags, _arg_appIds)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4732,7 +4740,8 @@ func (s *InstalldStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetExternalSize(ctx, _arg_uuid, _arg_flags, _arg_appIds)
+		var _result []int64
+		_result, _err = s.Impl.GetExternalSize(ctx, _arg_uuid, _arg_flags, _arg_appIds)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4773,7 +4782,8 @@ func (s *InstalldStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAppCrates(ctx, _arg_uuid, _arg_packageNames)
+		var _result []storage.CrateMetadata
+		_result, _err = s.Impl.GetAppCrates(ctx, _arg_uuid, _arg_packageNames)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4798,7 +4808,8 @@ func (s *InstalldStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetUserCrates(ctx, _arg_uuid)
+		var _result []storage.CrateMetadata
+		_result, _err = s.Impl.GetUserCrates(ctx, _arg_uuid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4941,7 +4952,8 @@ func (s *InstalldStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.Dexopt(ctx, _arg_apkPath, _arg_uid, _arg_packageName, _arg_instructionSet, _arg_dexoptNeeded, _arg_outputPath, _arg_dexFlags, _arg_compilerFilter, _arg_uuid, _arg_sharedLibraries, _arg_seInfo, _arg_downgrade, _arg_targetSdkVersion, _arg_profileName, _arg_dexMetadataPath, _arg_compilationReason)
+		var _result bool
+		_result, _err = s.Impl.Dexopt(ctx, _arg_apkPath, _arg_uid, _arg_packageName, _arg_instructionSet, _arg_dexoptNeeded, _arg_outputPath, _arg_dexFlags, _arg_compilerFilter, _arg_uuid, _arg_sharedLibraries, _arg_seInfo, _arg_downgrade, _arg_targetSdkVersion, _arg_profileName, _arg_dexMetadataPath, _arg_compilationReason)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4993,7 +5005,8 @@ func (s *InstalldStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.MergeProfiles(ctx, _arg_uid, _arg_packageName, _arg_profileName)
+		var _result int32
+		_result, _err = s.Impl.MergeProfiles(ctx, _arg_uid, _arg_packageName, _arg_profileName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5023,7 +5036,8 @@ func (s *InstalldStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.DumpProfiles(ctx, _arg_uid, _arg_packageName, _arg_profileName, _arg_codePath, _arg_dumpClassesAndMethods)
+		var _result bool
+		_result, _err = s.Impl.DumpProfiles(ctx, _arg_uid, _arg_packageName, _arg_profileName, _arg_codePath, _arg_dumpClassesAndMethods)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5049,7 +5063,8 @@ func (s *InstalldStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CopySystemProfile(ctx, _arg_systemProfile, _arg_uid, _arg_packageName, _arg_profileName)
+		var _result bool
+		_result, _err = s.Impl.CopySystemProfile(ctx, _arg_systemProfile, _arg_uid, _arg_packageName, _arg_profileName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5122,7 +5137,8 @@ func (s *InstalldStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CreateProfileSnapshot(ctx, _arg_appId, _arg_packageName, _arg_profileName, _arg_classpath)
+		var _result bool
+		_result, _err = s.Impl.CreateProfileSnapshot(ctx, _arg_appId, _arg_packageName, _arg_profileName, _arg_classpath)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5298,7 +5314,8 @@ func (s *InstalldStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.DeleteOdex(ctx, _arg_packageName, _arg_apkPath, _arg_instructionSet, _arg_outputPath)
+		var _result int64
+		_result, _err = s.Impl.DeleteOdex(ctx, _arg_packageName, _arg_apkPath, _arg_instructionSet, _arg_outputPath)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5347,7 +5364,8 @@ func (s *InstalldStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ReconcileSecondaryDexFile(ctx, _arg_dexPath, _arg_pkgName, _arg_uid, _arg_isas, _arg_volume_uuid, _arg_storage_flag)
+		var _result bool
+		_result, _err = s.Impl.ReconcileSecondaryDexFile(ctx, _arg_dexPath, _arg_pkgName, _arg_uid, _arg_isas, _arg_volume_uuid, _arg_storage_flag)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5377,7 +5395,8 @@ func (s *InstalldStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.HashSecondaryDexFile(ctx, _arg_dexPath, _arg_pkgName, _arg_uid, _arg_volumeUuid, _arg_storageFlag)
+		var _result []byte
+		_result, _err = s.Impl.HashSecondaryDexFile(ctx, _arg_dexPath, _arg_pkgName, _arg_uid, _arg_volumeUuid, _arg_storageFlag)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5391,7 +5410,8 @@ func (s *InstalldStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIInstalldInvalidateMounts:
-		_err := s.Impl.InvalidateMounts(ctx)
+		var _err error
+		_err = s.Impl.InvalidateMounts(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5404,7 +5424,8 @@ func (s *InstalldStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsQuotaSupported(ctx, _arg_uuid)
+		var _result bool
+		_result, _err = s.Impl.IsQuotaSupported(ctx, _arg_uuid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5437,7 +5458,8 @@ func (s *InstalldStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.PrepareAppProfile(ctx, _arg_packageName, _arg_appId, _arg_profileName, _arg_codePath, _arg_dexMetadata)
+		var _result bool
+		_result, _err = s.Impl.PrepareAppProfile(ctx, _arg_packageName, _arg_appId, _arg_profileName, _arg_codePath, _arg_dexMetadata)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5466,7 +5488,8 @@ func (s *InstalldStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SnapshotAppData(ctx, _arg_uuid, _arg_packageName, _arg_snapshotId, _arg_storageFlags)
+		var _result int64
+		_result, _err = s.Impl.SnapshotAppData(ctx, _arg_uuid, _arg_packageName, _arg_snapshotId, _arg_storageFlags)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5606,7 +5629,8 @@ func (s *InstalldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIInstalldMigrateLegacyObbData:
-		_err := s.Impl.MigrateLegacyObbData(ctx)
+		var _err error
+		_err = s.Impl.MigrateLegacyObbData(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5651,7 +5675,8 @@ func (s *InstalldStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetOdexVisibility(ctx, _arg_packageName, _arg_apkPath, _arg_instructionSet, _arg_outputPath)
+		var _result int32
+		_result, _err = s.Impl.GetOdexVisibility(ctx, _arg_packageName, _arg_apkPath, _arg_instructionSet, _arg_outputPath)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5669,7 +5694,8 @@ func (s *InstalldStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CreateFsveritySetupAuthToken(ctx, _arg_authFd, _arg_uid)
+		var _result IInstalldIFsveritySetupAuthToken
+		_result, _err = s.Impl.CreateFsveritySetupAuthToken(ctx, _arg_authFd, _arg_uid)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5711,7 +5737,8 @@ func (s *InstalldStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.EnableFsverity(ctx, _arg_authToken, _arg_filePath, _arg_packageName)
+		var _result int32
+		_result, _err = s.Impl.EnableFsverity(ctx, _arg_authToken, _arg_filePath, _arg_packageName)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

@@ -402,7 +402,8 @@ func (s *RemoteDisplayProviderStub) OnTransaction(
 				_arg_callback = NewRemoteDisplayCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.SetCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.SetCallback(ctx, _arg_callback)
 		return nil, _err
 	case TransactionIRemoteDisplayProviderSetDiscoveryMode:
 		_arg_mode, _err := _data.ReadInt32()

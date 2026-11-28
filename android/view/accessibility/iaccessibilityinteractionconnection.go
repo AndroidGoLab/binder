@@ -1506,10 +1506,12 @@ func (s *AccessibilityInteractionConnectionStub) OnTransaction(
 		_err = s.Impl.PerformAccessibilityAction(ctx, _arg_accessibilityNodeId, _arg_action, _arg_arguments, _arg_interactionId, _arg_callback, _arg_flags, _arg_interrogatingPid, _arg_interrogatingTid)
 		return nil, _err
 	case TransactionIAccessibilityInteractionConnectionClearAccessibilityFocus:
-		_err := s.Impl.ClearAccessibilityFocus(ctx)
+		var _err error
+		_err = s.Impl.ClearAccessibilityFocus(ctx)
 		return nil, _err
 	case TransactionIAccessibilityInteractionConnectionNotifyOutsideTouch:
-		_err := s.Impl.NotifyOutsideTouch(ctx)
+		var _err error
+		_err = s.Impl.NotifyOutsideTouch(ctx)
 		return nil, _err
 	case TransactionIAccessibilityInteractionConnectionTakeScreenshotOfWindow:
 		_arg_interactionId, _err := _data.ReadInt32()

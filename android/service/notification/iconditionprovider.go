@@ -219,7 +219,8 @@ func (s *ConditionProviderStub) OnTransaction(
 
 	switch code {
 	case TransactionIConditionProviderOnConnected:
-		_err := s.Impl.OnConnected(ctx)
+		var _err error
+		_err = s.Impl.OnConnected(ctx)
 		return nil, _err
 	case TransactionIConditionProviderOnSubscribe:
 		var _arg_conditionId net.Uri
@@ -234,7 +235,8 @@ func (s *ConditionProviderStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnSubscribe(ctx, _arg_conditionId)
+		var _err error
+		_err = s.Impl.OnSubscribe(ctx, _arg_conditionId)
 		return nil, _err
 	case TransactionIConditionProviderOnUnsubscribe:
 		var _arg_conditionId net.Uri
@@ -249,7 +251,8 @@ func (s *ConditionProviderStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnUnsubscribe(ctx, _arg_conditionId)
+		var _err error
+		_err = s.Impl.OnUnsubscribe(ctx, _arg_conditionId)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

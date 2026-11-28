@@ -367,7 +367,8 @@ func (s *SecureElementChannelStub) OnTransaction(
 
 	switch code {
 	case TransactionISecureElementChannelClose:
-		_err := s.Impl.Close(ctx)
+		var _err error
+		_err = s.Impl.Close(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -376,7 +377,9 @@ func (s *SecureElementChannelStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISecureElementChannelIsClosed:
-		_result, _err := s.Impl.IsClosed(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsClosed(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -386,7 +389,9 @@ func (s *SecureElementChannelStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionISecureElementChannelIsBasicChannel:
-		_result, _err := s.Impl.IsBasicChannel(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsBasicChannel(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -396,7 +401,9 @@ func (s *SecureElementChannelStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionISecureElementChannelGetSelectResponse:
-		_result, _err := s.Impl.GetSelectResponse(ctx)
+		var _result []byte
+		var _err error
+		_result, _err = s.Impl.GetSelectResponse(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -418,7 +425,9 @@ func (s *SecureElementChannelStub) OnTransaction(
 			}
 			_arg_command = _bytes
 		}
-		_result, _err := s.Impl.Transmit(ctx, _arg_command)
+		var _result []byte
+		var _err error
+		_result, _err = s.Impl.Transmit(ctx, _arg_command)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -432,7 +441,9 @@ func (s *SecureElementChannelStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISecureElementChannelSelectNext:
-		_result, _err := s.Impl.SelectNext(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.SelectNext(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

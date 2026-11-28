@@ -823,7 +823,8 @@ func (s *WearableSensingManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ProvideData(ctx, _arg_data, _arg_sharedMemory, _arg_callback)
+		var _err error
+		_err = s.Impl.ProvideData(ctx, _arg_data, _arg_sharedMemory, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -966,7 +967,8 @@ func (s *WearableSensingManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.StartHotwordRecognition(ctx, _arg_targetVisComponentName, _arg_statusCallback)
+		var _err error
+		_err = s.Impl.StartHotwordRecognition(ctx, _arg_targetVisComponentName, _arg_statusCallback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -999,7 +1001,8 @@ func (s *WearableSensingManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.StopHotwordRecognition(ctx, _arg_statusCallback)
+		var _err error
+		_err = s.Impl.StopHotwordRecognition(ctx, _arg_statusCallback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

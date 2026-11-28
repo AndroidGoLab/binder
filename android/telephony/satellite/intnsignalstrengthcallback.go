@@ -131,7 +131,8 @@ func (s *NtnSignalStrengthCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnNtnSignalStrengthChanged(ctx, _arg_ntnSignalStrength)
+		var _err error
+		_err = s.Impl.OnNtnSignalStrengthChanged(ctx, _arg_ntnSignalStrength)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

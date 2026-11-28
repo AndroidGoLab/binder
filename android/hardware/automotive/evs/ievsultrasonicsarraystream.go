@@ -189,7 +189,8 @@ func (s *EvsUltrasonicsArrayStreamStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.DeliverDataFrame(ctx, _arg_dataFrameDesc)
+		var _err error
+		_err = s.Impl.DeliverDataFrame(ctx, _arg_dataFrameDesc)
 		return nil, _err
 	case TransactionIEvsUltrasonicsArrayStreamNotify:
 		var _arg_event EvsEventDesc
@@ -204,7 +205,8 @@ func (s *EvsUltrasonicsArrayStreamStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.Notify(ctx, _arg_event)
+		var _err error
+		_err = s.Impl.Notify(ctx, _arg_event)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

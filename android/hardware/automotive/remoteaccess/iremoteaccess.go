@@ -860,7 +860,9 @@ func (s *RemoteAccessStub) OnTransaction(
 
 	switch code {
 	case TransactionIRemoteAccessGetVehicleId:
-		_result, _err := s.Impl.GetVehicleId(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetVehicleId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -870,7 +872,9 @@ func (s *RemoteAccessStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIRemoteAccessGetWakeupServiceName:
-		_result, _err := s.Impl.GetWakeupServiceName(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetWakeupServiceName(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -880,7 +884,9 @@ func (s *RemoteAccessStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIRemoteAccessGetProcessorId:
-		_result, _err := s.Impl.GetProcessorId(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetProcessorId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -900,7 +906,8 @@ func (s *RemoteAccessStub) OnTransaction(
 				_arg_callback = NewRemoteTaskCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.SetRemoteTaskCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.SetRemoteTaskCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -921,7 +928,8 @@ func (s *RemoteAccessStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIRemoteAccessClearRemoteTaskCallback:
-		_err := s.Impl.ClearRemoteTaskCallback(ctx)
+		var _err error
+		_err = s.Impl.ClearRemoteTaskCallback(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -942,7 +950,8 @@ func (s *RemoteAccessStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.NotifyApStateChange(ctx, _arg_state)
+		var _err error
+		_err = s.Impl.NotifyApStateChange(ctx, _arg_state)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -951,7 +960,9 @@ func (s *RemoteAccessStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIRemoteAccessIsTaskScheduleSupported:
-		_result, _err := s.Impl.IsTaskScheduleSupported(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsTaskScheduleSupported(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -961,7 +972,9 @@ func (s *RemoteAccessStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIRemoteAccessGetSupportedTaskTypesForScheduling:
-		_result, _err := s.Impl.GetSupportedTaskTypesForScheduling(ctx)
+		var _result []TaskType
+		var _err error
+		_result, _err = s.Impl.GetSupportedTaskTypesForScheduling(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -988,7 +1001,8 @@ func (s *RemoteAccessStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ScheduleTask(ctx, _arg_scheduleInfo)
+		var _err error
+		_err = s.Impl.ScheduleTask(ctx, _arg_scheduleInfo)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1035,7 +1049,8 @@ func (s *RemoteAccessStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsTaskScheduled(ctx, _arg_clientId, _arg_scheduleId)
+		var _result bool
+		_result, _err = s.Impl.IsTaskScheduled(ctx, _arg_clientId, _arg_scheduleId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1049,7 +1064,8 @@ func (s *RemoteAccessStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAllPendingScheduledTasks(ctx, _arg_clientId)
+		var _result []ScheduleInfo
+		_result, _err = s.Impl.GetAllPendingScheduledTasks(ctx, _arg_clientId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

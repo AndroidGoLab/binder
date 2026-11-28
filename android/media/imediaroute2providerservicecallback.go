@@ -381,7 +381,8 @@ func (s *MediaRoute2ProviderServiceCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.NotifyProviderUpdated(ctx, _arg_providerInfo)
+		var _err error
+		_err = s.Impl.NotifyProviderUpdated(ctx, _arg_providerInfo)
 		return nil, _err
 	case TransactionIMediaRoute2ProviderServiceCallbackNotifySessionCreated:
 		_arg_requestId, _err := _data.ReadInt64()
@@ -427,7 +428,8 @@ func (s *MediaRoute2ProviderServiceCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.NotifySessionsUpdated(ctx, _arg_sessionInfo)
+		var _err error
+		_err = s.Impl.NotifySessionsUpdated(ctx, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIMediaRoute2ProviderServiceCallbackNotifySessionReleased:
 		var _arg_sessionInfo RoutingSessionInfo
@@ -442,7 +444,8 @@ func (s *MediaRoute2ProviderServiceCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.NotifySessionReleased(ctx, _arg_sessionInfo)
+		var _err error
+		_err = s.Impl.NotifySessionReleased(ctx, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIMediaRoute2ProviderServiceCallbackNotifyRequestFailed:
 		_arg_requestId, _err := _data.ReadInt64()

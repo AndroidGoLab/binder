@@ -812,7 +812,9 @@ func (s *TimeDetectorServiceStub) OnTransaction(
 
 	switch code {
 	case TransactionITimeDetectorServiceGetCapabilitiesAndConfig:
-		_result, _err := s.Impl.GetCapabilitiesAndConfig(ctx)
+		var _result appTime.TimeCapabilitiesAndConfig
+		var _err error
+		_result, _err = s.Impl.GetCapabilitiesAndConfig(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -835,7 +837,8 @@ func (s *TimeDetectorServiceStub) OnTransaction(
 				_arg_listener = appTime.NewTimeDetectorListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.AddListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.AddListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -866,7 +869,8 @@ func (s *TimeDetectorServiceStub) OnTransaction(
 				_arg_listener = appTime.NewTimeDetectorListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.RemoveListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.RemoveListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -899,7 +903,9 @@ func (s *TimeDetectorServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.UpdateConfiguration(ctx, _arg_timeConfiguration)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.UpdateConfiguration(ctx, _arg_timeConfiguration)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -909,7 +915,9 @@ func (s *TimeDetectorServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionITimeDetectorServiceGetTimeState:
-		_result, _err := s.Impl.GetTimeState(ctx)
+		var _result appTime.TimeState
+		var _err error
+		_result, _err = s.Impl.GetTimeState(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -934,7 +942,9 @@ func (s *TimeDetectorServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.ConfirmTime(ctx, _arg_time)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.ConfirmTime(ctx, _arg_time)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -956,7 +966,9 @@ func (s *TimeDetectorServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.SetManualTime(ctx, _arg_timeZoneSuggestion)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.SetManualTime(ctx, _arg_timeZoneSuggestion)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -978,7 +990,8 @@ func (s *TimeDetectorServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SuggestExternalTime(ctx, _arg_timeSuggestion)
+		var _err error
+		_err = s.Impl.SuggestExternalTime(ctx, _arg_timeSuggestion)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -999,7 +1012,9 @@ func (s *TimeDetectorServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.SuggestManualTime(ctx, _arg_timeSuggestion)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.SuggestManualTime(ctx, _arg_timeSuggestion)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1021,7 +1036,8 @@ func (s *TimeDetectorServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SuggestTelephonyTime(ctx, _arg_timeSuggestion)
+		var _err error
+		_err = s.Impl.SuggestTelephonyTime(ctx, _arg_timeSuggestion)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1030,7 +1046,9 @@ func (s *TimeDetectorServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITimeDetectorServiceLatestNetworkTime:
-		_result, _err := s.Impl.LatestNetworkTime(ctx)
+		var _result appTime.UnixEpochTime
+		var _err error
+		_result, _err = s.Impl.LatestNetworkTime(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

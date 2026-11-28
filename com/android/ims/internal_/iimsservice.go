@@ -1401,7 +1401,8 @@ func (s *ImsServiceStub) OnTransaction(
 				_arg_listener = NewImsRegistrationListenerProxy(_listenerBinder)
 			}
 		}
-		_result, _err := s.Impl.Open(ctx, _arg_phoneId, _arg_serviceClass, _arg_incomingCallIntent, _arg_listener)
+		var _result int32
+		_result, _err = s.Impl.Open(ctx, _arg_phoneId, _arg_serviceClass, _arg_incomingCallIntent, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1448,7 +1449,8 @@ func (s *ImsServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsConnected(ctx, _arg_serviceId, _arg_serviceType, _arg_callType)
+		var _result bool
+		_result, _err = s.Impl.IsConnected(ctx, _arg_serviceId, _arg_serviceType, _arg_callType)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1462,7 +1464,8 @@ func (s *ImsServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsOpened(ctx, _arg_serviceId)
+		var _result bool
+		_result, _err = s.Impl.IsOpened(ctx, _arg_serviceId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1558,7 +1561,8 @@ func (s *ImsServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CreateCallProfile(ctx, _arg_serviceId, _arg_serviceType, _arg_callType)
+		var _result ims.ImsCallProfile
+		_result, _err = s.Impl.CreateCallProfile(ctx, _arg_serviceId, _arg_serviceType, _arg_callType)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1597,7 +1601,8 @@ func (s *ImsServiceStub) OnTransaction(
 				_arg_listener = NewImsCallSessionListenerProxy(_listenerBinder)
 			}
 		}
-		_result, _err := s.Impl.CreateCallSession(ctx, _arg_serviceId, _arg_profile, _arg_listener)
+		var _result IImsCallSession
+		_result, _err = s.Impl.CreateCallSession(ctx, _arg_serviceId, _arg_profile, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1629,7 +1634,8 @@ func (s *ImsServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetPendingCallSession(ctx, _arg_serviceId, _arg_callId)
+		var _result IImsCallSession
+		_result, _err = s.Impl.GetPendingCallSession(ctx, _arg_serviceId, _arg_callId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1657,7 +1663,8 @@ func (s *ImsServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetUtInterface(ctx, _arg_serviceId)
+		var _result IImsUt
+		_result, _err = s.Impl.GetUtInterface(ctx, _arg_serviceId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1685,7 +1692,8 @@ func (s *ImsServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetConfigInterface(ctx, _arg_phoneId)
+		var _result IImsConfig
+		_result, _err = s.Impl.GetConfigInterface(ctx, _arg_phoneId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1739,7 +1747,8 @@ func (s *ImsServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetEcbmInterface(ctx, _arg_serviceId)
+		var _result IImsEcbm
+		_result, _err = s.Impl.GetEcbmInterface(ctx, _arg_serviceId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1796,7 +1805,8 @@ func (s *ImsServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetMultiEndpointInterface(ctx, _arg_serviceId)
+		var _result IImsMultiEndpoint
+		_result, _err = s.Impl.GetMultiEndpointInterface(ctx, _arg_serviceId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

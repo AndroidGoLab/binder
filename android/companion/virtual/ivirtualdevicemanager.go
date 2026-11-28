@@ -1308,7 +1308,8 @@ func (s *VirtualDeviceManagerStub) OnTransaction(
 				_arg_soundEffectListener = NewVirtualDeviceSoundEffectListenerProxy(_soundEffectListenerBinder)
 			}
 		}
-		_result, _err := s.Impl.CreateVirtualDevice(ctx, _arg_token, _arg_attributionSource, _arg_associationId, _arg_params, _arg_activityListener, _arg_soundEffectListener)
+		var _result IVirtualDevice
+		_result, _err = s.Impl.CreateVirtualDevice(ctx, _arg_token, _arg_attributionSource, _arg_associationId, _arg_params, _arg_activityListener, _arg_soundEffectListener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1332,7 +1333,9 @@ func (s *VirtualDeviceManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVirtualDeviceManagerGetVirtualDevices:
-		_result, _err := s.Impl.GetVirtualDevices(ctx)
+		var _result []VirtualDevice
+		var _err error
+		_result, _err = s.Impl.GetVirtualDevices(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1368,7 +1371,8 @@ func (s *VirtualDeviceManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetVirtualDevice(ctx, _arg_deviceId)
+		var _result VirtualDevice
+		_result, _err = s.Impl.GetVirtualDevice(ctx, _arg_deviceId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1403,7 +1407,8 @@ func (s *VirtualDeviceManagerStub) OnTransaction(
 				_arg_listener = NewVirtualDeviceListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.RegisterVirtualDeviceListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.RegisterVirtualDeviceListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1434,7 +1439,8 @@ func (s *VirtualDeviceManagerStub) OnTransaction(
 				_arg_listener = NewVirtualDeviceListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.UnregisterVirtualDeviceListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.UnregisterVirtualDeviceListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1459,7 +1465,8 @@ func (s *VirtualDeviceManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetDeviceIdForDisplayId(ctx, _arg_displayId)
+		var _result int32
+		_result, _err = s.Impl.GetDeviceIdForDisplayId(ctx, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1473,7 +1480,8 @@ func (s *VirtualDeviceManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetDisplayNameForPersistentDeviceId(ctx, _arg_persistentDeviceId)
+		var _result string
+		_result, _err = s.Impl.GetDisplayNameForPersistentDeviceId(ctx, _arg_persistentDeviceId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1499,7 +1507,8 @@ func (s *VirtualDeviceManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsValidVirtualDeviceId(ctx, _arg_deviceId)
+		var _result bool
+		_result, _err = s.Impl.IsValidVirtualDeviceId(ctx, _arg_deviceId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1517,7 +1526,8 @@ func (s *VirtualDeviceManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetDevicePolicy(ctx, _arg_deviceId, _arg_policyType)
+		var _result int32
+		_result, _err = s.Impl.GetDevicePolicy(ctx, _arg_deviceId, _arg_policyType)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1563,7 +1573,8 @@ func (s *VirtualDeviceManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CreateVirtualDisplay(ctx, _arg_virtualDisplayConfig, _arg_callback, _arg_virtualDevice, _arg_packageName)
+		var _result int32
+		_result, _err = s.Impl.CreateVirtualDisplay(ctx, _arg_virtualDisplayConfig, _arg_callback, _arg_virtualDevice, _arg_packageName)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1589,7 +1600,8 @@ func (s *VirtualDeviceManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAudioPlaybackSessionId(ctx, _arg_deviceId)
+		var _result int32
+		_result, _err = s.Impl.GetAudioPlaybackSessionId(ctx, _arg_deviceId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1603,7 +1615,8 @@ func (s *VirtualDeviceManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAudioRecordingSessionId(ctx, _arg_deviceId)
+		var _result int32
+		_result, _err = s.Impl.GetAudioRecordingSessionId(ctx, _arg_deviceId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1634,7 +1647,8 @@ func (s *VirtualDeviceManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsVirtualDeviceOwnedMirrorDisplay(ctx, _arg_displayId)
+		var _result bool
+		_result, _err = s.Impl.IsVirtualDeviceOwnedMirrorDisplay(ctx, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1644,7 +1658,9 @@ func (s *VirtualDeviceManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIVirtualDeviceManagerGetAllPersistentDeviceIds:
-		_result, _err := s.Impl.GetAllPersistentDeviceIds(ctx)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.GetAllPersistentDeviceIds(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

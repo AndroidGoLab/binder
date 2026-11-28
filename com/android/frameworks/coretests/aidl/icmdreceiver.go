@@ -221,7 +221,8 @@ func (s *CmdReceiverStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionICmdReceiverShowApplicationOverlay:
-		_err := s.Impl.ShowApplicationOverlay(ctx)
+		var _err error
+		_err = s.Impl.ShowApplicationOverlay(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -230,7 +231,8 @@ func (s *CmdReceiverStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionICmdReceiverFinishHost:
-		_err := s.Impl.FinishHost(ctx)
+		var _err error
+		_err = s.Impl.FinishHost(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

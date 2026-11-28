@@ -249,7 +249,8 @@ func (s *GnssPsdsStub) OnTransaction(
 				_arg_callback = NewGnssPsdsCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.SetCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.SetCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

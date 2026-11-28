@@ -132,7 +132,8 @@ func (s *AlarmListenerStub) OnTransaction(
 				_arg_callback = NewAlarmCompleteListenerProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.DoAlarm(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.DoAlarm(ctx, _arg_callback)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

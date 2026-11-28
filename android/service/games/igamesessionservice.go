@@ -202,7 +202,8 @@ func (s *GameSessionServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.Create(ctx, _arg_gameSessionController, _arg_createGameSessionRequest, _arg_gameSessionViewHostConfiguration, _arg_createGameSessionResultFuture)
+		var _err error
+		_err = s.Impl.Create(ctx, _arg_gameSessionController, _arg_createGameSessionRequest, _arg_gameSessionViewHostConfiguration, _arg_createGameSessionResultFuture)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

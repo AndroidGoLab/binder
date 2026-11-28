@@ -3251,7 +3251,8 @@ func (s *FaceServiceStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CreateTestSession(ctx, _arg_sensorId, _arg_callback)
+		var _result biometrics.ITestSession
+		_result, _err = s.Impl.CreateTestSession(ctx, _arg_sensorId, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3283,7 +3284,8 @@ func (s *FaceServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.DumpSensorServiceStateProto(ctx, _arg_sensorId, _arg_clearSchedulerBuffer)
+		var _result []byte
+		_result, _err = s.Impl.DumpSensorServiceStateProto(ctx, _arg_sensorId, _arg_clearSchedulerBuffer)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3296,7 +3298,9 @@ func (s *FaceServiceStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetSensorPropertiesInternal(ctx)
+		var _result []FaceSensorPropertiesInternal
+		var _err error
+		_result, _err = s.Impl.GetSensorPropertiesInternal(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3323,7 +3327,8 @@ func (s *FaceServiceStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetSensorProperties(ctx, _arg_sensorId)
+		var _result FaceSensorPropertiesInternal
+		_result, _err = s.Impl.GetSensorProperties(ctx, _arg_sensorId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3370,7 +3375,8 @@ func (s *FaceServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.Authenticate(ctx, _arg_token, _arg_operationId, _arg_receiver, _arg_options)
+		var _result int64
+		_result, _err = s.Impl.Authenticate(ctx, _arg_token, _arg_operationId, _arg_receiver, _arg_options)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3422,7 +3428,9 @@ func (s *FaceServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.DetectFace(ctx, _arg_token, _arg_receiver, _arg_options)
+		var _result int64
+		var _err error
+		_result, _err = s.Impl.DetectFace(ctx, _arg_token, _arg_receiver, _arg_options)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3723,7 +3731,8 @@ func (s *FaceServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.Enroll(ctx, _arg_token, _arg_hardwareAuthToken, _arg_receiver, _arg_disabledFeatures, _arg_previewSurface, _arg_debugConsent, _arg_options)
+		var _result int64
+		_result, _err = s.Impl.Enroll(ctx, _arg_token, _arg_hardwareAuthToken, _arg_receiver, _arg_disabledFeatures, _arg_previewSurface, _arg_debugConsent, _arg_options)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3796,7 +3805,9 @@ func (s *FaceServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.EnrollRemotely(ctx, _arg_token, _arg_hardwareAuthToken, _arg_receiver, _arg_disabledFeatures)
+		var _result int64
+		var _err error
+		_result, _err = s.Impl.EnrollRemotely(ctx, _arg_token, _arg_hardwareAuthToken, _arg_receiver, _arg_disabledFeatures)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3924,7 +3935,8 @@ func (s *FaceServiceStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.RemoveAll(ctx, _arg_token, _arg_receiver)
+		var _err error
+		_err = s.Impl.RemoveAll(ctx, _arg_token, _arg_receiver)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3955,7 +3967,8 @@ func (s *FaceServiceStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetEnrolledFaces(ctx, _arg_sensorId)
+		var _result []Face
+		_result, _err = s.Impl.GetEnrolledFaces(ctx, _arg_sensorId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3982,7 +3995,8 @@ func (s *FaceServiceStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsHardwareDetected(ctx, _arg_sensorId)
+		var _result bool
+		_result, _err = s.Impl.IsHardwareDetected(ctx, _arg_sensorId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4094,7 +4108,8 @@ func (s *FaceServiceStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.HasEnrolledFaces(ctx, _arg_sensorId)
+		var _result bool
+		_result, _err = s.Impl.HasEnrolledFaces(ctx, _arg_sensorId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4111,7 +4126,8 @@ func (s *FaceServiceStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetLockoutModeForUser(ctx, _arg_sensorId)
+		var _result int32
+		_result, _err = s.Impl.GetLockoutModeForUser(ctx, _arg_sensorId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4166,7 +4182,8 @@ func (s *FaceServiceStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAuthenticatorId(ctx, _arg_sensorId)
+		var _result int64
+		_result, _err = s.Impl.GetAuthenticatorId(ctx, _arg_sensorId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4236,7 +4253,8 @@ func (s *FaceServiceStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.AddLockoutResetCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.AddLockoutResetCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4391,7 +4409,8 @@ func (s *FaceServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.RegisterAuthenticators(ctx, _arg_hidlSensors)
+		var _err error
+		_err = s.Impl.RegisterAuthenticators(ctx, _arg_hidlSensors)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4412,7 +4431,8 @@ func (s *FaceServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.RegisterAuthenticatorsLegacy(ctx, _arg_faceSensorConfigurations)
+		var _err error
+		_err = s.Impl.RegisterAuthenticatorsLegacy(ctx, _arg_faceSensorConfigurations)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4431,7 +4451,8 @@ func (s *FaceServiceStub) OnTransaction(
 				_arg_callback = NewFaceAuthenticatorsRegisteredCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.AddAuthenticatorsRegisteredCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.AddAuthenticatorsRegisteredCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4462,7 +4483,8 @@ func (s *FaceServiceStub) OnTransaction(
 				_arg_listener = biometrics.NewAuthenticationStateListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.RegisterAuthenticationStateListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.RegisterAuthenticationStateListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4493,7 +4515,8 @@ func (s *FaceServiceStub) OnTransaction(
 				_arg_listener = biometrics.NewAuthenticationStateListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.UnregisterAuthenticationStateListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.UnregisterAuthenticationStateListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4524,7 +4547,8 @@ func (s *FaceServiceStub) OnTransaction(
 				_arg_listener = biometrics.NewBiometricStateListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.RegisterBiometricStateListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.RegisterBiometricStateListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4545,7 +4569,8 @@ func (s *FaceServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIFaceServiceScheduleWatchdog:
-		_err := s.Impl.ScheduleWatchdog(ctx)
+		var _err error
+		_err = s.Impl.ScheduleWatchdog(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

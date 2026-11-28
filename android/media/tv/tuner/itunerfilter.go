@@ -65,7 +65,7 @@ type ITunerFilter interface {
 	ConfigureMonitorEvent(ctx context.Context, monitorEventTypes int32) error
 	ConfigureIpFilterContextId(ctx context.Context, cid int32) error
 	ConfigureAvStreamType(ctx context.Context, avStreamType tvTuner.AvStreamType) error
-	GetAvSharedHandle(ctx context.Context, avMemory *common.NativeHandle) (int64, error)
+	GetAvSharedHandle(ctx context.Context) (int64, common.NativeHandle, error)
 	ReleaseAvHandle(ctx context.Context, handle common.NativeHandle, avDataId int64) error
 	SetDataSource(ctx context.Context, filter ITunerFilter) error
 	Start(ctx context.Context) error
@@ -485,11 +485,7 @@ func (p *TunerFilterProxy) ConfigureAvStreamType(
 
 func (p *TunerFilterProxy) GetAvSharedHandle(
 	ctx context.Context,
-	avMemory *common.NativeHandle,
-) (_result int64, _err error) {
-	if avMemory == nil {
-		return _result, fmt.Errorf("%s: nil avMemory destination", DescriptorITunerFilter+"."+MethodITunerFilterGetAvSharedHandle)
-	}
+) (_result int64, _outAvMemory common.NativeHandle, _err error) {
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -509,7 +505,7 @@ func (p *TunerFilterProxy) GetAvSharedHandle(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerFilter+"."+MethodITunerFilterGetAvSharedHandle, _di, _err)
+					return _result, _outAvMemory, fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerFilter+"."+MethodITunerFilterGetAvSharedHandle, _di, _err)
 				}
 			case 0:
 			}
@@ -518,7 +514,7 @@ func (p *TunerFilterProxy) GetAvSharedHandle(
 
 	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerFilter, MethodITunerFilterGetAvSharedHandle)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITunerFilter, MethodITunerFilterGetAvSharedHandle, _err)
+		return _result, _outAvMemory, fmt.Errorf("resolving %s.%s: %w", DescriptorITunerFilter, MethodITunerFilterGetAvSharedHandle, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
@@ -531,29 +527,29 @@ func (p *TunerFilterProxy) GetAvSharedHandle(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _result, _outAvMemory, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITunerFilter+"."+MethodITunerFilterGetAvSharedHandle)
+		return _result, _outAvMemory, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITunerFilter+"."+MethodITunerFilterGetAvSharedHandle)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _result, _outAvMemory, _err
 	}
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
-		return _result, _err
+		return _result, _outAvMemory, _err
 	}
 	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _result, _outAvMemory, _err
 			}
 			if _nullInd != 0 {
-				if _err = (*avMemory).UnmarshalParcel(_reply); _err != nil {
-					return _result, _err
+				if _err = _outAvMemory.UnmarshalParcel(_reply); _err != nil {
+					return _result, _outAvMemory, _err
 				}
 			}
 		}
@@ -564,11 +560,11 @@ func (p *TunerFilterProxy) GetAvSharedHandle(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _result, _err
+						return _result, _outAvMemory, _err
 					}
 					if _nullInd != 0 {
-						if _err = (*avMemory).UnmarshalParcel(_reply); _err != nil {
-							return _result, _err
+						if _err = _outAvMemory.UnmarshalParcel(_reply); _err != nil {
+							return _result, _outAvMemory, _err
 						}
 					}
 				}
@@ -576,7 +572,7 @@ func (p *TunerFilterProxy) GetAvSharedHandle(
 		}
 	}
 
-	return _result, nil
+	return _result, _outAvMemory, nil
 }
 
 func (p *TunerFilterProxy) ReleaseAvHandle(
@@ -1126,7 +1122,9 @@ func (s *TunerFilterStub) OnTransaction(
 
 	switch code {
 	case TransactionITunerFilterGetId:
-		_result, _err := s.Impl.GetId(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1136,7 +1134,9 @@ func (s *TunerFilterStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionITunerFilterGetId64Bit:
-		_result, _err := s.Impl.GetId64Bit(ctx)
+		var _result int64
+		var _err error
+		_result, _err = s.Impl.GetId64Bit(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1146,7 +1146,9 @@ func (s *TunerFilterStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionITunerFilterGetQueueDesc:
-		_result, _err := s.Impl.GetQueueDesc(ctx)
+		var _result fmq.MQDescriptor
+		var _err error
+		_result, _err = s.Impl.GetQueueDesc(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1171,7 +1173,8 @@ func (s *TunerFilterStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.Configure(ctx, _arg_settings)
+		var _err error
+		_err = s.Impl.Configure(ctx, _arg_settings)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1218,7 +1221,8 @@ func (s *TunerFilterStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ConfigureAvStreamType(ctx, _arg_avStreamType)
+		var _err error
+		_err = s.Impl.ConfigureAvStreamType(ctx, _arg_avStreamType)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1227,8 +1231,10 @@ func (s *TunerFilterStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerFilterGetAvSharedHandle:
+		var _result int64
 		var _arg_avMemory common.NativeHandle
-		_result, _err := s.Impl.GetAvSharedHandle(ctx, &_arg_avMemory)
+		var _err error
+		_result, _arg_avMemory, _err = s.Impl.GetAvSharedHandle(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1277,7 +1283,8 @@ func (s *TunerFilterStub) OnTransaction(
 				_arg_filter = NewTunerFilterProxy(_filterBinder)
 			}
 		}
-		_err := s.Impl.SetDataSource(ctx, _arg_filter)
+		var _err error
+		_err = s.Impl.SetDataSource(ctx, _arg_filter)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1298,7 +1305,8 @@ func (s *TunerFilterStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITunerFilterStart:
-		_err := s.Impl.Start(ctx)
+		var _err error
+		_err = s.Impl.Start(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1307,7 +1315,8 @@ func (s *TunerFilterStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerFilterStop:
-		_err := s.Impl.Stop(ctx)
+		var _err error
+		_err = s.Impl.Stop(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1316,7 +1325,8 @@ func (s *TunerFilterStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerFilterFlush:
-		_err := s.Impl.Flush(ctx)
+		var _err error
+		_err = s.Impl.Flush(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1325,7 +1335,8 @@ func (s *TunerFilterStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerFilterClose:
-		_err := s.Impl.Close(ctx)
+		var _err error
+		_err = s.Impl.Close(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1334,7 +1345,9 @@ func (s *TunerFilterStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerFilterAcquireSharedFilterToken:
-		_result, _err := s.Impl.AcquireSharedFilterToken(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.AcquireSharedFilterToken(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1357,7 +1370,9 @@ func (s *TunerFilterStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerFilterGetFilterType:
-		_result, _err := s.Impl.GetFilterType(ctx)
+		var _result tvTuner.DemuxFilterType
+		var _err error
+		_result, _err = s.Impl.GetFilterType(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1382,7 +1397,8 @@ func (s *TunerFilterStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetDelayHint(ctx, _arg_hint)
+		var _err error
+		_err = s.Impl.SetDelayHint(ctx, _arg_hint)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1406,7 +1422,7 @@ type ITunerFilterServer interface {
 	ConfigureMonitorEvent(ctx context.Context, monitorEventTypes int32) error
 	ConfigureIpFilterContextId(ctx context.Context, cid int32) error
 	ConfigureAvStreamType(ctx context.Context, avStreamType tvTuner.AvStreamType) error
-	GetAvSharedHandle(ctx context.Context, avMemory *common.NativeHandle) (int64, error)
+	GetAvSharedHandle(ctx context.Context) (int64, common.NativeHandle, error)
 	ReleaseAvHandle(ctx context.Context, handle common.NativeHandle, avDataId int64) error
 	SetDataSource(ctx context.Context, filter ITunerFilter) error
 	Start(ctx context.Context) error
@@ -1476,9 +1492,8 @@ func (w *tunerFilterStubWrapper) ConfigureAvStreamType(
 
 func (w *tunerFilterStubWrapper) GetAvSharedHandle(
 	ctx context.Context,
-	avMemory *common.NativeHandle,
-) (int64, error) {
-	return w.impl.GetAvSharedHandle(ctx, avMemory)
+) (int64, common.NativeHandle, error) {
+	return w.impl.GetAvSharedHandle(ctx)
 }
 
 func (w *tunerFilterStubWrapper) ReleaseAvHandle(

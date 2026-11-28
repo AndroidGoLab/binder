@@ -1758,7 +1758,8 @@ func (s *UiModeManagerStub) OnTransaction(
 				_arg_callback = NewUiModeManagerCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.AddCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.AddCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1828,7 +1829,9 @@ func (s *UiModeManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIUiModeManagerGetCurrentModeType:
-		_result, _err := s.Impl.GetCurrentModeType(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetCurrentModeType(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1851,7 +1854,9 @@ func (s *UiModeManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIUiModeManagerGetNightMode:
-		_result, _err := s.Impl.GetNightMode(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetNightMode(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1874,7 +1879,9 @@ func (s *UiModeManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIUiModeManagerGetNightModeCustomType:
-		_result, _err := s.Impl.GetNightModeCustomType(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetNightModeCustomType(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1897,7 +1904,9 @@ func (s *UiModeManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIUiModeManagerGetAttentionModeThemeOverlay:
-		_result, _err := s.Impl.GetAttentionModeThemeOverlay(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetAttentionModeThemeOverlay(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1920,7 +1929,9 @@ func (s *UiModeManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIUiModeManagerIsUiModeLocked:
-		_result, _err := s.Impl.IsUiModeLocked(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsUiModeLocked(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1930,7 +1941,9 @@ func (s *UiModeManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIUiModeManagerIsNightModeLocked:
-		_result, _err := s.Impl.IsNightModeLocked(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsNightModeLocked(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1948,7 +1961,8 @@ func (s *UiModeManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetNightModeActivatedForCustomMode(ctx, _arg_nightModeCustom, _arg_active)
+		var _result bool
+		_result, _err = s.Impl.SetNightModeActivatedForCustomMode(ctx, _arg_nightModeCustom, _arg_active)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1962,7 +1976,8 @@ func (s *UiModeManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetNightModeActivated(ctx, _arg_active)
+		var _result bool
+		_result, _err = s.Impl.SetNightModeActivated(ctx, _arg_active)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1972,7 +1987,9 @@ func (s *UiModeManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIUiModeManagerGetCustomNightModeStart:
-		_result, _err := s.Impl.GetCustomNightModeStart(ctx)
+		var _result int64
+		var _err error
+		_result, _err = s.Impl.GetCustomNightModeStart(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1995,7 +2012,9 @@ func (s *UiModeManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIUiModeManagerGetCustomNightModeEnd:
-		_result, _err := s.Impl.GetCustomNightModeEnd(ctx)
+		var _result int64
+		var _err error
+		_result, _err = s.Impl.GetCustomNightModeEnd(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2033,7 +2052,8 @@ func (s *UiModeManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.RequestProjection(ctx, _arg_binder_, _arg_projectionType)
+		var _result bool
+		_result, _err = s.Impl.RequestProjection(ctx, _arg_binder_, _arg_projectionType)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2062,7 +2082,8 @@ func (s *UiModeManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ReleaseProjection(ctx, _arg_projectionType)
+		var _result bool
+		_result, _err = s.Impl.ReleaseProjection(ctx, _arg_projectionType)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2117,7 +2138,8 @@ func (s *UiModeManagerStub) OnTransaction(
 				_arg_listener = NewOnProjectionStateChangedListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.RemoveOnProjectionStateChangedListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.RemoveOnProjectionStateChangedListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2142,7 +2164,8 @@ func (s *UiModeManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetProjectingPackages(ctx, _arg_projectionType)
+		var _result []string
+		_result, _err = s.Impl.GetProjectingPackages(ctx, _arg_projectionType)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2159,7 +2182,9 @@ func (s *UiModeManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIUiModeManagerGetActiveProjectionTypes:
-		_result, _err := s.Impl.GetActiveProjectionTypes(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetActiveProjectionTypes(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2169,7 +2194,9 @@ func (s *UiModeManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIUiModeManagerGetContrast:
-		_result, _err := s.Impl.GetContrast(ctx)
+		var _result float32
+		var _err error
+		_result, _err = s.Impl.GetContrast(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

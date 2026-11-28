@@ -175,10 +175,12 @@ func (s *MediaRouterClientStub) OnTransaction(
 
 	switch code {
 	case TransactionIMediaRouterClientOnStateChanged:
-		_err := s.Impl.OnStateChanged(ctx)
+		var _err error
+		_err = s.Impl.OnStateChanged(ctx)
 		return nil, _err
 	case TransactionIMediaRouterClientOnRestoreRoute:
-		_err := s.Impl.OnRestoreRoute(ctx)
+		var _err error
+		_err = s.Impl.OnRestoreRoute(ctx)
 		return nil, _err
 	case TransactionIMediaRouterClientOnGroupRouteSelected:
 		_arg_routeId, _err := _data.ReadString16()

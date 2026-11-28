@@ -2089,7 +2089,8 @@ func (s *AutoFillManagerClientStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.StartIntentSender(ctx, _arg_intentSender, _arg_intent)
+		var _err error
+		_err = s.Impl.StartIntentSender(ctx, _arg_intentSender, _arg_intent)
 		return nil, _err
 	case TransactionIAutoFillManagerClientSetSaveUiState:
 		_arg_sessionId, _err := _data.ReadInt32()
@@ -2144,7 +2145,8 @@ func (s *AutoFillManagerClientStub) OnTransaction(
 				_arg_result = os.NewResultReceiverProxy(_resultBinder)
 			}
 		}
-		_err := s.Impl.GetAugmentedAutofillClient(ctx, _arg_result)
+		var _err error
+		_err = s.Impl.GetAugmentedAutofillClient(ctx, _arg_result)
 		return nil, _err
 	case TransactionIAutoFillManagerClientNotifyDisableAutofill:
 		_arg_disableDuration, _err := _data.ReadInt64()
@@ -2178,7 +2180,8 @@ func (s *AutoFillManagerClientStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.RequestShowSoftInput(ctx, _arg_id)
+		var _err error
+		_err = s.Impl.RequestShowSoftInput(ctx, _arg_id)
 		return nil, _err
 	case TransactionIAutoFillManagerClientNotifyFillDialogTriggerIds:
 		var _arg_ids []AutofillId
@@ -2205,7 +2208,8 @@ func (s *AutoFillManagerClientStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.NotifyFillDialogTriggerIds(ctx, _arg_ids)
+		var _err error
+		_err = s.Impl.NotifyFillDialogTriggerIds(ctx, _arg_ids)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

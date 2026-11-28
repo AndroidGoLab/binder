@@ -201,7 +201,8 @@ func (s *AppClipsServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CanLaunchCaptureContentActivityForNote(ctx, _arg_taskId)
+		var _result bool
+		_result, _err = s.Impl.CanLaunchCaptureContentActivityForNote(ctx, _arg_taskId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -215,7 +216,8 @@ func (s *AppClipsServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CanLaunchCaptureContentActivityForNoteInternal(ctx, _arg_taskId)
+		var _result int32
+		_result, _err = s.Impl.CanLaunchCaptureContentActivityForNoteInternal(ctx, _arg_taskId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

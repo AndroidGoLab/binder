@@ -159,7 +159,9 @@ func (s *TelecomLoaderStub) OnTransaction(
 				_arg_retriever = NewInternalServiceRetrieverProxy(_retrieverBinder)
 			}
 		}
-		_result, _err := s.Impl.CreateTelecomService(ctx, _arg_retriever)
+		var _result ITelecomService
+		var _err error
+		_result, _err = s.Impl.CreateTelecomService(ctx, _arg_retriever)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

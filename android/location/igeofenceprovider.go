@@ -133,7 +133,8 @@ func (s *GeofenceProviderStub) OnTransaction(
 				_arg_proxy = types.NewGeofenceHardwareProxy(_proxyBinder)
 			}
 		}
-		_err := s.Impl.SetGeofenceHardware(ctx, _arg_proxy)
+		var _err error
+		_err = s.Impl.SetGeofenceHardware(ctx, _arg_proxy)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

@@ -789,7 +789,8 @@ func (s *BluetoothHidDeviceCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnVirtualCableUnplug(ctx, _arg_device)
+		var _err error
+		_err = s.Impl.OnVirtualCableUnplug(ctx, _arg_device)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

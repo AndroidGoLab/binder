@@ -977,7 +977,9 @@ func (s *BluetoothSapStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetState(ctx, _arg_attributionSource)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetState(ctx, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1011,7 +1013,9 @@ func (s *BluetoothSapStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetClient(ctx, _arg_attributionSource)
+		var _result BluetoothDevice
+		var _err error
+		_result, _err = s.Impl.GetClient(ctx, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1060,7 +1064,9 @@ func (s *BluetoothSapStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.Disconnect(ctx, _arg_device, _arg_attributionSource)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.Disconnect(ctx, _arg_device, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1106,7 +1112,9 @@ func (s *BluetoothSapStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.IsConnected(ctx, _arg_device, _arg_attributionSource)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsConnected(ctx, _arg_device, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1140,7 +1148,9 @@ func (s *BluetoothSapStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetConnectedDevices(ctx, _arg_attributionSource)
+		var _result []BluetoothDevice
+		var _err error
+		_result, _err = s.Impl.GetConnectedDevices(ctx, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1203,7 +1213,9 @@ func (s *BluetoothSapStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetDevicesMatchingConnectionStates(ctx, _arg_states, _arg_attributionSource)
+		var _result []BluetoothDevice
+		var _err error
+		_result, _err = s.Impl.GetDevicesMatchingConnectionStates(ctx, _arg_states, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1259,7 +1271,9 @@ func (s *BluetoothSapStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetConnectionState(ctx, _arg_device, _arg_attributionSource)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetConnectionState(ctx, _arg_device, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1309,7 +1323,8 @@ func (s *BluetoothSapStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.SetConnectionPolicy(ctx, _arg_device, _arg_connectionPolicy, _arg_attributionSource)
+		var _result bool
+		_result, _err = s.Impl.SetConnectionPolicy(ctx, _arg_device, _arg_connectionPolicy, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1355,7 +1370,9 @@ func (s *BluetoothSapStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetConnectionPolicy(ctx, _arg_device, _arg_attributionSource)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetConnectionPolicy(ctx, _arg_device, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

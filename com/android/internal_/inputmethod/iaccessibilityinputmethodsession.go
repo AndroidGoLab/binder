@@ -305,10 +305,12 @@ func (s *AccessibilityInputMethodSessionStub) OnTransaction(
 		_err = s.Impl.UpdateSelection(ctx, _arg_oldSelStart, _arg_oldSelEnd, _arg_newSelStart, _arg_newSelEnd, _arg_candidatesStart, _arg_candidatesEnd)
 		return nil, _err
 	case TransactionIAccessibilityInputMethodSessionFinishInput:
-		_err := s.Impl.FinishInput(ctx)
+		var _err error
+		_err = s.Impl.FinishInput(ctx)
 		return nil, _err
 	case TransactionIAccessibilityInputMethodSessionFinishSession:
-		_err := s.Impl.FinishSession(ctx)
+		var _err error
+		_err = s.Impl.FinishSession(ctx)
 		return nil, _err
 	case TransactionIAccessibilityInputMethodSessionInvalidateInput:
 		var _arg_editorInfo viewInputmethod.EditorInfo

@@ -192,7 +192,8 @@ func (s *StreamOutEventCallbackStub) OnTransaction(
 			}
 			_arg_audioMetadata = _bytes
 		}
-		_err := s.Impl.OnCodecFormatChanged(ctx, _arg_audioMetadata)
+		var _err error
+		_err = s.Impl.OnCodecFormatChanged(ctx, _arg_audioMetadata)
 		return nil, _err
 	case TransactionIStreamOutEventCallbackOnRecommendedLatencyModeChanged:
 		var _arg_modes []common.AudioLatencyMode
@@ -215,7 +216,8 @@ func (s *StreamOutEventCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnRecommendedLatencyModeChanged(ctx, _arg_modes)
+		var _err error
+		_err = s.Impl.OnRecommendedLatencyModeChanged(ctx, _arg_modes)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

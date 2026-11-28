@@ -181,7 +181,8 @@ func (s *OffloadEngineStub) OnTransaction(
 				return nil, fmt.Errorf("android.net.nsd.OffloadServiceInfo _arg_info: %w", parcel.ErrIncompleteCodec)
 			}
 		}
-		_err := s.Impl.OnOffloadServiceUpdated(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.OnOffloadServiceUpdated(ctx, _arg_info)
 		return nil, _err
 	case TransactionIOffloadEngineOnOffloadServiceRemoved:
 		var _arg_info *OffloadServiceInfo
@@ -194,7 +195,8 @@ func (s *OffloadEngineStub) OnTransaction(
 				return nil, fmt.Errorf("android.net.nsd.OffloadServiceInfo _arg_info: %w", parcel.ErrIncompleteCodec)
 			}
 		}
-		_err := s.Impl.OnOffloadServiceRemoved(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.OnOffloadServiceRemoved(ctx, _arg_info)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

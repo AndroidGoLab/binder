@@ -188,7 +188,9 @@ func (s *ScreenshotProxyStub) OnTransaction(
 
 	switch code {
 	case TransactionIScreenshotProxyIsNotificationShadeExpanded:
-		_result, _err := s.Impl.IsNotificationShadeExpanded(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsNotificationShadeExpanded(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -208,7 +210,8 @@ func (s *ScreenshotProxyStub) OnTransaction(
 				_arg_callback = NewOnDoneCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.DismissKeyguard(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.DismissKeyguard(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

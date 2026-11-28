@@ -316,7 +316,7 @@ func newCmdAndroidHardwareAutomotiveOccupant_awarenessIOccupantAwareness_GetLate
 			svcProxy := occupant_awareness.NewOccupantAwarenessProxy(svc)
 
 			var flagDetections occupant_awareness.OccupantDetections
-			err = svcProxy.GetLatestDetection(ctx, &flagDetections)
+			flagDetections, err = svcProxy.GetLatestDetection(ctx)
 			if err != nil {
 				return fmt.Errorf("android.hardware.automotive.occupant_awareness.IOccupantAwareness.GetLatestDetection: %w", err)
 			}

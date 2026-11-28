@@ -494,7 +494,8 @@ func (s *CameraServiceListenerStub) OnTransaction(
 		_err = s.Impl.OnTorchStrengthLevelChanged(ctx, _arg_cameraId, _arg_newTorchStrength)
 		return nil, _err
 	case TransactionICameraServiceListenerOnCameraAccessPrioritiesChanged:
-		_err := s.Impl.OnCameraAccessPrioritiesChanged(ctx)
+		var _err error
+		_err = s.Impl.OnCameraAccessPrioritiesChanged(ctx)
 		return nil, _err
 	case TransactionICameraServiceListenerOnCameraOpened:
 		_arg_cameraId, _err := _data.ReadString16()

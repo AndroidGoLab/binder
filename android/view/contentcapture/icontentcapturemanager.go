@@ -956,7 +956,8 @@ func (s *ContentCaptureManagerStub) OnTransaction(
 				_arg_result = os.NewResultReceiverProxy(_resultBinder)
 			}
 		}
-		_err := s.Impl.GetServiceComponentName(ctx, _arg_result)
+		var _err error
+		_err = s.Impl.GetServiceComponentName(ctx, _arg_result)
 		return nil, _err
 	case TransactionIContentCaptureManagerRemoveData:
 		var _arg_request DataRemovalRequest
@@ -971,7 +972,8 @@ func (s *ContentCaptureManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.RemoveData(ctx, _arg_request)
+		var _err error
+		_err = s.Impl.RemoveData(ctx, _arg_request)
 		return nil, _err
 	case TransactionIContentCaptureManagerShareData:
 		var _arg_request DataShareRequest
@@ -996,7 +998,8 @@ func (s *ContentCaptureManagerStub) OnTransaction(
 				_arg_adapter = NewDataShareWriteAdapterProxy(_adapterBinder)
 			}
 		}
-		_err := s.Impl.ShareData(ctx, _arg_request, _arg_adapter)
+		var _err error
+		_err = s.Impl.ShareData(ctx, _arg_request, _arg_adapter)
 		return nil, _err
 	case TransactionIContentCaptureManagerIsContentCaptureFeatureEnabled:
 		var _arg_result os.IResultReceiver
@@ -1009,7 +1012,8 @@ func (s *ContentCaptureManagerStub) OnTransaction(
 				_arg_result = os.NewResultReceiverProxy(_resultBinder)
 			}
 		}
-		_err := s.Impl.IsContentCaptureFeatureEnabled(ctx, _arg_result)
+		var _err error
+		_err = s.Impl.IsContentCaptureFeatureEnabled(ctx, _arg_result)
 		return nil, _err
 	case TransactionIContentCaptureManagerGetServiceSettingsActivity:
 		var _arg_result os.IResultReceiver
@@ -1022,7 +1026,8 @@ func (s *ContentCaptureManagerStub) OnTransaction(
 				_arg_result = os.NewResultReceiverProxy(_resultBinder)
 			}
 		}
-		_err := s.Impl.GetServiceSettingsActivity(ctx, _arg_result)
+		var _err error
+		_err = s.Impl.GetServiceSettingsActivity(ctx, _arg_result)
 		return nil, _err
 	case TransactionIContentCaptureManagerGetContentCaptureConditions:
 		_arg_packageName, _err := _data.ReadString16()
@@ -1045,7 +1050,8 @@ func (s *ContentCaptureManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.ResetTemporaryService(ctx)
+		var _err error
+		_err = s.Impl.ResetTemporaryService(ctx)
 		return nil, _err
 	case TransactionIContentCaptureManagerSetTemporaryService:
 		if _, _err := _data.ReadInt32(); _err != nil {
@@ -1101,7 +1107,8 @@ func (s *ContentCaptureManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnLoginDetected(ctx, _arg_events)
+		var _err error
+		_err = s.Impl.OnLoginDetected(ctx, _arg_events)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

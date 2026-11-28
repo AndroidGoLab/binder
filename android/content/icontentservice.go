@@ -3517,7 +3517,8 @@ func (s *ContentServiceStub) OnTransaction(
 				_arg_observer = database.NewContentObserverProxy(_observerBinder)
 			}
 		}
-		_err := s.Impl.UnregisterContentObserver(ctx, _arg_observer)
+		var _err error
+		_err = s.Impl.UnregisterContentObserver(ctx, _arg_observer)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3732,7 +3733,8 @@ func (s *ContentServiceStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.Sync(ctx, _arg_request)
+		var _err error
+		_err = s.Impl.Sync(ctx, _arg_request)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3759,7 +3761,8 @@ func (s *ContentServiceStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.SyncAsUser(ctx, _arg_request)
+		var _err error
+		_err = s.Impl.SyncAsUser(ctx, _arg_request)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3857,7 +3860,8 @@ func (s *ContentServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.CancelRequest(ctx, _arg_request)
+		var _err error
+		_err = s.Impl.CancelRequest(ctx, _arg_request)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3882,7 +3886,8 @@ func (s *ContentServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetSyncAutomatically(ctx, _arg_account, _arg_providerName)
+		var _result bool
+		_result, _err = s.Impl.GetSyncAutomatically(ctx, _arg_account, _arg_providerName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3911,7 +3916,8 @@ func (s *ContentServiceStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetSyncAutomaticallyAsUser(ctx, _arg_account, _arg_providerName)
+		var _result bool
+		_result, _err = s.Impl.GetSyncAutomaticallyAsUser(ctx, _arg_account, _arg_providerName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4010,7 +4016,8 @@ func (s *ContentServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetPeriodicSyncs(ctx, _arg_account, _arg_providerName, _arg_cname)
+		var _result []PeriodicSync
+		_result, _err = s.Impl.GetPeriodicSyncs(ctx, _arg_account, _arg_providerName, _arg_cname)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4148,7 +4155,8 @@ func (s *ContentServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetIsSyncable(ctx, _arg_account, _arg_providerName)
+		var _result int32
+		_result, _err = s.Impl.GetIsSyncable(ctx, _arg_account, _arg_providerName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4177,7 +4185,8 @@ func (s *ContentServiceStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetIsSyncableAsUser(ctx, _arg_account, _arg_providerName)
+		var _result int32
+		_result, _err = s.Impl.GetIsSyncableAsUser(ctx, _arg_account, _arg_providerName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4277,7 +4286,9 @@ func (s *ContentServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIContentServiceGetMasterSyncAutomatically:
-		_result, _err := s.Impl.GetMasterSyncAutomatically(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.GetMasterSyncAutomatically(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4290,7 +4301,9 @@ func (s *ContentServiceStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetMasterSyncAutomaticallyAsUser(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.GetMasterSyncAutomaticallyAsUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4300,7 +4313,9 @@ func (s *ContentServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIContentServiceGetCurrentSyncs:
-		_result, _err := s.Impl.GetCurrentSyncs(ctx)
+		var _result []SyncInfo
+		var _err error
+		_result, _err = s.Impl.GetCurrentSyncs(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4323,7 +4338,9 @@ func (s *ContentServiceStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetCurrentSyncsAsUser(ctx)
+		var _result []SyncInfo
+		var _err error
+		_result, _err = s.Impl.GetCurrentSyncsAsUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4343,7 +4360,9 @@ func (s *ContentServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIContentServiceGetSyncAdapterTypes:
-		_result, _err := s.Impl.GetSyncAdapterTypes(ctx)
+		var _result []SyncAdapterType
+		var _err error
+		_result, _err = s.Impl.GetSyncAdapterTypes(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4366,7 +4385,9 @@ func (s *ContentServiceStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetSyncAdapterTypesAsUser(ctx)
+		var _result []SyncAdapterType
+		var _err error
+		_result, _err = s.Impl.GetSyncAdapterTypesAsUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4393,7 +4414,8 @@ func (s *ContentServiceStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetSyncAdapterPackagesForAuthorityAsUser(ctx, _arg_authority)
+		var _result []string
+		_result, _err = s.Impl.GetSyncAdapterPackagesForAuthorityAsUser(ctx, _arg_authority)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4421,7 +4443,8 @@ func (s *ContentServiceStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetSyncAdapterPackageAsUser(ctx, _arg_accountType, _arg_authority)
+		var _result string
+		_result, _err = s.Impl.GetSyncAdapterPackageAsUser(ctx, _arg_accountType, _arg_authority)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4459,7 +4482,8 @@ func (s *ContentServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.IsSyncActive(ctx, _arg_account, _arg_authority, _arg_cname)
+		var _result bool
+		_result, _err = s.Impl.IsSyncActive(ctx, _arg_account, _arg_authority, _arg_cname)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4497,7 +4521,8 @@ func (s *ContentServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetSyncStatus(ctx, _arg_account, _arg_authority, _arg_cname)
+		var _result SyncStatusInfo
+		_result, _err = s.Impl.GetSyncStatus(ctx, _arg_account, _arg_authority, _arg_cname)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4541,7 +4566,8 @@ func (s *ContentServiceStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetSyncStatusAsUser(ctx, _arg_account, _arg_authority, _arg_cname)
+		var _result SyncStatusInfo
+		_result, _err = s.Impl.GetSyncStatusAsUser(ctx, _arg_account, _arg_authority, _arg_cname)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4582,7 +4608,8 @@ func (s *ContentServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.IsSyncPending(ctx, _arg_account, _arg_authority, _arg_cname)
+		var _result bool
+		_result, _err = s.Impl.IsSyncPending(ctx, _arg_account, _arg_authority, _arg_cname)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4623,7 +4650,8 @@ func (s *ContentServiceStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsSyncPendingAsUser(ctx, _arg_account, _arg_authority, _arg_cname)
+		var _result bool
+		_result, _err = s.Impl.IsSyncPendingAsUser(ctx, _arg_account, _arg_authority, _arg_cname)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4678,7 +4706,8 @@ func (s *ContentServiceStub) OnTransaction(
 				_arg_callback = NewSyncStatusObserverProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.RemoveStatusChangeListener(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.RemoveStatusChangeListener(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4770,7 +4799,8 @@ func (s *ContentServiceStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetCache(ctx, _arg_packageName, _arg_key)
+		var _result os.Bundle
+		_result, _err = s.Impl.GetCache(ctx, _arg_packageName, _arg_key)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4795,7 +4825,8 @@ func (s *ContentServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIContentServiceResetTodayStats:
-		_err := s.Impl.ResetTodayStats(ctx)
+		var _err error
+		_err = s.Impl.ResetTodayStats(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

@@ -346,7 +346,9 @@ func (s *GrammaticalInflectionManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetSystemGrammaticalGender(ctx, _arg_attributionSource)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetSystemGrammaticalGender(ctx, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

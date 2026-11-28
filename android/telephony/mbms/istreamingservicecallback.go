@@ -332,7 +332,8 @@ func (s *StreamingServiceCallbackStub) OnTransaction(
 		_err = s.Impl.OnStreamStateUpdated(ctx, _arg_state, _arg_reason)
 		return nil, _err
 	case TransactionIStreamingServiceCallbackOnMediaDescriptionUpdated:
-		_err := s.Impl.OnMediaDescriptionUpdated(ctx)
+		var _err error
+		_err = s.Impl.OnMediaDescriptionUpdated(ctx)
 		return nil, _err
 	case TransactionIStreamingServiceCallbackOnBroadcastSignalStrengthUpdated:
 		_arg_signalStrength, _err := _data.ReadInt32()

@@ -509,7 +509,9 @@ func (s *FactoryStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.QueryEffects(ctx, _arg_type_, _arg_implementation, _arg_proxy)
+		var _result []Descriptor
+		var _err error
+		_result, _err = s.Impl.QueryEffects(ctx, _arg_type_, _arg_implementation, _arg_proxy)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -540,7 +542,9 @@ func (s *FactoryStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.QueryProcessing(ctx, _arg_type_)
+		var _result []Processing
+		var _err error
+		_result, _err = s.Impl.QueryProcessing(ctx, _arg_type_)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -570,7 +574,9 @@ func (s *FactoryStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.CreateEffect(ctx, _arg_implUuid)
+		var _result IEffect
+		var _err error
+		_result, _err = s.Impl.CreateEffect(ctx, _arg_implUuid)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -604,7 +610,8 @@ func (s *FactoryStub) OnTransaction(
 				_arg_handle = NewEffectProxy(_handleBinder)
 			}
 		}
-		_err := s.Impl.DestroyEffect(ctx, _arg_handle)
+		var _err error
+		_err = s.Impl.DestroyEffect(ctx, _arg_handle)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

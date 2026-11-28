@@ -811,7 +811,8 @@ func (s *Idmap2Stub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetIdmapPath(ctx, _arg_overlayApkPath)
+		var _result string
+		_result, _err = s.Impl.GetIdmapPath(ctx, _arg_overlayApkPath)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -828,7 +829,8 @@ func (s *Idmap2Stub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.RemoveIdmap(ctx, _arg_overlayApkPath)
+		var _result bool
+		_result, _err = s.Impl.RemoveIdmap(ctx, _arg_overlayApkPath)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -861,7 +863,8 @@ func (s *Idmap2Stub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.VerifyIdmap(ctx, _arg_targetApkPath, _arg_overlayApkPath, _arg_overlayName, _arg_fulfilledPolicies, _arg_enforceOverlayable)
+		var _result bool
+		_result, _err = s.Impl.VerifyIdmap(ctx, _arg_targetApkPath, _arg_overlayApkPath, _arg_overlayName, _arg_fulfilledPolicies, _arg_enforceOverlayable)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -894,7 +897,8 @@ func (s *Idmap2Stub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CreateIdmap(ctx, _arg_targetApkPath, _arg_overlayApkPath, _arg_overlayName, _arg_fulfilledPolicies, _arg_enforceOverlayable)
+		var _result string
+		_result, _err = s.Impl.CreateIdmap(ctx, _arg_targetApkPath, _arg_overlayApkPath, _arg_overlayName, _arg_fulfilledPolicies, _arg_enforceOverlayable)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -916,7 +920,9 @@ func (s *Idmap2Stub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.CreateFabricatedOverlay(ctx, _arg_overlay)
+		var _result FabricatedOverlayInfo
+		var _err error
+		_result, _err = s.Impl.CreateFabricatedOverlay(ctx, _arg_overlay)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -933,7 +939,8 @@ func (s *Idmap2Stub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.DeleteFabricatedOverlay(ctx, _arg_path)
+		var _result bool
+		_result, _err = s.Impl.DeleteFabricatedOverlay(ctx, _arg_path)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -943,7 +950,9 @@ func (s *Idmap2Stub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIIdmap2AcquireFabricatedOverlayIterator:
-		_result, _err := s.Impl.AcquireFabricatedOverlayIterator(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.AcquireFabricatedOverlayIterator(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -970,7 +979,8 @@ func (s *Idmap2Stub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.NextFabricatedOverlayInfos(ctx, _arg_iteratorId)
+		var _result []FabricatedOverlayInfo
+		_result, _err = s.Impl.NextFabricatedOverlayInfos(ctx, _arg_iteratorId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -994,7 +1004,8 @@ func (s *Idmap2Stub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.DumpIdmap(ctx, _arg_overlayApkPath)
+		var _result string
+		_result, _err = s.Impl.DumpIdmap(ctx, _arg_overlayApkPath)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

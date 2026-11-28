@@ -184,7 +184,8 @@ func (s *RecognitionServiceManagerCallbackStub) OnTransaction(
 				_arg_service = NewRecognitionServiceProxy(_serviceBinder)
 			}
 		}
-		_err := s.Impl.OnSuccess(ctx, _arg_service)
+		var _err error
+		_err = s.Impl.OnSuccess(ctx, _arg_service)
 		return nil, _err
 	case TransactionIRecognitionServiceManagerCallbackOnError:
 		_arg_errorCode, _err := _data.ReadInt32()

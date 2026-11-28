@@ -131,7 +131,8 @@ func (s *PrintJobStateChangeListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnPrintJobStateChanged(ctx, _arg_printJobId)
+		var _err error
+		_err = s.Impl.OnPrintJobStateChanged(ctx, _arg_printJobId)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

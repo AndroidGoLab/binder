@@ -1233,7 +1233,8 @@ func (s *BluetoothAdvertiseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.StopAdvertisingSet(ctx, _arg_callback, _arg_attributionSource)
+		var _err error
+		_err = s.Impl.StopAdvertisingSet(ctx, _arg_callback, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

@@ -103,7 +103,8 @@ func (s *DreamOverlayCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIDreamOverlayCallbackOnExitRequested:
-		_err := s.Impl.OnExitRequested(ctx)
+		var _err error
+		_err = s.Impl.OnExitRequested(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

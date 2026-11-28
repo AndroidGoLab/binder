@@ -284,7 +284,8 @@ func (s *RcsUceControllerCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnCapabilitiesReceived(ctx, _arg_contactCapabilities)
+		var _err error
+		_err = s.Impl.OnCapabilitiesReceived(ctx, _arg_contactCapabilities)
 		return nil, _err
 	case TransactionIRcsUceControllerCallbackOnComplete:
 		var _arg_details ims.SipDetails
@@ -299,7 +300,8 @@ func (s *RcsUceControllerCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnComplete(ctx, _arg_details)
+		var _err error
+		_err = s.Impl.OnComplete(ctx, _arg_details)
 		return nil, _err
 	case TransactionIRcsUceControllerCallbackOnError:
 		_arg_errorCode, _err := _data.ReadInt32()

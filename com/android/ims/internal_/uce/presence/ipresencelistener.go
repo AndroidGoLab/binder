@@ -719,7 +719,8 @@ func (s *PresenceListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ServiceAvailable(ctx, _arg_statusCode)
+		var _err error
+		_err = s.Impl.ServiceAvailable(ctx, _arg_statusCode)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -740,7 +741,8 @@ func (s *PresenceListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ServiceUnAvailable(ctx, _arg_statusCode)
+		var _err error
+		_err = s.Impl.ServiceUnAvailable(ctx, _arg_statusCode)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -761,7 +763,8 @@ func (s *PresenceListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.PublishTriggering(ctx, _arg_publishTrigger)
+		var _err error
+		_err = s.Impl.PublishTriggering(ctx, _arg_publishTrigger)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -782,7 +785,8 @@ func (s *PresenceListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.CmdStatus(ctx, _arg_cmdStatus)
+		var _err error
+		_err = s.Impl.CmdStatus(ctx, _arg_cmdStatus)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -803,7 +807,8 @@ func (s *PresenceListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SipResponseReceived(ctx, _arg_sipResponse)
+		var _err error
+		_err = s.Impl.SipResponseReceived(ctx, _arg_sipResponse)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -885,7 +890,8 @@ func (s *PresenceListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ListCapInfoReceived(ctx, _arg_rlmiInfo, _arg_resInfo)
+		var _err error
+		_err = s.Impl.ListCapInfoReceived(ctx, _arg_rlmiInfo, _arg_resInfo)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -894,7 +900,8 @@ func (s *PresenceListenerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPresenceListenerUnpublishMessageSent:
-		_err := s.Impl.UnpublishMessageSent(ctx)
+		var _err error
+		_err = s.Impl.UnpublishMessageSent(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

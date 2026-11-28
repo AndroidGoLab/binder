@@ -180,7 +180,8 @@ func (s *PipAnimationListenerStub) OnTransaction(
 
 	switch code {
 	case TransactionIPipAnimationListenerOnPipAnimationStarted:
-		_err := s.Impl.OnPipAnimationStarted(ctx)
+		var _err error
+		_err = s.Impl.OnPipAnimationStarted(ctx)
 		return nil, _err
 	case TransactionIPipAnimationListenerOnPipResourceDimensionsChanged:
 		_arg_cornerRadius, _err := _data.ReadInt32()
@@ -194,7 +195,8 @@ func (s *PipAnimationListenerStub) OnTransaction(
 		_err = s.Impl.OnPipResourceDimensionsChanged(ctx, _arg_cornerRadius, _arg_shadowRadius)
 		return nil, _err
 	case TransactionIPipAnimationListenerOnExpandPip:
-		_err := s.Impl.OnExpandPip(ctx)
+		var _err error
+		_err = s.Impl.OnExpandPip(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

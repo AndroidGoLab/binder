@@ -630,7 +630,8 @@ func (s *GnssConfigurationStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetBlocklist(ctx, _arg_blocklist)
+		var _err error
+		_err = s.Impl.SetBlocklist(ctx, _arg_blocklist)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

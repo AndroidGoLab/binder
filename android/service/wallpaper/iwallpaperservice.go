@@ -323,7 +323,8 @@ func (s *WallpaperServiceStub) OnTransaction(
 			}
 			_arg_windowToken = _windowTokenBinder
 		}
-		_err := s.Impl.Detach(ctx, _arg_windowToken)
+		var _err error
+		_err = s.Impl.Detach(ctx, _arg_windowToken)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

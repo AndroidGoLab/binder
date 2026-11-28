@@ -1045,7 +1045,8 @@ func (s *InCallServiceStub) OnTransaction(
 				_arg_inCallAdapter = NewInCallAdapterProxy(_inCallAdapterBinder)
 			}
 		}
-		_err := s.Impl.SetInCallAdapter(ctx, _arg_inCallAdapter)
+		var _err error
+		_err = s.Impl.SetInCallAdapter(ctx, _arg_inCallAdapter)
 		return nil, _err
 	case TransactionIInCallServiceAddCall:
 		var _arg_call androidTelecom.ParcelableCall
@@ -1060,7 +1061,8 @@ func (s *InCallServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.AddCall(ctx, _arg_call)
+		var _err error
+		_err = s.Impl.AddCall(ctx, _arg_call)
 		return nil, _err
 	case TransactionIInCallServiceUpdateCall:
 		var _arg_call androidTelecom.ParcelableCall
@@ -1075,7 +1077,8 @@ func (s *InCallServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.UpdateCall(ctx, _arg_call)
+		var _err error
+		_err = s.Impl.UpdateCall(ctx, _arg_call)
 		return nil, _err
 	case TransactionIInCallServiceSetPostDial:
 		_arg_callId, _err := _data.ReadString16()
@@ -1112,7 +1115,8 @@ func (s *InCallServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnCallAudioStateChanged(ctx, _arg_callAudioState)
+		var _err error
+		_err = s.Impl.OnCallAudioStateChanged(ctx, _arg_callAudioState)
 		return nil, _err
 	case TransactionIInCallServiceOnCallEndpointChanged:
 		var _arg_callEndpoint androidTelecom.CallEndpoint
@@ -1127,7 +1131,8 @@ func (s *InCallServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnCallEndpointChanged(ctx, _arg_callEndpoint)
+		var _err error
+		_err = s.Impl.OnCallEndpointChanged(ctx, _arg_callEndpoint)
 		return nil, _err
 	case TransactionIInCallServiceOnAvailableCallEndpointsChanged:
 		var _arg_availableCallEndpoints []androidTelecom.CallEndpoint
@@ -1154,7 +1159,8 @@ func (s *InCallServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnAvailableCallEndpointsChanged(ctx, _arg_availableCallEndpoints)
+		var _err error
+		_err = s.Impl.OnAvailableCallEndpointsChanged(ctx, _arg_availableCallEndpoints)
 		return nil, _err
 	case TransactionIInCallServiceOnMuteStateChanged:
 		_arg_isMuted, _err := _data.ReadBool()
@@ -1178,7 +1184,8 @@ func (s *InCallServiceStub) OnTransaction(
 		_err = s.Impl.OnCanAddCallChanged(ctx, _arg_canAddCall)
 		return nil, _err
 	case TransactionIInCallServiceSilenceRinger:
-		_err := s.Impl.SilenceRinger(ctx)
+		var _err error
+		_err = s.Impl.SilenceRinger(ctx)
 		return nil, _err
 	case TransactionIInCallServiceOnConnectionEvent:
 		_arg_callId, _err := _data.ReadString16()

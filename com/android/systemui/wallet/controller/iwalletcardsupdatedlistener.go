@@ -182,7 +182,8 @@ func (s *WalletCardsUpdatedListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.RegisterNewWalletCards(ctx, _arg_cards)
+		var _err error
+		_err = s.Impl.RegisterNewWalletCards(ctx, _arg_cards)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

@@ -29,7 +29,7 @@ type ICameraDeviceCallback interface {
 	AsBinder() binder.IBinder
 	Notify(ctx context.Context, msgs []NotifyMsg) error
 	ProcessCaptureResult(ctx context.Context, results []CaptureResult) error
-	RequestStreamBuffers(ctx context.Context, bufReqs []BufferRequest, buffers *[]StreamBufferRet) (BufferRequestStatus, error)
+	RequestStreamBuffers(ctx context.Context, bufReqs []BufferRequest, buffersLen int) (BufferRequestStatus, []StreamBufferRet, error)
 	ReturnStreamBuffers(ctx context.Context, buffers []StreamBuffer) error
 }
 
@@ -204,11 +204,8 @@ func (p *CameraDeviceCallbackProxy) ProcessCaptureResult(
 func (p *CameraDeviceCallbackProxy) RequestStreamBuffers(
 	ctx context.Context,
 	bufReqs []BufferRequest,
-	buffers *[]StreamBufferRet,
-) (_result BufferRequestStatus, _err error) {
-	if buffers == nil {
-		return _result, fmt.Errorf("%s: nil buffers destination", DescriptorICameraDeviceCallback+"."+MethodICameraDeviceCallbackRequestStreamBuffers)
-	}
+	buffersLen int,
+) (_result BufferRequestStatus, _outBuffers []StreamBufferRet, _err error) {
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -228,18 +225,18 @@ func (p *CameraDeviceCallbackProxy) RequestStreamBuffers(
 			for _, _item := range bufReqs {
 				_data.WriteInt32(1)
 				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _result, _outBuffers, _err
 				}
 			}
 		}
-		_data.WriteInt32(int32(len((*buffers))))
+		_data.WriteInt32(int32(buffersLen))
 	} else {
 		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICameraDeviceCallback+"."+MethodICameraDeviceCallbackRequestStreamBuffers, _di, _err)
+					return _result, _outBuffers, fmt.Errorf("%s: device parameter %d: %w", DescriptorICameraDeviceCallback+"."+MethodICameraDeviceCallbackRequestStreamBuffers, _di, _err)
 				}
 			case 0:
 				{
@@ -247,19 +244,19 @@ func (p *CameraDeviceCallbackProxy) RequestStreamBuffers(
 					for _, _item := range bufReqs {
 						_data.WriteInt32(1)
 						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
-							return _result, _err
+							return _result, _outBuffers, _err
 						}
 					}
 				}
 			case 1:
-				_data.WriteInt32(int32(len((*buffers))))
+				_data.WriteInt32(int32(buffersLen))
 			}
 		}
 	}
 
 	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICameraDeviceCallback, MethodICameraDeviceCallbackRequestStreamBuffers, TransactionICameraDeviceCallbackRequestStreamBuffers)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICameraDeviceCallback, MethodICameraDeviceCallbackRequestStreamBuffers, _err)
+		return _result, _outBuffers, fmt.Errorf("resolving %s.%s: %w", DescriptorICameraDeviceCallback, MethodICameraDeviceCallbackRequestStreamBuffers, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
@@ -272,41 +269,41 @@ func (p *CameraDeviceCallbackProxy) RequestStreamBuffers(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _result, _outBuffers, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICameraDeviceCallback+"."+MethodICameraDeviceCallbackRequestStreamBuffers)
+		return _result, _outBuffers, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICameraDeviceCallback+"."+MethodICameraDeviceCallbackRequestStreamBuffers)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _result, _outBuffers, _err
 	}
 
 	_raw, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _result, _outBuffers, _err
 	}
 	_result = BufferRequestStatus(_raw)
 	if _paramMap == nil {
 		_outCount0, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _err
+			return _result, _outBuffers, _err
 		}
 		if _outCount0 > 1000000 {
-			return _result, fmt.Errorf("array count too large: %d", _outCount0)
+			return _result, _outBuffers, fmt.Errorf("array count too large: %d", _outCount0)
 		}
 		if _outCount0 >= 0 {
-			(*buffers) = make([]StreamBufferRet, _outCount0)
+			_outBuffers = make([]StreamBufferRet, _outCount0)
 			for _i := int32(0); _i < _outCount0; _i++ {
 				if _, _err = _reply.ReadInt32(); _err != nil {
-					return _result, _err
+					return _result, _outBuffers, _err
 				}
-				if _err = (*buffers)[_i].UnmarshalParcel(_reply); _err != nil {
-					return _result, _err
+				if _err = _outBuffers[_i].UnmarshalParcel(_reply); _err != nil {
+					return _result, _outBuffers, _err
 				}
 			}
 		} else {
-			(*buffers) = nil
+			_outBuffers = nil
 		}
 	} else {
 		for _, _pi := range _paramMap {
@@ -314,29 +311,29 @@ func (p *CameraDeviceCallbackProxy) RequestStreamBuffers(
 			case 1:
 				_outCount1, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _result, _outBuffers, _err
 				}
 				if _outCount1 > 1000000 {
-					return _result, fmt.Errorf("array count too large: %d", _outCount1)
+					return _result, _outBuffers, fmt.Errorf("array count too large: %d", _outCount1)
 				}
 				if _outCount1 >= 0 {
-					(*buffers) = make([]StreamBufferRet, _outCount1)
+					_outBuffers = make([]StreamBufferRet, _outCount1)
 					for _i := int32(0); _i < _outCount1; _i++ {
 						if _, _err = _reply.ReadInt32(); _err != nil {
-							return _result, _err
+							return _result, _outBuffers, _err
 						}
-						if _err = (*buffers)[_i].UnmarshalParcel(_reply); _err != nil {
-							return _result, _err
+						if _err = _outBuffers[_i].UnmarshalParcel(_reply); _err != nil {
+							return _result, _outBuffers, _err
 						}
 					}
 				} else {
-					(*buffers) = nil
+					_outBuffers = nil
 				}
 			}
 		}
 	}
 
-	return _result, nil
+	return _result, _outBuffers, nil
 }
 
 func (p *CameraDeviceCallbackProxy) ReturnStreamBuffers(
@@ -463,7 +460,8 @@ func (s *CameraDeviceCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.Notify(ctx, _arg_msgs)
+		var _err error
+		_err = s.Impl.Notify(ctx, _arg_msgs)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -496,7 +494,8 @@ func (s *CameraDeviceCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ProcessCaptureResult(ctx, _arg_results)
+		var _err error
+		_err = s.Impl.ProcessCaptureResult(ctx, _arg_results)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -529,7 +528,7 @@ func (s *CameraDeviceCallbackStub) OnTransaction(
 				}
 			}
 		}
-		var _arg_buffers []StreamBufferRet
+		var _arg_buffersLen int
 		{
 			_outLen, _err := _data.ReadInt32()
 			if _err != nil {
@@ -538,11 +537,12 @@ func (s *CameraDeviceCallbackStub) OnTransaction(
 			if _outLen > 1000000 {
 				return nil, fmt.Errorf("out array length too large: %d", _outLen)
 			}
-			if _outLen >= 0 {
-				_arg_buffers = make([]StreamBufferRet, _outLen)
-			}
+			_arg_buffersLen = int(_outLen)
 		}
-		_result, _err := s.Impl.RequestStreamBuffers(ctx, _arg_bufReqs, &_arg_buffers)
+		var _result BufferRequestStatus
+		var _arg_buffers []StreamBufferRet
+		var _err error
+		_result, _arg_buffers, _err = s.Impl.RequestStreamBuffers(ctx, _arg_bufReqs, _arg_buffersLen)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -585,7 +585,8 @@ func (s *CameraDeviceCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ReturnStreamBuffers(ctx, _arg_buffers)
+		var _err error
+		_err = s.Impl.ReturnStreamBuffers(ctx, _arg_buffers)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -604,7 +605,7 @@ func (s *CameraDeviceCallbackStub) OnTransaction(
 type ICameraDeviceCallbackServer interface {
 	Notify(ctx context.Context, msgs []NotifyMsg) error
 	ProcessCaptureResult(ctx context.Context, results []CaptureResult) error
-	RequestStreamBuffers(ctx context.Context, bufReqs []BufferRequest, buffers *[]StreamBufferRet) (BufferRequestStatus, error)
+	RequestStreamBuffers(ctx context.Context, bufReqs []BufferRequest, buffersLen int) (BufferRequestStatus, []StreamBufferRet, error)
 	ReturnStreamBuffers(ctx context.Context, buffers []StreamBuffer) error
 }
 
@@ -634,9 +635,9 @@ func (w *cameraDeviceCallbackStubWrapper) ProcessCaptureResult(
 func (w *cameraDeviceCallbackStubWrapper) RequestStreamBuffers(
 	ctx context.Context,
 	bufReqs []BufferRequest,
-	buffers *[]StreamBufferRet,
-) (BufferRequestStatus, error) {
-	return w.impl.RequestStreamBuffers(ctx, bufReqs, buffers)
+	buffersLen int,
+) (BufferRequestStatus, []StreamBufferRet, error) {
+	return w.impl.RequestStreamBuffers(ctx, bufReqs, buffersLen)
 }
 
 func (w *cameraDeviceCallbackStubWrapper) ReturnStreamBuffers(

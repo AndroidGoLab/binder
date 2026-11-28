@@ -154,13 +154,16 @@ func (s *VirtualDisplayCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIVirtualDisplayCallbackOnPaused:
-		_err := s.Impl.OnPaused(ctx)
+		var _err error
+		_err = s.Impl.OnPaused(ctx)
 		return nil, _err
 	case TransactionIVirtualDisplayCallbackOnResumed:
-		_err := s.Impl.OnResumed(ctx)
+		var _err error
+		_err = s.Impl.OnResumed(ctx)
 		return nil, _err
 	case TransactionIVirtualDisplayCallbackOnStopped:
-		_err := s.Impl.OnStopped(ctx)
+		var _err error
+		_err = s.Impl.OnStopped(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

@@ -443,7 +443,8 @@ func (s *MediaCasServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CreateDescrambler(ctx, _arg_CA_system_id)
+		var _result IDescrambler
+		_result, _err = s.Impl.CreateDescrambler(ctx, _arg_CA_system_id)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -481,7 +482,8 @@ func (s *MediaCasServiceStub) OnTransaction(
 				_arg_listener = NewCasListenerProxy(_listenerBinder)
 			}
 		}
-		_result, _err := s.Impl.CreatePlugin(ctx, _arg_CA_system_id, _arg_listener)
+		var _result ICas
+		_result, _err = s.Impl.CreatePlugin(ctx, _arg_CA_system_id, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -505,7 +507,9 @@ func (s *MediaCasServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaCasServiceEnumeratePlugins:
-		_result, _err := s.Impl.EnumeratePlugins(ctx)
+		var _result []AidlCasPluginDescriptor
+		var _err error
+		_result, _err = s.Impl.EnumeratePlugins(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -527,7 +531,8 @@ func (s *MediaCasServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsDescramblerSupported(ctx, _arg_CA_system_id)
+		var _result bool
+		_result, _err = s.Impl.IsDescramblerSupported(ctx, _arg_CA_system_id)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -541,7 +546,8 @@ func (s *MediaCasServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsSystemIdSupported(ctx, _arg_CA_system_id)
+		var _result bool
+		_result, _err = s.Impl.IsSystemIdSupported(ctx, _arg_CA_system_id)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

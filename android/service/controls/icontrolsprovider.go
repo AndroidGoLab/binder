@@ -351,7 +351,8 @@ func (s *ControlsProviderStub) OnTransaction(
 				_arg_subscriber = NewControlsSubscriberProxy(_subscriberBinder)
 			}
 		}
-		_err := s.Impl.Load(ctx, _arg_subscriber)
+		var _err error
+		_err = s.Impl.Load(ctx, _arg_subscriber)
 		return nil, _err
 	case TransactionIControlsProviderLoadSuggested:
 		var _arg_subscriber IControlsSubscriber
@@ -364,7 +365,8 @@ func (s *ControlsProviderStub) OnTransaction(
 				_arg_subscriber = NewControlsSubscriberProxy(_subscriberBinder)
 			}
 		}
-		_err := s.Impl.LoadSuggested(ctx, _arg_subscriber)
+		var _err error
+		_err = s.Impl.LoadSuggested(ctx, _arg_subscriber)
 		return nil, _err
 	case TransactionIControlsProviderSubscribe:
 		var _arg_controlIds []string
@@ -396,7 +398,8 @@ func (s *ControlsProviderStub) OnTransaction(
 				_arg_subscriber = NewControlsSubscriberProxy(_subscriberBinder)
 			}
 		}
-		_err := s.Impl.Subscribe(ctx, _arg_controlIds, _arg_subscriber)
+		var _err error
+		_err = s.Impl.Subscribe(ctx, _arg_controlIds, _arg_subscriber)
 		return nil, _err
 	case TransactionIControlsProviderAction:
 		_arg_controlId, _err := _data.ReadString16()

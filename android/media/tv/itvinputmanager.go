@@ -5956,7 +5956,9 @@ func (s *TvInputManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetTvInputList(ctx)
+		var _result []TvInputInfo
+		var _err error
+		_result, _err = s.Impl.GetTvInputList(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5995,7 +5997,8 @@ func (s *TvInputManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetTvInputInfo(ctx, _arg_inputId)
+		var _result TvInputInfo
+		_result, _err = s.Impl.GetTvInputInfo(ctx, _arg_inputId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6035,7 +6038,8 @@ func (s *TvInputManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.UpdateTvInputInfo(ctx, _arg_inputInfo)
+		var _err error
+		_err = s.Impl.UpdateTvInputInfo(ctx, _arg_inputInfo)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6063,7 +6067,8 @@ func (s *TvInputManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetTvInputState(ctx, _arg_inputId)
+		var _result int32
+		_result, _err = s.Impl.GetTvInputState(ctx, _arg_inputId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6080,7 +6085,8 @@ func (s *TvInputManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAvailableExtensionInterfaceNames(ctx, _arg_inputId)
+		var _result []string
+		_result, _err = s.Impl.GetAvailableExtensionInterfaceNames(ctx, _arg_inputId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6108,7 +6114,8 @@ func (s *TvInputManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetExtensionInterface(ctx, _arg_inputId, _arg_name)
+		var _result binder.IBinder
+		_result, _err = s.Impl.GetExtensionInterface(ctx, _arg_inputId, _arg_name)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6135,7 +6142,9 @@ func (s *TvInputManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetTvContentRatingSystemList(ctx)
+		var _result []TvContentRatingSystemInfo
+		var _err error
+		_result, _err = s.Impl.GetTvContentRatingSystemList(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6168,7 +6177,8 @@ func (s *TvInputManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.RegisterCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.RegisterCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6202,7 +6212,8 @@ func (s *TvInputManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.UnregisterCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.UnregisterCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6226,7 +6237,9 @@ func (s *TvInputManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsParentalControlsEnabled(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsParentalControlsEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6259,7 +6272,8 @@ func (s *TvInputManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsRatingBlocked(ctx, _arg_rating)
+		var _result bool
+		_result, _err = s.Impl.IsRatingBlocked(ctx, _arg_rating)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6272,7 +6286,9 @@ func (s *TvInputManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetBlockedRatings(ctx)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.GetBlockedRatings(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6390,7 +6406,8 @@ func (s *TvInputManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.ReleaseSession(ctx, _arg_sessionToken)
+		var _err error
+		_err = s.Impl.ReleaseSession(ctx, _arg_sessionToken)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6415,7 +6432,8 @@ func (s *TvInputManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetClientPid(ctx, _arg_sessionId)
+		var _result int32
+		_result, _err = s.Impl.GetClientPid(ctx, _arg_sessionId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6433,7 +6451,8 @@ func (s *TvInputManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetClientPriority(ctx, _arg_useCase, _arg_sessionId)
+		var _result int32
+		_result, _err = s.Impl.GetClientPriority(ctx, _arg_useCase, _arg_sessionId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6454,7 +6473,8 @@ func (s *TvInputManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.SetMainSession(ctx, _arg_sessionToken)
+		var _err error
+		_err = s.Impl.SetMainSession(ctx, _arg_sessionToken)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6498,7 +6518,8 @@ func (s *TvInputManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.SetSurface(ctx, _arg_sessionToken, _arg_surface)
+		var _err error
+		_err = s.Impl.SetSurface(ctx, _arg_sessionToken, _arg_surface)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6634,7 +6655,8 @@ func (s *TvInputManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.Tune(ctx, _arg_sessionToken, _arg_channelUri, _arg_params)
+		var _err error
+		_err = s.Impl.Tune(ctx, _arg_sessionToken, _arg_channelUri, _arg_params)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6886,7 +6908,8 @@ func (s *TvInputManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.CreateOverlayView(ctx, _arg_sessionToken, _arg_windowToken, _arg_frame)
+		var _err error
+		_err = s.Impl.CreateOverlayView(ctx, _arg_sessionToken, _arg_windowToken, _arg_frame)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6930,7 +6953,8 @@ func (s *TvInputManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.RelayoutOverlayView(ctx, _arg_sessionToken, _arg_frame)
+		var _err error
+		_err = s.Impl.RelayoutOverlayView(ctx, _arg_sessionToken, _arg_frame)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6962,7 +6986,8 @@ func (s *TvInputManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.RemoveOverlayView(ctx, _arg_sessionToken)
+		var _err error
+		_err = s.Impl.RemoveOverlayView(ctx, _arg_sessionToken)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -7042,7 +7067,8 @@ func (s *TvInputManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.TimeShiftPlay(ctx, _arg_sessionToken, _arg_recordedProgramUri)
+		var _err error
+		_err = s.Impl.TimeShiftPlay(ctx, _arg_sessionToken, _arg_recordedProgramUri)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -7074,7 +7100,8 @@ func (s *TvInputManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.TimeShiftPause(ctx, _arg_sessionToken)
+		var _err error
+		_err = s.Impl.TimeShiftPause(ctx, _arg_sessionToken)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -7106,7 +7133,8 @@ func (s *TvInputManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.TimeShiftResume(ctx, _arg_sessionToken)
+		var _err error
+		_err = s.Impl.TimeShiftResume(ctx, _arg_sessionToken)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -7186,7 +7214,8 @@ func (s *TvInputManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.TimeShiftSetPlaybackParams(ctx, _arg_sessionToken, _arg_params)
+		var _err error
+		_err = s.Impl.TimeShiftSetPlaybackParams(ctx, _arg_sessionToken, _arg_params)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -7282,7 +7311,9 @@ func (s *TvInputManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetCurrentTunedInfos(ctx)
+		var _result []TunedInfo
+		var _err error
+		_result, _err = s.Impl.GetCurrentTunedInfos(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7337,7 +7368,8 @@ func (s *TvInputManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.StartRecording(ctx, _arg_sessionToken, _arg_programUri, _arg_params)
+		var _err error
+		_err = s.Impl.StartRecording(ctx, _arg_sessionToken, _arg_programUri, _arg_params)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -7369,7 +7401,8 @@ func (s *TvInputManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.StopRecording(ctx, _arg_sessionToken)
+		var _err error
+		_err = s.Impl.StopRecording(ctx, _arg_sessionToken)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -7413,7 +7446,8 @@ func (s *TvInputManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.PauseRecording(ctx, _arg_sessionToken, _arg_params)
+		var _err error
+		_err = s.Impl.PauseRecording(ctx, _arg_sessionToken, _arg_params)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -7457,7 +7491,8 @@ func (s *TvInputManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.ResumeRecording(ctx, _arg_sessionToken, _arg_params)
+		var _err error
+		_err = s.Impl.ResumeRecording(ctx, _arg_sessionToken, _arg_params)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -7489,7 +7524,8 @@ func (s *TvInputManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.ResumePlayback(ctx, _arg_sessionToken)
+		var _err error
+		_err = s.Impl.ResumePlayback(ctx, _arg_sessionToken)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -7569,7 +7605,8 @@ func (s *TvInputManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.RequestBroadcastInfo(ctx, _arg_sessionToken, _arg_request)
+		var _err error
+		_err = s.Impl.RequestBroadcastInfo(ctx, _arg_sessionToken, _arg_request)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -7649,7 +7686,8 @@ func (s *TvInputManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.RequestAd(ctx, _arg_sessionToken, _arg_request)
+		var _err error
+		_err = s.Impl.RequestAd(ctx, _arg_sessionToken, _arg_request)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -7693,7 +7731,8 @@ func (s *TvInputManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.NotifyAdBufferReady(ctx, _arg_sessionToken, _arg_buffer)
+		var _err error
+		_err = s.Impl.NotifyAdBufferReady(ctx, _arg_sessionToken, _arg_buffer)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -7802,7 +7841,9 @@ func (s *TvInputManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInputManagerGetHardwareList:
-		_result, _err := s.Impl.GetHardwareList(ctx)
+		var _result []TvInputHardwareInfo
+		var _err error
+		_result, _err = s.Impl.GetHardwareList(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7859,7 +7900,8 @@ func (s *TvInputManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.AcquireTvInputHardware(ctx, _arg_deviceId, _arg_callback, _arg_info, _arg_tvInputSessionId, _arg_priorityHint)
+		var _result ITvInputHardware
+		_result, _err = s.Impl.AcquireTvInputHardware(ctx, _arg_deviceId, _arg_callback, _arg_info, _arg_tvInputSessionId, _arg_priorityHint)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -7928,7 +7970,8 @@ func (s *TvInputManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAvailableTvStreamConfigList(ctx, _arg_inputId)
+		var _result []TvStreamConfig
+		_result, _err = s.Impl.GetAvailableTvStreamConfigList(ctx, _arg_inputId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7979,7 +8022,8 @@ func (s *TvInputManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CaptureFrame(ctx, _arg_inputId, _arg_surface, _arg_config)
+		var _result bool
+		_result, _err = s.Impl.CaptureFrame(ctx, _arg_inputId, _arg_surface, _arg_config)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7992,7 +8036,9 @@ func (s *TvInputManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsSingleSessionActive(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsSingleSessionActive(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -8002,7 +8048,9 @@ func (s *TvInputManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionITvInputManagerGetDvbDeviceList:
-		_result, _err := s.Impl.GetDvbDeviceList(ctx)
+		var _result []DvbDeviceInfo
+		var _err error
+		_result, _err = s.Impl.GetDvbDeviceList(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -8038,7 +8086,8 @@ func (s *TvInputManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.OpenDvbDevice(ctx, _arg_info, _arg_device)
+		var _result int32
+		_result, _err = s.Impl.OpenDvbDevice(ctx, _arg_info, _arg_device)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -8063,7 +8112,8 @@ func (s *TvInputManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.SendTvInputNotifyIntent(ctx, _arg_intent)
+		var _err error
+		_err = s.Impl.SendTvInputNotifyIntent(ctx, _arg_intent)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -8099,7 +8149,8 @@ func (s *TvInputManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.RequestChannelBrowsable(ctx, _arg_channelUri)
+		var _err error
+		_err = s.Impl.RequestChannelBrowsable(ctx, _arg_channelUri)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

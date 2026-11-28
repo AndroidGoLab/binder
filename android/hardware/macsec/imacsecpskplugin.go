@@ -543,7 +543,8 @@ func (s *MacsecPskPluginStub) OnTransaction(
 			}
 			_arg_CKN = _bytes
 		}
-		_err := s.Impl.AddTestKey(ctx, _arg_keyId, _arg_CAK, _arg_CKN)
+		var _err error
+		_err = s.Impl.AddTestKey(ctx, _arg_keyId, _arg_CAK, _arg_CKN)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -568,7 +569,9 @@ func (s *MacsecPskPluginStub) OnTransaction(
 			}
 			_arg_data = _bytes
 		}
-		_result, _err := s.Impl.CalcIcv(ctx, _arg_keyId, _arg_data)
+		var _result []byte
+		var _err error
+		_result, _err = s.Impl.CalcIcv(ctx, _arg_keyId, _arg_data)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -602,7 +605,8 @@ func (s *MacsecPskPluginStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GenerateSak(ctx, _arg_keyId, _arg_data, _arg_sakLength)
+		var _result []byte
+		_result, _err = s.Impl.GenerateSak(ctx, _arg_keyId, _arg_data, _arg_sakLength)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -632,7 +636,9 @@ func (s *MacsecPskPluginStub) OnTransaction(
 			}
 			_arg_sak = _bytes
 		}
-		_result, _err := s.Impl.WrapSak(ctx, _arg_keyId, _arg_sak)
+		var _result []byte
+		var _err error
+		_result, _err = s.Impl.WrapSak(ctx, _arg_keyId, _arg_sak)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -662,7 +668,9 @@ func (s *MacsecPskPluginStub) OnTransaction(
 			}
 			_arg_sak = _bytes
 		}
-		_result, _err := s.Impl.UnwrapSak(ctx, _arg_keyId, _arg_sak)
+		var _result []byte
+		var _err error
+		_result, _err = s.Impl.UnwrapSak(ctx, _arg_keyId, _arg_sak)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

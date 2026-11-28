@@ -1304,7 +1304,8 @@ func (s *TunerStub) OnTransaction(
 
 	switch code {
 	case TransactionITunerClose:
-		_err := s.Impl.Close(ctx)
+		var _err error
+		_err = s.Impl.Close(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1313,7 +1314,9 @@ func (s *TunerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerIsClosed:
-		_result, _err := s.Impl.IsClosed(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsClosed(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1335,7 +1338,8 @@ func (s *TunerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetConfiguration(ctx, _arg_config)
+		var _err error
+		_err = s.Impl.SetConfiguration(ctx, _arg_config)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1344,7 +1348,9 @@ func (s *TunerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerGetConfiguration:
-		_result, _err := s.Impl.GetConfiguration(ctx)
+		var _result RadioManagerBandConfig
+		var _err error
+		_result, _err = s.Impl.GetConfiguration(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1370,7 +1376,9 @@ func (s *TunerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerIsMuted:
-		_result, _err := s.Impl.IsMuted(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsMuted(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1426,7 +1434,8 @@ func (s *TunerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.Tune(ctx, _arg_selector)
+		var _err error
+		_err = s.Impl.Tune(ctx, _arg_selector)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1435,7 +1444,8 @@ func (s *TunerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerCancel:
-		_err := s.Impl.Cancel(ctx)
+		var _err error
+		_err = s.Impl.Cancel(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1444,7 +1454,8 @@ func (s *TunerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerCancelAnnouncement:
-		_err := s.Impl.CancelAnnouncement(ctx)
+		var _err error
+		_err = s.Impl.CancelAnnouncement(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1457,7 +1468,8 @@ func (s *TunerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetImage(ctx, _arg_id)
+		var _result graphics.Bitmap
+		_result, _err = s.Impl.GetImage(ctx, _arg_id)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1470,7 +1482,9 @@ func (s *TunerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionITunerStartBackgroundScan:
-		_result, _err := s.Impl.StartBackgroundScan(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.StartBackgroundScan(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1492,7 +1506,8 @@ func (s *TunerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.StartProgramListUpdates(ctx, _arg_filter)
+		var _err error
+		_err = s.Impl.StartProgramListUpdates(ctx, _arg_filter)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1501,7 +1516,8 @@ func (s *TunerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerStopProgramListUpdates:
-		_err := s.Impl.StopProgramListUpdates(ctx)
+		var _err error
+		_err = s.Impl.StopProgramListUpdates(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1514,7 +1530,8 @@ func (s *TunerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsConfigFlagSupported(ctx, _arg_flag)
+		var _result bool
+		_result, _err = s.Impl.IsConfigFlagSupported(ctx, _arg_flag)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1528,7 +1545,8 @@ func (s *TunerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsConfigFlagSet(ctx, _arg_flag)
+		var _result bool
+		_result, _err = s.Impl.IsConfigFlagSet(ctx, _arg_flag)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1576,7 +1594,9 @@ func (s *TunerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.SetParameters(ctx, _arg_parameters)
+		var _result map[string]string
+		var _err error
+		_result, _err = s.Impl.SetParameters(ctx, _arg_parameters)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1613,7 +1633,9 @@ func (s *TunerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetParameters(ctx, _arg_keys)
+		var _result map[string]string
+		var _err error
+		_result, _err = s.Impl.GetParameters(ctx, _arg_keys)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

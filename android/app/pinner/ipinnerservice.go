@@ -126,7 +126,9 @@ func (s *PinnerServiceStub) OnTransaction(
 
 	switch code {
 	case TransactionIPinnerServiceGetPinnerStats:
-		_result, _err := s.Impl.GetPinnerStats(ctx)
+		var _result []PinnedFileStat
+		var _err error
+		_result, _err = s.Impl.GetPinnerStats(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

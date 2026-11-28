@@ -131,7 +131,8 @@ func (s *CarPowerPolicyChangeCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnPolicyChanged(ctx, _arg_policy)
+		var _err error
+		_err = s.Impl.OnPolicyChanged(ctx, _arg_policy)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

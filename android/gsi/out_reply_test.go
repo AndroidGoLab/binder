@@ -53,8 +53,7 @@ func TestGetAvbPublicKeyReadsResultFirst(t *testing.T) {
 	key := AvbPublicKey{Bytes: []byte{1, 2, 3}, Sha1: []byte{4}}
 	require.NoError(t, key.MarshalParcel(ctx, reply))
 	proxy := NewGsiServiceProxy(binder.NewProxyBinder(&gsiKeyTransport{reply: reply}, binder.CallerIdentity{}, 1))
-	var gotKey AvbPublicKey
-	got, err := proxy.GetAvbPublicKey(ctx, &gotKey)
+	got, gotKey, err := proxy.GetAvbPublicKey(ctx)
 	require.NoError(t, err)
 	require.Zero(t, got)
 	require.Equal(t, key, gotKey)

@@ -382,7 +382,8 @@ func (s *SupplicantStaNetworkCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionISupplicantStaNetworkCallbackOnNetworkEapIdentityRequest:
-		_err := s.Impl.OnNetworkEapIdentityRequest(ctx)
+		var _err error
+		_err = s.Impl.OnNetworkEapIdentityRequest(ctx)
 		return nil, _err
 	case TransactionISupplicantStaNetworkCallbackOnNetworkEapSimGsmAuthRequest:
 		var _arg_params NetworkRequestEapSimGsmAuthParams
@@ -397,7 +398,8 @@ func (s *SupplicantStaNetworkCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnNetworkEapSimGsmAuthRequest(ctx, _arg_params)
+		var _err error
+		_err = s.Impl.OnNetworkEapSimGsmAuthRequest(ctx, _arg_params)
 		return nil, _err
 	case TransactionISupplicantStaNetworkCallbackOnNetworkEapSimUmtsAuthRequest:
 		var _arg_params NetworkRequestEapSimUmtsAuthParams
@@ -412,7 +414,8 @@ func (s *SupplicantStaNetworkCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnNetworkEapSimUmtsAuthRequest(ctx, _arg_params)
+		var _err error
+		_err = s.Impl.OnNetworkEapSimUmtsAuthRequest(ctx, _arg_params)
 		return nil, _err
 	case TransactionISupplicantStaNetworkCallbackOnTransitionDisable:
 		_raw_ind, _err := _data.ReadInt32()
@@ -454,7 +457,8 @@ func (s *SupplicantStaNetworkCallbackStub) OnTransaction(
 		_err = s.Impl.OnServerCertificateAvailable(ctx, _arg_depth, _arg_subject, _arg_certHash, _arg_certBlob)
 		return nil, _err
 	case TransactionISupplicantStaNetworkCallbackOnPermanentIdReqDenied:
-		_err := s.Impl.OnPermanentIdReqDenied(ctx)
+		var _err error
+		_err = s.Impl.OnPermanentIdReqDenied(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

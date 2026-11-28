@@ -193,7 +193,8 @@ func (s *NearbyMediaDevicesProviderStub) OnTransaction(
 				_arg_callback = NewNearbyMediaDevicesUpdateCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.RegisterNearbyDevicesCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.RegisterNearbyDevicesCallback(ctx, _arg_callback)
 		return nil, _err
 	case TransactionINearbyMediaDevicesProviderUnregisterNearbyDevicesCallback:
 		var _arg_callback INearbyMediaDevicesUpdateCallback
@@ -206,7 +207,8 @@ func (s *NearbyMediaDevicesProviderStub) OnTransaction(
 				_arg_callback = NewNearbyMediaDevicesUpdateCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.UnregisterNearbyDevicesCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.UnregisterNearbyDevicesCallback(ctx, _arg_callback)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

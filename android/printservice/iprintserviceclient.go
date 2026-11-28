@@ -905,7 +905,9 @@ func (s *PrintServiceClientStub) OnTransaction(
 
 	switch code {
 	case TransactionIPrintServiceClientGetPrintJobInfos:
-		_result, _err := s.Impl.GetPrintJobInfos(ctx)
+		var _result []types.PrintJobInfo
+		var _err error
+		_result, _err = s.Impl.GetPrintJobInfos(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -937,7 +939,9 @@ func (s *PrintServiceClientStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetPrintJobInfo(ctx, _arg_printJobId)
+		var _result types.PrintJobInfo
+		var _err error
+		_result, _err = s.Impl.GetPrintJobInfo(ctx, _arg_printJobId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -970,7 +974,8 @@ func (s *PrintServiceClientStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetPrintJobState(ctx, _arg_printJobId, _arg_state, _arg_error_)
+		var _result bool
+		_result, _err = s.Impl.SetPrintJobState(ctx, _arg_printJobId, _arg_state, _arg_error_)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -996,7 +1001,8 @@ func (s *PrintServiceClientStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetPrintJobTag(ctx, _arg_printJobId, _arg_tag)
+		var _result bool
+		_result, _err = s.Impl.SetPrintJobTag(ctx, _arg_printJobId, _arg_tag)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1140,7 +1146,8 @@ func (s *PrintServiceClientStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnPrintersAdded(ctx, _arg_printers)
+		var _err error
+		_err = s.Impl.OnPrintersAdded(ctx, _arg_printers)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1161,7 +1168,8 @@ func (s *PrintServiceClientStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnPrintersRemoved(ctx, _arg_printerIds)
+		var _err error
+		_err = s.Impl.OnPrintersRemoved(ctx, _arg_printerIds)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1194,7 +1202,8 @@ func (s *PrintServiceClientStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnCustomPrinterIconLoaded(ctx, _arg_printerId, _arg_icon)
+		var _err error
+		_err = s.Impl.OnCustomPrinterIconLoaded(ctx, _arg_printerId, _arg_icon)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

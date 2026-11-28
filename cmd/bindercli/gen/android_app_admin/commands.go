@@ -6230,7 +6230,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GenerateKeyPair() *cobra.Command 
 			}
 
 			var flagAttestationChain keymaster.KeymasterCertificateChain
-			result, err := svcProxy.GenerateKeyPair(ctx, flagWho, flagCallerPackage, flagAlgorithm, flagKeySpec, flagIdAttestationFlags, &flagAttestationChain)
+			result, flagAttestationChain, err := svcProxy.GenerateKeyPair(ctx, flagWho, flagCallerPackage, flagAlgorithm, flagKeySpec, flagIdAttestationFlags)
 			if err != nil {
 				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GenerateKeyPair: %w", err)
 			}

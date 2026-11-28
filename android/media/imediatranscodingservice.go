@@ -235,7 +235,8 @@ func (s *MediaTranscodingServiceStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.RegisterClient(ctx, _arg_callback, _arg_clientName)
+		var _result ITranscodingClient
+		_result, _err = s.Impl.RegisterClient(ctx, _arg_callback, _arg_clientName)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -259,7 +260,9 @@ func (s *MediaTranscodingServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaTranscodingServiceGetNumOfClients:
-		_result, _err := s.Impl.GetNumOfClients(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetNumOfClients(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

@@ -882,7 +882,7 @@ func newCmdAndroidHardwareTvTunerIDvr_GetQueueDesc() *cobra.Command {
 			svcProxy := tuner.NewDvrProxy(svc)
 
 			var flagQueue fmq.MQDescriptor
-			err = svcProxy.GetQueueDesc(ctx, &flagQueue)
+			flagQueue, err = svcProxy.GetQueueDesc(ctx)
 			if err != nil {
 				return fmt.Errorf("android.hardware.tv.tuner.IDvr.GetQueueDesc: %w", err)
 			}
@@ -1470,7 +1470,7 @@ func newCmdAndroidHardwareTvTunerIFilter_GetQueueDesc() *cobra.Command {
 			svcProxy := tuner.NewFilterProxy(svc)
 
 			var flagQueue fmq.MQDescriptor
-			err = svcProxy.GetQueueDesc(ctx, &flagQueue)
+			flagQueue, err = svcProxy.GetQueueDesc(ctx)
 			if err != nil {
 				return fmt.Errorf("android.hardware.tv.tuner.IFilter.GetQueueDesc: %w", err)
 			}
@@ -2087,7 +2087,7 @@ func newCmdAndroidHardwareTvTunerIFilter_GetAvSharedHandle() *cobra.Command {
 			svcProxy := tuner.NewFilterProxy(svc)
 
 			var flagAvMemory common.NativeHandle
-			result, err := svcProxy.GetAvSharedHandle(ctx, &flagAvMemory)
+			result, flagAvMemory, err := svcProxy.GetAvSharedHandle(ctx)
 			if err != nil {
 				return fmt.Errorf("android.hardware.tv.tuner.IFilter.GetAvSharedHandle: %w", err)
 			}
@@ -4829,11 +4829,9 @@ func newCmdAndroidHardwareTvTunerITuner_OpenDemux() *cobra.Command {
 
 			svcProxy := tuner.NewTunerProxy(svc)
 
+			flagDemuxIdLen, _ := cmd.Flags().GetInt32("demux-id-length")
 			var flagDemuxId []int32
-			if _n, _ := cmd.Flags().GetInt32("demux-id-length"); _n > 0 {
-				flagDemuxId = make([]int32, _n)
-			}
-			result, err := svcProxy.OpenDemux(ctx, &flagDemuxId)
+			result, flagDemuxId, err := svcProxy.OpenDemux(ctx, int(flagDemuxIdLen))
 			if err != nil {
 				return fmt.Errorf("android.hardware.tv.tuner.ITuner.OpenDemux: %w", err)
 			}
@@ -5114,11 +5112,9 @@ func newCmdAndroidHardwareTvTunerITuner_OpenLnbByName() *cobra.Command {
 				return fmt.Errorf("reading flag lnbName: %w", err)
 			}
 
+			flagLnbIdLen, _ := cmd.Flags().GetInt32("lnb-id-length")
 			var flagLnbId []int32
-			if _n, _ := cmd.Flags().GetInt32("lnb-id-length"); _n > 0 {
-				flagLnbId = make([]int32, _n)
-			}
-			result, err := svcProxy.OpenLnbByName(ctx, flagLnbName, &flagLnbId)
+			result, flagLnbId, err := svcProxy.OpenLnbByName(ctx, flagLnbName, int(flagLnbIdLen))
 			if err != nil {
 				return fmt.Errorf("android.hardware.tv.tuner.ITuner.OpenLnbByName: %w", err)
 			}

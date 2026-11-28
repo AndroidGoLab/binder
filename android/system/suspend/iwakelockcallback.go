@@ -123,10 +123,12 @@ func (s *WakelockCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIWakelockCallbackNotifyAcquired:
-		_err := s.Impl.NotifyAcquired(ctx)
+		var _err error
+		_err = s.Impl.NotifyAcquired(ctx)
 		return nil, _err
 	case TransactionIWakelockCallbackNotifyReleased:
-		_err := s.Impl.NotifyReleased(ctx)
+		var _err error
+		_err = s.Impl.NotifyReleased(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

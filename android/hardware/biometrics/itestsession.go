@@ -591,7 +591,8 @@ func (s *TestSessionStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.StartEnroll(ctx)
+		var _err error
+		_err = s.Impl.StartEnroll(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -603,7 +604,8 @@ func (s *TestSessionStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.FinishEnroll(ctx)
+		var _err error
+		_err = s.Impl.FinishEnroll(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -615,7 +617,8 @@ func (s *TestSessionStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.AcceptAuthentication(ctx)
+		var _err error
+		_err = s.Impl.AcceptAuthentication(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -627,7 +630,8 @@ func (s *TestSessionStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.RejectAuthentication(ctx)
+		var _err error
+		_err = s.Impl.RejectAuthentication(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -671,7 +675,8 @@ func (s *TestSessionStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.CleanupInternalState(ctx)
+		var _err error
+		_err = s.Impl.CleanupInternalState(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

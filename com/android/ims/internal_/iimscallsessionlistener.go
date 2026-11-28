@@ -2760,7 +2760,8 @@ func (s *ImsCallSessionListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.CallSessionProgressing(ctx, _arg_session, _arg_profile)
+		var _err error
+		_err = s.Impl.CallSessionProgressing(ctx, _arg_session, _arg_profile)
 		return nil, _err
 	case TransactionIImsCallSessionListenerCallSessionStarted:
 		var _arg_session IImsCallSession
@@ -2785,7 +2786,8 @@ func (s *ImsCallSessionListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.CallSessionStarted(ctx, _arg_session, _arg_profile)
+		var _err error
+		_err = s.Impl.CallSessionStarted(ctx, _arg_session, _arg_profile)
 		return nil, _err
 	case TransactionIImsCallSessionListenerCallSessionStartFailed:
 		var _arg_session IImsCallSession
@@ -2810,7 +2812,8 @@ func (s *ImsCallSessionListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.CallSessionStartFailed(ctx, _arg_session, _arg_reasonInfo)
+		var _err error
+		_err = s.Impl.CallSessionStartFailed(ctx, _arg_session, _arg_reasonInfo)
 		return nil, _err
 	case TransactionIImsCallSessionListenerCallSessionTerminated:
 		var _arg_session IImsCallSession
@@ -2835,7 +2838,8 @@ func (s *ImsCallSessionListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.CallSessionTerminated(ctx, _arg_session, _arg_reasonInfo)
+		var _err error
+		_err = s.Impl.CallSessionTerminated(ctx, _arg_session, _arg_reasonInfo)
 		return nil, _err
 	case TransactionIImsCallSessionListenerCallSessionHeld:
 		var _arg_session IImsCallSession
@@ -2860,7 +2864,8 @@ func (s *ImsCallSessionListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.CallSessionHeld(ctx, _arg_session, _arg_profile)
+		var _err error
+		_err = s.Impl.CallSessionHeld(ctx, _arg_session, _arg_profile)
 		return nil, _err
 	case TransactionIImsCallSessionListenerCallSessionHoldFailed:
 		var _arg_session IImsCallSession
@@ -2885,7 +2890,8 @@ func (s *ImsCallSessionListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.CallSessionHoldFailed(ctx, _arg_session, _arg_reasonInfo)
+		var _err error
+		_err = s.Impl.CallSessionHoldFailed(ctx, _arg_session, _arg_reasonInfo)
 		return nil, _err
 	case TransactionIImsCallSessionListenerCallSessionHoldReceived:
 		var _arg_session IImsCallSession
@@ -2910,7 +2916,8 @@ func (s *ImsCallSessionListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.CallSessionHoldReceived(ctx, _arg_session, _arg_profile)
+		var _err error
+		_err = s.Impl.CallSessionHoldReceived(ctx, _arg_session, _arg_profile)
 		return nil, _err
 	case TransactionIImsCallSessionListenerCallSessionResumed:
 		var _arg_session IImsCallSession
@@ -2935,7 +2942,8 @@ func (s *ImsCallSessionListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.CallSessionResumed(ctx, _arg_session, _arg_profile)
+		var _err error
+		_err = s.Impl.CallSessionResumed(ctx, _arg_session, _arg_profile)
 		return nil, _err
 	case TransactionIImsCallSessionListenerCallSessionResumeFailed:
 		var _arg_session IImsCallSession
@@ -2960,7 +2968,8 @@ func (s *ImsCallSessionListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.CallSessionResumeFailed(ctx, _arg_session, _arg_reasonInfo)
+		var _err error
+		_err = s.Impl.CallSessionResumeFailed(ctx, _arg_session, _arg_reasonInfo)
 		return nil, _err
 	case TransactionIImsCallSessionListenerCallSessionResumeReceived:
 		var _arg_session IImsCallSession
@@ -2985,7 +2994,8 @@ func (s *ImsCallSessionListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.CallSessionResumeReceived(ctx, _arg_session, _arg_profile)
+		var _err error
+		_err = s.Impl.CallSessionResumeReceived(ctx, _arg_session, _arg_profile)
 		return nil, _err
 	case TransactionIImsCallSessionListenerCallSessionMergeStarted:
 		var _arg_session IImsCallSession
@@ -3020,7 +3030,8 @@ func (s *ImsCallSessionListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.CallSessionMergeStarted(ctx, _arg_session, _arg_newSession, _arg_profile)
+		var _err error
+		_err = s.Impl.CallSessionMergeStarted(ctx, _arg_session, _arg_newSession, _arg_profile)
 		return nil, _err
 	case TransactionIImsCallSessionListenerCallSessionMergeComplete:
 		var _arg_session IImsCallSession
@@ -3033,7 +3044,8 @@ func (s *ImsCallSessionListenerStub) OnTransaction(
 				_arg_session = NewImsCallSessionProxy(_sessionBinder)
 			}
 		}
-		_err := s.Impl.CallSessionMergeComplete(ctx, _arg_session)
+		var _err error
+		_err = s.Impl.CallSessionMergeComplete(ctx, _arg_session)
 		return nil, _err
 	case TransactionIImsCallSessionListenerCallSessionMergeFailed:
 		var _arg_session IImsCallSession
@@ -3058,7 +3070,8 @@ func (s *ImsCallSessionListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.CallSessionMergeFailed(ctx, _arg_session, _arg_reasonInfo)
+		var _err error
+		_err = s.Impl.CallSessionMergeFailed(ctx, _arg_session, _arg_reasonInfo)
 		return nil, _err
 	case TransactionIImsCallSessionListenerCallSessionUpdated:
 		var _arg_session IImsCallSession
@@ -3083,7 +3096,8 @@ func (s *ImsCallSessionListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.CallSessionUpdated(ctx, _arg_session, _arg_profile)
+		var _err error
+		_err = s.Impl.CallSessionUpdated(ctx, _arg_session, _arg_profile)
 		return nil, _err
 	case TransactionIImsCallSessionListenerCallSessionUpdateFailed:
 		var _arg_session IImsCallSession
@@ -3108,7 +3122,8 @@ func (s *ImsCallSessionListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.CallSessionUpdateFailed(ctx, _arg_session, _arg_reasonInfo)
+		var _err error
+		_err = s.Impl.CallSessionUpdateFailed(ctx, _arg_session, _arg_reasonInfo)
 		return nil, _err
 	case TransactionIImsCallSessionListenerCallSessionUpdateReceived:
 		var _arg_session IImsCallSession
@@ -3133,7 +3148,8 @@ func (s *ImsCallSessionListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.CallSessionUpdateReceived(ctx, _arg_session, _arg_profile)
+		var _err error
+		_err = s.Impl.CallSessionUpdateReceived(ctx, _arg_session, _arg_profile)
 		return nil, _err
 	case TransactionIImsCallSessionListenerCallSessionConferenceExtended:
 		var _arg_session IImsCallSession
@@ -3168,7 +3184,8 @@ func (s *ImsCallSessionListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.CallSessionConferenceExtended(ctx, _arg_session, _arg_newSession, _arg_profile)
+		var _err error
+		_err = s.Impl.CallSessionConferenceExtended(ctx, _arg_session, _arg_newSession, _arg_profile)
 		return nil, _err
 	case TransactionIImsCallSessionListenerCallSessionConferenceExtendFailed:
 		var _arg_session IImsCallSession
@@ -3193,7 +3210,8 @@ func (s *ImsCallSessionListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.CallSessionConferenceExtendFailed(ctx, _arg_session, _arg_reasonInfo)
+		var _err error
+		_err = s.Impl.CallSessionConferenceExtendFailed(ctx, _arg_session, _arg_reasonInfo)
 		return nil, _err
 	case TransactionIImsCallSessionListenerCallSessionConferenceExtendReceived:
 		var _arg_session IImsCallSession
@@ -3228,7 +3246,8 @@ func (s *ImsCallSessionListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.CallSessionConferenceExtendReceived(ctx, _arg_session, _arg_newSession, _arg_profile)
+		var _err error
+		_err = s.Impl.CallSessionConferenceExtendReceived(ctx, _arg_session, _arg_newSession, _arg_profile)
 		return nil, _err
 	case TransactionIImsCallSessionListenerCallSessionInviteParticipantsRequestDelivered:
 		var _arg_session IImsCallSession
@@ -3241,7 +3260,8 @@ func (s *ImsCallSessionListenerStub) OnTransaction(
 				_arg_session = NewImsCallSessionProxy(_sessionBinder)
 			}
 		}
-		_err := s.Impl.CallSessionInviteParticipantsRequestDelivered(ctx, _arg_session)
+		var _err error
+		_err = s.Impl.CallSessionInviteParticipantsRequestDelivered(ctx, _arg_session)
 		return nil, _err
 	case TransactionIImsCallSessionListenerCallSessionInviteParticipantsRequestFailed:
 		var _arg_session IImsCallSession
@@ -3266,7 +3286,8 @@ func (s *ImsCallSessionListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.CallSessionInviteParticipantsRequestFailed(ctx, _arg_session, _arg_reasonInfo)
+		var _err error
+		_err = s.Impl.CallSessionInviteParticipantsRequestFailed(ctx, _arg_session, _arg_reasonInfo)
 		return nil, _err
 	case TransactionIImsCallSessionListenerCallSessionRemoveParticipantsRequestDelivered:
 		var _arg_session IImsCallSession
@@ -3279,7 +3300,8 @@ func (s *ImsCallSessionListenerStub) OnTransaction(
 				_arg_session = NewImsCallSessionProxy(_sessionBinder)
 			}
 		}
-		_err := s.Impl.CallSessionRemoveParticipantsRequestDelivered(ctx, _arg_session)
+		var _err error
+		_err = s.Impl.CallSessionRemoveParticipantsRequestDelivered(ctx, _arg_session)
 		return nil, _err
 	case TransactionIImsCallSessionListenerCallSessionRemoveParticipantsRequestFailed:
 		var _arg_session IImsCallSession
@@ -3304,7 +3326,8 @@ func (s *ImsCallSessionListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.CallSessionRemoveParticipantsRequestFailed(ctx, _arg_session, _arg_reasonInfo)
+		var _err error
+		_err = s.Impl.CallSessionRemoveParticipantsRequestFailed(ctx, _arg_session, _arg_reasonInfo)
 		return nil, _err
 	case TransactionIImsCallSessionListenerCallSessionConferenceStateUpdated:
 		var _arg_session IImsCallSession
@@ -3329,7 +3352,8 @@ func (s *ImsCallSessionListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.CallSessionConferenceStateUpdated(ctx, _arg_session, _arg_state)
+		var _err error
+		_err = s.Impl.CallSessionConferenceStateUpdated(ctx, _arg_session, _arg_state)
 		return nil, _err
 	case TransactionIImsCallSessionListenerCallSessionUssdMessageReceived:
 		var _arg_session IImsCallSession
@@ -3496,7 +3520,8 @@ func (s *ImsCallSessionListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.CallSessionSuppServiceReceived(ctx, _arg_session, _arg_suppSrvNotification)
+		var _err error
+		_err = s.Impl.CallSessionSuppServiceReceived(ctx, _arg_session, _arg_suppSrvNotification)
 		return nil, _err
 	case TransactionIImsCallSessionListenerCallSessionRttModifyRequestReceived:
 		var _arg_session IImsCallSession
@@ -3521,7 +3546,8 @@ func (s *ImsCallSessionListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.CallSessionRttModifyRequestReceived(ctx, _arg_session, _arg_callProfile)
+		var _err error
+		_err = s.Impl.CallSessionRttModifyRequestReceived(ctx, _arg_session, _arg_callProfile)
 		return nil, _err
 	case TransactionIImsCallSessionListenerCallSessionRttModifyResponseReceived:
 		_arg_status, _err := _data.ReadInt32()
@@ -3550,10 +3576,12 @@ func (s *ImsCallSessionListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.CallSessionRttAudioIndicatorChanged(ctx, _arg_profile)
+		var _err error
+		_err = s.Impl.CallSessionRttAudioIndicatorChanged(ctx, _arg_profile)
 		return nil, _err
 	case TransactionIImsCallSessionListenerCallSessionTransferred:
-		_err := s.Impl.CallSessionTransferred(ctx)
+		var _err error
+		_err = s.Impl.CallSessionTransferred(ctx)
 		return nil, _err
 	case TransactionIImsCallSessionListenerCallSessionTransferFailed:
 		var _arg_reasonInfo ims.ImsReasonInfo
@@ -3568,7 +3596,8 @@ func (s *ImsCallSessionListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.CallSessionTransferFailed(ctx, _arg_reasonInfo)
+		var _err error
+		_err = s.Impl.CallSessionTransferFailed(ctx, _arg_reasonInfo)
 		return nil, _err
 	case TransactionIImsCallSessionListenerCallQualityChanged:
 		var _arg_callQuality telephony.CallQuality
@@ -3583,7 +3612,8 @@ func (s *ImsCallSessionListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.CallQualityChanged(ctx, _arg_callQuality)
+		var _err error
+		_err = s.Impl.CallQualityChanged(ctx, _arg_callQuality)
 		return nil, _err
 	case TransactionIImsCallSessionListenerCallSessionSendAnbrQuery:
 		_arg_mediaType, _err := _data.ReadInt32()

@@ -213,7 +213,8 @@ func (s *WallpaperEffectsGenerationManagerStub) OnTransaction(
 				_arg_listener = NewCinematicEffectListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.GenerateCinematicEffect(ctx, _arg_request, _arg_listener)
+		var _err error
+		_err = s.Impl.GenerateCinematicEffect(ctx, _arg_request, _arg_listener)
 		return nil, _err
 	case TransactionIWallpaperEffectsGenerationManagerReturnCinematicEffectResponse:
 		var _arg_response CinematicEffectResponse
@@ -228,7 +229,8 @@ func (s *WallpaperEffectsGenerationManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ReturnCinematicEffectResponse(ctx, _arg_response)
+		var _err error
+		_err = s.Impl.ReturnCinematicEffectResponse(ctx, _arg_response)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

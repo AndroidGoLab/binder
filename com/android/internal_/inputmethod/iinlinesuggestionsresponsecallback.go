@@ -156,7 +156,8 @@ func (s *InlineSuggestionsResponseCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnInlineSuggestionsResponse(ctx, _arg_fieldId, _arg_response)
+		var _err error
+		_err = s.Impl.OnInlineSuggestionsResponse(ctx, _arg_fieldId, _arg_response)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

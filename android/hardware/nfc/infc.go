@@ -620,7 +620,8 @@ func (s *NfcStub) OnTransaction(
 				_arg_clientCallback = NewNfcClientCallbackProxy(_clientCallbackBinder)
 			}
 		}
-		_err := s.Impl.Open(ctx, _arg_clientCallback)
+		var _err error
+		_err = s.Impl.Open(ctx, _arg_clientCallback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -655,7 +656,8 @@ func (s *NfcStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINfcCoreInitialized:
-		_err := s.Impl.CoreInitialized(ctx)
+		var _err error
+		_err = s.Impl.CoreInitialized(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -664,7 +666,8 @@ func (s *NfcStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINfcFactoryReset:
-		_err := s.Impl.FactoryReset(ctx)
+		var _err error
+		_err = s.Impl.FactoryReset(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -673,7 +676,9 @@ func (s *NfcStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINfcGetConfig:
-		_result, _err := s.Impl.GetConfig(ctx)
+		var _result NfcConfig
+		var _err error
+		_result, _err = s.Impl.GetConfig(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -686,7 +691,8 @@ func (s *NfcStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionINfcPowerCycle:
-		_err := s.Impl.PowerCycle(ctx)
+		var _err error
+		_err = s.Impl.PowerCycle(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -695,7 +701,8 @@ func (s *NfcStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINfcPreDiscover:
-		_err := s.Impl.PreDiscover(ctx)
+		var _err error
+		_err = s.Impl.PreDiscover(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -712,7 +719,9 @@ func (s *NfcStub) OnTransaction(
 			}
 			_arg_data = _bytes
 		}
-		_result, _err := s.Impl.Write(ctx, _arg_data)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.Write(ctx, _arg_data)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -735,7 +744,9 @@ func (s *NfcStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINfcIsVerboseLoggingEnabled:
-		_result, _err := s.Impl.IsVerboseLoggingEnabled(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsVerboseLoggingEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

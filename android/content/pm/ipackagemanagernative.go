@@ -1102,7 +1102,9 @@ func (s *PackageManagerNativeStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetNamesForUids(ctx, _arg_uids)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.GetNamesForUids(ctx, _arg_uids)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1123,7 +1125,8 @@ func (s *PackageManagerNativeStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetInstallerForPackage(ctx, _arg_packageName)
+		var _result string
+		_result, _err = s.Impl.GetInstallerForPackage(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1137,7 +1140,8 @@ func (s *PackageManagerNativeStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetVersionCodeForPackage(ctx, _arg_packageName)
+		var _result int64
+		_result, _err = s.Impl.GetVersionCodeForPackage(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1166,7 +1170,9 @@ func (s *PackageManagerNativeStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.IsAudioPlaybackCaptureAllowed(ctx, _arg_packageNames)
+		var _result []bool
+		var _err error
+		_result, _err = s.Impl.IsAudioPlaybackCaptureAllowed(ctx, _arg_packageNames)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1187,7 +1193,8 @@ func (s *PackageManagerNativeStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetLocationFlags(ctx, _arg_packageName)
+		var _result int32
+		_result, _err = s.Impl.GetLocationFlags(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1201,7 +1208,8 @@ func (s *PackageManagerNativeStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetTargetSdkVersionForPackage(ctx, _arg_packageName)
+		var _result int32
+		_result, _err = s.Impl.GetTargetSdkVersionForPackage(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1211,7 +1219,9 @@ func (s *PackageManagerNativeStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIPackageManagerNativeGetModuleMetadataPackageName:
-		_result, _err := s.Impl.GetModuleMetadataPackageName(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetModuleMetadataPackageName(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1233,7 +1243,8 @@ func (s *PackageManagerNativeStub) OnTransaction(
 			}
 			_arg_certificate = _bytes
 		}
-		_result, _err := s.Impl.HasSha256SigningCertificate(ctx, _arg_packageName, _arg_certificate)
+		var _result bool
+		_result, _err = s.Impl.HasSha256SigningCertificate(ctx, _arg_packageName, _arg_certificate)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1247,7 +1258,8 @@ func (s *PackageManagerNativeStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsPackageDebuggable(ctx, _arg_packageName)
+		var _result bool
+		_result, _err = s.Impl.IsPackageDebuggable(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1265,7 +1277,8 @@ func (s *PackageManagerNativeStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.HasSystemFeature(ctx, _arg_featureName, _arg_version)
+		var _result bool
+		_result, _err = s.Impl.HasSystemFeature(ctx, _arg_featureName, _arg_version)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1285,7 +1298,8 @@ func (s *PackageManagerNativeStub) OnTransaction(
 				_arg_observer = NewStagedApexObserverProxy(_observerBinder)
 			}
 		}
-		_err := s.Impl.RegisterStagedApexObserver(ctx, _arg_observer)
+		var _err error
+		_err = s.Impl.RegisterStagedApexObserver(ctx, _arg_observer)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1316,7 +1330,8 @@ func (s *PackageManagerNativeStub) OnTransaction(
 				_arg_observer = NewStagedApexObserverProxy(_observerBinder)
 			}
 		}
-		_err := s.Impl.UnregisterStagedApexObserver(ctx, _arg_observer)
+		var _err error
+		_err = s.Impl.UnregisterStagedApexObserver(ctx, _arg_observer)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1337,7 +1352,9 @@ func (s *PackageManagerNativeStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIPackageManagerNativeGetStagedApexModuleNames:
-		_result, _err := s.Impl.GetStagedApexModuleNames(ctx)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.GetStagedApexModuleNames(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1358,7 +1375,8 @@ func (s *PackageManagerNativeStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetStagedApexInfo(ctx, _arg_moduleName)
+		var _result StagedApexInfo
+		_result, _err = s.Impl.GetStagedApexInfo(ctx, _arg_moduleName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

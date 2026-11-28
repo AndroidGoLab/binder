@@ -373,7 +373,8 @@ func (s *InterceptorStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CreateSocket(ctx, _arg_nlFamily, _arg_clientNlPid, _arg_clientName)
+		var _result InterceptedSocket
+		_result, _err = s.Impl.CreateSocket(ctx, _arg_nlFamily, _arg_clientNlPid, _arg_clientName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -398,7 +399,8 @@ func (s *InterceptorStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.CloseSocket(ctx, _arg_handle)
+		var _err error
+		_err = s.Impl.CloseSocket(ctx, _arg_handle)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

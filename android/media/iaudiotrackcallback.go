@@ -129,7 +129,8 @@ func (s *AudioTrackCallbackStub) OnTransaction(
 			}
 			_arg_audioMetadata = _bytes
 		}
-		_err := s.Impl.OnCodecFormatChanged(ctx, _arg_audioMetadata)
+		var _err error
+		_err = s.Impl.OnCodecFormatChanged(ctx, _arg_audioMetadata)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

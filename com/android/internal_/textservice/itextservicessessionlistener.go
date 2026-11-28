@@ -132,7 +132,8 @@ func (s *TextServicesSessionListenerStub) OnTransaction(
 				_arg_spellCheckerSession = NewSpellCheckerSessionProxy(_spellCheckerSessionBinder)
 			}
 		}
-		_err := s.Impl.OnServiceConnected(ctx, _arg_spellCheckerSession)
+		var _err error
+		_err = s.Impl.OnServiceConnected(ctx, _arg_spellCheckerSession)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

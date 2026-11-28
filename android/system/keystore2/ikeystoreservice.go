@@ -814,7 +814,8 @@ func (s *KeystoreServiceStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_securityLevel := keymint.SecurityLevel(_raw_securityLevel)
-		_result, _err := s.Impl.GetSecurityLevel(ctx, _arg_securityLevel)
+		var _result IKeystoreSecurityLevel
+		_result, _err = s.Impl.GetSecurityLevel(ctx, _arg_securityLevel)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -850,7 +851,9 @@ func (s *KeystoreServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetKeyEntry(ctx, _arg_key)
+		var _result KeyEntryResponse
+		var _err error
+		_result, _err = s.Impl.GetKeyEntry(ctx, _arg_key)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -903,7 +906,8 @@ func (s *KeystoreServiceStub) OnTransaction(
 			}
 			_arg_certificateChain = _bytes
 		}
-		_err := s.Impl.UpdateSubcomponent(ctx, _arg_key, _arg_publicCert, _arg_certificateChain)
+		var _err error
+		_err = s.Impl.UpdateSubcomponent(ctx, _arg_key, _arg_publicCert, _arg_certificateChain)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -921,7 +925,8 @@ func (s *KeystoreServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ListEntries(ctx, _arg_domain, _arg_nspace)
+		var _result []KeyDescriptor
+		_result, _err = s.Impl.ListEntries(ctx, _arg_domain, _arg_nspace)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -951,7 +956,8 @@ func (s *KeystoreServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.DeleteKey(ctx, _arg_key)
+		var _err error
+		_err = s.Impl.DeleteKey(ctx, _arg_key)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -980,7 +986,8 @@ func (s *KeystoreServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.Grant(ctx, _arg_key, _arg_granteeUid, _arg_accessVector)
+		var _result KeyDescriptor
+		_result, _err = s.Impl.Grant(ctx, _arg_key, _arg_granteeUid, _arg_accessVector)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1027,7 +1034,8 @@ func (s *KeystoreServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetNumberOfEntries(ctx, _arg_domain, _arg_nspace)
+		var _result int32
+		_result, _err = s.Impl.GetNumberOfEntries(ctx, _arg_domain, _arg_nspace)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1050,7 +1058,8 @@ func (s *KeystoreServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ListEntriesBatched(ctx, _arg_domain, _arg_nspace, _arg_startingPastAlias)
+		var _result []KeyDescriptor
+		_result, _err = s.Impl.ListEntriesBatched(ctx, _arg_domain, _arg_nspace, _arg_startingPastAlias)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

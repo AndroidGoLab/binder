@@ -191,7 +191,8 @@ func (s *PublishResponseCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnNetworkResponse(ctx, _arg_details)
+		var _err error
+		_err = s.Impl.OnNetworkResponse(ctx, _arg_details)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

@@ -2979,7 +2979,8 @@ func (s *RemoteInputConnectionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.FinishComposingText(ctx, _arg_header)
+		var _err error
+		_err = s.Impl.FinishComposingText(ctx, _arg_header)
 		return nil, _err
 	case TransactionIRemoteInputConnectionCommitText:
 		var _arg_header InputConnectionCommandHeader
@@ -3064,7 +3065,8 @@ func (s *RemoteInputConnectionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.CommitCompletion(ctx, _arg_header, _arg_completion)
+		var _err error
+		_err = s.Impl.CommitCompletion(ctx, _arg_header, _arg_completion)
 		return nil, _err
 	case TransactionIRemoteInputConnectionCommitCorrection:
 		var _arg_header InputConnectionCommandHeader
@@ -3091,7 +3093,8 @@ func (s *RemoteInputConnectionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.CommitCorrection(ctx, _arg_header, _arg_correction)
+		var _err error
+		_err = s.Impl.CommitCorrection(ctx, _arg_header, _arg_correction)
 		return nil, _err
 	case TransactionIRemoteInputConnectionSetSelection:
 		var _arg_header InputConnectionCommandHeader
@@ -3167,7 +3170,8 @@ func (s *RemoteInputConnectionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.BeginBatchEdit(ctx, _arg_header)
+		var _err error
+		_err = s.Impl.BeginBatchEdit(ctx, _arg_header)
 		return nil, _err
 	case TransactionIRemoteInputConnectionEndBatchEdit:
 		var _arg_header InputConnectionCommandHeader
@@ -3182,7 +3186,8 @@ func (s *RemoteInputConnectionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.EndBatchEdit(ctx, _arg_header)
+		var _err error
+		_err = s.Impl.EndBatchEdit(ctx, _arg_header)
 		return nil, _err
 	case TransactionIRemoteInputConnectionSendKeyEvent:
 		var _arg_header InputConnectionCommandHeader
@@ -3209,7 +3214,8 @@ func (s *RemoteInputConnectionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SendKeyEvent(ctx, _arg_header, _arg_event)
+		var _err error
+		_err = s.Impl.SendKeyEvent(ctx, _arg_header, _arg_event)
 		return nil, _err
 	case TransactionIRemoteInputConnectionClearMetaKeyStates:
 		var _arg_header InputConnectionCommandHeader
@@ -3243,7 +3249,8 @@ func (s *RemoteInputConnectionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.PerformSpellCheck(ctx, _arg_header)
+		var _err error
+		_err = s.Impl.PerformSpellCheck(ctx, _arg_header)
 		return nil, _err
 	case TransactionIRemoteInputConnectionPerformPrivateCommand:
 		var _arg_header InputConnectionCommandHeader
@@ -3313,7 +3320,8 @@ func (s *RemoteInputConnectionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.PerformHandwritingGesture(ctx, _arg_header, _arg_gesture, _arg_resultReceiver)
+		var _err error
+		_err = s.Impl.PerformHandwritingGesture(ctx, _arg_header, _arg_gesture, _arg_resultReceiver)
 		return nil, _err
 	case TransactionIRemoteInputConnectionPreviewHandwritingGesture:
 		var _arg_header InputConnectionCommandHeader
@@ -3348,7 +3356,8 @@ func (s *RemoteInputConnectionStub) OnTransaction(
 			}
 			_arg_cancellationSignal = _cancellationSignalBinder
 		}
-		_err := s.Impl.PreviewHandwritingGesture(ctx, _arg_header, _arg_gesture, _arg_cancellationSignal)
+		var _err error
+		_err = s.Impl.PreviewHandwritingGesture(ctx, _arg_header, _arg_gesture, _arg_cancellationSignal)
 		return nil, _err
 	case TransactionIRemoteInputConnectionSetComposingRegion:
 		var _arg_header InputConnectionCommandHeader
@@ -3550,7 +3559,8 @@ func (s *RemoteInputConnectionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.RequestTextBoundsInfo(ctx, _arg_header, _arg_bounds, _arg_resultReceiver)
+		var _err error
+		_err = s.Impl.RequestTextBoundsInfo(ctx, _arg_header, _arg_bounds, _arg_resultReceiver)
 		return nil, _err
 	case TransactionIRemoteInputConnectionCommitContent:
 		var _arg_header InputConnectionCommandHeader
@@ -3717,7 +3727,8 @@ func (s *RemoteInputConnectionStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_err := s.Impl.CancelCancellationSignal(ctx, _arg_token)
+		var _err error
+		_err = s.Impl.CancelCancellationSignal(ctx, _arg_token)
 		return nil, _err
 	case TransactionIRemoteInputConnectionForgetCancellationSignal:
 		var _arg_token binder.IBinder
@@ -3728,7 +3739,8 @@ func (s *RemoteInputConnectionStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_err := s.Impl.ForgetCancellationSignal(ctx, _arg_token)
+		var _err error
+		_err = s.Impl.ForgetCancellationSignal(ctx, _arg_token)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

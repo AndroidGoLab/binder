@@ -942,7 +942,8 @@ func (s *JobCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.DequeueWork(ctx, _arg_jobId)
+		var _result JobWorkItem
+		_result, _err = s.Impl.DequeueWork(ctx, _arg_jobId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -975,7 +976,8 @@ func (s *JobCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CompleteWork(ctx, _arg_jobId, _arg_workId)
+		var _result bool
+		_result, _err = s.Impl.CompleteWork(ctx, _arg_jobId, _arg_workId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

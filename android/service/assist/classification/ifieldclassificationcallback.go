@@ -352,7 +352,8 @@ func (s *FieldClassificationCallbackStub) OnTransaction(
 				_arg_cancellation = os.NewCancellationSignalProxy(_cancellationBinder)
 			}
 		}
-		_err := s.Impl.OnCancellable(ctx, _arg_cancellation)
+		var _err error
+		_err = s.Impl.OnCancellable(ctx, _arg_cancellation)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -385,7 +386,8 @@ func (s *FieldClassificationCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnSuccess(ctx, _arg_response)
+		var _err error
+		_err = s.Impl.OnSuccess(ctx, _arg_response)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -394,7 +396,8 @@ func (s *FieldClassificationCallbackStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIFieldClassificationCallbackOnFailure:
-		_err := s.Impl.OnFailure(ctx)
+		var _err error
+		_err = s.Impl.OnFailure(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -403,7 +406,9 @@ func (s *FieldClassificationCallbackStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIFieldClassificationCallbackIsCompleted:
-		_result, _err := s.Impl.IsCompleted(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsCompleted(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -413,7 +418,8 @@ func (s *FieldClassificationCallbackStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIFieldClassificationCallbackCancel:
-		_err := s.Impl.Cancel(ctx)
+		var _err error
+		_err = s.Impl.Cancel(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

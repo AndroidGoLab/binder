@@ -231,7 +231,8 @@ func (s *BinderProxyCountingServiceStub) OnTransaction(
 				_arg_callback = NewTestRemoteCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.RegisterCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.RegisterCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -262,7 +263,8 @@ func (s *BinderProxyCountingServiceStub) OnTransaction(
 				_arg_callback = NewTestRemoteCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.UnregisterCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.UnregisterCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

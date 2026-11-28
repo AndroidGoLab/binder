@@ -511,7 +511,8 @@ func (s *SatelliteListenerStub) OnTransaction(
 		_err = s.Impl.OnSatelliteDatagramReceived(ctx, _arg_datagram, _arg_pendingCount)
 		return nil, _err
 	case TransactionISatelliteListenerOnPendingDatagrams:
-		_err := s.Impl.OnPendingDatagrams(ctx)
+		var _err error
+		_err = s.Impl.OnPendingDatagrams(ctx)
 		return nil, _err
 	case TransactionISatelliteListenerOnSatellitePositionChanged:
 		var _arg_pointingInfo PointingInfo
@@ -526,7 +527,8 @@ func (s *SatelliteListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnSatellitePositionChanged(ctx, _arg_pointingInfo)
+		var _err error
+		_err = s.Impl.OnSatellitePositionChanged(ctx, _arg_pointingInfo)
 		return nil, _err
 	case TransactionISatelliteListenerOnSatelliteModemStateChanged:
 		_raw_state, _err := _data.ReadInt32()
@@ -549,7 +551,8 @@ func (s *SatelliteListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnNtnSignalStrengthChanged(ctx, _arg_ntnSignalStrength)
+		var _err error
+		_err = s.Impl.OnNtnSignalStrengthChanged(ctx, _arg_ntnSignalStrength)
 		return nil, _err
 	case TransactionISatelliteListenerOnSatelliteCapabilitiesChanged:
 		var _arg_capabilities SatelliteCapabilities
@@ -564,7 +567,8 @@ func (s *SatelliteListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnSatelliteCapabilitiesChanged(ctx, _arg_capabilities)
+		var _err error
+		_err = s.Impl.OnSatelliteCapabilitiesChanged(ctx, _arg_capabilities)
 		return nil, _err
 	case TransactionISatelliteListenerOnSatelliteSupportedStateChanged:
 		_arg_supported, _err := _data.ReadBool()

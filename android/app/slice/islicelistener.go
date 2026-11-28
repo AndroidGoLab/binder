@@ -136,7 +136,8 @@ func (s *SliceListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnSliceUpdated(ctx, _arg_s_)
+		var _err error
+		_err = s.Impl.OnSliceUpdated(ctx, _arg_s_)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

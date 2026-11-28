@@ -33,7 +33,7 @@ type IAudioRecord interface {
 	AsBinder() binder.IBinder
 	Start(ctx context.Context, event int32, triggerSession int32) error
 	Stop(ctx context.Context) error
-	GetActiveMicrophones(ctx context.Context, activeMicrophones *[]MicrophoneInfoFw) error
+	GetActiveMicrophones(ctx context.Context, activeMicrophonesLen int) ([]MicrophoneInfoFw, error)
 	SetPreferredMicrophoneDirection(ctx context.Context, direction int32) error
 	SetPreferredMicrophoneFieldDimension(ctx context.Context, zoom float32) error
 	ShareAudioHistory(ctx context.Context, sharedAudioPackageName string, sharedAudioStartMs int64) error
@@ -161,11 +161,8 @@ func (p *AudioRecordProxy) Stop(
 
 func (p *AudioRecordProxy) GetActiveMicrophones(
 	ctx context.Context,
-	activeMicrophones *[]MicrophoneInfoFw,
-) (_err error) {
-	if activeMicrophones == nil {
-		return fmt.Errorf("%s: nil activeMicrophones destination", DescriptorIAudioRecord+"."+MethodIAudioRecordGetActiveMicrophones)
-	}
+	activeMicrophonesLen int,
+) (_outActiveMicrophones []MicrophoneInfoFw, _err error) {
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -179,24 +176,24 @@ func (p *AudioRecordProxy) GetActiveMicrophones(
 	}
 	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteInt32(int32(len((*activeMicrophones))))
+		_data.WriteInt32(int32(activeMicrophonesLen))
 	} else {
 		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
-					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioRecord+"."+MethodIAudioRecordGetActiveMicrophones, _di, _err)
+					return _outActiveMicrophones, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioRecord+"."+MethodIAudioRecordGetActiveMicrophones, _di, _err)
 				}
 			case 0:
-				_data.WriteInt32(int32(len((*activeMicrophones))))
+				_data.WriteInt32(int32(activeMicrophonesLen))
 			}
 		}
 	}
 
 	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioRecord, MethodIAudioRecordGetActiveMicrophones)
 	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioRecord, MethodIAudioRecordGetActiveMicrophones, _err)
+		return _outActiveMicrophones, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioRecord, MethodIAudioRecordGetActiveMicrophones, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
@@ -209,35 +206,35 @@ func (p *AudioRecordProxy) GetActiveMicrophones(
 		}()
 	}
 	if _err != nil {
-		return _err
+		return _outActiveMicrophones, _err
 	}
 	if !_replyOwned {
-		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAudioRecord+"."+MethodIAudioRecordGetActiveMicrophones)
+		return _outActiveMicrophones, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAudioRecord+"."+MethodIAudioRecordGetActiveMicrophones)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _err
+		return _outActiveMicrophones, _err
 	}
 	if _paramMap == nil {
 		_outCount0, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _err
+			return _outActiveMicrophones, _err
 		}
 		if _outCount0 > 1000000 {
-			return fmt.Errorf("array count too large: %d", _outCount0)
+			return _outActiveMicrophones, fmt.Errorf("array count too large: %d", _outCount0)
 		}
 		if _outCount0 >= 0 {
-			(*activeMicrophones) = make([]MicrophoneInfoFw, _outCount0)
+			_outActiveMicrophones = make([]MicrophoneInfoFw, _outCount0)
 			for _i := int32(0); _i < _outCount0; _i++ {
 				if _, _err = _reply.ReadInt32(); _err != nil {
-					return _err
+					return _outActiveMicrophones, _err
 				}
-				if _err = (*activeMicrophones)[_i].UnmarshalParcel(_reply); _err != nil {
-					return _err
+				if _err = _outActiveMicrophones[_i].UnmarshalParcel(_reply); _err != nil {
+					return _outActiveMicrophones, _err
 				}
 			}
 		} else {
-			(*activeMicrophones) = nil
+			_outActiveMicrophones = nil
 		}
 	} else {
 		for _, _pi := range _paramMap {
@@ -245,29 +242,29 @@ func (p *AudioRecordProxy) GetActiveMicrophones(
 			case 0:
 				_outCount1, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _err
+					return _outActiveMicrophones, _err
 				}
 				if _outCount1 > 1000000 {
-					return fmt.Errorf("array count too large: %d", _outCount1)
+					return _outActiveMicrophones, fmt.Errorf("array count too large: %d", _outCount1)
 				}
 				if _outCount1 >= 0 {
-					(*activeMicrophones) = make([]MicrophoneInfoFw, _outCount1)
+					_outActiveMicrophones = make([]MicrophoneInfoFw, _outCount1)
 					for _i := int32(0); _i < _outCount1; _i++ {
 						if _, _err = _reply.ReadInt32(); _err != nil {
-							return _err
+							return _outActiveMicrophones, _err
 						}
-						if _err = (*activeMicrophones)[_i].UnmarshalParcel(_reply); _err != nil {
-							return _err
+						if _err = _outActiveMicrophones[_i].UnmarshalParcel(_reply); _err != nil {
+							return _outActiveMicrophones, _err
 						}
 					}
 				} else {
-					(*activeMicrophones) = nil
+					_outActiveMicrophones = nil
 				}
 			}
 		}
 	}
 
-	return nil
+	return _outActiveMicrophones, nil
 }
 
 func (p *AudioRecordProxy) SetPreferredMicrophoneDirection(
@@ -496,7 +493,8 @@ func (s *AudioRecordStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioRecordStop:
-		_err := s.Impl.Stop(ctx)
+		var _err error
+		_err = s.Impl.Stop(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -505,7 +503,7 @@ func (s *AudioRecordStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioRecordGetActiveMicrophones:
-		var _arg_activeMicrophones []MicrophoneInfoFw
+		var _arg_activeMicrophonesLen int
 		{
 			_outLen, _err := _data.ReadInt32()
 			if _err != nil {
@@ -514,11 +512,11 @@ func (s *AudioRecordStub) OnTransaction(
 			if _outLen > 1000000 {
 				return nil, fmt.Errorf("out array length too large: %d", _outLen)
 			}
-			if _outLen >= 0 {
-				_arg_activeMicrophones = make([]MicrophoneInfoFw, _outLen)
-			}
+			_arg_activeMicrophonesLen = int(_outLen)
 		}
-		_err := s.Impl.GetActiveMicrophones(ctx, &_arg_activeMicrophones)
+		var _arg_activeMicrophones []MicrophoneInfoFw
+		var _err error
+		_arg_activeMicrophones, _err = s.Impl.GetActiveMicrophones(ctx, _arg_activeMicrophonesLen)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -589,7 +587,7 @@ func (s *AudioRecordStub) OnTransaction(
 type IAudioRecordServer interface {
 	Start(ctx context.Context, event int32, triggerSession int32) error
 	Stop(ctx context.Context) error
-	GetActiveMicrophones(ctx context.Context, activeMicrophones *[]MicrophoneInfoFw) error
+	GetActiveMicrophones(ctx context.Context, activeMicrophonesLen int) ([]MicrophoneInfoFw, error)
 	SetPreferredMicrophoneDirection(ctx context.Context, direction int32) error
 	SetPreferredMicrophoneFieldDimension(ctx context.Context, zoom float32) error
 	ShareAudioHistory(ctx context.Context, sharedAudioPackageName string, sharedAudioStartMs int64) error
@@ -620,9 +618,9 @@ func (w *audioRecordStubWrapper) Stop(
 
 func (w *audioRecordStubWrapper) GetActiveMicrophones(
 	ctx context.Context,
-	activeMicrophones *[]MicrophoneInfoFw,
-) error {
-	return w.impl.GetActiveMicrophones(ctx, activeMicrophones)
+	activeMicrophonesLen int,
+) ([]MicrophoneInfoFw, error) {
+	return w.impl.GetActiveMicrophones(ctx, activeMicrophonesLen)
 }
 
 func (w *audioRecordStubWrapper) SetPreferredMicrophoneDirection(

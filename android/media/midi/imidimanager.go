@@ -1258,7 +1258,9 @@ func (s *MidiManagerStub) OnTransaction(
 
 	switch code {
 	case TransactionIMidiManagerGetDevices:
-		_result, _err := s.Impl.GetDevices(ctx)
+		var _result []MidiDeviceInfo
+		var _err error
+		_result, _err = s.Impl.GetDevices(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1282,7 +1284,8 @@ func (s *MidiManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetDevicesForTransport(ctx, _arg_transport)
+		var _result []MidiDeviceInfo
+		_result, _err = s.Impl.GetDevicesForTransport(ctx, _arg_transport)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1320,7 +1323,8 @@ func (s *MidiManagerStub) OnTransaction(
 				_arg_listener = NewMidiDeviceListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.RegisterListener(ctx, _arg_clientToken, _arg_listener)
+		var _err error
+		_err = s.Impl.RegisterListener(ctx, _arg_clientToken, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1359,7 +1363,8 @@ func (s *MidiManagerStub) OnTransaction(
 				_arg_listener = NewMidiDeviceListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.UnregisterListener(ctx, _arg_clientToken, _arg_listener)
+		var _err error
+		_err = s.Impl.UnregisterListener(ctx, _arg_clientToken, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1410,7 +1415,8 @@ func (s *MidiManagerStub) OnTransaction(
 				_arg_callback = NewMidiDeviceOpenCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.OpenDevice(ctx, _arg_clientToken, _arg_device, _arg_callback)
+		var _err error
+		_err = s.Impl.OpenDevice(ctx, _arg_clientToken, _arg_device, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1461,7 +1467,8 @@ func (s *MidiManagerStub) OnTransaction(
 				_arg_callback = NewMidiDeviceOpenCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.OpenBluetoothDevice(ctx, _arg_clientToken, _arg_bluetoothDevice, _arg_callback)
+		var _err error
+		_err = s.Impl.OpenBluetoothDevice(ctx, _arg_clientToken, _arg_bluetoothDevice, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1498,7 +1505,8 @@ func (s *MidiManagerStub) OnTransaction(
 			}
 			_arg_deviceToken = _deviceTokenBinder
 		}
-		_err := s.Impl.CloseDevice(ctx, _arg_clientToken, _arg_deviceToken)
+		var _err error
+		_err = s.Impl.CloseDevice(ctx, _arg_clientToken, _arg_deviceToken)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1595,7 +1603,8 @@ func (s *MidiManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.RegisterDeviceServer(ctx, _arg_server, _arg_numInputPorts, _arg_numOutputPorts, _arg_inputPortNames, _arg_outputPortNames, _arg_properties, _arg_type_, _arg_defaultProtocol)
+		var _result MidiDeviceInfo
+		_result, _err = s.Impl.RegisterDeviceServer(ctx, _arg_server, _arg_numInputPorts, _arg_numOutputPorts, _arg_inputPortNames, _arg_outputPortNames, _arg_properties, _arg_type_, _arg_defaultProtocol)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1630,7 +1639,8 @@ func (s *MidiManagerStub) OnTransaction(
 				_arg_server = NewMidiDeviceServerProxy(_serverBinder)
 			}
 		}
-		_err := s.Impl.UnregisterDeviceServer(ctx, _arg_server)
+		var _err error
+		_err = s.Impl.UnregisterDeviceServer(ctx, _arg_server)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1659,7 +1669,8 @@ func (s *MidiManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetServiceDeviceInfo(ctx, _arg_packageName, _arg_className)
+		var _result MidiDeviceInfo
+		_result, _err = s.Impl.GetServiceDeviceInfo(ctx, _arg_packageName, _arg_className)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1684,7 +1695,9 @@ func (s *MidiManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetDeviceStatus(ctx, _arg_deviceInfo)
+		var _result MidiDeviceStatus
+		var _err error
+		_result, _err = s.Impl.GetDeviceStatus(ctx, _arg_deviceInfo)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1719,7 +1732,8 @@ func (s *MidiManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetDeviceStatus(ctx, _arg_server, _arg_status)
+		var _err error
+		_err = s.Impl.SetDeviceStatus(ctx, _arg_server, _arg_status)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

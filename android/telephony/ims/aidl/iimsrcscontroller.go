@@ -2258,7 +2258,8 @@ func (s *ImsRcsControllerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsCapable(ctx, _arg_subId, _arg_capability, _arg_radioTech)
+		var _result bool
+		_result, _err = s.Impl.IsCapable(ctx, _arg_subId, _arg_capability, _arg_radioTech)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2280,7 +2281,8 @@ func (s *ImsRcsControllerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsAvailable(ctx, _arg_subId, _arg_capability, _arg_radioTech)
+		var _result bool
+		_result, _err = s.Impl.IsAvailable(ctx, _arg_subId, _arg_capability, _arg_radioTech)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2412,7 +2414,8 @@ func (s *ImsRcsControllerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetUcePublishState(ctx, _arg_subId)
+		var _result int32
+		_result, _err = s.Impl.GetUcePublishState(ctx, _arg_subId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2432,7 +2435,8 @@ func (s *ImsRcsControllerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsUceSettingEnabled(ctx, _arg_subId)
+		var _result bool
+		_result, _err = s.Impl.IsUceSettingEnabled(ctx, _arg_subId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2533,7 +2537,8 @@ func (s *ImsRcsControllerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsSipDelegateSupported(ctx, _arg_subId)
+		var _result bool
+		_result, _err = s.Impl.IsSipDelegateSupported(ctx, _arg_subId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2801,7 +2806,8 @@ func (s *ImsRcsControllerStub) OnTransaction(
 				_arg_callback = internal.NewImsServiceFeatureCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.UnregisterImsFeatureCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.UnregisterImsFeatureCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

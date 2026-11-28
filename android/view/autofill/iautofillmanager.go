@@ -1766,7 +1766,8 @@ func (s *AutoFillManagerStub) OnTransaction(
 				_arg_result = os.NewResultReceiverProxy(_resultBinder)
 			}
 		}
-		_err := s.Impl.AddClient(ctx, _arg_client, _arg_componentName, _arg_result)
+		var _err error
+		_err = s.Impl.AddClient(ctx, _arg_client, _arg_componentName, _arg_result)
 		return nil, _err
 	case TransactionIAutoFillManagerRemoveClient:
 		var _arg_client IAutoFillManagerClient
@@ -1782,7 +1783,8 @@ func (s *AutoFillManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.RemoveClient(ctx, _arg_client)
+		var _err error
+		_err = s.Impl.RemoveClient(ctx, _arg_client)
 		return nil, _err
 	case TransactionIAutoFillManagerStartSession:
 		var _arg_activityToken binder.IBinder
@@ -1887,7 +1889,8 @@ func (s *AutoFillManagerStub) OnTransaction(
 				_arg_result = os.NewResultReceiverProxy(_resultBinder)
 			}
 		}
-		_err := s.Impl.GetFillEventHistory(ctx, _arg_result)
+		var _err error
+		_err = s.Impl.GetFillEventHistory(ctx, _arg_result)
 		return nil, _err
 	case TransactionIAutoFillManagerRestoreSession:
 		_arg_sessionId, _err := _data.ReadInt32()
@@ -2078,7 +2081,8 @@ func (s *AutoFillManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.DisableOwnedAutofillServices(ctx)
+		var _err error
+		_err = s.Impl.DisableOwnedAutofillServices(ctx)
 		return nil, _err
 	case TransactionIAutoFillManagerIsServiceSupported:
 		if _, _err := _data.ReadInt32(); _err != nil {
@@ -2094,7 +2098,8 @@ func (s *AutoFillManagerStub) OnTransaction(
 				_arg_result = os.NewResultReceiverProxy(_resultBinder)
 			}
 		}
-		_err := s.Impl.IsServiceSupported(ctx, _arg_result)
+		var _err error
+		_err = s.Impl.IsServiceSupported(ctx, _arg_result)
 		return nil, _err
 	case TransactionIAutoFillManagerIsServiceEnabled:
 		if _, _err := _data.ReadInt32(); _err != nil {
@@ -2142,7 +2147,8 @@ func (s *AutoFillManagerStub) OnTransaction(
 				_arg_result = os.NewResultReceiverProxy(_resultBinder)
 			}
 		}
-		_err := s.Impl.GetUserData(ctx, _arg_result)
+		var _err error
+		_err = s.Impl.GetUserData(ctx, _arg_result)
 		return nil, _err
 	case TransactionIAutoFillManagerGetUserDataId:
 		var _arg_result os.IResultReceiver
@@ -2155,7 +2161,8 @@ func (s *AutoFillManagerStub) OnTransaction(
 				_arg_result = os.NewResultReceiverProxy(_resultBinder)
 			}
 		}
-		_err := s.Impl.GetUserDataId(ctx, _arg_result)
+		var _err error
+		_err = s.Impl.GetUserDataId(ctx, _arg_result)
 		return nil, _err
 	case TransactionIAutoFillManagerSetUserData:
 		var _arg_userData serviceAutofill.UserData
@@ -2170,7 +2177,8 @@ func (s *AutoFillManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetUserData(ctx, _arg_userData)
+		var _err error
+		_err = s.Impl.SetUserData(ctx, _arg_userData)
 		return nil, _err
 	case TransactionIAutoFillManagerIsFieldClassificationEnabled:
 		var _arg_result os.IResultReceiver
@@ -2183,7 +2191,8 @@ func (s *AutoFillManagerStub) OnTransaction(
 				_arg_result = os.NewResultReceiverProxy(_resultBinder)
 			}
 		}
-		_err := s.Impl.IsFieldClassificationEnabled(ctx, _arg_result)
+		var _err error
+		_err = s.Impl.IsFieldClassificationEnabled(ctx, _arg_result)
 		return nil, _err
 	case TransactionIAutoFillManagerGetAutofillServiceComponentName:
 		var _arg_result os.IResultReceiver
@@ -2196,7 +2205,8 @@ func (s *AutoFillManagerStub) OnTransaction(
 				_arg_result = os.NewResultReceiverProxy(_resultBinder)
 			}
 		}
-		_err := s.Impl.GetAutofillServiceComponentName(ctx, _arg_result)
+		var _err error
+		_err = s.Impl.GetAutofillServiceComponentName(ctx, _arg_result)
 		return nil, _err
 	case TransactionIAutoFillManagerGetAvailableFieldClassificationAlgorithms:
 		var _arg_result os.IResultReceiver
@@ -2209,7 +2219,8 @@ func (s *AutoFillManagerStub) OnTransaction(
 				_arg_result = os.NewResultReceiverProxy(_resultBinder)
 			}
 		}
-		_err := s.Impl.GetAvailableFieldClassificationAlgorithms(ctx, _arg_result)
+		var _err error
+		_err = s.Impl.GetAvailableFieldClassificationAlgorithms(ctx, _arg_result)
 		return nil, _err
 	case TransactionIAutoFillManagerGetDefaultFieldClassificationAlgorithm:
 		var _arg_result os.IResultReceiver
@@ -2222,7 +2233,8 @@ func (s *AutoFillManagerStub) OnTransaction(
 				_arg_result = os.NewResultReceiverProxy(_resultBinder)
 			}
 		}
-		_err := s.Impl.GetDefaultFieldClassificationAlgorithm(ctx, _arg_result)
+		var _err error
+		_err = s.Impl.GetDefaultFieldClassificationAlgorithm(ctx, _arg_result)
 		return nil, _err
 	case TransactionIAutoFillManagerSetAugmentedAutofillWhitelist:
 		var _arg_packages []string
@@ -2278,7 +2290,8 @@ func (s *AutoFillManagerStub) OnTransaction(
 				_arg_result = os.NewResultReceiverProxy(_resultBinder)
 			}
 		}
-		_err := s.Impl.SetAugmentedAutofillWhitelist(ctx, _arg_packages, _arg_activities, _arg_result)
+		var _err error
+		_err = s.Impl.SetAugmentedAutofillWhitelist(ctx, _arg_packages, _arg_activities, _arg_result)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

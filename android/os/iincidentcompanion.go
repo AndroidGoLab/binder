@@ -796,7 +796,8 @@ func (s *IncidentCompanionStub) OnTransaction(
 				_arg_callback = NewIncidentAuthListenerProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.CancelAuthorization(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.CancelAuthorization(ctx, _arg_callback)
 		return nil, _err
 	case TransactionIIncidentCompanionSendReportReadyBroadcast:
 		_arg_pkg, _err := _data.ReadString16()
@@ -810,7 +811,9 @@ func (s *IncidentCompanionStub) OnTransaction(
 		_err = s.Impl.SendReportReadyBroadcast(ctx, _arg_pkg, _arg_cls)
 		return nil, _err
 	case TransactionIIncidentCompanionGetPendingReports:
-		_result, _err := s.Impl.GetPendingReports(ctx)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.GetPendingReports(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -861,7 +864,8 @@ func (s *IncidentCompanionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetIncidentReportList(ctx, _arg_pkg, _arg_cls)
+		var _result []string
+		_result, _err = s.Impl.GetIncidentReportList(ctx, _arg_pkg, _arg_cls)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -890,7 +894,8 @@ func (s *IncidentCompanionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetIncidentReport(ctx, _arg_pkg, _arg_cls, _arg_id)
+		var _result IncidentManagerIncidentReport
+		_result, _err = s.Impl.GetIncidentReport(ctx, _arg_pkg, _arg_cls, _arg_id)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

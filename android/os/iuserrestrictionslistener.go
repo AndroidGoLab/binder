@@ -167,7 +167,8 @@ func (s *UserRestrictionsListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnUserRestrictionsChanged(ctx, _arg_newRestrictions, _arg_prevRestrictions)
+		var _err error
+		_err = s.Impl.OnUserRestrictionsChanged(ctx, _arg_newRestrictions, _arg_prevRestrictions)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

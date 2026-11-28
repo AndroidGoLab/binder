@@ -706,10 +706,12 @@ func (s *RecognitionListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnReadyForSpeech(ctx, _arg_params)
+		var _err error
+		_err = s.Impl.OnReadyForSpeech(ctx, _arg_params)
 		return nil, _err
 	case TransactionIRecognitionListenerOnBeginningOfSpeech:
-		_err := s.Impl.OnBeginningOfSpeech(ctx)
+		var _err error
+		_err = s.Impl.OnBeginningOfSpeech(ctx)
 		return nil, _err
 	case TransactionIRecognitionListenerOnRmsChanged:
 		_arg_rmsdB, _err := _data.ReadFloat32()
@@ -727,10 +729,12 @@ func (s *RecognitionListenerStub) OnTransaction(
 			}
 			_arg_buffer = _bytes
 		}
-		_err := s.Impl.OnBufferReceived(ctx, _arg_buffer)
+		var _err error
+		_err = s.Impl.OnBufferReceived(ctx, _arg_buffer)
 		return nil, _err
 	case TransactionIRecognitionListenerOnEndOfSpeech:
-		_err := s.Impl.OnEndOfSpeech(ctx)
+		var _err error
+		_err = s.Impl.OnEndOfSpeech(ctx)
 		return nil, _err
 	case TransactionIRecognitionListenerOnError:
 		_arg_error_, _err := _data.ReadInt32()
@@ -752,7 +756,8 @@ func (s *RecognitionListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnResults(ctx, _arg_results)
+		var _err error
+		_err = s.Impl.OnResults(ctx, _arg_results)
 		return nil, _err
 	case TransactionIRecognitionListenerOnPartialResults:
 		var _arg_results os.Bundle
@@ -767,7 +772,8 @@ func (s *RecognitionListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnPartialResults(ctx, _arg_results)
+		var _err error
+		_err = s.Impl.OnPartialResults(ctx, _arg_results)
 		return nil, _err
 	case TransactionIRecognitionListenerOnSegmentResults:
 		var _arg_results os.Bundle
@@ -782,10 +788,12 @@ func (s *RecognitionListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnSegmentResults(ctx, _arg_results)
+		var _err error
+		_err = s.Impl.OnSegmentResults(ctx, _arg_results)
 		return nil, _err
 	case TransactionIRecognitionListenerOnEndOfSegmentedSession:
-		_err := s.Impl.OnEndOfSegmentedSession(ctx)
+		var _err error
+		_err = s.Impl.OnEndOfSegmentedSession(ctx)
 		return nil, _err
 	case TransactionIRecognitionListenerOnLanguageDetection:
 		var _arg_results os.Bundle
@@ -800,7 +808,8 @@ func (s *RecognitionListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnLanguageDetection(ctx, _arg_results)
+		var _err error
+		_err = s.Impl.OnLanguageDetection(ctx, _arg_results)
 		return nil, _err
 	case TransactionIRecognitionListenerOnEvent:
 		_arg_eventType, _err := _data.ReadInt32()

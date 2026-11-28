@@ -717,7 +717,9 @@ func (s *WifiScannerImplStub) OnTransaction(
 
 	switch code {
 	case TransactionIWifiScannerImplGetScanResults:
-		_result, _err := s.Impl.GetScanResults(ctx)
+		var _result []NativeScanResult
+		var _err error
+		_result, _err = s.Impl.GetScanResults(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -734,7 +736,9 @@ func (s *WifiScannerImplStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWifiScannerImplGetPnoScanResults:
-		_result, _err := s.Impl.GetPnoScanResults(ctx)
+		var _result []NativeScanResult
+		var _err error
+		_result, _err = s.Impl.GetPnoScanResults(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -751,7 +755,9 @@ func (s *WifiScannerImplStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWifiScannerImplGetMaxSsidsPerScan:
-		_result, _err := s.Impl.GetMaxSsidsPerScan(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetMaxSsidsPerScan(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -765,7 +771,8 @@ func (s *WifiScannerImplStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.Scan(ctx, _arg_scanSettings)
+		var _result bool
+		_result, _err = s.Impl.Scan(ctx, _arg_scanSettings)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -791,7 +798,8 @@ func (s *WifiScannerImplStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ScanRequest(ctx, _arg_scanSettings)
+		var _result int32
+		_result, _err = s.Impl.ScanRequest(ctx, _arg_scanSettings)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -823,10 +831,12 @@ func (s *WifiScannerImplStub) OnTransaction(
 				_arg_handler = NewScanEventProxy(_handlerBinder)
 			}
 		}
-		_err := s.Impl.SubscribeScanEvents(ctx, _arg_handler)
+		var _err error
+		_err = s.Impl.SubscribeScanEvents(ctx, _arg_handler)
 		return nil, _err
 	case TransactionIWifiScannerImplUnsubscribeScanEvents:
-		_err := s.Impl.UnsubscribeScanEvents(ctx)
+		var _err error
+		_err = s.Impl.UnsubscribeScanEvents(ctx)
 		return nil, _err
 	case TransactionIWifiScannerImplSubscribePnoScanEvents:
 		var _arg_handler IPnoScanEvent
@@ -839,17 +849,20 @@ func (s *WifiScannerImplStub) OnTransaction(
 				_arg_handler = NewPnoScanEventProxy(_handlerBinder)
 			}
 		}
-		_err := s.Impl.SubscribePnoScanEvents(ctx, _arg_handler)
+		var _err error
+		_err = s.Impl.SubscribePnoScanEvents(ctx, _arg_handler)
 		return nil, _err
 	case TransactionIWifiScannerImplUnsubscribePnoScanEvents:
-		_err := s.Impl.UnsubscribePnoScanEvents(ctx)
+		var _err error
+		_err = s.Impl.UnsubscribePnoScanEvents(ctx)
 		return nil, _err
 	case TransactionIWifiScannerImplStartPnoScan:
 		_arg_pnoSettings, _err := readRequiredScannerSettings[PnoSettings](_data)
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.StartPnoScan(ctx, _arg_pnoSettings)
+		var _result bool
+		_result, _err = s.Impl.StartPnoScan(ctx, _arg_pnoSettings)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -871,7 +884,9 @@ func (s *WifiScannerImplStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWifiScannerImplStopPnoScan:
-		_result, _err := s.Impl.StopPnoScan(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.StopPnoScan(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -881,7 +896,8 @@ func (s *WifiScannerImplStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIWifiScannerImplAbortScan:
-		_err := s.Impl.AbortScan(ctx)
+		var _err error
+		_err = s.Impl.AbortScan(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

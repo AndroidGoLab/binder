@@ -458,7 +458,9 @@ func (s *VibratorManagerStub) OnTransaction(
 
 	switch code {
 	case TransactionIVibratorManagerGetCapabilities:
-		_result, _err := s.Impl.GetCapabilities(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetCapabilities(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -468,7 +470,9 @@ func (s *VibratorManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIVibratorManagerGetVibratorIds:
-		_result, _err := s.Impl.GetVibratorIds(ctx)
+		var _result []int32
+		var _err error
+		_result, _err = s.Impl.GetVibratorIds(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -487,7 +491,8 @@ func (s *VibratorManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetVibrator(ctx, _arg_vibratorId)
+		var _result IVibrator
+		_result, _err = s.Impl.GetVibrator(ctx, _arg_vibratorId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -530,7 +535,8 @@ func (s *VibratorManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.PrepareSynced(ctx, _arg_vibratorIds)
+		var _err error
+		_err = s.Impl.PrepareSynced(ctx, _arg_vibratorIds)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -549,7 +555,8 @@ func (s *VibratorManagerStub) OnTransaction(
 				_arg_callback = NewVibratorCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.TriggerSynced(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.TriggerSynced(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -570,7 +577,8 @@ func (s *VibratorManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVibratorManagerCancelSynced:
-		_err := s.Impl.CancelSynced(ctx)
+		var _err error
+		_err = s.Impl.CancelSynced(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

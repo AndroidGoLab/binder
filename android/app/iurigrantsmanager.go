@@ -865,7 +865,8 @@ func (s *UriGrantsManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetGrantedUriPermissions(ctx, _arg_packageName)
+		var _result types.ParceledListSlice
+		_result, _err = s.Impl.GetGrantedUriPermissions(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -906,7 +907,8 @@ func (s *UriGrantsManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetUriPermissions(ctx, _arg_packageName, _arg_incoming, _arg_persistedOnly)
+		var _result types.ParceledListSlice
+		_result, _err = s.Impl.GetUriPermissions(ctx, _arg_packageName, _arg_incoming, _arg_persistedOnly)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -946,7 +948,8 @@ func (s *UriGrantsManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CheckGrantUriPermission_ignoreNonSystem(ctx, _arg_sourceUid, _arg_targetPkg, _arg_uri, _arg_modeFlags)
+		var _result int32
+		_result, _err = s.Impl.CheckGrantUriPermission_ignoreNonSystem(ctx, _arg_sourceUid, _arg_targetPkg, _arg_uri, _arg_modeFlags)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

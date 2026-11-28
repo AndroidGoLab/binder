@@ -158,7 +158,8 @@ func (s *ImsExternalCallStateListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnImsExternalCallStateUpdate(ctx, _arg_externalCallDialogs)
+		var _err error
+		_err = s.Impl.OnImsExternalCallStateUpdate(ctx, _arg_externalCallDialogs)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

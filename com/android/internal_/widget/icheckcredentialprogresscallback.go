@@ -92,7 +92,8 @@ func (s *CheckCredentialProgressCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionICheckCredentialProgressCallbackOnCredentialVerified:
-		_err := s.Impl.OnCredentialVerified(ctx)
+		var _err error
+		_err = s.Impl.OnCredentialVerified(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

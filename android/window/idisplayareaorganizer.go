@@ -286,7 +286,8 @@ func (s *DisplayAreaOrganizerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnDisplayAreaAppeared(ctx, _arg_displayAreaInfo, _arg_leash)
+		var _err error
+		_err = s.Impl.OnDisplayAreaAppeared(ctx, _arg_displayAreaInfo, _arg_leash)
 		return nil, _err
 	case TransactionIDisplayAreaOrganizerOnDisplayAreaVanished:
 		var _arg_displayAreaInfo DisplayAreaInfo
@@ -301,7 +302,8 @@ func (s *DisplayAreaOrganizerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnDisplayAreaVanished(ctx, _arg_displayAreaInfo)
+		var _err error
+		_err = s.Impl.OnDisplayAreaVanished(ctx, _arg_displayAreaInfo)
 		return nil, _err
 	case TransactionIDisplayAreaOrganizerOnDisplayAreaInfoChanged:
 		var _arg_displayAreaInfo DisplayAreaInfo
@@ -316,7 +318,8 @@ func (s *DisplayAreaOrganizerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnDisplayAreaInfoChanged(ctx, _arg_displayAreaInfo)
+		var _err error
+		_err = s.Impl.OnDisplayAreaInfoChanged(ctx, _arg_displayAreaInfo)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

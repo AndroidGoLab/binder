@@ -564,7 +564,8 @@ func (s *DesktopModeStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetVisibleTaskCount(ctx, _arg_displayId)
+		var _result int32
+		_result, _err = s.Impl.GetVisibleTaskCount(ctx, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -586,7 +587,8 @@ func (s *DesktopModeStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnDesktopSplitSelectAnimComplete(ctx, _arg_taskInfo)
+		var _err error
+		_err = s.Impl.OnDesktopSplitSelectAnimComplete(ctx, _arg_taskInfo)
 		return nil, _err
 	case TransactionIDesktopModeSetTaskListener:
 		var _arg_listener IDesktopTaskListener
@@ -599,7 +601,8 @@ func (s *DesktopModeStub) OnTransaction(
 				_arg_listener = NewDesktopTaskListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.SetTaskListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.SetTaskListener(ctx, _arg_listener)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

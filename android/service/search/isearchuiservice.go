@@ -520,7 +520,8 @@ func (s *SearchUiServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnCreateSearchSession(ctx, _arg_context_, _arg_sessionId)
+		var _err error
+		_err = s.Impl.OnCreateSearchSession(ctx, _arg_context_, _arg_sessionId)
 		return nil, _err
 	case TransactionISearchUiServiceOnQuery:
 		var _arg_sessionId appSearch.SearchSessionId
@@ -557,7 +558,8 @@ func (s *SearchUiServiceStub) OnTransaction(
 				_arg_callback = appSearch.NewSearchCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.OnQuery(ctx, _arg_sessionId, _arg_input, _arg_callback)
+		var _err error
+		_err = s.Impl.OnQuery(ctx, _arg_sessionId, _arg_input, _arg_callback)
 		return nil, _err
 	case TransactionISearchUiServiceOnNotifyEvent:
 		var _arg_sessionId appSearch.SearchSessionId
@@ -596,7 +598,8 @@ func (s *SearchUiServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnNotifyEvent(ctx, _arg_sessionId, _arg_input, _arg_event)
+		var _err error
+		_err = s.Impl.OnNotifyEvent(ctx, _arg_sessionId, _arg_input, _arg_event)
 		return nil, _err
 	case TransactionISearchUiServiceOnRegisterEmptyQueryResultUpdateCallback:
 		var _arg_sessionId appSearch.SearchSessionId
@@ -621,7 +624,8 @@ func (s *SearchUiServiceStub) OnTransaction(
 				_arg_callback = appSearch.NewSearchCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.OnRegisterEmptyQueryResultUpdateCallback(ctx, _arg_sessionId, _arg_callback)
+		var _err error
+		_err = s.Impl.OnRegisterEmptyQueryResultUpdateCallback(ctx, _arg_sessionId, _arg_callback)
 		return nil, _err
 	case TransactionISearchUiServiceOnUnregisterEmptyQueryResultUpdateCallback:
 		var _arg_sessionId appSearch.SearchSessionId
@@ -646,7 +650,8 @@ func (s *SearchUiServiceStub) OnTransaction(
 				_arg_callback = appSearch.NewSearchCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.OnUnregisterEmptyQueryResultUpdateCallback(ctx, _arg_sessionId, _arg_callback)
+		var _err error
+		_err = s.Impl.OnUnregisterEmptyQueryResultUpdateCallback(ctx, _arg_sessionId, _arg_callback)
 		return nil, _err
 	case TransactionISearchUiServiceOnDestroy:
 		var _arg_sessionId appSearch.SearchSessionId
@@ -661,7 +666,8 @@ func (s *SearchUiServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnDestroy(ctx, _arg_sessionId)
+		var _err error
+		_err = s.Impl.OnDestroy(ctx, _arg_sessionId)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

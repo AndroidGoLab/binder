@@ -783,7 +783,8 @@ func (s *TunerCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnConfigurationChanged(ctx, _arg_config)
+		var _err error
+		_err = s.Impl.OnConfigurationChanged(ctx, _arg_config)
 		return nil, _err
 	case TransactionITunerCallbackOnCurrentProgramInfoChanged:
 		var _arg_info RadioManagerProgramInfo
@@ -798,7 +799,8 @@ func (s *TunerCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnCurrentProgramInfoChanged(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.OnCurrentProgramInfoChanged(ctx, _arg_info)
 		return nil, _err
 	case TransactionITunerCallbackOnTrafficAnnouncement:
 		_arg_active, _err := _data.ReadBool()
@@ -829,10 +831,12 @@ func (s *TunerCallbackStub) OnTransaction(
 		_err = s.Impl.OnBackgroundScanAvailabilityChange(ctx, _arg_isAvailable)
 		return nil, _err
 	case TransactionITunerCallbackOnBackgroundScanComplete:
-		_err := s.Impl.OnBackgroundScanComplete(ctx)
+		var _err error
+		_err = s.Impl.OnBackgroundScanComplete(ctx)
 		return nil, _err
 	case TransactionITunerCallbackOnProgramListChanged:
-		_err := s.Impl.OnProgramListChanged(ctx)
+		var _err error
+		_err = s.Impl.OnProgramListChanged(ctx)
 		return nil, _err
 	case TransactionITunerCallbackOnProgramListUpdated:
 		var _arg_chunk ProgramListChunk
@@ -847,7 +851,8 @@ func (s *TunerCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnProgramListUpdated(ctx, _arg_chunk)
+		var _err error
+		_err = s.Impl.OnProgramListUpdated(ctx, _arg_chunk)
 		return nil, _err
 	case TransactionITunerCallbackOnConfigFlagUpdated:
 		_arg_flag, _err := _data.ReadInt32()
@@ -882,7 +887,8 @@ func (s *TunerCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnParametersUpdated(ctx, _arg_parameters)
+		var _err error
+		_err = s.Impl.OnParametersUpdated(ctx, _arg_parameters)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

@@ -413,7 +413,8 @@ func (s *PreviewImageProcessorImplStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnResolutionUpdate(ctx, _arg_size)
+		var _err error
+		_err = s.Impl.OnResolutionUpdate(ctx, _arg_size)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

@@ -565,7 +565,8 @@ func (s *ImsServiceControllerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CreateEmergencyMMTelFeature(ctx, _arg_slotId)
+		var _result IImsMMTelFeature
+		_result, _err = s.Impl.CreateEmergencyMMTelFeature(ctx, _arg_slotId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -593,7 +594,8 @@ func (s *ImsServiceControllerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CreateMMTelFeature(ctx, _arg_slotId)
+		var _result IImsMMTelFeature
+		_result, _err = s.Impl.CreateMMTelFeature(ctx, _arg_slotId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -621,7 +623,8 @@ func (s *ImsServiceControllerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CreateRcsFeature(ctx, _arg_slotId)
+		var _result IImsRcsFeature
+		_result, _err = s.Impl.CreateRcsFeature(ctx, _arg_slotId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

@@ -894,7 +894,8 @@ func (s *MagnificationConnectionStub) OnTransaction(
 				_arg_callback = NewMagnificationConnectionCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.SetConnectionCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.SetConnectionCallback(ctx, _arg_callback)
 		return nil, _err
 	case TransactionIMagnificationConnectionOnUserMagnificationScaleChanged:
 		if _, _err := _data.ReadInt32(); _err != nil {

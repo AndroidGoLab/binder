@@ -380,7 +380,8 @@ func (s *TvInteractiveAppManagerCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnTvInteractiveAppServiceInfoUpdated(ctx, _arg_tvIAppInfo)
+		var _err error
+		_err = s.Impl.OnTvInteractiveAppServiceInfoUpdated(ctx, _arg_tvIAppInfo)
 		return nil, _err
 	case TransactionITvInteractiveAppManagerCallbackOnStateChanged:
 		_arg_iAppServiceId, _err := _data.ReadString16()

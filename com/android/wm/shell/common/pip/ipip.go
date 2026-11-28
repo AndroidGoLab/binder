@@ -663,7 +663,8 @@ func (s *PipStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.StartSwipePipToHome(ctx, _arg_componentName, _arg_activityInfo, _arg_pictureInPictureParams, _arg_launcherRotation, _arg_hotseatKeepClearArea)
+		var _result graphics.Rect
+		_result, _err = s.Impl.StartSwipePipToHome(ctx, _arg_componentName, _arg_activityInfo, _arg_pictureInPictureParams, _arg_launcherRotation, _arg_hotseatKeepClearArea)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -772,7 +773,8 @@ func (s *PipStub) OnTransaction(
 				_arg_listener = NewPipAnimationListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.SetPipAnimationListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.SetPipAnimationListener(ctx, _arg_listener)
 		return nil, _err
 	case TransactionIPipSetShelfHeight:
 		_arg_visible, _err := _data.ReadBool()
@@ -786,7 +788,8 @@ func (s *PipStub) OnTransaction(
 		_err = s.Impl.SetShelfHeight(ctx, _arg_visible, _arg_shelfHeight)
 		return nil, _err
 	case TransactionIPipSetPipAnimationTypeToAlpha:
-		_err := s.Impl.SetPipAnimationTypeToAlpha(ctx)
+		var _err error
+		_err = s.Impl.SetPipAnimationTypeToAlpha(ctx)
 		return nil, _err
 	case TransactionIPipSetLauncherKeepClearAreaHeight:
 		_arg_visible, _err := _data.ReadBool()

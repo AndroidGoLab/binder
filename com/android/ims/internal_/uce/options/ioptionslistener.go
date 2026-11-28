@@ -521,7 +521,8 @@ func (s *OptionsListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ServiceAvailable(ctx, _arg_statusCode)
+		var _err error
+		_err = s.Impl.ServiceAvailable(ctx, _arg_statusCode)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -542,7 +543,8 @@ func (s *OptionsListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ServiceUnavailable(ctx, _arg_statusCode)
+		var _err error
+		_err = s.Impl.ServiceUnavailable(ctx, _arg_statusCode)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -600,7 +602,8 @@ func (s *OptionsListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.CmdStatus(ctx, _arg_cmdStatus)
+		var _err error
+		_err = s.Impl.CmdStatus(ctx, _arg_cmdStatus)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

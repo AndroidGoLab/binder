@@ -835,7 +835,8 @@ func (s *SandboxedDetectionServiceStub) OnTransaction(
 				_arg_callback = NewDetectorSessionVisualQueryDetectionCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.DetectWithVisualSignals(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.DetectWithVisualSignals(ctx, _arg_callback)
 		return nil, _err
 	case TransactionISandboxedDetectionServiceUpdateState:
 		var _arg_options os.PersistableBundle
@@ -872,7 +873,8 @@ func (s *SandboxedDetectionServiceStub) OnTransaction(
 				_arg_callback = os.NewRemoteCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.UpdateState(ctx, _arg_options, _arg_sharedMemory, _arg_callback)
+		var _err error
+		_err = s.Impl.UpdateState(ctx, _arg_options, _arg_sharedMemory, _arg_callback)
 		return nil, _err
 	case TransactionISandboxedDetectionServiceUpdateAudioFlinger:
 		var _arg_audioFlinger binder.IBinder
@@ -883,7 +885,8 @@ func (s *SandboxedDetectionServiceStub) OnTransaction(
 			}
 			_arg_audioFlinger = _audioFlingerBinder
 		}
-		_err := s.Impl.UpdateAudioFlinger(ctx, _arg_audioFlinger)
+		var _err error
+		_err = s.Impl.UpdateAudioFlinger(ctx, _arg_audioFlinger)
 		return nil, _err
 	case TransactionISandboxedDetectionServiceUpdateContentCaptureManager:
 		var _arg_contentCaptureManager contentcapture.IContentCaptureManager
@@ -908,7 +911,8 @@ func (s *SandboxedDetectionServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.UpdateContentCaptureManager(ctx, _arg_contentCaptureManager, _arg_options)
+		var _err error
+		_err = s.Impl.UpdateContentCaptureManager(ctx, _arg_contentCaptureManager, _arg_options)
 		return nil, _err
 	case TransactionISandboxedDetectionServiceUpdateRecognitionServiceManager:
 		var _arg_recognitionServiceManager speech.IRecognitionServiceManager
@@ -921,7 +925,8 @@ func (s *SandboxedDetectionServiceStub) OnTransaction(
 				_arg_recognitionServiceManager = speech.NewRecognitionServiceManagerProxy(_recognitionServiceManagerBinder)
 			}
 		}
-		_err := s.Impl.UpdateRecognitionServiceManager(ctx, _arg_recognitionServiceManager)
+		var _err error
+		_err = s.Impl.UpdateRecognitionServiceManager(ctx, _arg_recognitionServiceManager)
 		return nil, _err
 	case TransactionISandboxedDetectionServicePing:
 		var _arg_callback os.IRemoteCallback
@@ -934,10 +939,12 @@ func (s *SandboxedDetectionServiceStub) OnTransaction(
 				_arg_callback = os.NewRemoteCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.Ping(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.Ping(ctx, _arg_callback)
 		return nil, _err
 	case TransactionISandboxedDetectionServiceStopDetection:
-		_err := s.Impl.StopDetection(ctx)
+		var _err error
+		_err = s.Impl.StopDetection(ctx)
 		return nil, _err
 	case TransactionISandboxedDetectionServiceRegisterRemoteStorageService:
 		var _arg_detectorSessionStorageService IDetectorSessionStorageService
@@ -950,7 +957,8 @@ func (s *SandboxedDetectionServiceStub) OnTransaction(
 				_arg_detectorSessionStorageService = NewDetectorSessionStorageServiceProxy(_detectorSessionStorageServiceBinder)
 			}
 		}
-		_err := s.Impl.RegisterRemoteStorageService(ctx, _arg_detectorSessionStorageService)
+		var _err error
+		_err = s.Impl.RegisterRemoteStorageService(ctx, _arg_detectorSessionStorageService)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

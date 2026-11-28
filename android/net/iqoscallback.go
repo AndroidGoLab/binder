@@ -334,7 +334,8 @@ func (s *QosCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnQosEpsBearerSessionAvailable(ctx, _arg_session, _arg_attributes)
+		var _err error
+		_err = s.Impl.OnQosEpsBearerSessionAvailable(ctx, _arg_session, _arg_attributes)
 		return nil, _err
 	case TransactionIQosCallbackOnNrQosSessionAvailable:
 		var _arg_session QosSession
@@ -361,7 +362,8 @@ func (s *QosCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnNrQosSessionAvailable(ctx, _arg_session, _arg_attributes)
+		var _err error
+		_err = s.Impl.OnNrQosSessionAvailable(ctx, _arg_session, _arg_attributes)
 		return nil, _err
 	case TransactionIQosCallbackOnQosSessionLost:
 		var _arg_session QosSession
@@ -376,7 +378,8 @@ func (s *QosCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnQosSessionLost(ctx, _arg_session)
+		var _err error
+		_err = s.Impl.OnQosSessionLost(ctx, _arg_session)
 		return nil, _err
 	case TransactionIQosCallbackOnError:
 		_arg_type_, _err := _data.ReadInt32()

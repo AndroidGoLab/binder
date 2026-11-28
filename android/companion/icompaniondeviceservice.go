@@ -247,7 +247,8 @@ func (s *CompanionDeviceServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnDeviceAppeared(ctx, _arg_associationInfo)
+		var _err error
+		_err = s.Impl.OnDeviceAppeared(ctx, _arg_associationInfo)
 		return nil, _err
 	case TransactionICompanionDeviceServiceOnDeviceDisappeared:
 		var _arg_associationInfo AssociationInfo
@@ -262,7 +263,8 @@ func (s *CompanionDeviceServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnDeviceDisappeared(ctx, _arg_associationInfo)
+		var _err error
+		_err = s.Impl.OnDeviceDisappeared(ctx, _arg_associationInfo)
 		return nil, _err
 	case TransactionICompanionDeviceServiceOnDevicePresenceEvent:
 		var _arg_event DevicePresenceEvent
@@ -277,7 +279,8 @@ func (s *CompanionDeviceServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnDevicePresenceEvent(ctx, _arg_event)
+		var _err error
+		_err = s.Impl.OnDevicePresenceEvent(ctx, _arg_event)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

@@ -193,7 +193,8 @@ func (s *RemoteServiceCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionRemoteServiceCallbackOnError:
-		_err := s.Impl.OnError(ctx)
+		var _err error
+		_err = s.Impl.OnError(ctx)
 		return nil, _err
 	case TransactionRemoteServiceCallbackOnResult:
 		var _arg_components []content.ComponentName
@@ -240,7 +241,8 @@ func (s *RemoteServiceCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnResult(ctx, _arg_components, _arg_callServices)
+		var _err error
+		_err = s.Impl.OnResult(ctx, _arg_components, _arg_callServices)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

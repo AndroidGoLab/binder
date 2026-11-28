@@ -53,7 +53,7 @@ type ICameraDeviceSession interface {
 	IsReconfigurationRequired(ctx context.Context, oldSessionParams CameraMetadata, newSessionParams CameraMetadata) (bool, error)
 	ProcessCaptureRequest(ctx context.Context, requests []CaptureRequest, cachesToRemove []BufferCache) (int32, error)
 	SignalStreamFlush(ctx context.Context, streamIds []int32, streamConfigCounter int32) error
-	SwitchToOffline(ctx context.Context, streamsToKeep []int32, offlineSessionInfo *CameraOfflineSessionInfo) (ICameraOfflineSession, error)
+	SwitchToOffline(ctx context.Context, streamsToKeep []int32) (ICameraOfflineSession, CameraOfflineSessionInfo, error)
 	RepeatingRequestEnd(ctx context.Context, frameNumber int32, streamIds []int32) error
 	ConfigureStreamsV2(ctx context.Context, requestedConfiguration StreamConfiguration) (ConfigureStreamsRet, error)
 }
@@ -660,11 +660,7 @@ func (p *CameraDeviceSessionProxy) SignalStreamFlush(
 func (p *CameraDeviceSessionProxy) SwitchToOffline(
 	ctx context.Context,
 	streamsToKeep []int32,
-	offlineSessionInfo *CameraOfflineSessionInfo,
-) (_result ICameraOfflineSession, _err error) {
-	if offlineSessionInfo == nil {
-		return _result, fmt.Errorf("%s: nil offlineSessionInfo destination", DescriptorICameraDeviceSession+"."+MethodICameraDeviceSessionSwitchToOffline)
-	}
+) (_result ICameraOfflineSession, _outOfflineSessionInfo CameraOfflineSessionInfo, _err error) {
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -696,7 +692,7 @@ func (p *CameraDeviceSessionProxy) SwitchToOffline(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICameraDeviceSession+"."+MethodICameraDeviceSessionSwitchToOffline, _di, _err)
+					return _result, _outOfflineSessionInfo, fmt.Errorf("%s: device parameter %d: %w", DescriptorICameraDeviceSession+"."+MethodICameraDeviceSessionSwitchToOffline, _di, _err)
 				}
 			case 0:
 				{
@@ -712,7 +708,7 @@ func (p *CameraDeviceSessionProxy) SwitchToOffline(
 
 	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICameraDeviceSession, MethodICameraDeviceSessionSwitchToOffline, TransactionICameraDeviceSessionSwitchToOffline)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICameraDeviceSession, MethodICameraDeviceSessionSwitchToOffline, _err)
+		return _result, _outOfflineSessionInfo, fmt.Errorf("resolving %s.%s: %w", DescriptorICameraDeviceSession, MethodICameraDeviceSessionSwitchToOffline, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
@@ -725,10 +721,10 @@ func (p *CameraDeviceSessionProxy) SwitchToOffline(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _result, _outOfflineSessionInfo, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICameraDeviceSession+"."+MethodICameraDeviceSessionSwitchToOffline)
+		return _result, _outOfflineSessionInfo, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorICameraDeviceSession+"."+MethodICameraDeviceSessionSwitchToOffline)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -740,12 +736,12 @@ func (p *CameraDeviceSessionProxy) SwitchToOffline(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _result, _outOfflineSessionInfo, _err
 	}
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _result, _outOfflineSessionInfo, _err
 	}
 	if _binder != nil {
 		_result = NewCameraOfflineSessionProxy(_binder)
@@ -754,11 +750,11 @@ func (p *CameraDeviceSessionProxy) SwitchToOffline(
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _result, _outOfflineSessionInfo, _err
 			}
 			if _nullInd != 0 {
-				if _err = (*offlineSessionInfo).UnmarshalParcel(_reply); _err != nil {
-					return _result, _err
+				if _err = _outOfflineSessionInfo.UnmarshalParcel(_reply); _err != nil {
+					return _result, _outOfflineSessionInfo, _err
 				}
 			}
 		}
@@ -769,11 +765,11 @@ func (p *CameraDeviceSessionProxy) SwitchToOffline(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _result, _err
+						return _result, _outOfflineSessionInfo, _err
 					}
 					if _nullInd != 0 {
-						if _err = (*offlineSessionInfo).UnmarshalParcel(_reply); _err != nil {
-							return _result, _err
+						if _err = _outOfflineSessionInfo.UnmarshalParcel(_reply); _err != nil {
+							return _result, _outOfflineSessionInfo, _err
 						}
 					}
 				}
@@ -781,7 +777,7 @@ func (p *CameraDeviceSessionProxy) SwitchToOffline(
 		}
 	}
 
-	return _result, nil
+	return _result, _outOfflineSessionInfo, nil
 }
 
 func (p *CameraDeviceSessionProxy) RepeatingRequestEnd(
@@ -959,7 +955,8 @@ func (s *CameraDeviceSessionStub) OnTransaction(
 
 	switch code {
 	case TransactionICameraDeviceSessionClose:
-		_err := s.Impl.Close(ctx)
+		var _err error
+		_err = s.Impl.Close(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -980,7 +977,9 @@ func (s *CameraDeviceSessionStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.ConfigureStreams(ctx, _arg_requestedConfiguration)
+		var _result []HalStream
+		var _err error
+		_result, _err = s.Impl.ConfigureStreams(ctx, _arg_requestedConfiguration)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1003,7 +1002,8 @@ func (s *CameraDeviceSessionStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_type_ := RequestTemplate(_raw_type_)
-		_result, _err := s.Impl.ConstructDefaultRequestSettings(ctx, _arg_type_)
+		var _result CameraMetadata
+		_result, _err = s.Impl.ConstructDefaultRequestSettings(ctx, _arg_type_)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1016,7 +1016,8 @@ func (s *CameraDeviceSessionStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionICameraDeviceSessionFlush:
-		_err := s.Impl.Flush(ctx)
+		var _err error
+		_err = s.Impl.Flush(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1025,7 +1026,9 @@ func (s *CameraDeviceSessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionICameraDeviceSessionGetCaptureRequestMetadataQueue:
-		_result, _err := s.Impl.GetCaptureRequestMetadataQueue(ctx)
+		var _result fmq.MQDescriptor
+		var _err error
+		_result, _err = s.Impl.GetCaptureRequestMetadataQueue(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1038,7 +1041,9 @@ func (s *CameraDeviceSessionStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionICameraDeviceSessionGetCaptureResultMetadataQueue:
-		_result, _err := s.Impl.GetCaptureResultMetadataQueue(ctx)
+		var _result fmq.MQDescriptor
+		var _err error
+		_result, _err = s.Impl.GetCaptureResultMetadataQueue(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1075,7 +1080,9 @@ func (s *CameraDeviceSessionStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.IsReconfigurationRequired(ctx, _arg_oldSessionParams, _arg_newSessionParams)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsReconfigurationRequired(ctx, _arg_oldSessionParams, _arg_newSessionParams)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1133,7 +1140,9 @@ func (s *CameraDeviceSessionStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.ProcessCaptureRequest(ctx, _arg_requests, _arg_cachesToRemove)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.ProcessCaptureRequest(ctx, _arg_requests, _arg_cachesToRemove)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1188,8 +1197,10 @@ func (s *CameraDeviceSessionStub) OnTransaction(
 				}
 			}
 		}
+		var _result ICameraOfflineSession
 		var _arg_offlineSessionInfo CameraOfflineSessionInfo
-		_result, _err := s.Impl.SwitchToOffline(ctx, _arg_streamsToKeep, &_arg_offlineSessionInfo)
+		var _err error
+		_result, _arg_offlineSessionInfo, _err = s.Impl.SwitchToOffline(ctx, _arg_streamsToKeep)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1261,7 +1272,9 @@ func (s *CameraDeviceSessionStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.ConfigureStreamsV2(ctx, _arg_requestedConfiguration)
+		var _result ConfigureStreamsRet
+		var _err error
+		_result, _err = s.Impl.ConfigureStreamsV2(ctx, _arg_requestedConfiguration)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1291,7 +1304,7 @@ type ICameraDeviceSessionServer interface {
 	IsReconfigurationRequired(ctx context.Context, oldSessionParams CameraMetadata, newSessionParams CameraMetadata) (bool, error)
 	ProcessCaptureRequest(ctx context.Context, requests []CaptureRequest, cachesToRemove []BufferCache) (int32, error)
 	SignalStreamFlush(ctx context.Context, streamIds []int32, streamConfigCounter int32) error
-	SwitchToOffline(ctx context.Context, streamsToKeep []int32, offlineSessionInfo *CameraOfflineSessionInfo) (ICameraOfflineSession, error)
+	SwitchToOffline(ctx context.Context, streamsToKeep []int32) (ICameraOfflineSession, CameraOfflineSessionInfo, error)
 	RepeatingRequestEnd(ctx context.Context, frameNumber int32, streamIds []int32) error
 	ConfigureStreamsV2(ctx context.Context, requestedConfiguration StreamConfiguration) (ConfigureStreamsRet, error)
 }
@@ -1370,9 +1383,8 @@ func (w *cameraDeviceSessionStubWrapper) SignalStreamFlush(
 func (w *cameraDeviceSessionStubWrapper) SwitchToOffline(
 	ctx context.Context,
 	streamsToKeep []int32,
-	offlineSessionInfo *CameraOfflineSessionInfo,
-) (ICameraOfflineSession, error) {
-	return w.impl.SwitchToOffline(ctx, streamsToKeep, offlineSessionInfo)
+) (ICameraOfflineSession, CameraOfflineSessionInfo, error) {
+	return w.impl.SwitchToOffline(ctx, streamsToKeep)
 }
 
 func (w *cameraDeviceSessionStubWrapper) RepeatingRequestEnd(

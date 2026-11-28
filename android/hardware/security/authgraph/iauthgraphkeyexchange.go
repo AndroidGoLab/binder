@@ -464,7 +464,9 @@ func (s *AuthGraphKeyExchangeStub) OnTransaction(
 
 	switch code {
 	case TransactionIAuthGraphKeyExchangeCreate:
-		_result, _err := s.Impl.Create(ctx)
+		var _result SessionInitiationInfo
+		var _err error
+		_result, _err = s.Impl.Create(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -513,7 +515,8 @@ func (s *AuthGraphKeyExchangeStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.Init(ctx, _arg_peerPubKey, _arg_peerId, _arg_peerNonce, _arg_peerVersion)
+		var _result KeInitResult
+		_result, _err = s.Impl.Init(ctx, _arg_peerPubKey, _arg_peerId, _arg_peerNonce, _arg_peerVersion)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -586,7 +589,8 @@ func (s *AuthGraphKeyExchangeStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.Finish(ctx, _arg_peerPubKey, _arg_peerId, _arg_peerSignature, _arg_peerNonce, _arg_peerVersion, _arg_ownKey)
+		var _result SessionInfo
+		_result, _err = s.Impl.Finish(ctx, _arg_peerPubKey, _arg_peerId, _arg_peerSignature, _arg_peerNonce, _arg_peerVersion, _arg_ownKey)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -635,7 +639,9 @@ func (s *AuthGraphKeyExchangeStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.AuthenticationComplete(ctx, _arg_peerSignature, _arg_sharedKeys)
+		var _result []Arc
+		var _err error
+		_result, _err = s.Impl.AuthenticationComplete(ctx, _arg_peerSignature, _arg_sharedKeys)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

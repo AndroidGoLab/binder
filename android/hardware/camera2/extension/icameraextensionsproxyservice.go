@@ -655,7 +655,9 @@ func (s *CameraExtensionsProxyServiceStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_result, _err := s.Impl.RegisterClient(ctx, _arg_token)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.RegisterClient(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -685,7 +687,8 @@ func (s *CameraExtensionsProxyServiceStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_err := s.Impl.UnregisterClient(ctx, _arg_token)
+		var _err error
+		_err = s.Impl.UnregisterClient(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -706,7 +709,9 @@ func (s *CameraExtensionsProxyServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionICameraExtensionsProxyServiceAdvancedExtensionsSupported:
-		_result, _err := s.Impl.AdvancedExtensionsSupported(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.AdvancedExtensionsSupported(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -726,7 +731,8 @@ func (s *CameraExtensionsProxyServiceStub) OnTransaction(
 				_arg_cb = NewInitializeSessionCallbackProxy(_cbBinder)
 			}
 		}
-		_err := s.Impl.InitializeSession(ctx, _arg_cb)
+		var _err error
+		_err = s.Impl.InitializeSession(ctx, _arg_cb)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -747,7 +753,8 @@ func (s *CameraExtensionsProxyServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionICameraExtensionsProxyServiceReleaseSession:
-		_err := s.Impl.ReleaseSession(ctx)
+		var _err error
+		_err = s.Impl.ReleaseSession(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -760,7 +767,8 @@ func (s *CameraExtensionsProxyServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.InitializePreviewExtension(ctx, _arg_extensionType)
+		var _result IPreviewExtenderImpl
+		_result, _err = s.Impl.InitializePreviewExtension(ctx, _arg_extensionType)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -788,7 +796,8 @@ func (s *CameraExtensionsProxyServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.InitializeImageExtension(ctx, _arg_extensionType)
+		var _result IImageCaptureExtenderImpl
+		_result, _err = s.Impl.InitializeImageExtension(ctx, _arg_extensionType)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -816,7 +825,8 @@ func (s *CameraExtensionsProxyServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.InitializeAdvancedExtension(ctx, _arg_extensionType)
+		var _result IAdvancedExtenderImpl
+		_result, _err = s.Impl.InitializeAdvancedExtension(ctx, _arg_extensionType)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

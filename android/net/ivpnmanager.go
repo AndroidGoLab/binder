@@ -1880,7 +1880,8 @@ func (s *VpnManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.PrepareVpn(ctx, _arg_oldPackage, _arg_newPackage)
+		var _result bool
+		_result, _err = s.Impl.PrepareVpn(ctx, _arg_oldPackage, _arg_newPackage)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1922,7 +1923,9 @@ func (s *VpnManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.EstablishVpn(ctx, _arg_config)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.EstablishVpn(ctx, _arg_config)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1952,7 +1955,8 @@ func (s *VpnManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.AddVpnAddress(ctx, _arg_address, _arg_prefixLength)
+		var _result bool
+		_result, _err = s.Impl.AddVpnAddress(ctx, _arg_address, _arg_prefixLength)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1970,7 +1974,8 @@ func (s *VpnManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.RemoveVpnAddress(ctx, _arg_address, _arg_prefixLength)
+		var _result bool
+		_result, _err = s.Impl.RemoveVpnAddress(ctx, _arg_address, _arg_prefixLength)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2004,7 +2009,9 @@ func (s *VpnManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.SetUnderlyingNetworksForVpn(ctx, _arg_networks)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.SetUnderlyingNetworksForVpn(ctx, _arg_networks)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2030,7 +2037,8 @@ func (s *VpnManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ProvisionVpnProfile(ctx, _arg_profile, _arg_packageName)
+		var _result bool
+		_result, _err = s.Impl.ProvisionVpnProfile(ctx, _arg_profile, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2057,7 +2065,8 @@ func (s *VpnManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.StartVpnProfile(ctx, _arg_packageName)
+		var _result string
+		_result, _err = s.Impl.StartVpnProfile(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2084,7 +2093,8 @@ func (s *VpnManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetProvisionedVpnProfileState(ctx, _arg_packageName)
+		var _result VpnProfileState
+		_result, _err = s.Impl.GetProvisionedVpnProfileState(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2123,7 +2133,8 @@ func (s *VpnManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.SetAppExclusionList(ctx, _arg_vpnPackage, _arg_excludedApps)
+		var _result bool
+		_result, _err = s.Impl.SetAppExclusionList(ctx, _arg_vpnPackage, _arg_excludedApps)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2140,7 +2151,8 @@ func (s *VpnManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAppExclusionList(ctx, _arg_vpnPackage)
+		var _result []string
+		_result, _err = s.Impl.GetAppExclusionList(ctx, _arg_vpnPackage)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2164,7 +2176,8 @@ func (s *VpnManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsAlwaysOnVpnPackageSupported(ctx, _arg_packageName)
+		var _result bool
+		_result, _err = s.Impl.IsAlwaysOnVpnPackageSupported(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2204,7 +2217,8 @@ func (s *VpnManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.SetAlwaysOnVpnPackage(ctx, _arg_packageName, _arg_lockdown, _arg_lockdownAllowlist)
+		var _result bool
+		_result, _err = s.Impl.SetAlwaysOnVpnPackage(ctx, _arg_packageName, _arg_lockdown, _arg_lockdownAllowlist)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2217,7 +2231,9 @@ func (s *VpnManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAlwaysOnVpnPackage(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetAlwaysOnVpnPackage(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2230,7 +2246,9 @@ func (s *VpnManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsVpnLockdownEnabled(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsVpnLockdownEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2243,7 +2261,9 @@ func (s *VpnManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetVpnLockdownAllowlist(ctx)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.GetVpnLockdownAllowlist(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2260,7 +2280,9 @@ func (s *VpnManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIVpnManagerIsCallerCurrentAlwaysOnVpnApp:
-		_result, _err := s.Impl.IsCallerCurrentAlwaysOnVpnApp(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsCallerCurrentAlwaysOnVpnApp(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2270,7 +2292,9 @@ func (s *VpnManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIVpnManagerIsCallerCurrentAlwaysOnVpnLockdownApp:
-		_result, _err := s.Impl.IsCallerCurrentAlwaysOnVpnLockdownApp(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsCallerCurrentAlwaysOnVpnLockdownApp(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2292,7 +2316,8 @@ func (s *VpnManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.StartLegacyVpn(ctx, _arg_profile)
+		var _err error
+		_err = s.Impl.StartLegacyVpn(ctx, _arg_profile)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2304,7 +2329,9 @@ func (s *VpnManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetLegacyVpnInfo(ctx)
+		var _result internalNet.LegacyVpnInfo
+		var _err error
+		_result, _err = s.Impl.GetLegacyVpnInfo(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2329,7 +2356,9 @@ func (s *VpnManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVpnManagerUpdateLockdownVpn:
-		_result, _err := s.Impl.UpdateLockdownVpn(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.UpdateLockdownVpn(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2342,7 +2371,9 @@ func (s *VpnManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetVpnConfig(ctx)
+		var _result internalNet.VpnConfig
+		var _err error
+		_result, _err = s.Impl.GetVpnConfig(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2367,7 +2398,8 @@ func (s *VpnManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVpnManagerFactoryReset:
-		_err := s.Impl.FactoryReset(ctx)
+		var _err error
+		_err = s.Impl.FactoryReset(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

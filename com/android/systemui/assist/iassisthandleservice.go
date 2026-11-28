@@ -92,7 +92,8 @@ func (s *AssistHandleServiceStub) OnTransaction(
 
 	switch code {
 	case TransactionIAssistHandleServiceRequestAssistHandles:
-		_err := s.Impl.RequestAssistHandles(ctx)
+		var _err error
+		_err = s.Impl.RequestAssistHandles(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

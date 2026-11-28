@@ -216,7 +216,8 @@ func (s *GnssPowerIndicationCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.GnssPowerStatsCb(ctx, _arg_gnssPowerStats)
+		var _err error
+		_err = s.Impl.GnssPowerStatsCb(ctx, _arg_gnssPowerStats)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

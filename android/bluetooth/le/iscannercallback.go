@@ -386,7 +386,8 @@ func (s *ScannerCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnScanResult(ctx, _arg_scanResult)
+		var _err error
+		_err = s.Impl.OnScanResult(ctx, _arg_scanResult)
 		return nil, _err
 	case TransactionIScannerCallbackOnBatchScanResults:
 		var _arg_batchResults []ScanResult
@@ -413,7 +414,8 @@ func (s *ScannerCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnBatchScanResults(ctx, _arg_batchResults)
+		var _err error
+		_err = s.Impl.OnBatchScanResults(ctx, _arg_batchResults)
 		return nil, _err
 	case TransactionIScannerCallbackOnFoundOrLost:
 		_arg_onFound, _err := _data.ReadBool()

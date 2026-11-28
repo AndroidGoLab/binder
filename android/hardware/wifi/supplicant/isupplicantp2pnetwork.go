@@ -582,7 +582,9 @@ func (s *SupplicantP2pNetworkStub) OnTransaction(
 
 	switch code {
 	case TransactionISupplicantP2pNetworkGetBssid:
-		_result, _err := s.Impl.GetBssid(ctx)
+		var _result []byte
+		var _err error
+		_result, _err = s.Impl.GetBssid(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -596,7 +598,9 @@ func (s *SupplicantP2pNetworkStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISupplicantP2pNetworkGetClientList:
-		_result, _err := s.Impl.GetClientList(ctx)
+		var _result []MacAddress
+		var _err error
+		_result, _err = s.Impl.GetClientList(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -614,7 +618,9 @@ func (s *SupplicantP2pNetworkStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISupplicantP2pNetworkGetId:
-		_result, _err := s.Impl.GetId(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -624,7 +630,9 @@ func (s *SupplicantP2pNetworkStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionISupplicantP2pNetworkGetInterfaceName:
-		_result, _err := s.Impl.GetInterfaceName(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetInterfaceName(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -634,7 +642,9 @@ func (s *SupplicantP2pNetworkStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionISupplicantP2pNetworkGetSsid:
-		_result, _err := s.Impl.GetSsid(ctx)
+		var _result []byte
+		var _err error
+		_result, _err = s.Impl.GetSsid(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -648,7 +658,9 @@ func (s *SupplicantP2pNetworkStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISupplicantP2pNetworkGetType:
-		_result, _err := s.Impl.GetType(ctx)
+		var _result IfaceType
+		var _err error
+		_result, _err = s.Impl.GetType(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -658,7 +670,9 @@ func (s *SupplicantP2pNetworkStub) OnTransaction(
 		_reply.WriteInt32(int32(_result))
 		return _reply, nil
 	case TransactionISupplicantP2pNetworkIsCurrent:
-		_result, _err := s.Impl.IsCurrent(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsCurrent(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -668,7 +682,9 @@ func (s *SupplicantP2pNetworkStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionISupplicantP2pNetworkIsGroupOwner:
-		_result, _err := s.Impl.IsGroupOwner(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsGroupOwner(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -678,7 +694,9 @@ func (s *SupplicantP2pNetworkStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionISupplicantP2pNetworkIsPersistent:
-		_result, _err := s.Impl.IsPersistent(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsPersistent(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -712,7 +730,8 @@ func (s *SupplicantP2pNetworkStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetClientList(ctx, _arg_clients)
+		var _err error
+		_err = s.Impl.SetClientList(ctx, _arg_clients)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

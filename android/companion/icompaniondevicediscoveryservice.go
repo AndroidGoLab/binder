@@ -218,10 +218,12 @@ func (s *CompanionDeviceDiscoveryServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.StartDiscovery(ctx, _arg_request, _arg_applicationCallback, _arg_serviceCallback)
+		var _err error
+		_err = s.Impl.StartDiscovery(ctx, _arg_request, _arg_applicationCallback, _arg_serviceCallback)
 		return nil, _err
 	case TransactionICompanionDeviceDiscoveryServiceOnAssociationCreated:
-		_err := s.Impl.OnAssociationCreated(ctx)
+		var _err error
+		_err = s.Impl.OnAssociationCreated(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

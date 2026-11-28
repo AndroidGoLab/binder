@@ -897,7 +897,8 @@ func (s *RingtonePlayerStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_err := s.Impl.Stop(ctx, _arg_token)
+		var _err error
+		_err = s.Impl.Stop(ctx, _arg_token)
 		return nil, _err
 	case TransactionIRingtonePlayerIsPlaying:
 		var _arg_token binder.IBinder
@@ -908,7 +909,9 @@ func (s *RingtonePlayerStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_result, _err := s.Impl.IsPlaying(ctx, _arg_token)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsPlaying(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1000,7 +1003,8 @@ func (s *RingtonePlayerStub) OnTransaction(
 		_err = s.Impl.PlayAsync(ctx, _arg_uri, _arg_user, _arg_looping, _arg_aa, _arg_volume)
 		return nil, _err
 	case TransactionIRingtonePlayerStopAsync:
-		_err := s.Impl.StopAsync(ctx)
+		var _err error
+		_err = s.Impl.StopAsync(ctx)
 		return nil, _err
 	case TransactionIRingtonePlayerGetTitle:
 		var _arg_uri net.Uri
@@ -1015,7 +1019,9 @@ func (s *RingtonePlayerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetTitle(ctx, _arg_uri)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetTitle(ctx, _arg_uri)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1049,7 +1055,9 @@ func (s *RingtonePlayerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.OpenRingtone(ctx, _arg_uri)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.OpenRingtone(ctx, _arg_uri)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

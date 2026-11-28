@@ -123,10 +123,12 @@ func (s *SearchManagerCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionISearchManagerCallbackOnDismiss:
-		_err := s.Impl.OnDismiss(ctx)
+		var _err error
+		_err = s.Impl.OnDismiss(ctx)
 		return nil, _err
 	case TransactionISearchManagerCallbackOnCancel:
-		_err := s.Impl.OnCancel(ctx)
+		var _err error
+		_err = s.Impl.OnCancel(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

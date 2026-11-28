@@ -688,10 +688,12 @@ func (s *ImsRegistrationListenerStub) OnTransaction(
 
 	switch code {
 	case TransactionIImsRegistrationListenerRegistrationConnected:
-		_err := s.Impl.RegistrationConnected(ctx)
+		var _err error
+		_err = s.Impl.RegistrationConnected(ctx)
 		return nil, _err
 	case TransactionIImsRegistrationListenerRegistrationProgressing:
-		_err := s.Impl.RegistrationProgressing(ctx)
+		var _err error
+		_err = s.Impl.RegistrationProgressing(ctx)
 		return nil, _err
 	case TransactionIImsRegistrationListenerRegistrationConnectedWithRadioTech:
 		_arg_imsRadioTech, _err := _data.ReadInt32()
@@ -720,13 +722,16 @@ func (s *ImsRegistrationListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.RegistrationDisconnected(ctx, _arg_imsReasonInfo)
+		var _err error
+		_err = s.Impl.RegistrationDisconnected(ctx, _arg_imsReasonInfo)
 		return nil, _err
 	case TransactionIImsRegistrationListenerRegistrationResumed:
-		_err := s.Impl.RegistrationResumed(ctx)
+		var _err error
+		_err = s.Impl.RegistrationResumed(ctx)
 		return nil, _err
 	case TransactionIImsRegistrationListenerRegistrationSuspended:
-		_err := s.Impl.RegistrationSuspended(ctx)
+		var _err error
+		_err = s.Impl.RegistrationSuspended(ctx)
 		return nil, _err
 	case TransactionIImsRegistrationListenerRegistrationServiceCapabilityChanged:
 		_arg_serviceClass, _err := _data.ReadInt32()
@@ -816,7 +821,8 @@ func (s *ImsRegistrationListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.RegistrationAssociatedUriChanged(ctx, _arg_uris)
+		var _err error
+		_err = s.Impl.RegistrationAssociatedUriChanged(ctx, _arg_uris)
 		return nil, _err
 	case TransactionIImsRegistrationListenerRegistrationChangeFailed:
 		_arg_targetAccessTech, _err := _data.ReadInt32()

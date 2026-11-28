@@ -92,7 +92,8 @@ func (s *NetworkActivityListenerStub) OnTransaction(
 
 	switch code {
 	case TransactionINetworkActivityListenerOnNetworkActive:
-		_err := s.Impl.OnNetworkActive(ctx)
+		var _err error
+		_err = s.Impl.OnNetworkActive(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

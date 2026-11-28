@@ -560,7 +560,8 @@ func (s *ImsMediaSessionStub) OnTransaction(
 				_arg_sessionListener = NewImsMediaSessionListenerProxy(_sessionListenerBinder)
 			}
 		}
-		_err := s.Impl.SetListener(ctx, _arg_sessionListener)
+		var _err error
+		_err = s.Impl.SetListener(ctx, _arg_sessionListener)
 		return nil, _err
 	case TransactionIImsMediaSessionModifySession:
 		var _arg_config RtpConfig
@@ -575,7 +576,8 @@ func (s *ImsMediaSessionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ModifySession(ctx, _arg_config)
+		var _err error
+		_err = s.Impl.ModifySession(ctx, _arg_config)
 		return nil, _err
 	case TransactionIImsMediaSessionSendDtmf:
 		_raw_dtmfDigit, _err := _data.ReadInt32()
@@ -598,7 +600,8 @@ func (s *ImsMediaSessionStub) OnTransaction(
 		_err = s.Impl.StartDtmf(ctx, _arg_dtmfDigit)
 		return nil, _err
 	case TransactionIImsMediaSessionStopDtmf:
-		_err := s.Impl.StopDtmf(ctx)
+		var _err error
+		_err = s.Impl.StopDtmf(ctx)
 		return nil, _err
 	case TransactionIImsMediaSessionSendHeaderExtension:
 		var _arg_extensions []RtpHeaderExtension
@@ -625,7 +628,8 @@ func (s *ImsMediaSessionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SendHeaderExtension(ctx, _arg_extensions)
+		var _err error
+		_err = s.Impl.SendHeaderExtension(ctx, _arg_extensions)
 		return nil, _err
 	case TransactionIImsMediaSessionSetMediaQualityThreshold:
 		var _arg_threshold MediaQualityThreshold
@@ -640,7 +644,8 @@ func (s *ImsMediaSessionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetMediaQualityThreshold(ctx, _arg_threshold)
+		var _err error
+		_err = s.Impl.SetMediaQualityThreshold(ctx, _arg_threshold)
 		return nil, _err
 	case TransactionIImsMediaSessionRequestRtpReceptionStats:
 		_arg_intervalMs, _err := _data.ReadInt32()

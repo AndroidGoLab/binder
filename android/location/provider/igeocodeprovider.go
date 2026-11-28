@@ -227,7 +227,8 @@ func (s *GeocodeProviderStub) OnTransaction(
 				_arg_callback = NewGeocodeCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.ForwardGeocode(ctx, _arg_request, _arg_callback)
+		var _err error
+		_err = s.Impl.ForwardGeocode(ctx, _arg_request, _arg_callback)
 		return nil, _err
 	case TransactionIGeocodeProviderReverseGeocode:
 		var _arg_request ReverseGeocodeRequest
@@ -252,7 +253,8 @@ func (s *GeocodeProviderStub) OnTransaction(
 				_arg_callback = NewGeocodeCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.ReverseGeocode(ctx, _arg_request, _arg_callback)
+		var _err error
+		_err = s.Impl.ReverseGeocode(ctx, _arg_request, _arg_callback)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

@@ -163,10 +163,12 @@ func (s *InlineSuggestionUiStub) OnTransaction(
 				_arg_callback = NewSurfacePackageResultCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.GetSurfacePackage(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.GetSurfacePackage(ctx, _arg_callback)
 		return nil, _err
 	case TransactionIInlineSuggestionUiReleaseSurfaceControlViewHost:
-		_err := s.Impl.ReleaseSurfaceControlViewHost(ctx)
+		var _err error
+		_err = s.Impl.ReleaseSurfaceControlViewHost(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

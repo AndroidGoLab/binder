@@ -164,7 +164,8 @@ func (s *GnssAntennaInfoCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.GnssAntennaInfoCb(ctx, _arg_gnssAntennaInfos)
+		var _err error
+		_err = s.Impl.GnssAntennaInfoCb(ctx, _arg_gnssAntennaInfos)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

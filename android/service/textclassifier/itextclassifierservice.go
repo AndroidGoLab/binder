@@ -848,7 +848,8 @@ func (s *TextClassifierServiceStub) OnTransaction(
 				_arg_callback = NewTextClassifierCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.OnSuggestSelection(ctx, _arg_sessionId, _arg_request, _arg_callback)
+		var _err error
+		_err = s.Impl.OnSuggestSelection(ctx, _arg_sessionId, _arg_request, _arg_callback)
 		return nil, _err
 	case TransactionITextClassifierServiceOnClassifyText:
 		var _arg_sessionId viewTextclassifier.TextClassificationSessionId
@@ -885,7 +886,8 @@ func (s *TextClassifierServiceStub) OnTransaction(
 				_arg_callback = NewTextClassifierCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.OnClassifyText(ctx, _arg_sessionId, _arg_request, _arg_callback)
+		var _err error
+		_err = s.Impl.OnClassifyText(ctx, _arg_sessionId, _arg_request, _arg_callback)
 		return nil, _err
 	case TransactionITextClassifierServiceOnGenerateLinks:
 		var _arg_sessionId viewTextclassifier.TextClassificationSessionId
@@ -922,7 +924,8 @@ func (s *TextClassifierServiceStub) OnTransaction(
 				_arg_callback = NewTextClassifierCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.OnGenerateLinks(ctx, _arg_sessionId, _arg_request, _arg_callback)
+		var _err error
+		_err = s.Impl.OnGenerateLinks(ctx, _arg_sessionId, _arg_request, _arg_callback)
 		return nil, _err
 	case TransactionITextClassifierServiceOnSelectionEvent:
 		var _arg_sessionId viewTextclassifier.TextClassificationSessionId
@@ -949,7 +952,8 @@ func (s *TextClassifierServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnSelectionEvent(ctx, _arg_sessionId, _arg_event)
+		var _err error
+		_err = s.Impl.OnSelectionEvent(ctx, _arg_sessionId, _arg_event)
 		return nil, _err
 	case TransactionITextClassifierServiceOnTextClassifierEvent:
 		var _arg_sessionId viewTextclassifier.TextClassificationSessionId
@@ -976,7 +980,8 @@ func (s *TextClassifierServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnTextClassifierEvent(ctx, _arg_sessionId, _arg_event)
+		var _err error
+		_err = s.Impl.OnTextClassifierEvent(ctx, _arg_sessionId, _arg_event)
 		return nil, _err
 	case TransactionITextClassifierServiceOnCreateTextClassificationSession:
 		var _arg_context_ viewTextclassifier.TextClassificationContext
@@ -1003,7 +1008,8 @@ func (s *TextClassifierServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnCreateTextClassificationSession(ctx, _arg_context_, _arg_sessionId)
+		var _err error
+		_err = s.Impl.OnCreateTextClassificationSession(ctx, _arg_context_, _arg_sessionId)
 		return nil, _err
 	case TransactionITextClassifierServiceOnDestroyTextClassificationSession:
 		var _arg_sessionId viewTextclassifier.TextClassificationSessionId
@@ -1018,7 +1024,8 @@ func (s *TextClassifierServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnDestroyTextClassificationSession(ctx, _arg_sessionId)
+		var _err error
+		_err = s.Impl.OnDestroyTextClassificationSession(ctx, _arg_sessionId)
 		return nil, _err
 	case TransactionITextClassifierServiceOnDetectLanguage:
 		var _arg_sessionId viewTextclassifier.TextClassificationSessionId
@@ -1055,7 +1062,8 @@ func (s *TextClassifierServiceStub) OnTransaction(
 				_arg_callback = NewTextClassifierCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.OnDetectLanguage(ctx, _arg_sessionId, _arg_request, _arg_callback)
+		var _err error
+		_err = s.Impl.OnDetectLanguage(ctx, _arg_sessionId, _arg_request, _arg_callback)
 		return nil, _err
 	case TransactionITextClassifierServiceOnSuggestConversationActions:
 		var _arg_sessionId viewTextclassifier.TextClassificationSessionId
@@ -1092,7 +1100,8 @@ func (s *TextClassifierServiceStub) OnTransaction(
 				_arg_callback = NewTextClassifierCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.OnSuggestConversationActions(ctx, _arg_sessionId, _arg_request, _arg_callback)
+		var _err error
+		_err = s.Impl.OnSuggestConversationActions(ctx, _arg_sessionId, _arg_request, _arg_callback)
 		return nil, _err
 	case TransactionITextClassifierServiceOnConnectedStateChanged:
 		_arg_connected, _err := _data.ReadInt32()

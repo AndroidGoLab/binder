@@ -184,7 +184,8 @@ func (s *VisualQueryDetectionAttentionListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnAttentionGained(ctx, _arg_attentionResult)
+		var _err error
+		_err = s.Impl.OnAttentionGained(ctx, _arg_attentionResult)
 		return nil, _err
 	case TransactionIVisualQueryDetectionAttentionListenerOnAttentionLost:
 		_arg_interactionIntention, _err := _data.ReadInt32()

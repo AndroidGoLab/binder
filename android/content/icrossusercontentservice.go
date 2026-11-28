@@ -297,7 +297,8 @@ func (s *CrossUserContentServiceStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.NotifyForUriAsUser(ctx, _arg_uri)
+		var _err error
+		_err = s.Impl.NotifyForUriAsUser(ctx, _arg_uri)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

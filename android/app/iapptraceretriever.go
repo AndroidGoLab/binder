@@ -151,7 +151,8 @@ func (s *AppTraceRetrieverStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetTraceFileDescriptor(ctx, _arg_packageName, _arg_uid, _arg_pid)
+		var _result int32
+		_result, _err = s.Impl.GetTraceFileDescriptor(ctx, _arg_packageName, _arg_uid, _arg_pid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

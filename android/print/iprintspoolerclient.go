@@ -279,7 +279,8 @@ func (s *PrintSpoolerClientStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnPrintJobQueued(ctx, _arg_printJob)
+		var _err error
+		_err = s.Impl.OnPrintJobQueued(ctx, _arg_printJob)
 		return nil, _err
 	case TransactionIPrintSpoolerClientOnAllPrintJobsForServiceHandled:
 		var _arg_printService content.ComponentName
@@ -294,10 +295,12 @@ func (s *PrintSpoolerClientStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnAllPrintJobsForServiceHandled(ctx, _arg_printService)
+		var _err error
+		_err = s.Impl.OnAllPrintJobsForServiceHandled(ctx, _arg_printService)
 		return nil, _err
 	case TransactionIPrintSpoolerClientOnAllPrintJobsHandled:
-		_err := s.Impl.OnAllPrintJobsHandled(ctx)
+		var _err error
+		_err = s.Impl.OnAllPrintJobsHandled(ctx)
 		return nil, _err
 	case TransactionIPrintSpoolerClientOnPrintJobStateChanged:
 		var _arg_printJob PrintJobInfo
@@ -312,7 +315,8 @@ func (s *PrintSpoolerClientStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnPrintJobStateChanged(ctx, _arg_printJob)
+		var _err error
+		_err = s.Impl.OnPrintJobStateChanged(ctx, _arg_printJob)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

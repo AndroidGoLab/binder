@@ -5813,10 +5813,12 @@ func (s *ActivityClientControllerStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_err := s.Impl.ActivityRefreshed(ctx, _arg_token)
+		var _err error
+		_err = s.Impl.ActivityRefreshed(ctx, _arg_token)
 		return nil, _err
 	case TransactionIActivityClientControllerActivityTopResumedStateLost:
-		_err := s.Impl.ActivityTopResumedStateLost(ctx)
+		var _err error
+		_err = s.Impl.ActivityTopResumedStateLost(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5833,7 +5835,8 @@ func (s *ActivityClientControllerStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_err := s.Impl.ActivityPaused(ctx, _arg_token)
+		var _err error
+		_err = s.Impl.ActivityPaused(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5901,7 +5904,8 @@ func (s *ActivityClientControllerStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_err := s.Impl.ActivityDestroyed(ctx, _arg_token)
+		var _err error
+		_err = s.Impl.ActivityDestroyed(ctx, _arg_token)
 		return nil, _err
 	case TransactionIActivityClientControllerActivityLocalRelaunch:
 		var _arg_token binder.IBinder
@@ -5912,7 +5916,8 @@ func (s *ActivityClientControllerStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_err := s.Impl.ActivityLocalRelaunch(ctx, _arg_token)
+		var _err error
+		_err = s.Impl.ActivityLocalRelaunch(ctx, _arg_token)
 		return nil, _err
 	case TransactionIActivityClientControllerActivityRelaunched:
 		var _arg_token binder.IBinder
@@ -5923,7 +5928,8 @@ func (s *ActivityClientControllerStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_err := s.Impl.ActivityRelaunched(ctx, _arg_token)
+		var _err error
+		_err = s.Impl.ActivityRelaunched(ctx, _arg_token)
 		return nil, _err
 	case TransactionIActivityClientControllerReportSizeConfigurations:
 		var _arg_token binder.IBinder
@@ -5946,7 +5952,8 @@ func (s *ActivityClientControllerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ReportSizeConfigurations(ctx, _arg_token, _arg_sizeConfigurations)
+		var _err error
+		_err = s.Impl.ReportSizeConfigurations(ctx, _arg_token, _arg_sizeConfigurations)
 		return nil, _err
 	case TransactionIActivityClientControllerMoveActivityTaskToBack:
 		var _arg_token binder.IBinder
@@ -5961,7 +5968,8 @@ func (s *ActivityClientControllerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.MoveActivityTaskToBack(ctx, _arg_token, _arg_nonRoot)
+		var _result bool
+		_result, _err = s.Impl.MoveActivityTaskToBack(ctx, _arg_token, _arg_nonRoot)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5995,7 +6003,8 @@ func (s *ActivityClientControllerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ShouldUpRecreateTask(ctx, _arg_token, _arg_destAffinity)
+		var _result bool
+		_result, _err = s.Impl.ShouldUpRecreateTask(ctx, _arg_token, _arg_destAffinity)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6057,7 +6066,8 @@ func (s *ActivityClientControllerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.NavigateUpTo(ctx, _arg_token, _arg_target, _arg_resolvedType, _arg_resultCode, _arg_resultData)
+		var _result bool
+		_result, _err = s.Impl.NavigateUpTo(ctx, _arg_token, _arg_target, _arg_resolvedType, _arg_resultCode, _arg_resultData)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6087,7 +6097,9 @@ func (s *ActivityClientControllerStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_result, _err := s.Impl.ReleaseActivityInstance(ctx, _arg_token)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.ReleaseActivityInstance(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6137,7 +6149,8 @@ func (s *ActivityClientControllerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.FinishActivity(ctx, _arg_token, _arg_code, _arg_data, _arg_finishTask)
+		var _result bool
+		_result, _err = s.Impl.FinishActivity(ctx, _arg_token, _arg_code, _arg_data, _arg_finishTask)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6167,7 +6180,9 @@ func (s *ActivityClientControllerStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_result, _err := s.Impl.FinishActivityAffinity(ctx, _arg_token)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.FinishActivityAffinity(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6234,7 +6249,8 @@ func (s *ActivityClientControllerStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_err := s.Impl.SetForceSendResultForMediaProjection(ctx, _arg_token)
+		var _err error
+		_err = s.Impl.SetForceSendResultForMediaProjection(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6263,7 +6279,9 @@ func (s *ActivityClientControllerStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_result, _err := s.Impl.IsTopOfTask(ctx, _arg_token)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsTopOfTask(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6293,7 +6311,9 @@ func (s *ActivityClientControllerStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_result, _err := s.Impl.WillActivityBeVisible(ctx, _arg_token)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.WillActivityBeVisible(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6323,7 +6343,9 @@ func (s *ActivityClientControllerStub) OnTransaction(
 			}
 			_arg_activityToken = _activityTokenBinder
 		}
-		_result, _err := s.Impl.GetDisplayId(ctx, _arg_activityToken)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetDisplayId(ctx, _arg_activityToken)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6357,7 +6379,8 @@ func (s *ActivityClientControllerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetTaskForActivity(ctx, _arg_token, _arg_onlyRoot)
+		var _result int32
+		_result, _err = s.Impl.GetTaskForActivity(ctx, _arg_token, _arg_onlyRoot)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6387,7 +6410,9 @@ func (s *ActivityClientControllerStub) OnTransaction(
 			}
 			_arg_activityToken = _activityTokenBinder
 		}
-		_result, _err := s.Impl.GetTaskConfiguration(ctx, _arg_activityToken)
+		var _result res.Configuration
+		var _err error
+		_result, _err = s.Impl.GetTaskConfiguration(ctx, _arg_activityToken)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6420,7 +6445,9 @@ func (s *ActivityClientControllerStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_result, _err := s.Impl.GetActivityTokenBelow(ctx, _arg_token)
+		var _result binder.IBinder
+		var _err error
+		_result, _err = s.Impl.GetActivityTokenBelow(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6452,7 +6479,9 @@ func (s *ActivityClientControllerStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_result, _err := s.Impl.GetCallingActivity(ctx, _arg_token)
+		var _result content.ComponentName
+		var _err error
+		_result, _err = s.Impl.GetCallingActivity(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6485,7 +6514,9 @@ func (s *ActivityClientControllerStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_result, _err := s.Impl.GetCallingPackage(ctx, _arg_token)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetCallingPackage(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6515,7 +6546,9 @@ func (s *ActivityClientControllerStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_result, _err := s.Impl.GetLaunchedFromUid(ctx, _arg_token)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetLaunchedFromUid(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6553,7 +6586,9 @@ func (s *ActivityClientControllerStub) OnTransaction(
 			}
 			_arg_callerToken = _callerTokenBinder
 		}
-		_result, _err := s.Impl.GetActivityCallerUid(ctx, _arg_activityToken, _arg_callerToken)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetActivityCallerUid(ctx, _arg_activityToken, _arg_callerToken)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6583,7 +6618,9 @@ func (s *ActivityClientControllerStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_result, _err := s.Impl.GetLaunchedFromPackage(ctx, _arg_token)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetLaunchedFromPackage(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6621,7 +6658,9 @@ func (s *ActivityClientControllerStub) OnTransaction(
 			}
 			_arg_callerToken = _callerTokenBinder
 		}
-		_result, _err := s.Impl.GetActivityCallerPackage(ctx, _arg_activityToken, _arg_callerToken)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetActivityCallerPackage(ctx, _arg_activityToken, _arg_callerToken)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6678,7 +6717,8 @@ func (s *ActivityClientControllerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CheckActivityCallerContentUriPermission(ctx, _arg_activityToken, _arg_callerToken, _arg_uri, _arg_modeFlags)
+		var _result int32
+		_result, _err = s.Impl.CheckActivityCallerContentUriPermission(ctx, _arg_activityToken, _arg_callerToken, _arg_uri, _arg_modeFlags)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6741,7 +6781,9 @@ func (s *ActivityClientControllerStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_result, _err := s.Impl.GetRequestedOrientation(ctx, _arg_token)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetRequestedOrientation(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6771,7 +6813,9 @@ func (s *ActivityClientControllerStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_result, _err := s.Impl.ConvertFromTranslucent(ctx, _arg_token)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.ConvertFromTranslucent(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6813,7 +6857,9 @@ func (s *ActivityClientControllerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.ConvertToTranslucent(ctx, _arg_token, _arg_options)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.ConvertToTranslucent(ctx, _arg_token, _arg_options)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6843,7 +6889,9 @@ func (s *ActivityClientControllerStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_result, _err := s.Impl.IsImmersive(ctx, _arg_token)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsImmersive(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6918,7 +6966,9 @@ func (s *ActivityClientControllerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.EnterPictureInPictureMode(ctx, _arg_token, _arg_params)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.EnterPictureInPictureMode(ctx, _arg_token, _arg_params)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6960,7 +7010,8 @@ func (s *ActivityClientControllerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetPictureInPictureParams(ctx, _arg_token, _arg_params)
+		var _err error
+		_err = s.Impl.SetPictureInPictureParams(ctx, _arg_token, _arg_params)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -7004,7 +7055,8 @@ func (s *ActivityClientControllerStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_err := s.Impl.ToggleFreeformWindowingMode(ctx, _arg_token)
+		var _err error
+		_err = s.Impl.ToggleFreeformWindowingMode(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -7058,7 +7110,8 @@ func (s *ActivityClientControllerStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_err := s.Impl.StartLockTaskModeByToken(ctx, _arg_token)
+		var _err error
+		_err = s.Impl.StartLockTaskModeByToken(ctx, _arg_token)
 		return nil, _err
 	case TransactionIActivityClientControllerStopLockTaskModeByToken:
 		var _arg_token binder.IBinder
@@ -7069,7 +7122,8 @@ func (s *ActivityClientControllerStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_err := s.Impl.StopLockTaskModeByToken(ctx, _arg_token)
+		var _err error
+		_err = s.Impl.StopLockTaskModeByToken(ctx, _arg_token)
 		return nil, _err
 	case TransactionIActivityClientControllerShowLockTaskEscapeMessage:
 		var _arg_token binder.IBinder
@@ -7080,7 +7134,8 @@ func (s *ActivityClientControllerStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_err := s.Impl.ShowLockTaskEscapeMessage(ctx, _arg_token)
+		var _err error
+		_err = s.Impl.ShowLockTaskEscapeMessage(ctx, _arg_token)
 		return nil, _err
 	case TransactionIActivityClientControllerSetTaskDescription:
 		var _arg_token binder.IBinder
@@ -7103,7 +7158,8 @@ func (s *ActivityClientControllerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetTaskDescription(ctx, _arg_token, _arg_values)
+		var _err error
+		_err = s.Impl.SetTaskDescription(ctx, _arg_token, _arg_values)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -7144,7 +7200,9 @@ func (s *ActivityClientControllerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.ShowAssistFromActivity(ctx, _arg_token, _arg_args)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.ShowAssistFromActivity(ctx, _arg_token, _arg_args)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -7174,7 +7232,9 @@ func (s *ActivityClientControllerStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_result, _err := s.Impl.IsRootVoiceInteraction(ctx, _arg_token)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsRootVoiceInteraction(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -7216,7 +7276,8 @@ func (s *ActivityClientControllerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.StartLocalVoiceInteraction(ctx, _arg_token, _arg_options)
+		var _err error
+		_err = s.Impl.StartLocalVoiceInteraction(ctx, _arg_token, _arg_options)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -7245,7 +7306,8 @@ func (s *ActivityClientControllerStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_err := s.Impl.StopLocalVoiceInteraction(ctx, _arg_token)
+		var _err error
+		_err = s.Impl.StopLocalVoiceInteraction(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -7470,7 +7532,8 @@ func (s *ActivityClientControllerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.SetVrMode(ctx, _arg_token, _arg_enabled, _arg_packageName)
+		var _result int32
+		_result, _err = s.Impl.SetVrMode(ctx, _arg_token, _arg_enabled, _arg_packageName)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -7515,7 +7578,8 @@ func (s *ActivityClientControllerStub) OnTransaction(
 			}
 			_arg_homeToken = _homeTokenBinder
 		}
-		_err := s.Impl.InvalidateHomeTaskSnapshot(ctx, _arg_homeToken)
+		var _err error
+		_err = s.Impl.InvalidateHomeTaskSnapshot(ctx, _arg_homeToken)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -7599,7 +7663,8 @@ func (s *ActivityClientControllerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.RegisterRemoteAnimations(ctx, _arg_token, _arg_definition)
+		var _err error
+		_err = s.Impl.RegisterRemoteAnimations(ctx, _arg_token, _arg_definition)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -7628,7 +7693,8 @@ func (s *ActivityClientControllerStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_err := s.Impl.UnregisterRemoteAnimations(ctx, _arg_token)
+		var _err error
+		_err = s.Impl.UnregisterRemoteAnimations(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -7667,7 +7733,8 @@ func (s *ActivityClientControllerStub) OnTransaction(
 				_arg_callback = NewRequestFinishCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.OnBackPressed(ctx, _arg_activityToken, _arg_callback)
+		var _err error
+		_err = s.Impl.OnBackPressed(ctx, _arg_activityToken, _arg_callback)
 		return nil, _err
 	case TransactionIActivityClientControllerSplashScreenAttached:
 		var _arg_token binder.IBinder
@@ -7678,7 +7745,8 @@ func (s *ActivityClientControllerStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_err := s.Impl.SplashScreenAttached(ctx, _arg_token)
+		var _err error
+		_err = s.Impl.SplashScreenAttached(ctx, _arg_token)
 		return nil, _err
 	case TransactionIActivityClientControllerRequestCompatCameraControl:
 		var _arg_token binder.IBinder
@@ -7718,7 +7786,8 @@ func (s *ActivityClientControllerStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_err := s.Impl.EnableTaskLocaleOverride(ctx, _arg_token)
+		var _err error
+		_err = s.Impl.EnableTaskLocaleOverride(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -7755,7 +7824,9 @@ func (s *ActivityClientControllerStub) OnTransaction(
 			}
 			_arg_taskFragmentToken = _taskFragmentTokenBinder
 		}
-		_result, _err := s.Impl.IsRequestedToLaunchInTaskFragment(ctx, _arg_activityToken, _arg_taskFragmentToken)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsRequestedToLaunchInTaskFragment(ctx, _arg_activityToken, _arg_taskFragmentToken)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

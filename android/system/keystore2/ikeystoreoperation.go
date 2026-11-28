@@ -331,7 +331,8 @@ func (s *KeystoreOperationStub) OnTransaction(
 			}
 			_arg_aadInput = _bytes
 		}
-		_err := s.Impl.UpdateAad(ctx, _arg_aadInput)
+		var _err error
+		_err = s.Impl.UpdateAad(ctx, _arg_aadInput)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -348,7 +349,9 @@ func (s *KeystoreOperationStub) OnTransaction(
 			}
 			_arg_input = _bytes
 		}
-		_result, _err := s.Impl.Update(ctx, _arg_input)
+		var _result []byte
+		var _err error
+		_result, _err = s.Impl.Update(ctx, _arg_input)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -378,7 +381,9 @@ func (s *KeystoreOperationStub) OnTransaction(
 			}
 			_arg_signature = _bytes
 		}
-		_result, _err := s.Impl.Finish(ctx, _arg_input, _arg_signature)
+		var _result []byte
+		var _err error
+		_result, _err = s.Impl.Finish(ctx, _arg_input, _arg_signature)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -392,7 +397,8 @@ func (s *KeystoreOperationStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIKeystoreOperationAbort:
-		_err := s.Impl.Abort(ctx)
+		var _err error
+		_err = s.Impl.Abort(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

@@ -627,7 +627,8 @@ func (s *NfcAdapterExtrasStub) OnTransaction(
 			}
 			_arg_b = _bBinder
 		}
-		_result, _err := s.Impl.Open(ctx, _arg_pkg, _arg_b)
+		var _result os.Bundle
+		_result, _err = s.Impl.Open(ctx, _arg_pkg, _arg_b)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -664,7 +665,8 @@ func (s *NfcAdapterExtrasStub) OnTransaction(
 			}
 			_arg_b = _bBinder
 		}
-		_result, _err := s.Impl.Close(ctx, _arg_pkg, _arg_b)
+		var _result os.Bundle
+		_result, _err = s.Impl.Close(ctx, _arg_pkg, _arg_b)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -701,7 +703,8 @@ func (s *NfcAdapterExtrasStub) OnTransaction(
 			}
 			_arg_data_in = _bytes
 		}
-		_result, _err := s.Impl.Transceive(ctx, _arg_pkg, _arg_data_in)
+		var _result os.Bundle
+		_result, _err = s.Impl.Transceive(ctx, _arg_pkg, _arg_data_in)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -730,7 +733,8 @@ func (s *NfcAdapterExtrasStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetCardEmulationRoute(ctx, _arg_pkg)
+		var _result int32
+		_result, _err = s.Impl.GetCardEmulationRoute(ctx, _arg_pkg)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -782,7 +786,8 @@ func (s *NfcAdapterExtrasStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetDriverName(ctx, _arg_pkg)
+		var _result string
+		_result, _err = s.Impl.GetDriverName(ctx, _arg_pkg)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

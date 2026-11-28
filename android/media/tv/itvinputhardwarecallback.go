@@ -164,7 +164,8 @@ func (s *TvInputHardwareCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionITvInputHardwareCallbackOnReleased:
-		_err := s.Impl.OnReleased(ctx)
+		var _err error
+		_err = s.Impl.OnReleased(ctx)
 		return nil, _err
 	case TransactionITvInputHardwareCallbackOnStreamConfigChanged:
 		var _arg_configs []TvStreamConfig
@@ -191,7 +192,8 @@ func (s *TvInputHardwareCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnStreamConfigChanged(ctx, _arg_configs)
+		var _err error
+		_err = s.Impl.OnStreamConfigChanged(ctx, _arg_configs)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

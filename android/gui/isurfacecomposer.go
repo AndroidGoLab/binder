@@ -5242,7 +5242,8 @@ func (s *SurfaceComposerStub) OnTransaction(
 
 	switch code {
 	case TransactionISurfaceComposerBootFinished:
-		_err := s.Impl.BootFinished(ctx)
+		var _err error
+		_err = s.Impl.BootFinished(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5269,7 +5270,8 @@ func (s *SurfaceComposerStub) OnTransaction(
 			}
 			_arg_layerHandle = _layerHandleBinder
 		}
-		_result, _err := s.Impl.CreateDisplayEventConnection(ctx, _arg_vsyncSource, _arg_eventRegistration, _arg_layerHandle)
+		var _result IDisplayEventConnection
+		_result, _err = s.Impl.CreateDisplayEventConnection(ctx, _arg_vsyncSource, _arg_eventRegistration, _arg_layerHandle)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5293,7 +5295,9 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISurfaceComposerCreateConnection:
-		_result, _err := s.Impl.CreateConnection(ctx)
+		var _result ISurfaceComposerClient
+		var _err error
+		_result, _err = s.Impl.CreateConnection(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5329,7 +5333,8 @@ func (s *SurfaceComposerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CreateDisplay(ctx, _arg_displayName, _arg_secure, _arg_requestedRefreshRate)
+		var _result binder.IBinder
+		_result, _err = s.Impl.CreateDisplay(ctx, _arg_displayName, _arg_secure, _arg_requestedRefreshRate)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5361,7 +5366,8 @@ func (s *SurfaceComposerStub) OnTransaction(
 			}
 			_arg_display = _displayBinder
 		}
-		_err := s.Impl.DestroyDisplay(ctx, _arg_display)
+		var _err error
+		_err = s.Impl.DestroyDisplay(ctx, _arg_display)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5382,7 +5388,9 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISurfaceComposerGetPhysicalDisplayIds:
-		_result, _err := s.Impl.GetPhysicalDisplayIds(ctx)
+		var _result []int64
+		var _err error
+		_result, _err = s.Impl.GetPhysicalDisplayIds(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5401,7 +5409,8 @@ func (s *SurfaceComposerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetPhysicalDisplayToken(ctx, _arg_displayId)
+		var _result binder.IBinder
+		_result, _err = s.Impl.GetPhysicalDisplayToken(ctx, _arg_displayId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5425,7 +5434,9 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISurfaceComposerGetSupportedFrameTimestamps:
-		_result, _err := s.Impl.GetSupportedFrameTimestamps(ctx)
+		var _result []FrameEvent
+		var _err error
+		_result, _err = s.Impl.GetSupportedFrameTimestamps(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5481,7 +5492,9 @@ func (s *SurfaceComposerStub) OnTransaction(
 			}
 			_arg_display = _displayBinder
 		}
-		_result, _err := s.Impl.GetDisplayStats(ctx, _arg_display)
+		var _result DisplayStatInfo
+		var _err error
+		_result, _err = s.Impl.GetDisplayStats(ctx, _arg_display)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5514,7 +5527,9 @@ func (s *SurfaceComposerStub) OnTransaction(
 			}
 			_arg_display = _displayBinder
 		}
-		_result, _err := s.Impl.GetDisplayState(ctx, _arg_display)
+		var _result DisplayState
+		var _err error
+		_result, _err = s.Impl.GetDisplayState(ctx, _arg_display)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5543,7 +5558,8 @@ func (s *SurfaceComposerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetStaticDisplayInfo(ctx, _arg_displayId)
+		var _result StaticDisplayInfo
+		_result, _err = s.Impl.GetStaticDisplayInfo(ctx, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5560,7 +5576,8 @@ func (s *SurfaceComposerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetDynamicDisplayInfoFromId(ctx, _arg_displayId)
+		var _result DynamicDisplayInfo
+		_result, _err = s.Impl.GetDynamicDisplayInfoFromId(ctx, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5581,7 +5598,9 @@ func (s *SurfaceComposerStub) OnTransaction(
 			}
 			_arg_display = _displayBinder
 		}
-		_result, _err := s.Impl.GetDynamicDisplayInfoFromToken(ctx, _arg_display)
+		var _result DynamicDisplayInfo
+		var _err error
+		_result, _err = s.Impl.GetDynamicDisplayInfoFromToken(ctx, _arg_display)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5614,7 +5633,9 @@ func (s *SurfaceComposerStub) OnTransaction(
 			}
 			_arg_display = _displayBinder
 		}
-		_result, _err := s.Impl.GetDisplayNativePrimaries(ctx, _arg_display)
+		var _result DisplayPrimaries
+		var _err error
+		_result, _err = s.Impl.GetDisplayNativePrimaries(ctx, _arg_display)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5713,7 +5734,8 @@ func (s *SurfaceComposerStub) OnTransaction(
 			}
 			_arg_display = _displayBinder
 		}
-		_err := s.Impl.ClearBootDisplayMode(ctx, _arg_display)
+		var _err error
+		_err = s.Impl.ClearBootDisplayMode(ctx, _arg_display)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5734,7 +5756,9 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISurfaceComposerGetBootDisplayModeSupport:
-		_result, _err := s.Impl.GetBootDisplayModeSupport(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.GetBootDisplayModeSupport(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5744,7 +5768,9 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionISurfaceComposerGetHdrConversionCapabilities:
-		_result, _err := s.Impl.GetHdrConversionCapabilities(ctx)
+		var _result []HdrConversionCapability
+		var _err error
+		_result, _err = s.Impl.GetHdrConversionCapabilities(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5774,7 +5800,9 @@ func (s *SurfaceComposerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.SetHdrConversionStrategy(ctx, _arg_hdrConversionStrategy)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.SetHdrConversionStrategy(ctx, _arg_hdrConversionStrategy)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5784,7 +5812,9 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionISurfaceComposerGetHdrOutputConversionSupport:
-		_result, _err := s.Impl.GetHdrOutputConversionSupport(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.GetHdrOutputConversionSupport(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5882,7 +5912,8 @@ func (s *SurfaceComposerStub) OnTransaction(
 				_arg_listener = NewScreenCaptureListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.CaptureDisplay(ctx, _arg_args, _arg_listener)
+		var _err error
+		_err = s.Impl.CaptureDisplay(ctx, _arg_args, _arg_listener)
 		return nil, _err
 	case TransactionISurfaceComposerCaptureDisplayById:
 		_arg_displayId, _err := _data.ReadInt64()
@@ -5926,7 +5957,9 @@ func (s *SurfaceComposerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.CaptureLayersSync(ctx, _arg_args)
+		var _result ScreenCaptureResults
+		var _err error
+		_result, _err = s.Impl.CaptureLayersSync(ctx, _arg_args)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5973,10 +6006,12 @@ func (s *SurfaceComposerStub) OnTransaction(
 				_arg_listener = NewScreenCaptureListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.CaptureLayers(ctx, _arg_args, _arg_listener)
+		var _err error
+		_err = s.Impl.CaptureLayers(ctx, _arg_args, _arg_listener)
 		return nil, _err
 	case TransactionISurfaceComposerClearAnimationFrameStats:
-		_err := s.Impl.ClearAnimationFrameStats(ctx)
+		var _err error
+		_err = s.Impl.ClearAnimationFrameStats(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5985,7 +6020,9 @@ func (s *SurfaceComposerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISurfaceComposerGetAnimationFrameStats:
-		_result, _err := s.Impl.GetAnimationFrameStats(ctx)
+		var _result FrameStats
+		var _err error
+		_result, _err = s.Impl.GetAnimationFrameStats(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6025,7 +6062,8 @@ func (s *SurfaceComposerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OverrideHdrTypes(ctx, _arg_display, _arg_hdrTypes)
+		var _err error
+		_err = s.Impl.OverrideHdrTypes(ctx, _arg_display, _arg_hdrTypes)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6050,7 +6088,8 @@ func (s *SurfaceComposerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.OnPullAtom(ctx, _arg_atomId)
+		var _result PullAtomData
+		_result, _err = s.Impl.OnPullAtom(ctx, _arg_atomId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6063,7 +6102,9 @@ func (s *SurfaceComposerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISurfaceComposerGetLayerDebugInfo:
-		_result, _err := s.Impl.GetLayerDebugInfo(ctx)
+		var _result []LayerDebugInfo
+		var _err error
+		_result, _err = s.Impl.GetLayerDebugInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6081,7 +6122,9 @@ func (s *SurfaceComposerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISurfaceComposerGetCompositionPreference:
-		_result, _err := s.Impl.GetCompositionPreference(ctx)
+		var _result CompositionPreference
+		var _err error
+		_result, _err = s.Impl.GetCompositionPreference(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6102,7 +6145,9 @@ func (s *SurfaceComposerStub) OnTransaction(
 			}
 			_arg_display = _displayBinder
 		}
-		_result, _err := s.Impl.GetDisplayedContentSamplingAttributes(ctx, _arg_display)
+		var _result ContentSamplingAttributes
+		var _err error
+		_result, _err = s.Impl.GetDisplayedContentSamplingAttributes(ctx, _arg_display)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6184,7 +6229,8 @@ func (s *SurfaceComposerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetDisplayedContentSample(ctx, _arg_display, _arg_maxFrames, _arg_timestamp)
+		var _result DisplayedFrameStats
+		_result, _err = s.Impl.GetDisplayedContentSample(ctx, _arg_display, _arg_maxFrames, _arg_timestamp)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6209,7 +6255,9 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISurfaceComposerGetProtectedContentSupport:
-		_result, _err := s.Impl.GetProtectedContentSupport(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.GetProtectedContentSupport(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6227,7 +6275,9 @@ func (s *SurfaceComposerStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_result, _err := s.Impl.IsWideColorDisplay(ctx, _arg_token)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsWideColorDisplay(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6279,7 +6329,8 @@ func (s *SurfaceComposerStub) OnTransaction(
 				_arg_listener = NewRegionSamplingListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.AddRegionSamplingListener(ctx, _arg_samplingArea, _arg_stopLayerHandle, _arg_listener)
+		var _err error
+		_err = s.Impl.AddRegionSamplingListener(ctx, _arg_samplingArea, _arg_stopLayerHandle, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6310,7 +6361,8 @@ func (s *SurfaceComposerStub) OnTransaction(
 				_arg_listener = NewRegionSamplingListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.RemoveRegionSamplingListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.RemoveRegionSamplingListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6376,7 +6428,8 @@ func (s *SurfaceComposerStub) OnTransaction(
 				_arg_listener = NewFpsListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.RemoveFpsListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.RemoveFpsListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6407,7 +6460,8 @@ func (s *SurfaceComposerStub) OnTransaction(
 				_arg_listener = NewTunnelModeEnabledListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.AddTunnelModeEnabledListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.AddTunnelModeEnabledListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6438,7 +6492,8 @@ func (s *SurfaceComposerStub) OnTransaction(
 				_arg_listener = NewTunnelModeEnabledListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.RemoveTunnelModeEnabledListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.RemoveTunnelModeEnabledListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6479,7 +6534,8 @@ func (s *SurfaceComposerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetDesiredDisplayModeSpecs(ctx, _arg_displayToken, _arg_specs)
+		var _err error
+		_err = s.Impl.SetDesiredDisplayModeSpecs(ctx, _arg_displayToken, _arg_specs)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6508,7 +6564,9 @@ func (s *SurfaceComposerStub) OnTransaction(
 			}
 			_arg_displayToken = _displayTokenBinder
 		}
-		_result, _err := s.Impl.GetDesiredDisplayModeSpecs(ctx, _arg_displayToken)
+		var _result DisplayModeSpecs
+		var _err error
+		_result, _err = s.Impl.GetDesiredDisplayModeSpecs(ctx, _arg_displayToken)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6541,7 +6599,9 @@ func (s *SurfaceComposerStub) OnTransaction(
 			}
 			_arg_displayToken = _displayTokenBinder
 		}
-		_result, _err := s.Impl.GetDisplayBrightnessSupport(ctx, _arg_displayToken)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.GetDisplayBrightnessSupport(ctx, _arg_displayToken)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6583,7 +6643,8 @@ func (s *SurfaceComposerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetDisplayBrightness(ctx, _arg_displayToken, _arg_brightness)
+		var _err error
+		_err = s.Impl.SetDisplayBrightness(ctx, _arg_displayToken, _arg_brightness)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6622,7 +6683,8 @@ func (s *SurfaceComposerStub) OnTransaction(
 				_arg_listener = NewHdrLayerInfoListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.AddHdrLayerInfoListener(ctx, _arg_displayToken, _arg_listener)
+		var _err error
+		_err = s.Impl.AddHdrLayerInfoListener(ctx, _arg_displayToken, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6661,7 +6723,8 @@ func (s *SurfaceComposerStub) OnTransaction(
 				_arg_listener = NewHdrLayerInfoListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.RemoveHdrLayerInfoListener(ctx, _arg_displayToken, _arg_listener)
+		var _err error
+		_err = s.Impl.RemoveHdrLayerInfoListener(ctx, _arg_displayToken, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6736,7 +6799,9 @@ func (s *SurfaceComposerStub) OnTransaction(
 			}
 			_arg_displayToken = _displayTokenBinder
 		}
-		_result, _err := s.Impl.GetDisplayDecorationSupport(ctx, _arg_displayToken)
+		var _result DisplayDecorationSupport
+		var _err error
+		_result, _err = s.Impl.GetDisplayDecorationSupport(ctx, _arg_displayToken)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6833,7 +6898,8 @@ func (s *SurfaceComposerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.UpdateSmallAreaDetection(ctx, _arg_appIds, _arg_thresholds)
+		var _err error
+		_err = s.Impl.UpdateSmallAreaDetection(ctx, _arg_appIds, _arg_thresholds)
 		return nil, _err
 	case TransactionISurfaceComposerSetSmallAreaDetectionThreshold:
 		_arg_appId, _err := _data.ReadInt32()
@@ -6873,7 +6939,8 @@ func (s *SurfaceComposerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISurfaceComposerScheduleComposite:
-		_err := s.Impl.ScheduleComposite(ctx)
+		var _err error
+		_err = s.Impl.ScheduleComposite(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6882,7 +6949,8 @@ func (s *SurfaceComposerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISurfaceComposerScheduleCommit:
-		_err := s.Impl.ScheduleCommit(ctx)
+		var _err error
+		_err = s.Impl.ScheduleCommit(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6904,7 +6972,9 @@ func (s *SurfaceComposerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISurfaceComposerGetGpuContextPriority:
-		_result, _err := s.Impl.GetGpuContextPriority(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetGpuContextPriority(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6914,7 +6984,9 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionISurfaceComposerGetMaxAcquiredBufferCount:
-		_result, _err := s.Impl.GetMaxAcquiredBufferCount(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetMaxAcquiredBufferCount(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6934,7 +7006,9 @@ func (s *SurfaceComposerStub) OnTransaction(
 				_arg_windowInfosListener = NewWindowInfosListenerProxy(_windowInfosListenerBinder)
 			}
 		}
-		_result, _err := s.Impl.AddWindowInfosListener(ctx, _arg_windowInfosListener)
+		var _result WindowInfosListenerInfo
+		var _err error
+		_result, _err = s.Impl.AddWindowInfosListener(ctx, _arg_windowInfosListener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6969,7 +7043,8 @@ func (s *SurfaceComposerStub) OnTransaction(
 				_arg_windowInfosListener = NewWindowInfosListenerProxy(_windowInfosListenerBinder)
 			}
 		}
-		_err := s.Impl.RemoveWindowInfosListener(ctx, _arg_windowInfosListener)
+		var _err error
+		_err = s.Impl.RemoveWindowInfosListener(ctx, _arg_windowInfosListener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6990,7 +7065,9 @@ func (s *SurfaceComposerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISurfaceComposerGetOverlaySupport:
-		_result, _err := s.Impl.GetOverlaySupport(ctx)
+		var _result OverlayProperties
+		var _err error
+		_result, _err = s.Impl.GetOverlaySupport(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7007,7 +7084,8 @@ func (s *SurfaceComposerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetStalledTransactionInfo(ctx, _arg_pid)
+		var _result StalledTransactionInfo
+		_result, _err = s.Impl.GetStalledTransactionInfo(ctx, _arg_pid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7020,7 +7098,9 @@ func (s *SurfaceComposerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISurfaceComposerGetSchedulingPolicy:
-		_result, _err := s.Impl.GetSchedulingPolicy(ctx)
+		var _result SchedulingPolicy
+		var _err error
+		_result, _err = s.Impl.GetSchedulingPolicy(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

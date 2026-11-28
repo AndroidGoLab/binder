@@ -131,7 +131,8 @@ func (s *CoolingDeviceChangedCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.NotifyCoolingDeviceChanged(ctx, _arg_coolingDevice)
+		var _err error
+		_err = s.Impl.NotifyCoolingDeviceChanged(ctx, _arg_coolingDevice)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

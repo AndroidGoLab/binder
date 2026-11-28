@@ -589,7 +589,9 @@ func (s *EffectStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.Open(ctx, _arg_common, _arg_specific)
+		var _result IEffectOpenEffectReturn
+		var _err error
+		_result, _err = s.Impl.Open(ctx, _arg_common, _arg_specific)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -602,7 +604,8 @@ func (s *EffectStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIEffectClose:
-		_err := s.Impl.Close(ctx)
+		var _err error
+		_err = s.Impl.Close(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -611,7 +614,9 @@ func (s *EffectStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIEffectGetDescriptor:
-		_result, _err := s.Impl.GetDescriptor(ctx)
+		var _result Descriptor
+		var _err error
+		_result, _err = s.Impl.GetDescriptor(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -638,7 +643,9 @@ func (s *EffectStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIEffectGetState:
-		_result, _err := s.Impl.GetState(ctx)
+		var _result State
+		var _err error
+		_result, _err = s.Impl.GetState(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -660,7 +667,8 @@ func (s *EffectStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetParameter(ctx, _arg_param)
+		var _err error
+		_err = s.Impl.SetParameter(ctx, _arg_param)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -681,7 +689,9 @@ func (s *EffectStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetParameter(ctx, _arg_paramId)
+		var _result Parameter
+		var _err error
+		_result, _err = s.Impl.GetParameter(ctx, _arg_paramId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -694,7 +704,9 @@ func (s *EffectStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIEffectReopen:
-		_result, _err := s.Impl.Reopen(ctx)
+		var _result IEffectOpenEffectReturn
+		var _err error
+		_result, _err = s.Impl.Reopen(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

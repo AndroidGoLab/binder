@@ -390,7 +390,8 @@ func (s *RequestUpdateProcessorImplStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnResolutionUpdate(ctx, _arg_size)
+		var _err error
+		_err = s.Impl.OnResolutionUpdate(ctx, _arg_size)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -428,7 +429,8 @@ func (s *RequestUpdateProcessorImplStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.Process(ctx, _arg_result, _arg_sequenceId)
+		var _result CaptureStageImpl
+		_result, _err = s.Impl.Process(ctx, _arg_result, _arg_sequenceId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

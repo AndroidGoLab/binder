@@ -285,7 +285,8 @@ func (s *AttentionServiceStub) OnTransaction(
 				_arg_callback = NewAttentionCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.CheckAttention(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.CheckAttention(ctx, _arg_callback)
 		return nil, _err
 	case TransactionIAttentionServiceCancelAttentionCheck:
 		var _arg_callback IAttentionCallback
@@ -298,7 +299,8 @@ func (s *AttentionServiceStub) OnTransaction(
 				_arg_callback = NewAttentionCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.CancelAttentionCheck(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.CancelAttentionCheck(ctx, _arg_callback)
 		return nil, _err
 	case TransactionIAttentionServiceOnStartProximityUpdates:
 		var _arg_callback IProximityUpdateCallback
@@ -311,10 +313,12 @@ func (s *AttentionServiceStub) OnTransaction(
 				_arg_callback = NewProximityUpdateCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.OnStartProximityUpdates(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.OnStartProximityUpdates(ctx, _arg_callback)
 		return nil, _err
 	case TransactionIAttentionServiceOnStopProximityUpdates:
-		_err := s.Impl.OnStopProximityUpdates(ctx)
+		var _err error
+		_err = s.Impl.OnStopProximityUpdates(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

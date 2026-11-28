@@ -2380,7 +2380,9 @@ func (s *BluetoothHeadsetStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetConnectedDevices(ctx, _arg_attributionSource)
+		var _result []BluetoothDevice
+		var _err error
+		_result, _err = s.Impl.GetConnectedDevices(ctx, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2443,7 +2445,9 @@ func (s *BluetoothHeadsetStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetDevicesMatchingConnectionStates(ctx, _arg_states, _arg_attributionSource)
+		var _result []BluetoothDevice
+		var _err error
+		_result, _err = s.Impl.GetDevicesMatchingConnectionStates(ctx, _arg_states, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2499,7 +2503,9 @@ func (s *BluetoothHeadsetStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetConnectionState(ctx, _arg_device, _arg_attributionSource)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetConnectionState(ctx, _arg_device, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2545,7 +2551,9 @@ func (s *BluetoothHeadsetStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.StartVoiceRecognition(ctx, _arg_device, _arg_attributionSource)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.StartVoiceRecognition(ctx, _arg_device, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2591,7 +2599,9 @@ func (s *BluetoothHeadsetStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.StopVoiceRecognition(ctx, _arg_device, _arg_attributionSource)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.StopVoiceRecognition(ctx, _arg_device, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2637,7 +2647,9 @@ func (s *BluetoothHeadsetStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.IsAudioConnected(ctx, _arg_device, _arg_attributionSource)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsAudioConnected(ctx, _arg_device, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2691,7 +2703,8 @@ func (s *BluetoothHeadsetStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.SendVendorSpecificResultCode(ctx, _arg_device, _arg_command, _arg_arg, _arg_attributionSource)
+		var _result bool
+		_result, _err = s.Impl.SendVendorSpecificResultCode(ctx, _arg_device, _arg_command, _arg_arg, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2737,7 +2750,9 @@ func (s *BluetoothHeadsetStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.Connect(ctx, _arg_device, _arg_attributionSource)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.Connect(ctx, _arg_device, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2783,7 +2798,9 @@ func (s *BluetoothHeadsetStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.Disconnect(ctx, _arg_device, _arg_attributionSource)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.Disconnect(ctx, _arg_device, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2833,7 +2850,8 @@ func (s *BluetoothHeadsetStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.SetConnectionPolicy(ctx, _arg_device, _arg_connectionPolicy, _arg_attributionSource)
+		var _result bool
+		_result, _err = s.Impl.SetConnectionPolicy(ctx, _arg_device, _arg_connectionPolicy, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2879,7 +2897,9 @@ func (s *BluetoothHeadsetStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetConnectionPolicy(ctx, _arg_device, _arg_attributionSource)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetConnectionPolicy(ctx, _arg_device, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2925,7 +2945,9 @@ func (s *BluetoothHeadsetStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetAudioState(ctx, _arg_device, _arg_attributionSource)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetAudioState(ctx, _arg_device, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2959,7 +2981,9 @@ func (s *BluetoothHeadsetStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.ConnectAudio(ctx, _arg_attributionSource)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.ConnectAudio(ctx, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2993,7 +3017,9 @@ func (s *BluetoothHeadsetStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.DisconnectAudio(ctx, _arg_attributionSource)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.DisconnectAudio(ctx, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3064,7 +3090,9 @@ func (s *BluetoothHeadsetStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetAudioRouteAllowed(ctx, _arg_attributionSource)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.GetAudioRouteAllowed(ctx, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3135,7 +3163,9 @@ func (s *BluetoothHeadsetStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.StartScoUsingVirtualVoiceCall(ctx, _arg_attributionSource)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.StartScoUsingVirtualVoiceCall(ctx, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3169,7 +3199,9 @@ func (s *BluetoothHeadsetStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.StopScoUsingVirtualVoiceCall(ctx, _arg_attributionSource)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.StopScoUsingVirtualVoiceCall(ctx, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3215,7 +3247,9 @@ func (s *BluetoothHeadsetStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.SetActiveDevice(ctx, _arg_device, _arg_attributionSource)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.SetActiveDevice(ctx, _arg_device, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3249,7 +3283,9 @@ func (s *BluetoothHeadsetStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetActiveDevice(ctx, _arg_attributionSource)
+		var _result BluetoothDevice
+		var _err error
+		_result, _err = s.Impl.GetActiveDevice(ctx, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3286,7 +3322,9 @@ func (s *BluetoothHeadsetStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.IsInbandRingingEnabled(ctx, _arg_attributionSource)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsInbandRingingEnabled(ctx, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3332,7 +3370,9 @@ func (s *BluetoothHeadsetStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.IsNoiseReductionSupported(ctx, _arg_device, _arg_attributionSource)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsNoiseReductionSupported(ctx, _arg_device, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3378,7 +3418,9 @@ func (s *BluetoothHeadsetStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.IsVoiceRecognitionSupported(ctx, _arg_device, _arg_attributionSource)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsVoiceRecognitionSupported(ctx, _arg_device, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

@@ -5654,7 +5654,8 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 
 	switch code {
 	case TransactionISupplicantStaNetworkDisable:
-		_err := s.Impl.Disable(ctx)
+		var _err error
+		_err = s.Impl.Disable(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5689,7 +5690,8 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkEnableSuiteBEapOpenSslCiphers:
-		_err := s.Impl.EnableSuiteBEapOpenSslCiphers(ctx)
+		var _err error
+		_err = s.Impl.EnableSuiteBEapOpenSslCiphers(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5711,7 +5713,9 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetAuthAlg:
-		_result, _err := s.Impl.GetAuthAlg(ctx)
+		var _result AuthAlgMask
+		var _err error
+		_result, _err = s.Impl.GetAuthAlg(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5721,7 +5725,9 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		_reply.WriteInt32(int32(_result))
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetBssid:
-		_result, _err := s.Impl.GetBssid(ctx)
+		var _result []byte
+		var _err error
+		_result, _err = s.Impl.GetBssid(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5735,7 +5741,9 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetEapAltSubjectMatch:
-		_result, _err := s.Impl.GetEapAltSubjectMatch(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetEapAltSubjectMatch(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5745,7 +5753,9 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetEapAnonymousIdentity:
-		_result, _err := s.Impl.GetEapAnonymousIdentity(ctx)
+		var _result []byte
+		var _err error
+		_result, _err = s.Impl.GetEapAnonymousIdentity(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5759,7 +5769,9 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetEapCACert:
-		_result, _err := s.Impl.GetEapCACert(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetEapCACert(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5769,7 +5781,9 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetEapCAPath:
-		_result, _err := s.Impl.GetEapCAPath(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetEapCAPath(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5779,7 +5793,9 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetEapClientCert:
-		_result, _err := s.Impl.GetEapClientCert(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetEapClientCert(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5789,7 +5805,9 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetEapDomainSuffixMatch:
-		_result, _err := s.Impl.GetEapDomainSuffixMatch(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetEapDomainSuffixMatch(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5799,7 +5817,9 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetEapEngine:
-		_result, _err := s.Impl.GetEapEngine(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.GetEapEngine(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5809,7 +5829,9 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetEapEngineId:
-		_result, _err := s.Impl.GetEapEngineId(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetEapEngineId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5819,7 +5841,9 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetEapIdentity:
-		_result, _err := s.Impl.GetEapIdentity(ctx)
+		var _result []byte
+		var _err error
+		_result, _err = s.Impl.GetEapIdentity(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5833,7 +5857,9 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetEapMethod:
-		_result, _err := s.Impl.GetEapMethod(ctx)
+		var _result EapMethod
+		var _err error
+		_result, _err = s.Impl.GetEapMethod(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5843,7 +5869,9 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		_reply.WriteInt32(int32(_result))
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetEapPassword:
-		_result, _err := s.Impl.GetEapPassword(ctx)
+		var _result []byte
+		var _err error
+		_result, _err = s.Impl.GetEapPassword(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5857,7 +5885,9 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetEapPhase2Method:
-		_result, _err := s.Impl.GetEapPhase2Method(ctx)
+		var _result EapPhase2Method
+		var _err error
+		_result, _err = s.Impl.GetEapPhase2Method(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5867,7 +5897,9 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		_reply.WriteInt32(int32(_result))
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetEapPrivateKeyId:
-		_result, _err := s.Impl.GetEapPrivateKeyId(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetEapPrivateKeyId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5877,7 +5909,9 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetEapSubjectMatch:
-		_result, _err := s.Impl.GetEapSubjectMatch(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetEapSubjectMatch(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5887,7 +5921,9 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetEdmg:
-		_result, _err := s.Impl.GetEdmg(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.GetEdmg(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5897,7 +5933,9 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetGroupCipher:
-		_result, _err := s.Impl.GetGroupCipher(ctx)
+		var _result GroupCipherMask
+		var _err error
+		_result, _err = s.Impl.GetGroupCipher(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5907,7 +5945,9 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		_reply.WriteInt32(int32(_result))
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetGroupMgmtCipher:
-		_result, _err := s.Impl.GetGroupMgmtCipher(ctx)
+		var _result GroupMgmtCipherMask
+		var _err error
+		_result, _err = s.Impl.GetGroupMgmtCipher(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5917,7 +5957,9 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		_reply.WriteInt32(int32(_result))
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetId:
-		_result, _err := s.Impl.GetId(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5927,7 +5969,9 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetIdStr:
-		_result, _err := s.Impl.GetIdStr(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetIdStr(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5937,7 +5981,9 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetInterfaceName:
-		_result, _err := s.Impl.GetInterfaceName(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetInterfaceName(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5947,7 +5993,9 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetKeyMgmt:
-		_result, _err := s.Impl.GetKeyMgmt(ctx)
+		var _result KeyMgmtMask
+		var _err error
+		_result, _err = s.Impl.GetKeyMgmt(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5957,7 +6005,9 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		_reply.WriteInt32(int32(_result))
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetOcsp:
-		_result, _err := s.Impl.GetOcsp(ctx)
+		var _result OcspType
+		var _err error
+		_result, _err = s.Impl.GetOcsp(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5967,7 +6017,9 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		_reply.WriteInt32(int32(_result))
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetPairwiseCipher:
-		_result, _err := s.Impl.GetPairwiseCipher(ctx)
+		var _result PairwiseCipherMask
+		var _err error
+		_result, _err = s.Impl.GetPairwiseCipher(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5977,7 +6029,9 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		_reply.WriteInt32(int32(_result))
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetProto:
-		_result, _err := s.Impl.GetProto(ctx)
+		var _result ProtoMask
+		var _err error
+		_result, _err = s.Impl.GetProto(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5987,7 +6041,9 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		_reply.WriteInt32(int32(_result))
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetPsk:
-		_result, _err := s.Impl.GetPsk(ctx)
+		var _result []byte
+		var _err error
+		_result, _err = s.Impl.GetPsk(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6001,7 +6057,9 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetPskPassphrase:
-		_result, _err := s.Impl.GetPskPassphrase(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetPskPassphrase(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6011,7 +6069,9 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetRequirePmf:
-		_result, _err := s.Impl.GetRequirePmf(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.GetRequirePmf(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6021,7 +6081,9 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetSaePassword:
-		_result, _err := s.Impl.GetSaePassword(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetSaePassword(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6031,7 +6093,9 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetSaePasswordId:
-		_result, _err := s.Impl.GetSaePasswordId(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetSaePasswordId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6041,7 +6105,9 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetScanSsid:
-		_result, _err := s.Impl.GetScanSsid(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.GetScanSsid(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6051,7 +6117,9 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetSsid:
-		_result, _err := s.Impl.GetSsid(ctx)
+		var _result []byte
+		var _err error
+		_result, _err = s.Impl.GetSsid(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6065,7 +6133,9 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetType:
-		_result, _err := s.Impl.GetType(ctx)
+		var _result IfaceType
+		var _err error
+		_result, _err = s.Impl.GetType(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6075,7 +6145,9 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		_reply.WriteInt32(int32(_result))
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetWapiCertSuite:
-		_result, _err := s.Impl.GetWapiCertSuite(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetWapiCertSuite(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6089,7 +6161,8 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetWepKey(ctx, _arg_keyIdx)
+		var _result []byte
+		_result, _err = s.Impl.GetWepKey(ctx, _arg_keyIdx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6103,7 +6176,9 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetWepTxKeyIdx:
-		_result, _err := s.Impl.GetWepTxKeyIdx(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetWepTxKeyIdx(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6113,7 +6188,9 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetWpsNfcConfigurationToken:
-		_result, _err := s.Impl.GetWpsNfcConfigurationToken(ctx)
+		var _result []byte
+		var _err error
+		_result, _err = s.Impl.GetWpsNfcConfigurationToken(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6137,7 +6214,8 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 				_arg_callback = NewSupplicantStaNetworkCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.RegisterCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.RegisterCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6158,7 +6236,8 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISupplicantStaNetworkSelect:
-		_err := s.Impl.Select(ctx)
+		var _err error
+		_err = s.Impl.Select(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6183,7 +6262,8 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 			}
 			_arg_encryptedIdentity = _bytes
 		}
-		_err := s.Impl.SendNetworkEapIdentityResponse(ctx, _arg_identity, _arg_encryptedIdentity)
+		var _err error
+		_err = s.Impl.SendNetworkEapIdentityResponse(ctx, _arg_identity, _arg_encryptedIdentity)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6192,7 +6272,8 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkSendNetworkEapSimGsmAuthFailure:
-		_err := s.Impl.SendNetworkEapSimGsmAuthFailure(ctx)
+		var _err error
+		_err = s.Impl.SendNetworkEapSimGsmAuthFailure(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6225,7 +6306,8 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SendNetworkEapSimGsmAuthResponse(ctx, _arg_params)
+		var _err error
+		_err = s.Impl.SendNetworkEapSimGsmAuthResponse(ctx, _arg_params)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6234,7 +6316,8 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkSendNetworkEapSimUmtsAuthFailure:
-		_err := s.Impl.SendNetworkEapSimUmtsAuthFailure(ctx)
+		var _err error
+		_err = s.Impl.SendNetworkEapSimUmtsAuthFailure(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6255,7 +6338,8 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SendNetworkEapSimUmtsAuthResponse(ctx, _arg_params)
+		var _err error
+		_err = s.Impl.SendNetworkEapSimUmtsAuthResponse(ctx, _arg_params)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6272,7 +6356,8 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 			}
 			_arg_auts = _bytes
 		}
-		_err := s.Impl.SendNetworkEapSimUmtsAutsResponse(ctx, _arg_auts)
+		var _err error
+		_err = s.Impl.SendNetworkEapSimUmtsAutsResponse(ctx, _arg_auts)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6303,7 +6388,8 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 			}
 			_arg_bssid = _bytes
 		}
-		_err := s.Impl.SetBssid(ctx, _arg_bssid)
+		var _err error
+		_err = s.Impl.SetBssid(ctx, _arg_bssid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6324,7 +6410,8 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetDppKeys(ctx, _arg_keys)
+		var _err error
+		_err = s.Impl.SetDppKeys(ctx, _arg_keys)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6354,7 +6441,8 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 			}
 			_arg_identity = _bytes
 		}
-		_err := s.Impl.SetEapAnonymousIdentity(ctx, _arg_identity)
+		var _err error
+		_err = s.Impl.SetEapAnonymousIdentity(ctx, _arg_identity)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6423,7 +6511,8 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 			}
 			_arg_identity = _bytes
 		}
-		_err := s.Impl.SetEapEncryptedImsiIdentity(ctx, _arg_identity)
+		var _err error
+		_err = s.Impl.SetEapEncryptedImsiIdentity(ctx, _arg_identity)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6479,7 +6568,8 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 			}
 			_arg_identity = _bytes
 		}
-		_err := s.Impl.SetEapIdentity(ctx, _arg_identity)
+		var _err error
+		_err = s.Impl.SetEapIdentity(ctx, _arg_identity)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6510,7 +6600,8 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 			}
 			_arg_password = _bytes
 		}
-		_err := s.Impl.SetEapPassword(ctx, _arg_password)
+		var _err error
+		_err = s.Impl.SetEapPassword(ctx, _arg_password)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6663,7 +6754,8 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 			}
 			_arg_serializedEntry = _bytes
 		}
-		_err := s.Impl.SetPmkCache(ctx, _arg_serializedEntry)
+		var _err error
+		_err = s.Impl.SetPmkCache(ctx, _arg_serializedEntry)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6707,7 +6799,8 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 			}
 			_arg_psk = _bytes
 		}
-		_err := s.Impl.SetPsk(ctx, _arg_psk)
+		var _err error
+		_err = s.Impl.SetPsk(ctx, _arg_psk)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6803,7 +6896,8 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 			}
 			_arg_ssid = _bytes
 		}
-		_err := s.Impl.SetSsid(ctx, _arg_ssid)
+		var _err error
+		_err = s.Impl.SetSsid(ctx, _arg_ssid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6880,7 +6974,8 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 			}
 			_arg_selectedRcoi = _bytes
 		}
-		_err := s.Impl.SetRoamingConsortiumSelection(ctx, _arg_selectedRcoi)
+		var _err error
+		_err = s.Impl.SetRoamingConsortiumSelection(ctx, _arg_selectedRcoi)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6916,7 +7011,8 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISupplicantStaNetworkDisableEht:
-		_err := s.Impl.DisableEht(ctx)
+		var _err error
+		_err = s.Impl.DisableEht(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6949,7 +7045,8 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetVendorData(ctx, _arg_vendorData)
+		var _err error
+		_err = s.Impl.SetVendorData(ctx, _arg_vendorData)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

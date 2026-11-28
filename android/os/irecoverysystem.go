@@ -781,7 +781,8 @@ func (s *RecoverySystemStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.AllocateSpaceForUpdate(ctx, _arg_packageFilePath)
+		var _result bool
+		_result, _err = s.Impl.AllocateSpaceForUpdate(ctx, _arg_packageFilePath)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -805,7 +806,8 @@ func (s *RecoverySystemStub) OnTransaction(
 				_arg_listener = NewRecoverySystemProgressListenerProxy(_listenerBinder)
 			}
 		}
-		_result, _err := s.Impl.Uncrypt(ctx, _arg_packageFile, _arg_listener)
+		var _result bool
+		_result, _err = s.Impl.Uncrypt(ctx, _arg_packageFile, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -831,7 +833,8 @@ func (s *RecoverySystemStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetupBcb(ctx, _arg_command)
+		var _result bool
+		_result, _err = s.Impl.SetupBcb(ctx, _arg_command)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -841,7 +844,9 @@ func (s *RecoverySystemStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIRecoverySystemClearBcb:
-		_result, _err := s.Impl.ClearBcb(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.ClearBcb(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -880,7 +885,8 @@ func (s *RecoverySystemStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.RequestLskf(ctx, _arg_packageName, _arg_sender)
+		var _result bool
+		_result, _err = s.Impl.RequestLskf(ctx, _arg_packageName, _arg_sender)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -906,7 +912,8 @@ func (s *RecoverySystemStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ClearLskf(ctx, _arg_packageName)
+		var _result bool
+		_result, _err = s.Impl.ClearLskf(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -920,7 +927,8 @@ func (s *RecoverySystemStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsLskfCaptured(ctx, _arg_packageName)
+		var _result bool
+		_result, _err = s.Impl.IsLskfCaptured(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -938,7 +946,8 @@ func (s *RecoverySystemStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.RebootWithLskfAssumeSlotSwitch(ctx, _arg_packageName, _arg_reason)
+		var _result int32
+		_result, _err = s.Impl.RebootWithLskfAssumeSlotSwitch(ctx, _arg_packageName, _arg_reason)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -960,7 +969,8 @@ func (s *RecoverySystemStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.RebootWithLskf(ctx, _arg_packageName, _arg_reason, _arg_slotSwitch)
+		var _result int32
+		_result, _err = s.Impl.RebootWithLskf(ctx, _arg_packageName, _arg_reason, _arg_slotSwitch)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

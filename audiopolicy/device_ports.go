@@ -13,8 +13,9 @@ import (
 // ServiceName is the audio policy service's servicemanager name.
 const ServiceName servicemanager.ServiceName = "media.audio_policy"
 
-// maxPorts is the count sent to listAudioPorts on releases that still take
-// one (android16-qpr1 and later return every port regardless).
+// maxPorts is the count, and the requested out-array length, sent to
+// listAudioPorts on releases that still take one (android16-qpr1 and later
+// return every port regardless).
 const maxPorts = 1024
 
 // DevicePort is an audio device port with the names the platform renders
@@ -38,11 +39,10 @@ func DevicePorts(
 		return nil, fmt.Errorf("audiopolicy: %w", err)
 	}
 
-	count := common.Int{Value: maxPorts}
-	var ports []media.AudioPortFw
-	if _, err := media.NewAudioPolicyServiceProxy(svc).ListAudioPorts(
-		ctx, media.AudioPortRoleNONE, media.AudioPortTypeDEVICE, &count, &ports,
-	); err != nil {
+	_, _, ports, err := media.NewAudioPolicyServiceProxy(svc).ListAudioPorts(
+		ctx, media.AudioPortRoleNONE, media.AudioPortTypeDEVICE, common.Int{Value: maxPorts}, maxPorts,
+	)
+	if err != nil {
 		return nil, fmt.Errorf("audiopolicy: listAudioPorts: %w", err)
 	}
 

@@ -157,7 +157,8 @@ func (s *NetworkRecommendationProviderStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.RequestScores(ctx, _arg_networks)
+		var _err error
+		_err = s.Impl.RequestScores(ctx, _arg_networks)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

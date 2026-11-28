@@ -1207,7 +1207,8 @@ func (s *WificondStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CreateApInterface(ctx, _arg_iface_name)
+		var _result IApInterface
+		_result, _err = s.Impl.CreateApInterface(ctx, _arg_iface_name)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1235,7 +1236,8 @@ func (s *WificondStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CreateClientInterface(ctx, _arg_iface_name)
+		var _result IClientInterface
+		_result, _err = s.Impl.CreateClientInterface(ctx, _arg_iface_name)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1263,7 +1265,8 @@ func (s *WificondStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.TearDownApInterface(ctx, _arg_iface_name)
+		var _result bool
+		_result, _err = s.Impl.TearDownApInterface(ctx, _arg_iface_name)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1277,7 +1280,8 @@ func (s *WificondStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.TearDownClientInterface(ctx, _arg_iface_name)
+		var _result bool
+		_result, _err = s.Impl.TearDownClientInterface(ctx, _arg_iface_name)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1287,7 +1291,8 @@ func (s *WificondStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIWificondTearDownInterfaces:
-		_err := s.Impl.TearDownInterfaces(ctx)
+		var _err error
+		_err = s.Impl.TearDownInterfaces(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1296,7 +1301,9 @@ func (s *WificondStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWificondGetClientInterfaces:
-		_result, _err := s.Impl.GetClientInterfaces(ctx)
+		var _result []binder.IBinder
+		var _err error
+		_result, _err = s.Impl.GetClientInterfaces(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1325,7 +1332,9 @@ func (s *WificondStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWificondGetApInterfaces:
-		_result, _err := s.Impl.GetApInterfaces(ctx)
+		var _result []binder.IBinder
+		var _err error
+		_result, _err = s.Impl.GetApInterfaces(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1354,7 +1363,9 @@ func (s *WificondStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWificondGetAvailable2gChannels:
-		_result, _err := s.Impl.GetAvailable2gChannels(ctx)
+		var _result []int32
+		var _err error
+		_result, _err = s.Impl.GetAvailable2gChannels(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1369,7 +1380,9 @@ func (s *WificondStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWificondGetAvailable5gNonDFSChannels:
-		_result, _err := s.Impl.GetAvailable5gNonDFSChannels(ctx)
+		var _result []int32
+		var _err error
+		_result, _err = s.Impl.GetAvailable5gNonDFSChannels(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1384,7 +1397,9 @@ func (s *WificondStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWificondGetAvailableDFSChannels:
-		_result, _err := s.Impl.GetAvailableDFSChannels(ctx)
+		var _result []int32
+		var _err error
+		_result, _err = s.Impl.GetAvailableDFSChannels(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1399,7 +1414,9 @@ func (s *WificondStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWificondGetAvailable6gChannels:
-		_result, _err := s.Impl.GetAvailable6gChannels(ctx)
+		var _result []int32
+		var _err error
+		_result, _err = s.Impl.GetAvailable6gChannels(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1414,7 +1431,9 @@ func (s *WificondStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWificondGetAvailable60gChannels:
-		_result, _err := s.Impl.GetAvailable60gChannels(ctx)
+		var _result []int32
+		var _err error
+		_result, _err = s.Impl.GetAvailable60gChannels(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1439,7 +1458,8 @@ func (s *WificondStub) OnTransaction(
 				_arg_callback = NewInterfaceEventCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.RegisterCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.RegisterCallback(ctx, _arg_callback)
 		return nil, _err
 	case TransactionIWificondUnregisterCallback:
 		var _arg_callback IInterfaceEventCallback
@@ -1452,7 +1472,8 @@ func (s *WificondStub) OnTransaction(
 				_arg_callback = NewInterfaceEventCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.UnregisterCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.UnregisterCallback(ctx, _arg_callback)
 		return nil, _err
 	case TransactionIWificondRegisterWificondEventCallback:
 		var _arg_callback IWificondEventCallback
@@ -1465,7 +1486,8 @@ func (s *WificondStub) OnTransaction(
 				_arg_callback = NewWificondEventCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.RegisterWificondEventCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.RegisterWificondEventCallback(ctx, _arg_callback)
 		return nil, _err
 	case TransactionIWificondUnregisterWificondEventCallback:
 		var _arg_callback IWificondEventCallback
@@ -1478,14 +1500,16 @@ func (s *WificondStub) OnTransaction(
 				_arg_callback = NewWificondEventCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.UnregisterWificondEventCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.UnregisterWificondEventCallback(ctx, _arg_callback)
 		return nil, _err
 	case TransactionIWificondGetDeviceWiphyCapabilities:
 		_arg_iface_name, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetDeviceWiphyCapabilities(ctx, _arg_iface_name)
+		var _result DeviceWiphyCapabilities
+		_result, _err = s.Impl.GetDeviceWiphyCapabilities(ctx, _arg_iface_name)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1498,7 +1522,8 @@ func (s *WificondStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWificondNotifyCountryCodeChanged:
-		_err := s.Impl.NotifyCountryCodeChanged(ctx)
+		var _err error
+		_err = s.Impl.NotifyCountryCodeChanged(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

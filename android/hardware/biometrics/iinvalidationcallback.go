@@ -103,7 +103,8 @@ func (s *InvalidationCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIInvalidationCallbackOnCompleted:
-		_err := s.Impl.OnCompleted(ctx)
+		var _err error
+		_err = s.Impl.OnCompleted(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

@@ -2412,7 +2412,8 @@ func (s *SessionManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CreateSession(ctx, _arg_packageName, _arg_sessionCb, _arg_tag, _arg_sessionInfo)
+		var _result ISession
+		_result, _err = s.Impl.CreateSession(ctx, _arg_packageName, _arg_sessionCb, _arg_tag, _arg_sessionInfo)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2451,7 +2452,9 @@ func (s *SessionManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetSessions(ctx, _arg_compName)
+		var _result []MediaSessionToken
+		var _err error
+		_result, _err = s.Impl.GetSessions(ctx, _arg_compName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2475,7 +2478,8 @@ func (s *SessionManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetMediaKeyEventSession(ctx, _arg_packageName)
+		var _result MediaSessionToken
+		_result, _err = s.Impl.GetMediaKeyEventSession(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2492,7 +2496,8 @@ func (s *SessionManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetMediaKeyEventSessionPackageName(ctx, _arg_packageName)
+		var _result string
+		_result, _err = s.Impl.GetMediaKeyEventSessionPackageName(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2563,7 +2568,8 @@ func (s *SessionManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.DispatchMediaKeyEventToSessionAsSystemService(ctx, _arg_packageName, _arg_keyEvent, _arg_sessionToken)
+		var _result bool
+		_result, _err = s.Impl.DispatchMediaKeyEventToSessionAsSystemService(ctx, _arg_packageName, _arg_keyEvent, _arg_sessionToken)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2706,7 +2712,8 @@ func (s *SessionManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.AddSessionsListener(ctx, _arg_listener, _arg_compName)
+		var _err error
+		_err = s.Impl.AddSessionsListener(ctx, _arg_listener, _arg_compName)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2737,7 +2744,8 @@ func (s *SessionManagerStub) OnTransaction(
 				_arg_listener = NewActiveSessionsListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.RemoveSessionsListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.RemoveSessionsListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2771,7 +2779,8 @@ func (s *SessionManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.AddSession2TokensListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.AddSession2TokensListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2802,7 +2811,8 @@ func (s *SessionManagerStub) OnTransaction(
 				_arg_listener = NewSession2TokensListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.RemoveSession2TokensListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.RemoveSession2TokensListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2833,7 +2843,8 @@ func (s *SessionManagerStub) OnTransaction(
 				_arg_rvc = types.NewRemoteSessionCallbackProxy(_rvcBinder)
 			}
 		}
-		_err := s.Impl.RegisterRemoteSessionCallback(ctx, _arg_rvc)
+		var _err error
+		_err = s.Impl.RegisterRemoteSessionCallback(ctx, _arg_rvc)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2864,7 +2875,8 @@ func (s *SessionManagerStub) OnTransaction(
 				_arg_rvc = types.NewRemoteSessionCallbackProxy(_rvcBinder)
 			}
 		}
-		_err := s.Impl.UnregisterRemoteSessionCallback(ctx, _arg_rvc)
+		var _err error
+		_err = s.Impl.UnregisterRemoteSessionCallback(ctx, _arg_rvc)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2885,7 +2897,9 @@ func (s *SessionManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionManagerIsGlobalPriorityActive:
-		_result, _err := s.Impl.IsGlobalPriorityActive(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsGlobalPriorityActive(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2905,7 +2919,8 @@ func (s *SessionManagerStub) OnTransaction(
 				_arg_listener = NewOnMediaKeyEventDispatchedListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.AddOnMediaKeyEventDispatchedListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.AddOnMediaKeyEventDispatchedListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2936,7 +2951,8 @@ func (s *SessionManagerStub) OnTransaction(
 				_arg_listener = NewOnMediaKeyEventDispatchedListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.RemoveOnMediaKeyEventDispatchedListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.RemoveOnMediaKeyEventDispatchedListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3002,7 +3018,8 @@ func (s *SessionManagerStub) OnTransaction(
 				_arg_listener = NewOnMediaKeyEventSessionChangedListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.RemoveOnMediaKeyEventSessionChangedListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.RemoveOnMediaKeyEventSessionChangedListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3033,7 +3050,8 @@ func (s *SessionManagerStub) OnTransaction(
 				_arg_listener = NewOnVolumeKeyLongPressListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.SetOnVolumeKeyLongPressListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.SetOnVolumeKeyLongPressListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3064,7 +3082,8 @@ func (s *SessionManagerStub) OnTransaction(
 				_arg_listener = NewOnMediaKeyListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.SetOnMediaKeyListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.SetOnMediaKeyListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3097,7 +3116,8 @@ func (s *SessionManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsTrusted(ctx, _arg_controllerPackageName, _arg_controllerPid, _arg_controllerUid)
+		var _result bool
+		_result, _err = s.Impl.IsTrusted(ctx, _arg_controllerPackageName, _arg_controllerPid, _arg_controllerUid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3137,7 +3157,8 @@ func (s *SessionManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.HasCustomMediaKeyDispatcher(ctx, _arg_componentName)
+		var _result bool
+		_result, _err = s.Impl.HasCustomMediaKeyDispatcher(ctx, _arg_componentName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3151,7 +3172,8 @@ func (s *SessionManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.HasCustomMediaSessionPolicyProvider(ctx, _arg_componentName)
+		var _result bool
+		_result, _err = s.Impl.HasCustomMediaSessionPolicyProvider(ctx, _arg_componentName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3173,7 +3195,9 @@ func (s *SessionManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetSessionPolicies(ctx, _arg_token)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetSessionPolicies(ctx, _arg_token)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

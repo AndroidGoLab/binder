@@ -123,10 +123,12 @@ func (s *InputMonitorHostStub) OnTransaction(
 
 	switch code {
 	case TransactionIInputMonitorHostPilferPointers:
-		_err := s.Impl.PilferPointers(ctx)
+		var _err error
+		_err = s.Impl.PilferPointers(ctx)
 		return nil, _err
 	case TransactionIInputMonitorHostDispose:
-		_err := s.Impl.Dispose(ctx)
+		var _err error
+		_err = s.Impl.Dispose(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

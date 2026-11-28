@@ -429,7 +429,8 @@ func (s *ComponentListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnFramesRendered(ctx, _arg_renderedFrames)
+		var _err error
+		_err = s.Impl.OnFramesRendered(ctx, _arg_renderedFrames)
 		return nil, _err
 	case TransactionIComponentListenerOnInputBuffersReleased:
 		var _arg_inputBuffers []IComponentListenerInputBuffer
@@ -456,7 +457,8 @@ func (s *ComponentListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnInputBuffersReleased(ctx, _arg_inputBuffers)
+		var _err error
+		_err = s.Impl.OnInputBuffersReleased(ctx, _arg_inputBuffers)
 		return nil, _err
 	case TransactionIComponentListenerOnTripped:
 		var _arg_settingResults []SettingResult
@@ -483,7 +485,8 @@ func (s *ComponentListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnTripped(ctx, _arg_settingResults)
+		var _err error
+		_err = s.Impl.OnTripped(ctx, _arg_settingResults)
 		return nil, _err
 	case TransactionIComponentListenerOnWorkDone:
 		var _arg_workBundle WorkBundle
@@ -498,7 +501,8 @@ func (s *ComponentListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnWorkDone(ctx, _arg_workBundle)
+		var _err error
+		_err = s.Impl.OnWorkDone(ctx, _arg_workBundle)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

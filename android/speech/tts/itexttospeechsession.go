@@ -92,7 +92,8 @@ func (s *TextToSpeechSessionStub) OnTransaction(
 
 	switch code {
 	case TransactionITextToSpeechSessionDisconnect:
-		_err := s.Impl.Disconnect(ctx)
+		var _err error
+		_err = s.Impl.Disconnect(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

@@ -853,7 +853,8 @@ func (s *FaceServiceReceiverStub) OnTransaction(
 		_err = s.Impl.OnFaceDetected(ctx, _arg_sensorId, _arg_isStrongBiometric)
 		return nil, _err
 	case TransactionIFaceServiceReceiverOnAuthenticationFailed:
-		_err := s.Impl.OnAuthenticationFailed(ctx)
+		var _err error
+		_err = s.Impl.OnAuthenticationFailed(ctx)
 		return nil, _err
 	case TransactionIFaceServiceReceiverOnError:
 		_arg_error_, _err := _data.ReadInt32()
@@ -968,7 +969,8 @@ func (s *FaceServiceReceiverStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnAuthenticationFrame(ctx, _arg_frame)
+		var _err error
+		_err = s.Impl.OnAuthenticationFrame(ctx, _arg_frame)
 		return nil, _err
 	case TransactionIFaceServiceReceiverOnEnrollmentFrame:
 		var _arg_frame FaceEnrollFrame
@@ -983,7 +985,8 @@ func (s *FaceServiceReceiverStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnEnrollmentFrame(ctx, _arg_frame)
+		var _err error
+		_err = s.Impl.OnEnrollmentFrame(ctx, _arg_frame)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

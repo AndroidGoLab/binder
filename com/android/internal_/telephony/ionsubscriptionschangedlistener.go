@@ -92,7 +92,8 @@ func (s *OnSubscriptionsChangedListenerStub) OnTransaction(
 
 	switch code {
 	case TransactionIOnSubscriptionsChangedListenerOnSubscriptionsChanged:
-		_err := s.Impl.OnSubscriptionsChanged(ctx)
+		var _err error
+		_err = s.Impl.OnSubscriptionsChanged(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

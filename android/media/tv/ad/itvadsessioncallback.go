@@ -459,7 +459,8 @@ func (s *TvAdSessionCallbackStub) OnTransaction(
 				_arg_session = NewTvAdSessionProxy(_sessionBinder)
 			}
 		}
-		_err := s.Impl.OnSessionCreated(ctx, _arg_session)
+		var _err error
+		_err = s.Impl.OnSessionCreated(ctx, _arg_session)
 		return nil, _err
 	case TransactionITvAdSessionCallbackOnLayoutSurface:
 		_arg_left, _err := _data.ReadInt32()
@@ -481,16 +482,20 @@ func (s *TvAdSessionCallbackStub) OnTransaction(
 		_err = s.Impl.OnLayoutSurface(ctx, _arg_left, _arg_top, _arg_right, _arg_bottom)
 		return nil, _err
 	case TransactionITvAdSessionCallbackOnRequestCurrentVideoBounds:
-		_err := s.Impl.OnRequestCurrentVideoBounds(ctx)
+		var _err error
+		_err = s.Impl.OnRequestCurrentVideoBounds(ctx)
 		return nil, _err
 	case TransactionITvAdSessionCallbackOnRequestCurrentChannelUri:
-		_err := s.Impl.OnRequestCurrentChannelUri(ctx)
+		var _err error
+		_err = s.Impl.OnRequestCurrentChannelUri(ctx)
 		return nil, _err
 	case TransactionITvAdSessionCallbackOnRequestTrackInfoList:
-		_err := s.Impl.OnRequestTrackInfoList(ctx)
+		var _err error
+		_err = s.Impl.OnRequestTrackInfoList(ctx)
 		return nil, _err
 	case TransactionITvAdSessionCallbackOnRequestCurrentTvInputId:
-		_err := s.Impl.OnRequestCurrentTvInputId(ctx)
+		var _err error
+		_err = s.Impl.OnRequestCurrentTvInputId(ctx)
 		return nil, _err
 	case TransactionITvAdSessionCallbackOnRequestSigning:
 		_arg_id, _err := _data.ReadString16()

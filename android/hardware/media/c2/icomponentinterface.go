@@ -124,7 +124,9 @@ func (s *ComponentInterfaceStub) OnTransaction(
 
 	switch code {
 	case TransactionIComponentInterfaceGetConfigurable:
-		_result, _err := s.Impl.GetConfigurable(ctx)
+		var _result IConfigurable
+		var _err error
+		_result, _err = s.Impl.GetConfigurable(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

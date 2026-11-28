@@ -92,7 +92,8 @@ func (s *GraphicsStatsCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIGraphicsStatsCallbackOnRotateGraphicsStatsBuffer:
-		_err := s.Impl.OnRotateGraphicsStatsBuffer(ctx)
+		var _err error
+		_err = s.Impl.OnRotateGraphicsStatsBuffer(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

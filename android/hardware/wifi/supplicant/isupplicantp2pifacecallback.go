@@ -1905,10 +1905,12 @@ func (s *SupplicantP2pIfaceCallbackStub) OnTransaction(
 			}
 			_arg_p2pDeviceAddress = _bytes
 		}
-		_err := s.Impl.OnDeviceLost(ctx, _arg_p2pDeviceAddress)
+		var _err error
+		_err = s.Impl.OnDeviceLost(ctx, _arg_p2pDeviceAddress)
 		return nil, _err
 	case TransactionISupplicantP2pIfaceCallbackOnFindStopped:
-		_err := s.Impl.OnFindStopped(ctx)
+		var _err error
+		_err = s.Impl.OnFindStopped(ctx)
 		return nil, _err
 	case TransactionISupplicantP2pIfaceCallbackOnGoNegotiationCompleted:
 		_raw_status, _err := _data.ReadInt32()
@@ -1942,7 +1944,8 @@ func (s *SupplicantP2pIfaceCallbackStub) OnTransaction(
 		_err = s.Impl.OnGroupFormationFailure(ctx, _arg_failureReason)
 		return nil, _err
 	case TransactionISupplicantP2pIfaceCallbackOnGroupFormationSuccess:
-		_err := s.Impl.OnGroupFormationSuccess(ctx)
+		var _err error
+		_err = s.Impl.OnGroupFormationSuccess(ctx)
 		return nil, _err
 	case TransactionISupplicantP2pIfaceCallbackOnGroupRemoved:
 		_arg_groupIfname, _err := _data.ReadString16()
@@ -2184,7 +2187,8 @@ func (s *SupplicantP2pIfaceCallbackStub) OnTransaction(
 			}
 			_arg_p2pDeviceAddress = _bytes
 		}
-		_err := s.Impl.OnStaAuthorized(ctx, _arg_srcAddress, _arg_p2pDeviceAddress)
+		var _err error
+		_err = s.Impl.OnStaAuthorized(ctx, _arg_srcAddress, _arg_p2pDeviceAddress)
 		return nil, _err
 	case TransactionISupplicantP2pIfaceCallbackOnStaDeauthorized:
 		var _arg_srcAddress []byte
@@ -2203,7 +2207,8 @@ func (s *SupplicantP2pIfaceCallbackStub) OnTransaction(
 			}
 			_arg_p2pDeviceAddress = _bytes
 		}
-		_err := s.Impl.OnStaDeauthorized(ctx, _arg_srcAddress, _arg_p2pDeviceAddress)
+		var _err error
+		_err = s.Impl.OnStaDeauthorized(ctx, _arg_srcAddress, _arg_p2pDeviceAddress)
 		return nil, _err
 	case TransactionISupplicantP2pIfaceCallbackOnGroupFrequencyChanged:
 		_arg_groupIfname, _err := _data.ReadString16()
@@ -2298,7 +2303,8 @@ func (s *SupplicantP2pIfaceCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnGroupStartedWithParams(ctx, _arg_groupStartedEventParams)
+		var _err error
+		_err = s.Impl.OnGroupStartedWithParams(ctx, _arg_groupStartedEventParams)
 		return nil, _err
 	case TransactionISupplicantP2pIfaceCallbackOnPeerClientJoined:
 		var _arg_clientJoinedEventParams P2pPeerClientJoinedEventParams
@@ -2313,7 +2319,8 @@ func (s *SupplicantP2pIfaceCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnPeerClientJoined(ctx, _arg_clientJoinedEventParams)
+		var _err error
+		_err = s.Impl.OnPeerClientJoined(ctx, _arg_clientJoinedEventParams)
 		return nil, _err
 	case TransactionISupplicantP2pIfaceCallbackOnPeerClientDisconnected:
 		var _arg_clientDisconnectedEventParams P2pPeerClientDisconnectedEventParams
@@ -2328,7 +2335,8 @@ func (s *SupplicantP2pIfaceCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnPeerClientDisconnected(ctx, _arg_clientDisconnectedEventParams)
+		var _err error
+		_err = s.Impl.OnPeerClientDisconnected(ctx, _arg_clientDisconnectedEventParams)
 		return nil, _err
 	case TransactionISupplicantP2pIfaceCallbackOnProvisionDiscoveryCompletedEvent:
 		var _arg_provisionDiscoveryCompletedEventParams P2pProvisionDiscoveryCompletedEventParams
@@ -2343,7 +2351,8 @@ func (s *SupplicantP2pIfaceCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnProvisionDiscoveryCompletedEvent(ctx, _arg_provisionDiscoveryCompletedEventParams)
+		var _err error
+		_err = s.Impl.OnProvisionDiscoveryCompletedEvent(ctx, _arg_provisionDiscoveryCompletedEventParams)
 		return nil, _err
 	case TransactionISupplicantP2pIfaceCallbackOnDeviceFoundWithParams:
 		var _arg_deviceFoundEventParams P2pDeviceFoundEventParams
@@ -2358,7 +2367,8 @@ func (s *SupplicantP2pIfaceCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnDeviceFoundWithParams(ctx, _arg_deviceFoundEventParams)
+		var _err error
+		_err = s.Impl.OnDeviceFoundWithParams(ctx, _arg_deviceFoundEventParams)
 		return nil, _err
 	case TransactionISupplicantP2pIfaceCallbackOnGoNegotiationRequestWithParams:
 		var _arg_params P2pGoNegotiationReqEventParams
@@ -2373,7 +2383,8 @@ func (s *SupplicantP2pIfaceCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnGoNegotiationRequestWithParams(ctx, _arg_params)
+		var _err error
+		_err = s.Impl.OnGoNegotiationRequestWithParams(ctx, _arg_params)
 		return nil, _err
 	case TransactionISupplicantP2pIfaceCallbackOnInvitationReceivedWithParams:
 		var _arg_params P2pInvitationEventParams
@@ -2388,7 +2399,8 @@ func (s *SupplicantP2pIfaceCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnInvitationReceivedWithParams(ctx, _arg_params)
+		var _err error
+		_err = s.Impl.OnInvitationReceivedWithParams(ctx, _arg_params)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

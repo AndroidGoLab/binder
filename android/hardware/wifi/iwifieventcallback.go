@@ -235,10 +235,12 @@ func (s *WifiEventCallbackStub) OnTransaction(
 		_err = s.Impl.OnFailure(ctx, _arg_status)
 		return nil, _err
 	case TransactionIWifiEventCallbackOnStart:
-		_err := s.Impl.OnStart(ctx)
+		var _err error
+		_err = s.Impl.OnStart(ctx)
 		return nil, _err
 	case TransactionIWifiEventCallbackOnStop:
-		_err := s.Impl.OnStop(ctx)
+		var _err error
+		_err = s.Impl.OnStop(ctx)
 		return nil, _err
 	case TransactionIWifiEventCallbackOnSubsystemRestart:
 		_raw_status, _err := _data.ReadInt32()

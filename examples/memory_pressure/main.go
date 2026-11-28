@@ -59,8 +59,7 @@ func main() {
 	// The generated ActivityManagerMemoryInfo parcelable has no fields
 	// exposed (Java-only Parcelable), but the call itself succeeds and
 	// confirms the service is responsive.
-	memInfo := genApp.ActivityManagerMemoryInfo{}
-	err = am.GetMemoryInfo(ctx, &memInfo)
+	_, err = am.GetMemoryInfo(ctx)
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "GetMemoryInfo: %v\n", err)
 	} else {
@@ -101,8 +100,7 @@ func main() {
 	}
 
 	// Our own memory state
-	myState := genApp.ActivityManagerRunningAppProcessInfo{}
-	err = am.GetMyMemoryState(ctx, &myState)
+	_, err = am.GetMyMemoryState(ctx)
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "GetMyMemoryState: %v\n", err)
 	} else {

@@ -131,7 +131,8 @@ func (s *CinematicEffectListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnCinematicEffectGenerated(ctx, _arg_response)
+		var _err error
+		_err = s.Impl.OnCinematicEffectGenerated(ctx, _arg_response)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

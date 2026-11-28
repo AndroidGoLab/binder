@@ -315,7 +315,8 @@ func (s *TunerTimeFilterStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerTimeFilterClearTimeStamp:
-		_err := s.Impl.ClearTimeStamp(ctx)
+		var _err error
+		_err = s.Impl.ClearTimeStamp(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -324,7 +325,9 @@ func (s *TunerTimeFilterStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerTimeFilterGetSourceTime:
-		_result, _err := s.Impl.GetSourceTime(ctx)
+		var _result int64
+		var _err error
+		_result, _err = s.Impl.GetSourceTime(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -334,7 +337,9 @@ func (s *TunerTimeFilterStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionITunerTimeFilterGetTimeStamp:
-		_result, _err := s.Impl.GetTimeStamp(ctx)
+		var _result int64
+		var _err error
+		_result, _err = s.Impl.GetTimeStamp(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -344,7 +349,8 @@ func (s *TunerTimeFilterStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionITunerTimeFilterClose:
-		_err := s.Impl.Close(ctx)
+		var _err error
+		_err = s.Impl.Close(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

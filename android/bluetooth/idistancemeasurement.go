@@ -693,7 +693,9 @@ func (s *DistanceMeasurementStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetSupportedDistanceMeasurementMethods(ctx, _arg_attributionSource)
+		var _result []le.DistanceMeasurementMethod
+		var _err error
+		_result, _err = s.Impl.GetSupportedDistanceMeasurementMethods(ctx, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -769,7 +771,8 @@ func (s *DistanceMeasurementStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.StartDistanceMeasurement(ctx, _arg_uuid, _arg_params, _arg_callback, _arg_attributionSource)
+		var _err error
+		_err = s.Impl.StartDistanceMeasurement(ctx, _arg_uuid, _arg_params, _arg_callback, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -830,7 +833,8 @@ func (s *DistanceMeasurementStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.StopDistanceMeasurement(ctx, _arg_uuid, _arg_device, _arg_method, _arg_attributionSource)
+		var _result int32
+		_result, _err = s.Impl.StopDistanceMeasurement(ctx, _arg_uuid, _arg_device, _arg_method, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -876,7 +880,9 @@ func (s *DistanceMeasurementStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetChannelSoundingMaxSupportedSecurityLevel(ctx, _arg_remoteDevice, _arg_attributionSource)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetChannelSoundingMaxSupportedSecurityLevel(ctx, _arg_remoteDevice, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -910,7 +916,9 @@ func (s *DistanceMeasurementStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetLocalChannelSoundingMaxSupportedSecurityLevel(ctx, _arg_attributionSource)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetLocalChannelSoundingMaxSupportedSecurityLevel(ctx, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -944,7 +952,9 @@ func (s *DistanceMeasurementStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetChannelSoundingSupportedSecurityLevels(ctx, _arg_attributionSource)
+		var _result []int32
+		var _err error
+		_result, _err = s.Impl.GetChannelSoundingSupportedSecurityLevels(ctx, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

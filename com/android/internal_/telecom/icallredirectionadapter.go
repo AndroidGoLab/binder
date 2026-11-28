@@ -204,10 +204,12 @@ func (s *CallRedirectionAdapterStub) OnTransaction(
 
 	switch code {
 	case TransactionICallRedirectionAdapterCancelCall:
-		_err := s.Impl.CancelCall(ctx)
+		var _err error
+		_err = s.Impl.CancelCall(ctx)
 		return nil, _err
 	case TransactionICallRedirectionAdapterPlaceCallUnmodified:
-		_err := s.Impl.PlaceCallUnmodified(ctx)
+		var _err error
+		_err = s.Impl.PlaceCallUnmodified(ctx)
 		return nil, _err
 	case TransactionICallRedirectionAdapterRedirectCall:
 		var _arg_handle net.Uri

@@ -3068,7 +3068,8 @@ func (s *DrmPluginStub) OnTransaction(
 			}
 			_arg_sessionId = _bytes
 		}
-		_err := s.Impl.CloseSession(ctx, _arg_sessionId)
+		var _err error
+		_err = s.Impl.CloseSession(ctx, _arg_sessionId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3109,7 +3110,9 @@ func (s *DrmPluginStub) OnTransaction(
 			}
 			_arg_iv = _bytes
 		}
-		_result, _err := s.Impl.Decrypt(ctx, _arg_sessionId, _arg_keyId, _arg_input, _arg_iv)
+		var _result []byte
+		var _err error
+		_result, _err = s.Impl.Decrypt(ctx, _arg_sessionId, _arg_keyId, _arg_input, _arg_iv)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3155,7 +3158,9 @@ func (s *DrmPluginStub) OnTransaction(
 			}
 			_arg_iv = _bytes
 		}
-		_result, _err := s.Impl.Encrypt(ctx, _arg_sessionId, _arg_keyId, _arg_input, _arg_iv)
+		var _result []byte
+		var _err error
+		_result, _err = s.Impl.Encrypt(ctx, _arg_sessionId, _arg_keyId, _arg_input, _arg_iv)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3169,7 +3174,9 @@ func (s *DrmPluginStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDrmPluginGetHdcpLevels:
-		_result, _err := s.Impl.GetHdcpLevels(ctx)
+		var _result HdcpLevels
+		var _err error
+		_result, _err = s.Impl.GetHdcpLevels(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3231,7 +3238,8 @@ func (s *DrmPluginStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetKeyRequest(ctx, _arg_scope, _arg_initData, _arg_mimeType, _arg_keyType, _arg_optionalParameters)
+		var _result KeyRequest
+		_result, _err = s.Impl.GetKeyRequest(ctx, _arg_scope, _arg_initData, _arg_mimeType, _arg_keyType, _arg_optionalParameters)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3244,7 +3252,9 @@ func (s *DrmPluginStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDrmPluginGetLogMessages:
-		_result, _err := s.Impl.GetLogMessages(ctx)
+		var _result []LogMessage
+		var _err error
+		_result, _err = s.Impl.GetLogMessages(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3262,7 +3272,9 @@ func (s *DrmPluginStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDrmPluginGetMetrics:
-		_result, _err := s.Impl.GetMetrics(ctx)
+		var _result []DrmMetricGroup
+		var _err error
+		_result, _err = s.Impl.GetMetrics(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3280,7 +3292,9 @@ func (s *DrmPluginStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDrmPluginGetNumberOfSessions:
-		_result, _err := s.Impl.GetNumberOfSessions(ctx)
+		var _result NumberOfSessions
+		var _err error
+		_result, _err = s.Impl.GetNumberOfSessions(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3293,7 +3307,9 @@ func (s *DrmPluginStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDrmPluginGetOfflineLicenseKeySetIds:
-		_result, _err := s.Impl.GetOfflineLicenseKeySetIds(ctx)
+		var _result []KeySetId
+		var _err error
+		_result, _err = s.Impl.GetOfflineLicenseKeySetIds(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3323,7 +3339,9 @@ func (s *DrmPluginStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetOfflineLicenseState(ctx, _arg_keySetId)
+		var _result OfflineLicenseState
+		var _err error
+		_result, _err = s.Impl.GetOfflineLicenseState(ctx, _arg_keySetId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3337,7 +3355,8 @@ func (s *DrmPluginStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetPropertyByteArray(ctx, _arg_propertyName)
+		var _result []byte
+		_result, _err = s.Impl.GetPropertyByteArray(ctx, _arg_propertyName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3355,7 +3374,8 @@ func (s *DrmPluginStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetPropertyString(ctx, _arg_propertyName)
+		var _result string
+		_result, _err = s.Impl.GetPropertyString(ctx, _arg_propertyName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3373,7 +3393,8 @@ func (s *DrmPluginStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetProvisionRequest(ctx, _arg_certificateType, _arg_certificateAuthority)
+		var _result ProvisionRequest
+		_result, _err = s.Impl.GetProvisionRequest(ctx, _arg_certificateType, _arg_certificateAuthority)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3398,7 +3419,9 @@ func (s *DrmPluginStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetSecureStop(ctx, _arg_secureStopId)
+		var _result SecureStop
+		var _err error
+		_result, _err = s.Impl.GetSecureStop(ctx, _arg_secureStopId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3411,7 +3434,9 @@ func (s *DrmPluginStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDrmPluginGetSecureStopIds:
-		_result, _err := s.Impl.GetSecureStopIds(ctx)
+		var _result []SecureStopId
+		var _err error
+		_result, _err = s.Impl.GetSecureStopIds(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3429,7 +3454,9 @@ func (s *DrmPluginStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDrmPluginGetSecureStops:
-		_result, _err := s.Impl.GetSecureStops(ctx)
+		var _result []SecureStop
+		var _err error
+		_result, _err = s.Impl.GetSecureStops(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3455,7 +3482,9 @@ func (s *DrmPluginStub) OnTransaction(
 			}
 			_arg_sessionId = _bytes
 		}
-		_result, _err := s.Impl.GetSecurityLevel(ctx, _arg_sessionId)
+		var _result SecurityLevel
+		var _err error
+		_result, _err = s.Impl.GetSecurityLevel(ctx, _arg_sessionId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3470,7 +3499,8 @@ func (s *DrmPluginStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_securityLevel := SecurityLevel(_raw_securityLevel)
-		_result, _err := s.Impl.OpenSession(ctx, _arg_securityLevel)
+		var _result []byte
+		_result, _err = s.Impl.OpenSession(ctx, _arg_securityLevel)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3500,7 +3530,9 @@ func (s *DrmPluginStub) OnTransaction(
 			}
 			_arg_response = _bytes
 		}
-		_result, _err := s.Impl.ProvideKeyResponse(ctx, _arg_scope, _arg_response)
+		var _result KeySetId
+		var _err error
+		_result, _err = s.Impl.ProvideKeyResponse(ctx, _arg_scope, _arg_response)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3521,7 +3553,9 @@ func (s *DrmPluginStub) OnTransaction(
 			}
 			_arg_response = _bytes
 		}
-		_result, _err := s.Impl.ProvideProvisionResponse(ctx, _arg_response)
+		var _result ProvideProvisionResponseResult
+		var _err error
+		_result, _err = s.Impl.ProvideProvisionResponse(ctx, _arg_response)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3542,7 +3576,9 @@ func (s *DrmPluginStub) OnTransaction(
 			}
 			_arg_sessionId = _bytes
 		}
-		_result, _err := s.Impl.QueryKeyStatus(ctx, _arg_sessionId)
+		var _result []KeyValue
+		var _err error
+		_result, _err = s.Impl.QueryKeyStatus(ctx, _arg_sessionId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3560,7 +3596,8 @@ func (s *DrmPluginStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDrmPluginReleaseAllSecureStops:
-		_err := s.Impl.ReleaseAllSecureStops(ctx)
+		var _err error
+		_err = s.Impl.ReleaseAllSecureStops(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3581,7 +3618,8 @@ func (s *DrmPluginStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ReleaseSecureStop(ctx, _arg_secureStopId)
+		var _err error
+		_err = s.Impl.ReleaseSecureStop(ctx, _arg_secureStopId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3602,7 +3640,8 @@ func (s *DrmPluginStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ReleaseSecureStops(ctx, _arg_ssRelease)
+		var _err error
+		_err = s.Impl.ReleaseSecureStops(ctx, _arg_ssRelease)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3611,7 +3650,8 @@ func (s *DrmPluginStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDrmPluginRemoveAllSecureStops:
-		_err := s.Impl.RemoveAllSecureStops(ctx)
+		var _err error
+		_err = s.Impl.RemoveAllSecureStops(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3628,7 +3668,8 @@ func (s *DrmPluginStub) OnTransaction(
 			}
 			_arg_sessionId = _bytes
 		}
-		_err := s.Impl.RemoveKeys(ctx, _arg_sessionId)
+		var _err error
+		_err = s.Impl.RemoveKeys(ctx, _arg_sessionId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3649,7 +3690,8 @@ func (s *DrmPluginStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.RemoveOfflineLicense(ctx, _arg_keySetId)
+		var _err error
+		_err = s.Impl.RemoveOfflineLicense(ctx, _arg_keySetId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3670,7 +3712,8 @@ func (s *DrmPluginStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.RemoveSecureStop(ctx, _arg_secureStopId)
+		var _err error
+		_err = s.Impl.RemoveSecureStop(ctx, _arg_secureStopId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3688,7 +3731,8 @@ func (s *DrmPluginStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_level := SecurityLevel(_raw_level)
-		_result, _err := s.Impl.RequiresSecureDecoder(ctx, _arg_mime, _arg_level)
+		var _result bool
+		_result, _err = s.Impl.RequiresSecureDecoder(ctx, _arg_mime, _arg_level)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3718,7 +3762,8 @@ func (s *DrmPluginStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.RestoreKeys(ctx, _arg_sessionId, _arg_keySetId)
+		var _err error
+		_err = s.Impl.RestoreKeys(ctx, _arg_sessionId, _arg_keySetId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3758,7 +3803,8 @@ func (s *DrmPluginStub) OnTransaction(
 				_arg_listener = NewDrmPluginListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.SetListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.SetListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3883,7 +3929,9 @@ func (s *DrmPluginStub) OnTransaction(
 			}
 			_arg_message = _bytes
 		}
-		_result, _err := s.Impl.Sign(ctx, _arg_sessionId, _arg_keyId, _arg_message)
+		var _result []byte
+		var _err error
+		_result, _err = s.Impl.Sign(ctx, _arg_sessionId, _arg_keyId, _arg_message)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3925,7 +3973,8 @@ func (s *DrmPluginStub) OnTransaction(
 			}
 			_arg_wrappedkey = _bytes
 		}
-		_result, _err := s.Impl.SignRSA(ctx, _arg_sessionId, _arg_algorithm, _arg_message, _arg_wrappedkey)
+		var _result []byte
+		_result, _err = s.Impl.SignRSA(ctx, _arg_sessionId, _arg_algorithm, _arg_message, _arg_wrappedkey)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3971,7 +4020,9 @@ func (s *DrmPluginStub) OnTransaction(
 			}
 			_arg_signature = _bytes
 		}
-		_result, _err := s.Impl.Verify(ctx, _arg_sessionId, _arg_keyId, _arg_message, _arg_signature)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.Verify(ctx, _arg_sessionId, _arg_keyId, _arg_message, _arg_signature)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

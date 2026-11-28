@@ -458,7 +458,8 @@ func (s *WapPushManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.ProcessMessage(ctx, _arg_app_id, _arg_content_type, _arg_intent)
+		var _result int32
+		_result, _err = s.Impl.ProcessMessage(ctx, _arg_app_id, _arg_content_type, _arg_intent)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -508,7 +509,8 @@ func (s *WapPushManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.AddPackage(ctx, _arg_x_app_id, _arg_content_type, _arg_package_name, _arg_class_name, _arg_app_type, _arg_need_signature, _arg_further_processing)
+		var _result bool
+		_result, _err = s.Impl.AddPackage(ctx, _arg_x_app_id, _arg_content_type, _arg_package_name, _arg_class_name, _arg_app_type, _arg_need_signature, _arg_further_processing)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -546,7 +548,8 @@ func (s *WapPushManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.UpdatePackage(ctx, _arg_x_app_id, _arg_content_type, _arg_package_name, _arg_class_name, _arg_app_type, _arg_need_signature, _arg_further_processing)
+		var _result bool
+		_result, _err = s.Impl.UpdatePackage(ctx, _arg_x_app_id, _arg_content_type, _arg_package_name, _arg_class_name, _arg_app_type, _arg_need_signature, _arg_further_processing)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -572,7 +575,8 @@ func (s *WapPushManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.DeletePackage(ctx, _arg_x_app_id, _arg_content_type, _arg_package_name, _arg_class_name)
+		var _result bool
+		_result, _err = s.Impl.DeletePackage(ctx, _arg_x_app_id, _arg_content_type, _arg_package_name, _arg_class_name)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

@@ -108,7 +108,9 @@ func (s *EconomyManagerStub) OnTransaction(
 
 	switch code {
 	case TransactionIEconomyManagerGetEnabledMode:
-		_result, _err := s.Impl.GetEnabledMode(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetEnabledMode(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

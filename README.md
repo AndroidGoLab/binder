@@ -618,6 +618,7 @@ More examples: [`examples/`](examples/)
 | [`mock_service`](examples/mock_service/) | Create a mock binder service for testing. |
 | [`network_monitor`](examples/network_monitor/) | Check network connectivity status via NetworkManagementService. |
 | [`network_policy`](examples/network_policy/) | Query network policy settings via the INetworkPolicyManager system service. |
+| [`nil_array_probe`](examples/nil_array_probe/) | Probe how real services treat a nil (null, -1 length) array argument |
 | [`notification_listener`](examples/notification_listener/) | Query notification state via NotificationManager: zen mode, active notifications. |
 | [`oem_lock_status`](examples/oem_lock_status/) | Query OemLockService for bootloader lock state and OEM unlock status. |
 | [`ota_status`](examples/ota_status/) | Query update engine for OTA update status. |
@@ -656,6 +657,7 @@ More examples: [`examples/`](examples/)
 | [`storage_info`](examples/storage_info/) | Storage device stats, mount points |
 | [`suspend_logger`](examples/suspend_logger/) | Acquire and release a wake lock via the PowerManager binder service. |
 | [`system_app_classifier`](examples/system_app_classifier/) | Classify installed packages as system or user apps. |
+| [`termux_api_broadcast`](examples/termux_api_broadcast/) | Call a Termux:API method over binder: broadcast the request Intent to |
 | [`thermal_monitor`](examples/thermal_monitor/) | Poll thermal service for CPU/GPU temperatures, throttling status, and cooling devices. |
 | [`timelapse_capture`](examples/timelapse_capture/) | Periodic timelapse camera capture via binder. |
 | [`transaction_resolver`](examples/transaction_resolver/) | Resolve AIDL method names to transaction codes for binder services. |
@@ -2125,7 +2127,7 @@ git submodule update --init --depth 1
 make generate
 ```
 
-This discovers all AIDL files across `frameworks-base`, `frameworks-native`, `hardware-interfaces`, and `system-hardware-interfaces`, infers search roots from package declarations, and generates Go proxies for all AOSP services. The current AOSP snapshot produces **5,424 Go files** across **417 packages**.
+This discovers all AIDL files across `frameworks-base`, `frameworks-native`, `hardware-interfaces`, and `system-hardware-interfaces`, infers search roots from package declarations, and generates Go proxies for all AOSP services. The current AOSP snapshot produces **5,423 Go files** across **417 packages**.
 
 Generated specs preserve the spelling of each AIDL type reference and record its
 resolved identity separately. The binding also retains a known package/type
@@ -2448,7 +2450,7 @@ See the example app at [`examples/gomobile/`](examples/gomobile/).
 │   └── driver.go             Open, mmap, ioctl BINDER_WRITE_READ
 ├── servicemanager/           ServiceManager client
 ├── errors/                   AIDL exception types (ExceptionCode, StatusError)
-├── android/                  Pre-generated AOSP service proxies (5,424 files)
+├── android/                  Pre-generated AOSP service proxies (5,423 files)
 │   ├── app/                  ActivityManager, AlarmManager, ...
 │   ├── os/                   ServiceManager, PowerManager, ...
 │   ├── hardware/             HAL interfaces
@@ -2457,6 +2459,6 @@ See the example app at [`examples/gomobile/`](examples/gomobile/).
 ├── interop/                  Interoperability helpers
 │   ├── gadb/                 Pure-Go ADB integration
 │   └── gomobile/             Android AAR via gomobile
-├── examples/                 112 runnable examples
+├── examples/                 114 runnable examples
 └── .github/workflows/        CI configuration
 ```

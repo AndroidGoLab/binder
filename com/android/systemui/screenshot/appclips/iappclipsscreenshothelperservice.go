@@ -138,7 +138,8 @@ func (s *AppClipsScreenshotHelperServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.TakeScreenshot(ctx, _arg_displayId)
+		var _result *ScreenshotHardwareBufferInternal
+		_result, _err = s.Impl.TakeScreenshot(ctx, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

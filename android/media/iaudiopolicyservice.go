@@ -258,7 +258,7 @@ type IAudioPolicyService interface {
 	IsStreamActive(ctx context.Context, stream common.AudioStreamType, inPastMs int32) (bool, error)
 	IsStreamActiveRemotely(ctx context.Context, stream common.AudioStreamType, inPastMs int32) (bool, error)
 	IsSourceActive(ctx context.Context, source common.AudioSource) (bool, error)
-	QueryDefaultPreProcessing(ctx context.Context, audioSession int32, count *common.Int) ([]EffectDescriptor, error)
+	QueryDefaultPreProcessing(ctx context.Context, audioSession int32, count common.Int) ([]EffectDescriptor, common.Int, error)
 	AddSourceDefaultEffect(ctx context.Context, type_ common.AudioUuid, uuid common.AudioUuid, priority int32, source common.AudioSource) (int32, error)
 	AddStreamDefaultEffect(ctx context.Context, type_ common.AudioUuid, uuid common.AudioUuid, priority int32, usage common.AudioUsage) (int32, error)
 	RemoveSourceDefaultEffect(ctx context.Context, id int32) error
@@ -267,12 +267,12 @@ type IAudioPolicyService interface {
 	SetAllowedCapturePolicy(ctx context.Context, uid int32, capturePolicy int32) error
 	GetOffloadSupport(ctx context.Context, info common.AudioOffloadInfo) (AudioOffloadMode, error)
 	IsDirectOutputSupported(ctx context.Context, config common.AudioConfigBase, attributes common.AudioAttributes) (bool, error)
-	ListAudioPorts(ctx context.Context, role AudioPortRole, type_ AudioPortType, count *common.Int, ports *[]AudioPortFw) (int32, error)
+	ListAudioPorts(ctx context.Context, role AudioPortRole, type_ AudioPortType, count common.Int, portsLen int) (int32, common.Int, []AudioPortFw, error)
 	ListDeclaredDevicePorts(ctx context.Context, role AudioPortRole) ([]AudioPortFw, error)
 	GetAudioPort(ctx context.Context, portId int32) (AudioPortFw, error)
 	CreateAudioPatch(ctx context.Context, patch AudioPatchFw, handle int32) (int32, error)
 	ReleaseAudioPatch(ctx context.Context, handle int32) error
-	ListAudioPatches(ctx context.Context, count *common.Int, patches *[]AudioPatchFw) (int32, error)
+	ListAudioPatches(ctx context.Context, count common.Int, patchesLen int) (int32, common.Int, []AudioPatchFw, error)
 	SetAudioPortConfig(ctx context.Context, config AudioPortConfigFw) error
 	RegisterClient(ctx context.Context, client IAudioPolicyServiceClient) error
 	SetAudioPortCallbacksEnabled(ctx context.Context, enabled bool) error
@@ -292,8 +292,8 @@ type IAudioPolicyService interface {
 	SetMasterMono(ctx context.Context, mono bool) error
 	GetMasterMono(ctx context.Context) (bool, error)
 	GetStreamVolumeDB(ctx context.Context, stream common.AudioStreamType, index int32, device common.AudioDeviceDescription) (float32, error)
-	GetSurroundFormats(ctx context.Context, count *common.Int, formats *[]common.AudioFormatDescription, formatsEnabled *[]bool) error
-	GetReportedSurroundFormats(ctx context.Context, count *common.Int, formats *[]common.AudioFormatDescription) error
+	GetSurroundFormats(ctx context.Context, count common.Int, formatsLen int, formatsEnabledLen int) (common.Int, []common.AudioFormatDescription, []bool, error)
+	GetReportedSurroundFormats(ctx context.Context, count common.Int, formatsLen int) (common.Int, []common.AudioFormatDescription, error)
 	GetHwOffloadFormatsSupportedForBluetoothMedia(ctx context.Context, device common.AudioDeviceDescription) ([]common.AudioFormatDescription, error)
 	SetSurroundFormatEnabled(ctx context.Context, audioFormat common.AudioFormatDescription, enabled bool) error
 	SetAssistantServicesUids(ctx context.Context, uids []int32) error
@@ -2744,11 +2744,9 @@ func (p *AudioPolicyServiceProxy) IsSourceActive(
 func (p *AudioPolicyServiceProxy) QueryDefaultPreProcessing(
 	ctx context.Context,
 	audioSession int32,
-	count *common.Int,
-) (_result []EffectDescriptor, _err error) {
-	if count == nil {
-		return _result, fmt.Errorf("%s: nil count destination", DescriptorIAudioPolicyService+"."+MethodIAudioPolicyServiceQueryDefaultPreProcessing)
-	}
+	count common.Int,
+) (_result []EffectDescriptor, _outCount common.Int, _err error) {
+	_outCount = count
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2765,8 +2763,8 @@ func (p *AudioPolicyServiceProxy) QueryDefaultPreProcessing(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(audioSession)
 		_data.WriteInt32(1)
-		if _err := (*count).MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+		if _err := _outCount.MarshalParcel(ctx, _data); _err != nil {
+			return _result, _outCount, _err
 		}
 	} else {
 		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
@@ -2774,14 +2772,14 @@ func (p *AudioPolicyServiceProxy) QueryDefaultPreProcessing(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioPolicyService+"."+MethodIAudioPolicyServiceQueryDefaultPreProcessing, _di, _err)
+					return _result, _outCount, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioPolicyService+"."+MethodIAudioPolicyServiceQueryDefaultPreProcessing, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(audioSession)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := (*count).MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+				if _err := _outCount.MarshalParcel(ctx, _data); _err != nil {
+					return _result, _outCount, _err
 				}
 			}
 		}
@@ -2789,7 +2787,7 @@ func (p *AudioPolicyServiceProxy) QueryDefaultPreProcessing(
 
 	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceQueryDefaultPreProcessing)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceQueryDefaultPreProcessing, _err)
+		return _result, _outCount, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceQueryDefaultPreProcessing, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
@@ -2802,22 +2800,22 @@ func (p *AudioPolicyServiceProxy) QueryDefaultPreProcessing(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _result, _outCount, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAudioPolicyService+"."+MethodIAudioPolicyServiceQueryDefaultPreProcessing)
+		return _result, _outCount, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAudioPolicyService+"."+MethodIAudioPolicyServiceQueryDefaultPreProcessing)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _result, _outCount, _err
 	}
 
 	_count, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _result, _outCount, _err
 	}
 	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
+		return _result, _outCount, fmt.Errorf("array count too large: %d", _count)
 	}
 
 	if _count >= 0 {
@@ -2825,11 +2823,11 @@ func (p *AudioPolicyServiceProxy) QueryDefaultPreProcessing(
 		for _i := int32(0); _i < _count; _i++ {
 			_nonNull, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _result, _outCount, _err
 			}
 			if _nonNull != 0 {
 				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-					return _result, _err
+					return _result, _outCount, _err
 				}
 			}
 		}
@@ -2838,11 +2836,11 @@ func (p *AudioPolicyServiceProxy) QueryDefaultPreProcessing(
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _result, _outCount, _err
 			}
 			if _nullInd != 0 {
-				if _err = (*count).UnmarshalParcel(_reply); _err != nil {
-					return _result, _err
+				if _err = _outCount.UnmarshalParcel(_reply); _err != nil {
+					return _result, _outCount, _err
 				}
 			}
 		}
@@ -2853,11 +2851,11 @@ func (p *AudioPolicyServiceProxy) QueryDefaultPreProcessing(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _result, _err
+						return _result, _outCount, _err
 					}
 					if _nullInd != 0 {
-						if _err = (*count).UnmarshalParcel(_reply); _err != nil {
-							return _result, _err
+						if _err = _outCount.UnmarshalParcel(_reply); _err != nil {
+							return _result, _outCount, _err
 						}
 					}
 				}
@@ -2865,7 +2863,7 @@ func (p *AudioPolicyServiceProxy) QueryDefaultPreProcessing(
 		}
 	}
 
-	return _result, nil
+	return _result, _outCount, nil
 }
 
 func (p *AudioPolicyServiceProxy) AddSourceDefaultEffect(
@@ -3475,15 +3473,10 @@ func (p *AudioPolicyServiceProxy) ListAudioPorts(
 	ctx context.Context,
 	role AudioPortRole,
 	type_ AudioPortType,
-	count *common.Int,
-	ports *[]AudioPortFw,
-) (_result int32, _err error) {
-	if count == nil {
-		return _result, fmt.Errorf("%s: nil count destination", DescriptorIAudioPolicyService+"."+MethodIAudioPolicyServiceListAudioPorts)
-	}
-	if ports == nil {
-		return _result, fmt.Errorf("%s: nil ports destination", DescriptorIAudioPolicyService+"."+MethodIAudioPolicyServiceListAudioPorts)
-	}
+	count common.Int,
+	portsLen int,
+) (_result int32, _outCount common.Int, _outPorts []AudioPortFw, _err error) {
+	_outCount = count
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3503,17 +3496,17 @@ func (p *AudioPolicyServiceProxy) ListAudioPorts(
 		_data.WriteInt32(int32(role))
 		_data.WriteInt32(int32(type_))
 		_data.WriteInt32(1)
-		if _err := (*count).MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+		if _err := _outCount.MarshalParcel(ctx, _data); _err != nil {
+			return _result, _outCount, _outPorts, _err
 		}
-		_data.WriteInt32(int32(len((*ports))))
+		_data.WriteInt32(int32(portsLen))
 	} else {
 		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioPolicyService+"."+MethodIAudioPolicyServiceListAudioPorts, _di, _err)
+					return _result, _outCount, _outPorts, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioPolicyService+"."+MethodIAudioPolicyServiceListAudioPorts, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(int32(role))
@@ -3521,18 +3514,18 @@ func (p *AudioPolicyServiceProxy) ListAudioPorts(
 				_data.WriteInt32(int32(type_))
 			case 2:
 				_data.WriteInt32(1)
-				if _err := (*count).MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+				if _err := _outCount.MarshalParcel(ctx, _data); _err != nil {
+					return _result, _outCount, _outPorts, _err
 				}
 			case 3:
-				_data.WriteInt32(int32(len((*ports))))
+				_data.WriteInt32(int32(portsLen))
 			}
 		}
 	}
 
 	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceListAudioPorts)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceListAudioPorts, _err)
+		return _result, _outCount, _outPorts, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceListAudioPorts, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
@@ -3545,51 +3538,51 @@ func (p *AudioPolicyServiceProxy) ListAudioPorts(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _result, _outCount, _outPorts, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAudioPolicyService+"."+MethodIAudioPolicyServiceListAudioPorts)
+		return _result, _outCount, _outPorts, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAudioPolicyService+"."+MethodIAudioPolicyServiceListAudioPorts)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _result, _outCount, _outPorts, _err
 	}
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _result, _outCount, _outPorts, _err
 	}
 	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _result, _outCount, _outPorts, _err
 			}
 			if _nullInd != 0 {
-				if _err = (*count).UnmarshalParcel(_reply); _err != nil {
-					return _result, _err
+				if _err = _outCount.UnmarshalParcel(_reply); _err != nil {
+					return _result, _outCount, _outPorts, _err
 				}
 			}
 		}
 		_outCount0, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _err
+			return _result, _outCount, _outPorts, _err
 		}
 		if _outCount0 > 1000000 {
-			return _result, fmt.Errorf("array count too large: %d", _outCount0)
+			return _result, _outCount, _outPorts, fmt.Errorf("array count too large: %d", _outCount0)
 		}
 		if _outCount0 >= 0 {
-			(*ports) = make([]AudioPortFw, _outCount0)
+			_outPorts = make([]AudioPortFw, _outCount0)
 			for _i := int32(0); _i < _outCount0; _i++ {
 				if _, _err = _reply.ReadInt32(); _err != nil {
-					return _result, _err
+					return _result, _outCount, _outPorts, _err
 				}
-				if _err = (*ports)[_i].UnmarshalParcel(_reply); _err != nil {
-					return _result, _err
+				if _err = _outPorts[_i].UnmarshalParcel(_reply); _err != nil {
+					return _result, _outCount, _outPorts, _err
 				}
 			}
 		} else {
-			(*ports) = nil
+			_outPorts = nil
 		}
 	} else {
 		for _, _pi := range _paramMap {
@@ -3598,40 +3591,40 @@ func (p *AudioPolicyServiceProxy) ListAudioPorts(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _result, _err
+						return _result, _outCount, _outPorts, _err
 					}
 					if _nullInd != 0 {
-						if _err = (*count).UnmarshalParcel(_reply); _err != nil {
-							return _result, _err
+						if _err = _outCount.UnmarshalParcel(_reply); _err != nil {
+							return _result, _outCount, _outPorts, _err
 						}
 					}
 				}
 			case 3:
 				_outCount1, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _result, _outCount, _outPorts, _err
 				}
 				if _outCount1 > 1000000 {
-					return _result, fmt.Errorf("array count too large: %d", _outCount1)
+					return _result, _outCount, _outPorts, fmt.Errorf("array count too large: %d", _outCount1)
 				}
 				if _outCount1 >= 0 {
-					(*ports) = make([]AudioPortFw, _outCount1)
+					_outPorts = make([]AudioPortFw, _outCount1)
 					for _i := int32(0); _i < _outCount1; _i++ {
 						if _, _err = _reply.ReadInt32(); _err != nil {
-							return _result, _err
+							return _result, _outCount, _outPorts, _err
 						}
-						if _err = (*ports)[_i].UnmarshalParcel(_reply); _err != nil {
-							return _result, _err
+						if _err = _outPorts[_i].UnmarshalParcel(_reply); _err != nil {
+							return _result, _outCount, _outPorts, _err
 						}
 					}
 				} else {
-					(*ports) = nil
+					_outPorts = nil
 				}
 			}
 		}
 	}
 
-	return _result, nil
+	return _result, _outCount, _outPorts, nil
 }
 
 func (p *AudioPolicyServiceProxy) ListDeclaredDevicePorts(
@@ -3925,15 +3918,10 @@ func (p *AudioPolicyServiceProxy) ReleaseAudioPatch(
 
 func (p *AudioPolicyServiceProxy) ListAudioPatches(
 	ctx context.Context,
-	count *common.Int,
-	patches *[]AudioPatchFw,
-) (_result int32, _err error) {
-	if count == nil {
-		return _result, fmt.Errorf("%s: nil count destination", DescriptorIAudioPolicyService+"."+MethodIAudioPolicyServiceListAudioPatches)
-	}
-	if patches == nil {
-		return _result, fmt.Errorf("%s: nil patches destination", DescriptorIAudioPolicyService+"."+MethodIAudioPolicyServiceListAudioPatches)
-	}
+	count common.Int,
+	patchesLen int,
+) (_result int32, _outCount common.Int, _outPatches []AudioPatchFw, _err error) {
+	_outCount = count
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3949,32 +3937,32 @@ func (p *AudioPolicyServiceProxy) ListAudioPatches(
 	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := (*count).MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+		if _err := _outCount.MarshalParcel(ctx, _data); _err != nil {
+			return _result, _outCount, _outPatches, _err
 		}
-		_data.WriteInt32(int32(len((*patches))))
+		_data.WriteInt32(int32(patchesLen))
 	} else {
 		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioPolicyService+"."+MethodIAudioPolicyServiceListAudioPatches, _di, _err)
+					return _result, _outCount, _outPatches, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioPolicyService+"."+MethodIAudioPolicyServiceListAudioPatches, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
-				if _err := (*count).MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+				if _err := _outCount.MarshalParcel(ctx, _data); _err != nil {
+					return _result, _outCount, _outPatches, _err
 				}
 			case 1:
-				_data.WriteInt32(int32(len((*patches))))
+				_data.WriteInt32(int32(patchesLen))
 			}
 		}
 	}
 
 	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceListAudioPatches)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceListAudioPatches, _err)
+		return _result, _outCount, _outPatches, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceListAudioPatches, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
@@ -3987,51 +3975,51 @@ func (p *AudioPolicyServiceProxy) ListAudioPatches(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _result, _outCount, _outPatches, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAudioPolicyService+"."+MethodIAudioPolicyServiceListAudioPatches)
+		return _result, _outCount, _outPatches, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAudioPolicyService+"."+MethodIAudioPolicyServiceListAudioPatches)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _result, _outCount, _outPatches, _err
 	}
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _result, _outCount, _outPatches, _err
 	}
 	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _result, _outCount, _outPatches, _err
 			}
 			if _nullInd != 0 {
-				if _err = (*count).UnmarshalParcel(_reply); _err != nil {
-					return _result, _err
+				if _err = _outCount.UnmarshalParcel(_reply); _err != nil {
+					return _result, _outCount, _outPatches, _err
 				}
 			}
 		}
 		_outCount0, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _err
+			return _result, _outCount, _outPatches, _err
 		}
 		if _outCount0 > 1000000 {
-			return _result, fmt.Errorf("array count too large: %d", _outCount0)
+			return _result, _outCount, _outPatches, fmt.Errorf("array count too large: %d", _outCount0)
 		}
 		if _outCount0 >= 0 {
-			(*patches) = make([]AudioPatchFw, _outCount0)
+			_outPatches = make([]AudioPatchFw, _outCount0)
 			for _i := int32(0); _i < _outCount0; _i++ {
 				if _, _err = _reply.ReadInt32(); _err != nil {
-					return _result, _err
+					return _result, _outCount, _outPatches, _err
 				}
-				if _err = (*patches)[_i].UnmarshalParcel(_reply); _err != nil {
-					return _result, _err
+				if _err = _outPatches[_i].UnmarshalParcel(_reply); _err != nil {
+					return _result, _outCount, _outPatches, _err
 				}
 			}
 		} else {
-			(*patches) = nil
+			_outPatches = nil
 		}
 	} else {
 		for _, _pi := range _paramMap {
@@ -4040,40 +4028,40 @@ func (p *AudioPolicyServiceProxy) ListAudioPatches(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _result, _err
+						return _result, _outCount, _outPatches, _err
 					}
 					if _nullInd != 0 {
-						if _err = (*count).UnmarshalParcel(_reply); _err != nil {
-							return _result, _err
+						if _err = _outCount.UnmarshalParcel(_reply); _err != nil {
+							return _result, _outCount, _outPatches, _err
 						}
 					}
 				}
 			case 1:
 				_outCount1, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _result, _outCount, _outPatches, _err
 				}
 				if _outCount1 > 1000000 {
-					return _result, fmt.Errorf("array count too large: %d", _outCount1)
+					return _result, _outCount, _outPatches, fmt.Errorf("array count too large: %d", _outCount1)
 				}
 				if _outCount1 >= 0 {
-					(*patches) = make([]AudioPatchFw, _outCount1)
+					_outPatches = make([]AudioPatchFw, _outCount1)
 					for _i := int32(0); _i < _outCount1; _i++ {
 						if _, _err = _reply.ReadInt32(); _err != nil {
-							return _result, _err
+							return _result, _outCount, _outPatches, _err
 						}
-						if _err = (*patches)[_i].UnmarshalParcel(_reply); _err != nil {
-							return _result, _err
+						if _err = _outPatches[_i].UnmarshalParcel(_reply); _err != nil {
+							return _result, _outCount, _outPatches, _err
 						}
 					}
 				} else {
-					(*patches) = nil
+					_outPatches = nil
 				}
 			}
 		}
 	}
 
-	return _result, nil
+	return _result, _outCount, _outPatches, nil
 }
 
 func (p *AudioPolicyServiceProxy) SetAudioPortConfig(
@@ -5362,19 +5350,11 @@ func (p *AudioPolicyServiceProxy) GetStreamVolumeDB(
 
 func (p *AudioPolicyServiceProxy) GetSurroundFormats(
 	ctx context.Context,
-	count *common.Int,
-	formats *[]common.AudioFormatDescription,
-	formatsEnabled *[]bool,
-) (_err error) {
-	if count == nil {
-		return fmt.Errorf("%s: nil count destination", DescriptorIAudioPolicyService+"."+MethodIAudioPolicyServiceGetSurroundFormats)
-	}
-	if formats == nil {
-		return fmt.Errorf("%s: nil formats destination", DescriptorIAudioPolicyService+"."+MethodIAudioPolicyServiceGetSurroundFormats)
-	}
-	if formatsEnabled == nil {
-		return fmt.Errorf("%s: nil formatsEnabled destination", DescriptorIAudioPolicyService+"."+MethodIAudioPolicyServiceGetSurroundFormats)
-	}
+	count common.Int,
+	formatsLen int,
+	formatsEnabledLen int,
+) (_outCount common.Int, _outFormats []common.AudioFormatDescription, _outFormatsEnabled []bool, _err error) {
+	_outCount = count
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -5391,35 +5371,35 @@ func (p *AudioPolicyServiceProxy) GetSurroundFormats(
 	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := (*count).MarshalParcel(ctx, _data); _err != nil {
-			return _err
+		if _err := _outCount.MarshalParcel(ctx, _data); _err != nil {
+			return _outCount, _outFormats, _outFormatsEnabled, _err
 		}
-		_data.WriteInt32(int32(len((*formats))))
-		_data.WriteInt32(int32(len((*formatsEnabled))))
+		_data.WriteInt32(int32(formatsLen))
+		_data.WriteInt32(int32(formatsEnabledLen))
 	} else {
 		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
-					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioPolicyService+"."+MethodIAudioPolicyServiceGetSurroundFormats, _di, _err)
+					return _outCount, _outFormats, _outFormatsEnabled, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioPolicyService+"."+MethodIAudioPolicyServiceGetSurroundFormats, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
-				if _err := (*count).MarshalParcel(ctx, _data); _err != nil {
-					return _err
+				if _err := _outCount.MarshalParcel(ctx, _data); _err != nil {
+					return _outCount, _outFormats, _outFormatsEnabled, _err
 				}
 			case 1:
-				_data.WriteInt32(int32(len((*formats))))
+				_data.WriteInt32(int32(formatsLen))
 			case 2:
-				_data.WriteInt32(int32(len((*formatsEnabled))))
+				_data.WriteInt32(int32(formatsEnabledLen))
 			}
 		}
 	}
 
 	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetSurroundFormats)
 	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetSurroundFormats, _err)
+		return _outCount, _outFormats, _outFormatsEnabled, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetSurroundFormats, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
@@ -5432,64 +5412,64 @@ func (p *AudioPolicyServiceProxy) GetSurroundFormats(
 		}()
 	}
 	if _err != nil {
-		return _err
+		return _outCount, _outFormats, _outFormatsEnabled, _err
 	}
 	if !_replyOwned {
-		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAudioPolicyService+"."+MethodIAudioPolicyServiceGetSurroundFormats)
+		return _outCount, _outFormats, _outFormatsEnabled, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAudioPolicyService+"."+MethodIAudioPolicyServiceGetSurroundFormats)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _err
+		return _outCount, _outFormats, _outFormatsEnabled, _err
 	}
 	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _err
+				return _outCount, _outFormats, _outFormatsEnabled, _err
 			}
 			if _nullInd != 0 {
-				if _err = (*count).UnmarshalParcel(_reply); _err != nil {
-					return _err
+				if _err = _outCount.UnmarshalParcel(_reply); _err != nil {
+					return _outCount, _outFormats, _outFormatsEnabled, _err
 				}
 			}
 		}
 		_outCount0, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _err
+			return _outCount, _outFormats, _outFormatsEnabled, _err
 		}
 		if _outCount0 > 1000000 {
-			return fmt.Errorf("array count too large: %d", _outCount0)
+			return _outCount, _outFormats, _outFormatsEnabled, fmt.Errorf("array count too large: %d", _outCount0)
 		}
 		if _outCount0 >= 0 {
-			(*formats) = make([]common.AudioFormatDescription, _outCount0)
+			_outFormats = make([]common.AudioFormatDescription, _outCount0)
 			for _i := int32(0); _i < _outCount0; _i++ {
 				if _, _err = _reply.ReadInt32(); _err != nil {
-					return _err
+					return _outCount, _outFormats, _outFormatsEnabled, _err
 				}
-				if _err = (*formats)[_i].UnmarshalParcel(_reply); _err != nil {
-					return _err
+				if _err = _outFormats[_i].UnmarshalParcel(_reply); _err != nil {
+					return _outCount, _outFormats, _outFormatsEnabled, _err
 				}
 			}
 		} else {
-			(*formats) = nil
+			_outFormats = nil
 		}
 		_outCount1, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _err
+			return _outCount, _outFormats, _outFormatsEnabled, _err
 		}
 		if _outCount1 > 1000000 {
-			return fmt.Errorf("array count too large: %d", _outCount1)
+			return _outCount, _outFormats, _outFormatsEnabled, fmt.Errorf("array count too large: %d", _outCount1)
 		}
 		if _outCount1 >= 0 {
-			(*formatsEnabled) = make([]bool, _outCount1)
+			_outFormatsEnabled = make([]bool, _outCount1)
 			for _i := int32(0); _i < _outCount1; _i++ {
-				(*formatsEnabled)[_i], _err = _reply.ReadBool()
+				_outFormatsEnabled[_i], _err = _reply.ReadBool()
 				if _err != nil {
-					return _err
+					return _outCount, _outFormats, _outFormatsEnabled, _err
 				}
 			}
 		} else {
-			(*formatsEnabled) = nil
+			_outFormatsEnabled = nil
 		}
 	} else {
 		for _, _pi := range _paramMap {
@@ -5498,72 +5478,67 @@ func (p *AudioPolicyServiceProxy) GetSurroundFormats(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _err
+						return _outCount, _outFormats, _outFormatsEnabled, _err
 					}
 					if _nullInd != 0 {
-						if _err = (*count).UnmarshalParcel(_reply); _err != nil {
-							return _err
+						if _err = _outCount.UnmarshalParcel(_reply); _err != nil {
+							return _outCount, _outFormats, _outFormatsEnabled, _err
 						}
 					}
 				}
 			case 1:
 				_outCount2, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _err
+					return _outCount, _outFormats, _outFormatsEnabled, _err
 				}
 				if _outCount2 > 1000000 {
-					return fmt.Errorf("array count too large: %d", _outCount2)
+					return _outCount, _outFormats, _outFormatsEnabled, fmt.Errorf("array count too large: %d", _outCount2)
 				}
 				if _outCount2 >= 0 {
-					(*formats) = make([]common.AudioFormatDescription, _outCount2)
+					_outFormats = make([]common.AudioFormatDescription, _outCount2)
 					for _i := int32(0); _i < _outCount2; _i++ {
 						if _, _err = _reply.ReadInt32(); _err != nil {
-							return _err
+							return _outCount, _outFormats, _outFormatsEnabled, _err
 						}
-						if _err = (*formats)[_i].UnmarshalParcel(_reply); _err != nil {
-							return _err
+						if _err = _outFormats[_i].UnmarshalParcel(_reply); _err != nil {
+							return _outCount, _outFormats, _outFormatsEnabled, _err
 						}
 					}
 				} else {
-					(*formats) = nil
+					_outFormats = nil
 				}
 			case 2:
 				_outCount3, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _err
+					return _outCount, _outFormats, _outFormatsEnabled, _err
 				}
 				if _outCount3 > 1000000 {
-					return fmt.Errorf("array count too large: %d", _outCount3)
+					return _outCount, _outFormats, _outFormatsEnabled, fmt.Errorf("array count too large: %d", _outCount3)
 				}
 				if _outCount3 >= 0 {
-					(*formatsEnabled) = make([]bool, _outCount3)
+					_outFormatsEnabled = make([]bool, _outCount3)
 					for _i := int32(0); _i < _outCount3; _i++ {
-						(*formatsEnabled)[_i], _err = _reply.ReadBool()
+						_outFormatsEnabled[_i], _err = _reply.ReadBool()
 						if _err != nil {
-							return _err
+							return _outCount, _outFormats, _outFormatsEnabled, _err
 						}
 					}
 				} else {
-					(*formatsEnabled) = nil
+					_outFormatsEnabled = nil
 				}
 			}
 		}
 	}
 
-	return nil
+	return _outCount, _outFormats, _outFormatsEnabled, nil
 }
 
 func (p *AudioPolicyServiceProxy) GetReportedSurroundFormats(
 	ctx context.Context,
-	count *common.Int,
-	formats *[]common.AudioFormatDescription,
-) (_err error) {
-	if count == nil {
-		return fmt.Errorf("%s: nil count destination", DescriptorIAudioPolicyService+"."+MethodIAudioPolicyServiceGetReportedSurroundFormats)
-	}
-	if formats == nil {
-		return fmt.Errorf("%s: nil formats destination", DescriptorIAudioPolicyService+"."+MethodIAudioPolicyServiceGetReportedSurroundFormats)
-	}
+	count common.Int,
+	formatsLen int,
+) (_outCount common.Int, _outFormats []common.AudioFormatDescription, _err error) {
+	_outCount = count
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -5579,32 +5554,32 @@ func (p *AudioPolicyServiceProxy) GetReportedSurroundFormats(
 	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := (*count).MarshalParcel(ctx, _data); _err != nil {
-			return _err
+		if _err := _outCount.MarshalParcel(ctx, _data); _err != nil {
+			return _outCount, _outFormats, _err
 		}
-		_data.WriteInt32(int32(len((*formats))))
+		_data.WriteInt32(int32(formatsLen))
 	} else {
 		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
-					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioPolicyService+"."+MethodIAudioPolicyServiceGetReportedSurroundFormats, _di, _err)
+					return _outCount, _outFormats, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioPolicyService+"."+MethodIAudioPolicyServiceGetReportedSurroundFormats, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
-				if _err := (*count).MarshalParcel(ctx, _data); _err != nil {
-					return _err
+				if _err := _outCount.MarshalParcel(ctx, _data); _err != nil {
+					return _outCount, _outFormats, _err
 				}
 			case 1:
-				_data.WriteInt32(int32(len((*formats))))
+				_data.WriteInt32(int32(formatsLen))
 			}
 		}
 	}
 
 	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetReportedSurroundFormats)
 	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetReportedSurroundFormats, _err)
+		return _outCount, _outFormats, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetReportedSurroundFormats, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
@@ -5617,46 +5592,46 @@ func (p *AudioPolicyServiceProxy) GetReportedSurroundFormats(
 		}()
 	}
 	if _err != nil {
-		return _err
+		return _outCount, _outFormats, _err
 	}
 	if !_replyOwned {
-		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAudioPolicyService+"."+MethodIAudioPolicyServiceGetReportedSurroundFormats)
+		return _outCount, _outFormats, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAudioPolicyService+"."+MethodIAudioPolicyServiceGetReportedSurroundFormats)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _err
+		return _outCount, _outFormats, _err
 	}
 	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _err
+				return _outCount, _outFormats, _err
 			}
 			if _nullInd != 0 {
-				if _err = (*count).UnmarshalParcel(_reply); _err != nil {
-					return _err
+				if _err = _outCount.UnmarshalParcel(_reply); _err != nil {
+					return _outCount, _outFormats, _err
 				}
 			}
 		}
 		_outCount0, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _err
+			return _outCount, _outFormats, _err
 		}
 		if _outCount0 > 1000000 {
-			return fmt.Errorf("array count too large: %d", _outCount0)
+			return _outCount, _outFormats, fmt.Errorf("array count too large: %d", _outCount0)
 		}
 		if _outCount0 >= 0 {
-			(*formats) = make([]common.AudioFormatDescription, _outCount0)
+			_outFormats = make([]common.AudioFormatDescription, _outCount0)
 			for _i := int32(0); _i < _outCount0; _i++ {
 				if _, _err = _reply.ReadInt32(); _err != nil {
-					return _err
+					return _outCount, _outFormats, _err
 				}
-				if _err = (*formats)[_i].UnmarshalParcel(_reply); _err != nil {
-					return _err
+				if _err = _outFormats[_i].UnmarshalParcel(_reply); _err != nil {
+					return _outCount, _outFormats, _err
 				}
 			}
 		} else {
-			(*formats) = nil
+			_outFormats = nil
 		}
 	} else {
 		for _, _pi := range _paramMap {
@@ -5665,40 +5640,40 @@ func (p *AudioPolicyServiceProxy) GetReportedSurroundFormats(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _err
+						return _outCount, _outFormats, _err
 					}
 					if _nullInd != 0 {
-						if _err = (*count).UnmarshalParcel(_reply); _err != nil {
-							return _err
+						if _err = _outCount.UnmarshalParcel(_reply); _err != nil {
+							return _outCount, _outFormats, _err
 						}
 					}
 				}
 			case 1:
 				_outCount1, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _err
+					return _outCount, _outFormats, _err
 				}
 				if _outCount1 > 1000000 {
-					return fmt.Errorf("array count too large: %d", _outCount1)
+					return _outCount, _outFormats, fmt.Errorf("array count too large: %d", _outCount1)
 				}
 				if _outCount1 >= 0 {
-					(*formats) = make([]common.AudioFormatDescription, _outCount1)
+					_outFormats = make([]common.AudioFormatDescription, _outCount1)
 					for _i := int32(0); _i < _outCount1; _i++ {
 						if _, _err = _reply.ReadInt32(); _err != nil {
-							return _err
+							return _outCount, _outFormats, _err
 						}
-						if _err = (*formats)[_i].UnmarshalParcel(_reply); _err != nil {
-							return _err
+						if _err = _outFormats[_i].UnmarshalParcel(_reply); _err != nil {
+							return _outCount, _outFormats, _err
 						}
 					}
 				} else {
-					(*formats) = nil
+					_outFormats = nil
 				}
 			}
 		}
 	}
 
-	return nil
+	return _outCount, _outFormats, nil
 }
 
 func (p *AudioPolicyServiceProxy) GetHwOffloadFormatsSupportedForBluetoothMedia(
@@ -8211,7 +8186,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 
 	switch code {
 	case TransactionIAudioPolicyServiceOnNewAudioModulesAvailable:
-		_err := s.Impl.OnNewAudioModulesAvailable(ctx)
+		var _err error
+		_err = s.Impl.OnNewAudioModulesAvailable(ctx)
 		return nil, _err
 	case TransactionIAudioPolicyServiceSetDeviceConnectionState:
 		_raw_state, _err := _data.ReadInt32()
@@ -8264,7 +8240,9 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetDeviceConnectionState(ctx, _arg_device)
+		var _result AudioPolicyDeviceState
+		var _err error
+		_result, _err = s.Impl.GetDeviceConnectionState(ctx, _arg_device)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -8353,7 +8331,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_usage := AudioPolicyForceUse(_raw_usage)
-		_result, _err := s.Impl.GetForceUse(ctx, _arg_usage)
+		var _result AudioPolicyForcedConfig
+		_result, _err = s.Impl.GetForceUse(ctx, _arg_usage)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -8368,7 +8347,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_stream := common.AudioStreamType(_raw_stream)
-		_result, _err := s.Impl.GetOutput(ctx, _arg_stream)
+		var _result int32
+		_result, _err = s.Impl.GetOutput(ctx, _arg_stream)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -8426,7 +8406,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetOutputForAttr(ctx, _arg_attr, _arg_session, _arg_attributionSource, _arg_config, _arg_flags, _arg_selectedDeviceId)
+		var _result GetOutputForAttrResponse
+		_result, _err = s.Impl.GetOutputForAttr(ctx, _arg_attr, _arg_session, _arg_attributionSource, _arg_config, _arg_flags, _arg_selectedDeviceId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -8546,7 +8527,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetInputForAttr(ctx, _arg_attr, _arg_input, _arg_riid, _arg_session, _arg_attributionSource, _arg_config, _arg_flags, _arg_selectedDeviceId)
+		var _result GetInputForAttrResponse
+		_result, _err = s.Impl.GetInputForAttr(ctx, _arg_attr, _arg_input, _arg_riid, _arg_session, _arg_attributionSource, _arg_config, _arg_flags, _arg_selectedDeviceId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -8679,7 +8661,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetStreamVolumeIndex(ctx, _arg_stream, _arg_device)
+		var _result int32
+		_result, _err = s.Impl.GetStreamVolumeIndex(ctx, _arg_stream, _arg_device)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -8750,7 +8733,9 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetVolumeIndexForAttributes(ctx, _arg_attr, _arg_device)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetVolumeIndexForAttributes(ctx, _arg_attr, _arg_device)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -8772,7 +8757,9 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetMaxVolumeIndexForAttributes(ctx, _arg_attr)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetMaxVolumeIndexForAttributes(ctx, _arg_attr)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -8794,7 +8781,9 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetMinVolumeIndexForAttributes(ctx, _arg_attr)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetMinVolumeIndexForAttributes(ctx, _arg_attr)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -8809,7 +8798,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_stream := common.AudioStreamType(_raw_stream)
-		_result, _err := s.Impl.GetStrategyForStream(ctx, _arg_stream)
+		var _result int32
+		_result, _err = s.Impl.GetStrategyForStream(ctx, _arg_stream)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -8835,7 +8825,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetDevicesForAttributes(ctx, _arg_attr, _arg_forVolume)
+		var _result []common.AudioDevice
+		_result, _err = s.Impl.GetDevicesForAttributes(ctx, _arg_attr, _arg_forVolume)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -8865,7 +8856,9 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetOutputForEffect(ctx, _arg_desc)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetOutputForEffect(ctx, _arg_desc)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -8983,7 +8976,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsStreamActive(ctx, _arg_stream, _arg_inPastMs)
+		var _result bool
+		_result, _err = s.Impl.IsStreamActive(ctx, _arg_stream, _arg_inPastMs)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -9002,7 +8996,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsStreamActiveRemotely(ctx, _arg_stream, _arg_inPastMs)
+		var _result bool
+		_result, _err = s.Impl.IsStreamActiveRemotely(ctx, _arg_stream, _arg_inPastMs)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -9017,7 +9012,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_source := common.AudioSource(_raw_source)
-		_result, _err := s.Impl.IsSourceActive(ctx, _arg_source)
+		var _result bool
+		_result, _err = s.Impl.IsSourceActive(ctx, _arg_source)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -9043,7 +9039,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.QueryDefaultPreProcessing(ctx, _arg_audioSession, &_arg_count)
+		var _result []EffectDescriptor
+		_result, _arg_count, _err = s.Impl.QueryDefaultPreProcessing(ctx, _arg_audioSession, _arg_count)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -9101,7 +9098,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_source := common.AudioSource(_raw_source)
-		_result, _err := s.Impl.AddSourceDefaultEffect(ctx, _arg_type_, _arg_uuid, _arg_priority, _arg_source)
+		var _result int32
+		_result, _err = s.Impl.AddSourceDefaultEffect(ctx, _arg_type_, _arg_uuid, _arg_priority, _arg_source)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -9147,7 +9145,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_usage := common.AudioUsage(_raw_usage)
-		_result, _err := s.Impl.AddStreamDefaultEffect(ctx, _arg_type_, _arg_uuid, _arg_priority, _arg_usage)
+		var _result int32
+		_result, _err = s.Impl.AddStreamDefaultEffect(ctx, _arg_type_, _arg_uuid, _arg_priority, _arg_usage)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -9203,7 +9202,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetSupportedSystemUsages(ctx, _arg_systemUsages)
+		var _err error
+		_err = s.Impl.SetSupportedSystemUsages(ctx, _arg_systemUsages)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -9241,7 +9241,9 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetOffloadSupport(ctx, _arg_info)
+		var _result AudioOffloadMode
+		var _err error
+		_result, _err = s.Impl.GetOffloadSupport(ctx, _arg_info)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -9275,7 +9277,9 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.IsDirectOutputSupported(ctx, _arg_config, _arg_attributes)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsDirectOutputSupported(ctx, _arg_config, _arg_attributes)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -9307,7 +9311,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 				}
 			}
 		}
-		var _arg_ports []AudioPortFw
+		var _arg_portsLen int
 		{
 			_outLen, _err := _data.ReadInt32()
 			if _err != nil {
@@ -9316,11 +9320,11 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 			if _outLen > 1000000 {
 				return nil, fmt.Errorf("out array length too large: %d", _outLen)
 			}
-			if _outLen >= 0 {
-				_arg_ports = make([]AudioPortFw, _outLen)
-			}
+			_arg_portsLen = int(_outLen)
 		}
-		_result, _err := s.Impl.ListAudioPorts(ctx, _arg_role, _arg_type_, &_arg_count, &_arg_ports)
+		var _result int32
+		var _arg_ports []AudioPortFw
+		_result, _arg_count, _arg_ports, _err = s.Impl.ListAudioPorts(ctx, _arg_role, _arg_type_, _arg_count, _arg_portsLen)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -9348,7 +9352,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_role := AudioPortRole(_raw_role)
-		_result, _err := s.Impl.ListDeclaredDevicePorts(ctx, _arg_role)
+		var _result []AudioPortFw
+		_result, _err = s.Impl.ListDeclaredDevicePorts(ctx, _arg_role)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -9370,7 +9375,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAudioPort(ctx, _arg_portId)
+		var _result AudioPortFw
+		_result, _err = s.Impl.GetAudioPort(ctx, _arg_portId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -9399,7 +9405,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CreateAudioPatch(ctx, _arg_patch, _arg_handle)
+		var _result int32
+		_result, _err = s.Impl.CreateAudioPatch(ctx, _arg_patch, _arg_handle)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -9434,7 +9441,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 				}
 			}
 		}
-		var _arg_patches []AudioPatchFw
+		var _arg_patchesLen int
 		{
 			_outLen, _err := _data.ReadInt32()
 			if _err != nil {
@@ -9443,11 +9450,12 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 			if _outLen > 1000000 {
 				return nil, fmt.Errorf("out array length too large: %d", _outLen)
 			}
-			if _outLen >= 0 {
-				_arg_patches = make([]AudioPatchFw, _outLen)
-			}
+			_arg_patchesLen = int(_outLen)
 		}
-		_result, _err := s.Impl.ListAudioPatches(ctx, &_arg_count, &_arg_patches)
+		var _result int32
+		var _arg_patches []AudioPatchFw
+		var _err error
+		_result, _arg_count, _arg_patches, _err = s.Impl.ListAudioPatches(ctx, _arg_count, _arg_patchesLen)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -9482,7 +9490,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetAudioPortConfig(ctx, _arg_config)
+		var _err error
+		_err = s.Impl.SetAudioPortConfig(ctx, _arg_config)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -9501,7 +9510,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 				_arg_client = NewAudioPolicyServiceClientProxy(_clientBinder)
 			}
 		}
-		_err := s.Impl.RegisterClient(ctx, _arg_client)
+		var _err error
+		_err = s.Impl.RegisterClient(ctx, _arg_client)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -9548,7 +9558,9 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceAcquireSoundTriggerSession:
-		_result, _err := s.Impl.AcquireSoundTriggerSession(ctx)
+		var _result SoundTriggerSession
+		var _err error
+		_result, _err = s.Impl.AcquireSoundTriggerSession(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -9574,7 +9586,9 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceGetPhoneState:
-		_result, _err := s.Impl.GetPhoneState(ctx)
+		var _result common.AudioMode
+		var _err error
+		_result, _err = s.Impl.GetPhoneState(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -9633,7 +9647,9 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAudioPolicyServiceGetRegisteredPolicyMixes:
-		_result, _err := s.Impl.GetRegisteredPolicyMixes(ctx)
+		var _result []AudioMix
+		var _err error
+		_result, _err = s.Impl.GetRegisteredPolicyMixes(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -9687,7 +9703,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.UpdatePolicyMixes(ctx, _arg_updates)
+		var _err error
+		_err = s.Impl.UpdatePolicyMixes(ctx, _arg_updates)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -9785,7 +9802,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetUserIdDeviceAffinities(ctx, _arg_devices)
+		var _err error
+		_err = s.Impl.SetUserIdDeviceAffinities(ctx, _arg_devices)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -9797,7 +9815,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.RemoveUserIdDeviceAffinities(ctx)
+		var _err error
+		_err = s.Impl.RemoveUserIdDeviceAffinities(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -9830,7 +9849,9 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.StartAudioSource(ctx, _arg_source, _arg_attributes)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.StartAudioSource(ctx, _arg_source, _arg_attributes)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -9866,7 +9887,9 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceGetMasterMono:
-		_result, _err := s.Impl.GetMasterMono(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.GetMasterMono(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -9897,7 +9920,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetStreamVolumeDB(ctx, _arg_stream, _arg_index, _arg_device)
+		var _result float32
+		_result, _err = s.Impl.GetStreamVolumeDB(ctx, _arg_stream, _arg_index, _arg_device)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -9919,33 +9943,32 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 				}
 			}
 		}
+		var _arg_formatsLen int
+		{
+			_outLen, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _outLen > 1000000 {
+				return nil, fmt.Errorf("out array length too large: %d", _outLen)
+			}
+			_arg_formatsLen = int(_outLen)
+		}
+		var _arg_formatsEnabledLen int
+		{
+			_outLen, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _outLen > 1000000 {
+				return nil, fmt.Errorf("out array length too large: %d", _outLen)
+			}
+			_arg_formatsEnabledLen = int(_outLen)
+		}
 		var _arg_formats []common.AudioFormatDescription
-		{
-			_outLen, _err := _data.ReadInt32()
-			if _err != nil {
-				return nil, _err
-			}
-			if _outLen > 1000000 {
-				return nil, fmt.Errorf("out array length too large: %d", _outLen)
-			}
-			if _outLen >= 0 {
-				_arg_formats = make([]common.AudioFormatDescription, _outLen)
-			}
-		}
 		var _arg_formatsEnabled []bool
-		{
-			_outLen, _err := _data.ReadInt32()
-			if _err != nil {
-				return nil, _err
-			}
-			if _outLen > 1000000 {
-				return nil, fmt.Errorf("out array length too large: %d", _outLen)
-			}
-			if _outLen >= 0 {
-				_arg_formatsEnabled = make([]bool, _outLen)
-			}
-		}
-		_err := s.Impl.GetSurroundFormats(ctx, &_arg_count, &_arg_formats, &_arg_formatsEnabled)
+		var _err error
+		_arg_count, _arg_formats, _arg_formatsEnabled, _err = s.Impl.GetSurroundFormats(ctx, _arg_count, _arg_formatsLen, _arg_formatsEnabledLen)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -9985,7 +10008,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 				}
 			}
 		}
-		var _arg_formats []common.AudioFormatDescription
+		var _arg_formatsLen int
 		{
 			_outLen, _err := _data.ReadInt32()
 			if _err != nil {
@@ -9994,11 +10017,11 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 			if _outLen > 1000000 {
 				return nil, fmt.Errorf("out array length too large: %d", _outLen)
 			}
-			if _outLen >= 0 {
-				_arg_formats = make([]common.AudioFormatDescription, _outLen)
-			}
+			_arg_formatsLen = int(_outLen)
 		}
-		_err := s.Impl.GetReportedSurroundFormats(ctx, &_arg_count, &_arg_formats)
+		var _arg_formats []common.AudioFormatDescription
+		var _err error
+		_arg_count, _arg_formats, _err = s.Impl.GetReportedSurroundFormats(ctx, _arg_count, _arg_formatsLen)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -10032,7 +10055,9 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetHwOffloadFormatsSupportedForBluetoothMedia(ctx, _arg_device)
+		var _result []common.AudioFormatDescription
+		var _err error
+		_result, _err = s.Impl.GetHwOffloadFormatsSupportedForBluetoothMedia(ctx, _arg_device)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -10094,7 +10119,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetAssistantServicesUids(ctx, _arg_uids)
+		var _err error
+		_err = s.Impl.SetAssistantServicesUids(ctx, _arg_uids)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -10122,7 +10148,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetActiveAssistantServicesUids(ctx, _arg_activeUids)
+		var _err error
+		_err = s.Impl.SetActiveAssistantServicesUids(ctx, _arg_activeUids)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -10150,7 +10177,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetA11yServicesUids(ctx, _arg_uids)
+		var _err error
+		_err = s.Impl.SetA11yServicesUids(ctx, _arg_uids)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -10172,7 +10200,9 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceIsHapticPlaybackSupported:
-		_result, _err := s.Impl.IsHapticPlaybackSupported(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsHapticPlaybackSupported(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -10182,7 +10212,9 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceIsUltrasoundSupported:
-		_result, _err := s.Impl.IsUltrasoundSupported(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsUltrasoundSupported(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -10196,7 +10228,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsHotwordStreamSupported(ctx, _arg_lookbackAudio)
+		var _result bool
+		_result, _err = s.Impl.IsHotwordStreamSupported(ctx, _arg_lookbackAudio)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -10206,7 +10239,9 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceListAudioProductStrategies:
-		_result, _err := s.Impl.ListAudioProductStrategies(ctx)
+		var _result []AudioProductStrategy
+		var _err error
+		_result, _err = s.Impl.ListAudioProductStrategies(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -10240,7 +10275,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetProductStrategyFromAudioAttributes(ctx, _arg_aa, _arg_fallbackOnDefault)
+		var _result int32
+		_result, _err = s.Impl.GetProductStrategyFromAudioAttributes(ctx, _arg_aa, _arg_fallbackOnDefault)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -10250,7 +10286,9 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceListAudioVolumeGroups:
-		_result, _err := s.Impl.ListAudioVolumeGroups(ctx)
+		var _result []AudioVolumeGroup
+		var _err error
+		_result, _err = s.Impl.ListAudioVolumeGroups(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -10284,7 +10322,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetVolumeGroupFromAudioAttributes(ctx, _arg_aa, _arg_fallbackOnDefault)
+		var _result int32
+		_result, _err = s.Impl.GetVolumeGroupFromAudioAttributes(ctx, _arg_aa, _arg_fallbackOnDefault)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -10307,7 +10346,9 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceIsCallScreenModeSupported:
-		_result, _err := s.Impl.IsCallScreenModeSupported(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsCallScreenModeSupported(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -10428,7 +10469,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_role := DeviceRole(_raw_role)
-		_result, _err := s.Impl.GetDevicesForRoleAndStrategy(ctx, _arg_strategy, _arg_role)
+		var _result []common.AudioDevice
+		_result, _err = s.Impl.GetDevicesForRoleAndStrategy(ctx, _arg_strategy, _arg_role)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -10604,7 +10646,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_role := DeviceRole(_raw_role)
-		_result, _err := s.Impl.GetDevicesForRoleAndCapturePreset(ctx, _arg_audioSource, _arg_role)
+		var _result []common.AudioDevice
+		_result, _err = s.Impl.GetDevicesForRoleAndCapturePreset(ctx, _arg_audioSource, _arg_role)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -10632,7 +10675,9 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 				_arg_listener = NewCaptureStateListenerProxy(_listenerBinder)
 			}
 		}
-		_result, _err := s.Impl.RegisterSoundTriggerCaptureStateListener(ctx, _arg_listener)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.RegisterSoundTriggerCaptureStateListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -10664,7 +10709,9 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 				_arg_callback = NewNativeSpatializerCallbackProxy(_callbackBinder)
 			}
 		}
-		_result, _err := s.Impl.GetSpatializer(ctx, _arg_callback)
+		var _result GetSpatializerResponse
+		var _err error
+		_result, _err = s.Impl.GetSpatializer(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -10739,7 +10786,9 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.CanBeSpatialized(ctx, _arg_attr, _arg_config, _arg_devices)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.CanBeSpatialized(ctx, _arg_attr, _arg_config, _arg_devices)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -10773,7 +10822,9 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetDirectPlaybackSupport(ctx, _arg_attr, _arg_config)
+		var _result AudioDirectMode
+		var _err error
+		_result, _err = s.Impl.GetDirectPlaybackSupport(ctx, _arg_attr, _arg_config)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -10795,7 +10846,9 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetDirectProfilesForAttributes(ctx, _arg_attr)
+		var _result []common.AudioProfile
+		var _err error
+		_result, _err = s.Impl.GetDirectProfilesForAttributes(ctx, _arg_attr)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -10817,7 +10870,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetSupportedMixerAttributes(ctx, _arg_portId)
+		var _result []AudioMixerAttributesInternal
+		_result, _err = s.Impl.GetSupportedMixerAttributes(ctx, _arg_portId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -10892,7 +10946,8 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetPreferredMixerAttributes(ctx, _arg_attr, _arg_portId)
+		var _result AudioMixerAttributesInternal
+		_result, _err = s.Impl.GetPreferredMixerAttributes(ctx, _arg_attr, _arg_portId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -10975,7 +11030,7 @@ type IAudioPolicyServiceServer interface {
 	IsStreamActive(ctx context.Context, stream common.AudioStreamType, inPastMs int32) (bool, error)
 	IsStreamActiveRemotely(ctx context.Context, stream common.AudioStreamType, inPastMs int32) (bool, error)
 	IsSourceActive(ctx context.Context, source common.AudioSource) (bool, error)
-	QueryDefaultPreProcessing(ctx context.Context, audioSession int32, count *common.Int) ([]EffectDescriptor, error)
+	QueryDefaultPreProcessing(ctx context.Context, audioSession int32, count common.Int) ([]EffectDescriptor, common.Int, error)
 	AddSourceDefaultEffect(ctx context.Context, type_ common.AudioUuid, uuid common.AudioUuid, priority int32, source common.AudioSource) (int32, error)
 	AddStreamDefaultEffect(ctx context.Context, type_ common.AudioUuid, uuid common.AudioUuid, priority int32, usage common.AudioUsage) (int32, error)
 	RemoveSourceDefaultEffect(ctx context.Context, id int32) error
@@ -10984,12 +11039,12 @@ type IAudioPolicyServiceServer interface {
 	SetAllowedCapturePolicy(ctx context.Context, uid int32, capturePolicy int32) error
 	GetOffloadSupport(ctx context.Context, info common.AudioOffloadInfo) (AudioOffloadMode, error)
 	IsDirectOutputSupported(ctx context.Context, config common.AudioConfigBase, attributes common.AudioAttributes) (bool, error)
-	ListAudioPorts(ctx context.Context, role AudioPortRole, type_ AudioPortType, count *common.Int, ports *[]AudioPortFw) (int32, error)
+	ListAudioPorts(ctx context.Context, role AudioPortRole, type_ AudioPortType, count common.Int, portsLen int) (int32, common.Int, []AudioPortFw, error)
 	ListDeclaredDevicePorts(ctx context.Context, role AudioPortRole) ([]AudioPortFw, error)
 	GetAudioPort(ctx context.Context, portId int32) (AudioPortFw, error)
 	CreateAudioPatch(ctx context.Context, patch AudioPatchFw, handle int32) (int32, error)
 	ReleaseAudioPatch(ctx context.Context, handle int32) error
-	ListAudioPatches(ctx context.Context, count *common.Int, patches *[]AudioPatchFw) (int32, error)
+	ListAudioPatches(ctx context.Context, count common.Int, patchesLen int) (int32, common.Int, []AudioPatchFw, error)
 	SetAudioPortConfig(ctx context.Context, config AudioPortConfigFw) error
 	RegisterClient(ctx context.Context, client IAudioPolicyServiceClient) error
 	SetAudioPortCallbacksEnabled(ctx context.Context, enabled bool) error
@@ -11009,8 +11064,8 @@ type IAudioPolicyServiceServer interface {
 	SetMasterMono(ctx context.Context, mono bool) error
 	GetMasterMono(ctx context.Context) (bool, error)
 	GetStreamVolumeDB(ctx context.Context, stream common.AudioStreamType, index int32, device common.AudioDeviceDescription) (float32, error)
-	GetSurroundFormats(ctx context.Context, count *common.Int, formats *[]common.AudioFormatDescription, formatsEnabled *[]bool) error
-	GetReportedSurroundFormats(ctx context.Context, count *common.Int, formats *[]common.AudioFormatDescription) error
+	GetSurroundFormats(ctx context.Context, count common.Int, formatsLen int, formatsEnabledLen int) (common.Int, []common.AudioFormatDescription, []bool, error)
+	GetReportedSurroundFormats(ctx context.Context, count common.Int, formatsLen int) (common.Int, []common.AudioFormatDescription, error)
 	GetHwOffloadFormatsSupportedForBluetoothMedia(ctx context.Context, device common.AudioDeviceDescription) ([]common.AudioFormatDescription, error)
 	SetSurroundFormatEnabled(ctx context.Context, audioFormat common.AudioFormatDescription, enabled bool) error
 	SetAssistantServicesUids(ctx context.Context, uids []int32) error
@@ -11323,8 +11378,8 @@ func (w *audioPolicyServiceStubWrapper) IsSourceActive(
 func (w *audioPolicyServiceStubWrapper) QueryDefaultPreProcessing(
 	ctx context.Context,
 	audioSession int32,
-	count *common.Int,
-) ([]EffectDescriptor, error) {
+	count common.Int,
+) ([]EffectDescriptor, common.Int, error) {
 	return w.impl.QueryDefaultPreProcessing(ctx, audioSession, count)
 }
 
@@ -11396,10 +11451,10 @@ func (w *audioPolicyServiceStubWrapper) ListAudioPorts(
 	ctx context.Context,
 	role AudioPortRole,
 	type_ AudioPortType,
-	count *common.Int,
-	ports *[]AudioPortFw,
-) (int32, error) {
-	return w.impl.ListAudioPorts(ctx, role, type_, count, ports)
+	count common.Int,
+	portsLen int,
+) (int32, common.Int, []AudioPortFw, error) {
+	return w.impl.ListAudioPorts(ctx, role, type_, count, portsLen)
 }
 
 func (w *audioPolicyServiceStubWrapper) ListDeclaredDevicePorts(
@@ -11433,10 +11488,10 @@ func (w *audioPolicyServiceStubWrapper) ReleaseAudioPatch(
 
 func (w *audioPolicyServiceStubWrapper) ListAudioPatches(
 	ctx context.Context,
-	count *common.Int,
-	patches *[]AudioPatchFw,
-) (int32, error) {
-	return w.impl.ListAudioPatches(ctx, count, patches)
+	count common.Int,
+	patchesLen int,
+) (int32, common.Int, []AudioPatchFw, error) {
+	return w.impl.ListAudioPatches(ctx, count, patchesLen)
 }
 
 func (w *audioPolicyServiceStubWrapper) SetAudioPortConfig(
@@ -11574,19 +11629,19 @@ func (w *audioPolicyServiceStubWrapper) GetStreamVolumeDB(
 
 func (w *audioPolicyServiceStubWrapper) GetSurroundFormats(
 	ctx context.Context,
-	count *common.Int,
-	formats *[]common.AudioFormatDescription,
-	formatsEnabled *[]bool,
-) error {
-	return w.impl.GetSurroundFormats(ctx, count, formats, formatsEnabled)
+	count common.Int,
+	formatsLen int,
+	formatsEnabledLen int,
+) (common.Int, []common.AudioFormatDescription, []bool, error) {
+	return w.impl.GetSurroundFormats(ctx, count, formatsLen, formatsEnabledLen)
 }
 
 func (w *audioPolicyServiceStubWrapper) GetReportedSurroundFormats(
 	ctx context.Context,
-	count *common.Int,
-	formats *[]common.AudioFormatDescription,
-) error {
-	return w.impl.GetReportedSurroundFormats(ctx, count, formats)
+	count common.Int,
+	formatsLen int,
+) (common.Int, []common.AudioFormatDescription, error) {
+	return w.impl.GetReportedSurroundFormats(ctx, count, formatsLen)
 }
 
 func (w *audioPolicyServiceStubWrapper) GetHwOffloadFormatsSupportedForBluetoothMedia(

@@ -728,7 +728,8 @@ func (s *VideoProviderStub) OnTransaction(
 			}
 			_arg_videoCallbackBinder = _videoCallbackBinderBinder
 		}
-		_err := s.Impl.AddVideoCallback(ctx, _arg_videoCallbackBinder)
+		var _err error
+		_err = s.Impl.AddVideoCallback(ctx, _arg_videoCallbackBinder)
 		return nil, _err
 	case TransactionIVideoProviderRemoveVideoCallback:
 		var _arg_videoCallbackBinder binder.IBinder
@@ -739,7 +740,8 @@ func (s *VideoProviderStub) OnTransaction(
 			}
 			_arg_videoCallbackBinder = _videoCallbackBinderBinder
 		}
-		_err := s.Impl.RemoveVideoCallback(ctx, _arg_videoCallbackBinder)
+		var _err error
+		_err = s.Impl.RemoveVideoCallback(ctx, _arg_videoCallbackBinder)
 		return nil, _err
 	case TransactionIVideoProviderSetCamera:
 		_arg_cameraId, _err := _data.ReadString16()
@@ -769,7 +771,8 @@ func (s *VideoProviderStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetPreviewSurface(ctx, _arg_surface)
+		var _err error
+		_err = s.Impl.SetPreviewSurface(ctx, _arg_surface)
 		return nil, _err
 	case TransactionIVideoProviderSetDisplaySurface:
 		var _arg_surface view.Surface
@@ -784,7 +787,8 @@ func (s *VideoProviderStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetDisplaySurface(ctx, _arg_surface)
+		var _err error
+		_err = s.Impl.SetDisplaySurface(ctx, _arg_surface)
 		return nil, _err
 	case TransactionIVideoProviderSetDeviceOrientation:
 		_arg_rotation, _err := _data.ReadInt32()
@@ -825,7 +829,8 @@ func (s *VideoProviderStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SendSessionModifyRequest(ctx, _arg_fromProfile, _arg_toProfile)
+		var _err error
+		_err = s.Impl.SendSessionModifyRequest(ctx, _arg_fromProfile, _arg_toProfile)
 		return nil, _err
 	case TransactionIVideoProviderSendSessionModifyResponse:
 		var _arg_responseProfile androidTelecom.VideoProfile
@@ -840,13 +845,16 @@ func (s *VideoProviderStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SendSessionModifyResponse(ctx, _arg_responseProfile)
+		var _err error
+		_err = s.Impl.SendSessionModifyResponse(ctx, _arg_responseProfile)
 		return nil, _err
 	case TransactionIVideoProviderRequestCameraCapabilities:
-		_err := s.Impl.RequestCameraCapabilities(ctx)
+		var _err error
+		_err = s.Impl.RequestCameraCapabilities(ctx)
 		return nil, _err
 	case TransactionIVideoProviderRequestCallDataUsage:
-		_err := s.Impl.RequestCallDataUsage(ctx)
+		var _err error
+		_err = s.Impl.RequestCallDataUsage(ctx)
 		return nil, _err
 	case TransactionIVideoProviderSetPauseImage:
 		var _arg_uri net.Uri
@@ -861,7 +869,8 @@ func (s *VideoProviderStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetPauseImage(ctx, _arg_uri)
+		var _err error
+		_err = s.Impl.SetPauseImage(ctx, _arg_uri)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

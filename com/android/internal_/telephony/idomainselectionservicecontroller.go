@@ -292,7 +292,8 @@ func (s *DomainSelectionServiceControllerStub) OnTransaction(
 				_arg_callback = NewTransportSelectorCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.SelectDomain(ctx, _arg_attr, _arg_callback)
+		var _err error
+		_err = s.Impl.SelectDomain(ctx, _arg_attr, _arg_callback)
 		return nil, _err
 	case TransactionIDomainSelectionServiceControllerUpdateServiceState:
 		_arg_slotId, _err := _data.ReadInt32()

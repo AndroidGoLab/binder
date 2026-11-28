@@ -163,10 +163,12 @@ func (s *DomainSelectorStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ReselectDomain(ctx, _arg_attr)
+		var _err error
+		_err = s.Impl.ReselectDomain(ctx, _arg_attr)
 		return nil, _err
 	case TransactionIDomainSelectorFinishSelection:
-		_err := s.Impl.FinishSelection(ctx)
+		var _err error
+		_err = s.Impl.FinishSelection(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

@@ -412,7 +412,8 @@ func (s *MediaHTTPConnectionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.Connect(ctx, _arg_uri, _arg_headers)
+		var _result binder.IBinder
+		_result, _err = s.Impl.Connect(ctx, _arg_uri, _arg_headers)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -436,7 +437,8 @@ func (s *MediaHTTPConnectionStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaHTTPConnectionDisconnect:
-		_err := s.Impl.Disconnect(ctx)
+		var _err error
+		_err = s.Impl.Disconnect(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -453,7 +455,8 @@ func (s *MediaHTTPConnectionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ReadAt(ctx, _arg_offset, _arg_size)
+		var _result int32
+		_result, _err = s.Impl.ReadAt(ctx, _arg_offset, _arg_size)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -463,7 +466,9 @@ func (s *MediaHTTPConnectionStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIMediaHTTPConnectionGetSize:
-		_result, _err := s.Impl.GetSize(ctx)
+		var _result int64
+		var _err error
+		_result, _err = s.Impl.GetSize(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -473,7 +478,9 @@ func (s *MediaHTTPConnectionStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIMediaHTTPConnectionGetMIMEType:
-		_result, _err := s.Impl.GetMIMEType(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetMIMEType(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -483,7 +490,9 @@ func (s *MediaHTTPConnectionStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIMediaHTTPConnectionGetUri:
-		_result, _err := s.Impl.GetUri(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetUri(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

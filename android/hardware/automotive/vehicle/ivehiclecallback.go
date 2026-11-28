@@ -310,7 +310,8 @@ func (s *VehicleCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnGetValues(ctx, _arg_responses)
+		var _err error
+		_err = s.Impl.OnGetValues(ctx, _arg_responses)
 		return nil, _err
 	case TransactionIVehicleCallbackOnSetValues:
 		var _arg_responses SetValueResults
@@ -325,7 +326,8 @@ func (s *VehicleCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnSetValues(ctx, _arg_responses)
+		var _err error
+		_err = s.Impl.OnSetValues(ctx, _arg_responses)
 		return nil, _err
 	case TransactionIVehicleCallbackOnPropertyEvent:
 		var _arg_propValues VehiclePropValues
@@ -359,7 +361,8 @@ func (s *VehicleCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnPropertySetError(ctx, _arg_errors)
+		var _err error
+		_err = s.Impl.OnPropertySetError(ctx, _arg_errors)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

@@ -252,7 +252,8 @@ func (s *ConnectivityDiagnosticsCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnConnectivityReportAvailable(ctx, _arg_report)
+		var _err error
+		_err = s.Impl.OnConnectivityReportAvailable(ctx, _arg_report)
 		return nil, _err
 	case TransactionIConnectivityDiagnosticsCallbackOnDataStallSuspected:
 		var _arg_report ConnectivityDiagnosticsManagerDataStallReport
@@ -267,7 +268,8 @@ func (s *ConnectivityDiagnosticsCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnDataStallSuspected(ctx, _arg_report)
+		var _err error
+		_err = s.Impl.OnDataStallSuspected(ctx, _arg_report)
 		return nil, _err
 	case TransactionIConnectivityDiagnosticsCallbackOnNetworkConnectivityReported:
 		var _arg_n Network

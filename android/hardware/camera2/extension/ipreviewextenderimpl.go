@@ -943,7 +943,8 @@ func (s *PreviewExtenderImplStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_err := s.Impl.OnDeInit(ctx, _arg_token)
+		var _err error
+		_err = s.Impl.OnDeInit(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -964,7 +965,9 @@ func (s *PreviewExtenderImplStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIPreviewExtenderImplOnPresetSession:
-		_result, _err := s.Impl.OnPresetSession(ctx)
+		var _result CaptureStageImpl
+		var _err error
+		_result, _err = s.Impl.OnPresetSession(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -977,7 +980,9 @@ func (s *PreviewExtenderImplStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIPreviewExtenderImplOnEnableSession:
-		_result, _err := s.Impl.OnEnableSession(ctx)
+		var _result CaptureStageImpl
+		var _err error
+		_result, _err = s.Impl.OnEnableSession(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -990,7 +995,9 @@ func (s *PreviewExtenderImplStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIPreviewExtenderImplOnDisableSession:
-		_result, _err := s.Impl.OnDisableSession(ctx)
+		var _result CaptureStageImpl
+		var _err error
+		_result, _err = s.Impl.OnDisableSession(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1044,7 +1051,8 @@ func (s *PreviewExtenderImplStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.IsExtensionAvailable(ctx, _arg_cameraId, _arg_chars)
+		var _result bool
+		_result, _err = s.Impl.IsExtensionAvailable(ctx, _arg_cameraId, _arg_chars)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1054,7 +1062,9 @@ func (s *PreviewExtenderImplStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIPreviewExtenderImplGetCaptureStage:
-		_result, _err := s.Impl.GetCaptureStage(ctx)
+		var _result CaptureStageImpl
+		var _err error
+		_result, _err = s.Impl.GetCaptureStage(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1067,7 +1077,9 @@ func (s *PreviewExtenderImplStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIPreviewExtenderImplGetSessionType:
-		_result, _err := s.Impl.GetSessionType(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetSessionType(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1077,7 +1089,9 @@ func (s *PreviewExtenderImplStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIPreviewExtenderImplGetProcessorType:
-		_result, _err := s.Impl.GetProcessorType(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetProcessorType(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1087,7 +1101,9 @@ func (s *PreviewExtenderImplStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIPreviewExtenderImplGetPreviewImageProcessor:
-		_result, _err := s.Impl.GetPreviewImageProcessor(ctx)
+		var _result IPreviewImageProcessorImpl
+		var _err error
+		_result, _err = s.Impl.GetPreviewImageProcessor(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1111,7 +1127,9 @@ func (s *PreviewExtenderImplStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIPreviewExtenderImplGetRequestUpdateProcessor:
-		_result, _err := s.Impl.GetRequestUpdateProcessor(ctx)
+		var _result IRequestUpdateProcessorImpl
+		var _err error
+		_result, _err = s.Impl.GetRequestUpdateProcessor(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1135,7 +1153,9 @@ func (s *PreviewExtenderImplStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIPreviewExtenderImplGetSupportedResolutions:
-		_result, _err := s.Impl.GetSupportedResolutions(ctx)
+		var _result []SizeList
+		var _err error
+		_result, _err = s.Impl.GetSupportedResolutions(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

@@ -103,7 +103,8 @@ func (s *CameraOfflineSessionStub) OnTransaction(
 
 	switch code {
 	case TransactionICameraOfflineSessionDisconnect:
-		_err := s.Impl.Disconnect(ctx)
+		var _err error
+		_err = s.Impl.Disconnect(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

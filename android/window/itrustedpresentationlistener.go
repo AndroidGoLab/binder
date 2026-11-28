@@ -184,7 +184,8 @@ func (s *TrustedPresentationListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnTrustedPresentationChanged(ctx, _arg_enteredTrustedStateIds, _arg_exitedTrustedStateIds)
+		var _err error
+		_err = s.Impl.OnTrustedPresentationChanged(ctx, _arg_enteredTrustedStateIds, _arg_exitedTrustedStateIds)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

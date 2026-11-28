@@ -2516,7 +2516,8 @@ func (s *RadioSimStub) OnTransaction(
 		_err = s.Impl.RequestIccSimAuthentication(ctx, _arg_serial, _arg_authContext, _arg_authData, _arg_aid)
 		return nil, _err
 	case TransactionIRadioSimResponseAcknowledgement:
-		_err := s.Impl.ResponseAcknowledgement(ctx)
+		var _err error
+		_err = s.Impl.ResponseAcknowledgement(ctx)
 		return nil, _err
 	case TransactionIRadioSimSendEnvelope:
 		_arg_serial, _err := _data.ReadInt32()
@@ -2654,7 +2655,8 @@ func (s *RadioSimStub) OnTransaction(
 				_arg_radioSimIndication = NewRadioSimIndicationProxy(_radioSimIndicationBinder)
 			}
 		}
-		_err := s.Impl.SetResponseFunctions(ctx, _arg_radioSimResponse, _arg_radioSimIndication)
+		var _err error
+		_err = s.Impl.SetResponseFunctions(ctx, _arg_radioSimResponse, _arg_radioSimIndication)
 		return nil, _err
 	case TransactionIRadioSimSetSimCardPower:
 		_arg_serial, _err := _data.ReadInt32()

@@ -417,7 +417,8 @@ func (s *ContentSuggestionsServiceStub) OnTransaction(
 				_arg_callback = appContentsuggestions.NewSelectionsCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.SuggestContentSelections(ctx, _arg_request, _arg_callback)
+		var _err error
+		_err = s.Impl.SuggestContentSelections(ctx, _arg_request, _arg_callback)
 		return nil, _err
 	case TransactionIContentSuggestionsServiceClassifyContentSelections:
 		var _arg_request appContentsuggestions.ClassificationsRequest
@@ -442,7 +443,8 @@ func (s *ContentSuggestionsServiceStub) OnTransaction(
 				_arg_callback = appContentsuggestions.NewClassificationsCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.ClassifyContentSelections(ctx, _arg_request, _arg_callback)
+		var _err error
+		_err = s.Impl.ClassifyContentSelections(ctx, _arg_request, _arg_callback)
 		return nil, _err
 	case TransactionIContentSuggestionsServiceNotifyInteraction:
 		_arg_requestId, _err := _data.ReadString16()

@@ -358,10 +358,12 @@ func (s *SurfaceControlViewHostStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnConfigurationChanged(ctx, _arg_newConfig)
+		var _err error
+		_err = s.Impl.OnConfigurationChanged(ctx, _arg_newConfig)
 		return nil, _err
 	case TransactionISurfaceControlViewHostOnDispatchDetachedFromWindow:
-		_err := s.Impl.OnDispatchDetachedFromWindow(ctx)
+		var _err error
+		_err = s.Impl.OnDispatchDetachedFromWindow(ctx)
 		return nil, _err
 	case TransactionISurfaceControlViewHostOnInsetsChanged:
 		var _arg_state InsetsState
@@ -388,10 +390,13 @@ func (s *SurfaceControlViewHostStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnInsetsChanged(ctx, _arg_state, _arg_insetFrame)
+		var _err error
+		_err = s.Impl.OnInsetsChanged(ctx, _arg_state, _arg_insetFrame)
 		return nil, _err
 	case TransactionISurfaceControlViewHostGetSurfaceSyncGroup:
-		_result, _err := s.Impl.GetSurfaceSyncGroup(ctx)
+		var _result window.ISurfaceSyncGroup
+		var _err error
+		_result, _err = s.Impl.GetSurfaceSyncGroup(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -425,7 +430,8 @@ func (s *SurfaceControlViewHostStub) OnTransaction(
 				_arg_parentInterface = NewSurfaceControlViewHostParentProxy(_parentInterfaceBinder)
 			}
 		}
-		_err := s.Impl.AttachParentInterface(ctx, _arg_parentInterface)
+		var _err error
+		_err = s.Impl.AttachParentInterface(ctx, _arg_parentInterface)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

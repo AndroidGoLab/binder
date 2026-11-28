@@ -1565,7 +1565,9 @@ func (s *ContextHubServiceStub) OnTransaction(
 				_arg_callback = NewContextHubCallbackProxy(_callbackBinder)
 			}
 		}
-		_result, _err := s.Impl.RegisterCallback(ctx, _arg_callback)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.RegisterCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1587,7 +1589,9 @@ func (s *ContextHubServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIContextHubServiceGetContextHubHandles:
-		_result, _err := s.Impl.GetContextHubHandles(ctx)
+		var _result []int32
+		var _err error
+		_result, _err = s.Impl.GetContextHubHandles(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1608,7 +1612,8 @@ func (s *ContextHubServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetContextHubInfo(ctx, _arg_contextHubHandle)
+		var _result ContextHubInfo
+		_result, _err = s.Impl.GetContextHubInfo(ctx, _arg_contextHubHandle)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1637,7 +1642,8 @@ func (s *ContextHubServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.LoadNanoApp(ctx, _arg_contextHubHandle, _arg_nanoApp)
+		var _result int32
+		_result, _err = s.Impl.LoadNanoApp(ctx, _arg_contextHubHandle, _arg_nanoApp)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1651,7 +1657,8 @@ func (s *ContextHubServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.UnloadNanoApp(ctx, _arg_nanoAppHandle)
+		var _result int32
+		_result, _err = s.Impl.UnloadNanoApp(ctx, _arg_nanoAppHandle)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1665,7 +1672,8 @@ func (s *ContextHubServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetNanoAppInstanceInfo(ctx, _arg_nanoAppHandle)
+		var _result NanoAppInstanceInfo
+		_result, _err = s.Impl.GetNanoAppInstanceInfo(ctx, _arg_nanoAppHandle)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1694,7 +1702,8 @@ func (s *ContextHubServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.FindNanoAppOnHub(ctx, _arg_contextHubHandle, _arg_filter)
+		var _result []int32
+		_result, _err = s.Impl.FindNanoAppOnHub(ctx, _arg_contextHubHandle, _arg_filter)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1731,7 +1740,8 @@ func (s *ContextHubServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.SendMessage(ctx, _arg_contextHubHandle, _arg_nanoAppHandle, _arg_msg)
+		var _result int32
+		_result, _err = s.Impl.SendMessage(ctx, _arg_contextHubHandle, _arg_nanoAppHandle, _arg_msg)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1762,7 +1772,8 @@ func (s *ContextHubServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CreateClient(ctx, _arg_contextHubId, _arg_client, _arg_packageName)
+		var _result IContextHubClient
+		_result, _err = s.Impl.CreateClient(ctx, _arg_contextHubId, _arg_client, _arg_packageName)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1809,7 +1820,8 @@ func (s *ContextHubServiceStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CreatePendingIntentClient(ctx, _arg_contextHubId, _arg_pendingIntent, _arg_nanoAppId)
+		var _result IContextHubClient
+		_result, _err = s.Impl.CreatePendingIntentClient(ctx, _arg_contextHubId, _arg_pendingIntent, _arg_nanoAppId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1833,7 +1845,9 @@ func (s *ContextHubServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIContextHubServiceGetContextHubs:
-		_result, _err := s.Impl.GetContextHubs(ctx)
+		var _result []ContextHubInfo
+		var _err error
+		_result, _err = s.Impl.GetContextHubs(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2064,7 +2078,9 @@ func (s *ContextHubServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetPreloadedNanoAppIds(ctx, _arg_hubInfo)
+		var _result []int64
+		var _err error
+		_result, _err = s.Impl.GetPreloadedNanoAppIds(ctx, _arg_hubInfo)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2085,7 +2101,8 @@ func (s *ContextHubServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetTestMode(ctx, _arg_enable)
+		var _result bool
+		_result, _err = s.Impl.SetTestMode(ctx, _arg_enable)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

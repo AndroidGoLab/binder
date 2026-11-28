@@ -233,10 +233,12 @@ func (s *GnssStatusListenerStub) OnTransaction(
 
 	switch code {
 	case TransactionIGnssStatusListenerOnGnssStarted:
-		_err := s.Impl.OnGnssStarted(ctx)
+		var _err error
+		_err = s.Impl.OnGnssStarted(ctx)
 		return nil, _err
 	case TransactionIGnssStatusListenerOnGnssStopped:
-		_err := s.Impl.OnGnssStopped(ctx)
+		var _err error
+		_err = s.Impl.OnGnssStopped(ctx)
 		return nil, _err
 	case TransactionIGnssStatusListenerOnFirstFix:
 		_arg_ttff, _err := _data.ReadInt32()
@@ -258,7 +260,8 @@ func (s *GnssStatusListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnSvStatusChanged(ctx, _arg_gnssStatus)
+		var _err error
+		_err = s.Impl.OnSvStatusChanged(ctx, _arg_gnssStatus)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

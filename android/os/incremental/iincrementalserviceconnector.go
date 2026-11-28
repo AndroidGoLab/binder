@@ -133,7 +133,8 @@ func (s *IncrementalServiceConnectorStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetStorageParams(ctx, _arg_enableReadLogs)
+		var _result int32
+		_result, _err = s.Impl.SetStorageParams(ctx, _arg_enableReadLogs)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

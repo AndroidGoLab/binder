@@ -440,7 +440,8 @@ func (s *DescramblerStub) OnTransaction(
 			}
 			_arg_keyToken = _bytes
 		}
-		_err := s.Impl.SetKeyToken(ctx, _arg_keyToken)
+		var _err error
+		_err = s.Impl.SetKeyToken(ctx, _arg_keyToken)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -471,7 +472,8 @@ func (s *DescramblerStub) OnTransaction(
 				_arg_optionalSourceFilter = NewFilterProxy(_optionalSourceFilterBinder)
 			}
 		}
-		_err := s.Impl.AddPid(ctx, _arg_pid, _arg_optionalSourceFilter)
+		var _err error
+		_err = s.Impl.AddPid(ctx, _arg_pid, _arg_optionalSourceFilter)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -514,7 +516,8 @@ func (s *DescramblerStub) OnTransaction(
 				_arg_optionalSourceFilter = NewFilterProxy(_optionalSourceFilterBinder)
 			}
 		}
-		_err := s.Impl.RemovePid(ctx, _arg_pid, _arg_optionalSourceFilter)
+		var _err error
+		_err = s.Impl.RemovePid(ctx, _arg_pid, _arg_optionalSourceFilter)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -535,7 +538,8 @@ func (s *DescramblerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIDescramblerClose:
-		_err := s.Impl.Close(ctx)
+		var _err error
+		_err = s.Impl.Close(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

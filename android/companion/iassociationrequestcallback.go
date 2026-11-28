@@ -252,7 +252,8 @@ func (s *AssociationRequestCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnAssociationPending(ctx, _arg_pendingIntent)
+		var _err error
+		_err = s.Impl.OnAssociationPending(ctx, _arg_pendingIntent)
 		return nil, _err
 	case TransactionIAssociationRequestCallbackOnAssociationCreated:
 		var _arg_associationInfo AssociationInfo
@@ -267,7 +268,8 @@ func (s *AssociationRequestCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnAssociationCreated(ctx, _arg_associationInfo)
+		var _err error
+		_err = s.Impl.OnAssociationCreated(ctx, _arg_associationInfo)
 		return nil, _err
 	case TransactionIAssociationRequestCallbackOnFailure:
 		_arg_error_, _err := _data.ReadString16()

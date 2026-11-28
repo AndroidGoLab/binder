@@ -4310,7 +4310,9 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 				_arg_interactor = NewVoiceInteractorProxy(_interactorBinder)
 			}
 		}
-		_result, _err := s.Impl.DeliverNewSession(ctx, _arg_token, _arg_session, _arg_interactor)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.DeliverNewSession(ctx, _arg_token, _arg_session, _arg_interactor)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4359,7 +4361,8 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ShowSessionFromSession(ctx, _arg_token, _arg_sessionArgs, _arg_flags)
+		var _result bool
+		_result, _err = s.Impl.ShowSessionFromSession(ctx, _arg_token, _arg_sessionArgs, _arg_flags)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4389,7 +4392,9 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_result, _err := s.Impl.HideSessionFromSession(ctx, _arg_token)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.HideSessionFromSession(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4438,7 +4443,8 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.StartVoiceActivity(ctx, _arg_token, _arg_intent, _arg_resolvedType)
+		var _result int32
+		_result, _err = s.Impl.StartVoiceActivity(ctx, _arg_token, _arg_intent, _arg_resolvedType)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4499,7 +4505,8 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.StartAssistantActivity(ctx, _arg_token, _arg_intent, _arg_resolvedType, _arg_bundle)
+		var _result int32
+		_result, _err = s.Impl.StartAssistantActivity(ctx, _arg_token, _arg_intent, _arg_resolvedType, _arg_bundle)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4562,7 +4569,8 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_err := s.Impl.CloseSystemDialogs(ctx, _arg_token)
+		var _err error
+		_err = s.Impl.CloseSystemDialogs(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4591,7 +4599,8 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_err := s.Impl.Finish(ctx, _arg_token)
+		var _err error
+		_err = s.Impl.Finish(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4625,7 +4634,9 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVoiceInteractionManagerServiceGetDisabledShowContext:
-		_result, _err := s.Impl.GetDisabledShowContext(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetDisabledShowContext(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4635,7 +4646,9 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIVoiceInteractionManagerServiceGetUserDisabledShowContext:
-		_result, _err := s.Impl.GetUserDisabledShowContext(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetUserDisabledShowContext(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4653,7 +4666,8 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetKeyphraseSoundModel(ctx, _arg_keyphraseId, _arg_bcp47Locale)
+		var _result soundtrigger.SoundTriggerKeyphraseSoundModel
+		_result, _err = s.Impl.GetKeyphraseSoundModel(ctx, _arg_keyphraseId, _arg_bcp47Locale)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4678,7 +4692,9 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.UpdateKeyphraseSoundModel(ctx, _arg_model)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.UpdateKeyphraseSoundModel(ctx, _arg_model)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4696,7 +4712,8 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.DeleteKeyphraseSoundModel(ctx, _arg_keyphraseId, _arg_bcp47Locale)
+		var _result int32
+		_result, _err = s.Impl.DeleteKeyphraseSoundModel(ctx, _arg_keyphraseId, _arg_bcp47Locale)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4747,7 +4764,8 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsEnrolledForKeyphrase(ctx, _arg_keyphraseId, _arg_bcp47Locale)
+		var _result bool
+		_result, _err = s.Impl.IsEnrolledForKeyphrase(ctx, _arg_keyphraseId, _arg_bcp47Locale)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4765,7 +4783,8 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetEnrolledKeyphraseMetadata(ctx, _arg_keyphrase, _arg_bcp47Locale)
+		var _result soundtrigger.KeyphraseMetadata
+		_result, _err = s.Impl.GetEnrolledKeyphraseMetadata(ctx, _arg_keyphrase, _arg_bcp47Locale)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4778,7 +4797,9 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIVoiceInteractionManagerServiceGetActiveServiceComponentName:
-		_result, _err := s.Impl.GetActiveServiceComponentName(ctx)
+		var _result content.ComponentName
+		var _err error
+		_result, _err = s.Impl.GetActiveServiceComponentName(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4828,7 +4849,8 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 			}
 			_arg_activityToken = _activityTokenBinder
 		}
-		_result, _err := s.Impl.ShowSessionForActiveService(ctx, _arg_args, _arg_sourceFlags, _arg_showCallback, _arg_activityToken)
+		var _result bool
+		_result, _err = s.Impl.ShowSessionForActiveService(ctx, _arg_args, _arg_sourceFlags, _arg_showCallback, _arg_activityToken)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4850,7 +4872,8 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVoiceInteractionManagerServiceHideCurrentSession:
-		_err := s.Impl.HideCurrentSession(ctx)
+		var _err error
+		_err = s.Impl.HideCurrentSession(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4859,7 +4882,8 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVoiceInteractionManagerServiceLaunchVoiceAssistFromKeyguard:
-		_err := s.Impl.LaunchVoiceAssistFromKeyguard(ctx)
+		var _err error
+		_err = s.Impl.LaunchVoiceAssistFromKeyguard(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4868,7 +4892,9 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVoiceInteractionManagerServiceIsSessionRunning:
-		_result, _err := s.Impl.IsSessionRunning(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsSessionRunning(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4878,7 +4904,9 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIVoiceInteractionManagerServiceActiveServiceSupportsAssist:
-		_result, _err := s.Impl.ActiveServiceSupportsAssist(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.ActiveServiceSupportsAssist(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4888,7 +4916,9 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIVoiceInteractionManagerServiceActiveServiceSupportsLaunchFromKeyguard:
-		_result, _err := s.Impl.ActiveServiceSupportsLaunchFromKeyguard(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.ActiveServiceSupportsLaunchFromKeyguard(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4898,7 +4928,8 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIVoiceInteractionManagerServiceOnLockscreenShown:
-		_err := s.Impl.OnLockscreenShown(ctx)
+		var _err error
+		_err = s.Impl.OnLockscreenShown(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4917,7 +4948,8 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 				_arg_listener = NewVoiceInteractionSessionListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.RegisterVoiceInteractionSessionListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.RegisterVoiceInteractionSessionListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4967,7 +4999,8 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 				_arg_callback = NewVoiceActionCheckCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.GetActiveServiceSupportedActions(ctx, _arg_voiceActions, _arg_callback)
+		var _err error
+		_err = s.Impl.GetActiveServiceSupportedActions(ctx, _arg_voiceActions, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5000,7 +5033,8 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetUiHints(ctx, _arg_hints)
+		var _err error
+		_err = s.Impl.SetUiHints(ctx, _arg_hints)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5212,7 +5246,9 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.CreateSoundTriggerSessionAsOriginator(ctx, _arg_originatorIdentity, _arg_client, _arg_moduleProperties)
+		var _result IVoiceInteractionSoundTriggerSession
+		var _err error
+		_result, _err = s.Impl.CreateSoundTriggerSessionAsOriginator(ctx, _arg_originatorIdentity, _arg_client, _arg_moduleProperties)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5248,7 +5284,9 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.ListModuleProperties(ctx, _arg_originatorIdentity)
+		var _result []soundtrigger.SoundTriggerModuleProperties
+		var _err error
+		_result, _err = s.Impl.ListModuleProperties(ctx, _arg_originatorIdentity)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5300,7 +5338,8 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_err := s.Impl.UpdateState(ctx, _arg_options, _arg_sharedMemory, _arg_token)
+		var _err error
+		_err = s.Impl.UpdateState(ctx, _arg_options, _arg_sharedMemory, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5408,7 +5447,8 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_err := s.Impl.DestroyDetector(ctx, _arg_token)
+		var _err error
+		_err = s.Impl.DestroyDetector(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5429,7 +5469,8 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVoiceInteractionManagerServiceShutdownHotwordDetectionService:
-		_err := s.Impl.ShutdownHotwordDetectionService(ctx)
+		var _err error
+		_err = s.Impl.ShutdownHotwordDetectionService(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5448,7 +5489,8 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 				_arg_listener = NewVisualQueryRecognitionStatusListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.SubscribeVisualQueryRecognitionStatus(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.SubscribeVisualQueryRecognitionStatus(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5479,7 +5521,8 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 				_arg_Listener = NewVisualQueryDetectionAttentionListenerProxy(_ListenerBinder)
 			}
 		}
-		_err := s.Impl.EnableVisualQueryDetection(ctx, _arg_Listener)
+		var _err error
+		_err = s.Impl.EnableVisualQueryDetection(ctx, _arg_Listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5500,7 +5543,8 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVoiceInteractionManagerServiceDisableVisualQueryDetection:
-		_err := s.Impl.DisableVisualQueryDetection(ctx)
+		var _err error
+		_err = s.Impl.DisableVisualQueryDetection(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5519,7 +5563,8 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 				_arg_callback = types.NewVisualQueryDetectionVoiceInteractionCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.StartPerceiving(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.StartPerceiving(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5540,7 +5585,8 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVoiceInteractionManagerServiceStopPerceiving:
-		_err := s.Impl.StopPerceiving(ctx)
+		var _err error
+		_err = s.Impl.StopPerceiving(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5571,7 +5617,8 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 				_arg_callback = types.NewMicrophoneHotwordDetectionVoiceInteractionCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.StartListeningFromMic(ctx, _arg_audioFormat, _arg_callback)
+		var _err error
+		_err = s.Impl.StartListeningFromMic(ctx, _arg_audioFormat, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5592,7 +5639,8 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVoiceInteractionManagerServiceStopListeningFromMic:
-		_err := s.Impl.StopListeningFromMic(ctx)
+		var _err error
+		_err = s.Impl.StopListeningFromMic(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5690,7 +5738,8 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 				_arg_callback = NewHotwordRecognitionStatusCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.TriggerHardwareRecognitionEventForTest(ctx, _arg_event, _arg_callback)
+		var _err error
+		_err = s.Impl.TriggerHardwareRecognitionEventForTest(ctx, _arg_event, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5719,7 +5768,8 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_err := s.Impl.StartListeningVisibleActivityChanged(ctx, _arg_token)
+		var _err error
+		_err = s.Impl.StartListeningVisibleActivityChanged(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5748,7 +5798,8 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_err := s.Impl.StopListeningVisibleActivityChanged(ctx, _arg_token)
+		var _err error
+		_err = s.Impl.StopListeningVisibleActivityChanged(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5817,7 +5868,9 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 		_err = s.Impl.NotifyActivityEventChanged(ctx, _arg_activityToken, _arg_type_)
 		return nil, _err
 	case TransactionIVoiceInteractionManagerServiceGetAccessibilityDetectionEnabled:
-		_result, _err := s.Impl.GetAccessibilityDetectionEnabled(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.GetAccessibilityDetectionEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5837,7 +5890,8 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 				_arg_listener = NewVoiceInteractionAccessibilitySettingsListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.RegisterAccessibilityDetectionSettingsListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.RegisterAccessibilityDetectionSettingsListener(ctx, _arg_listener)
 		return nil, _err
 	case TransactionIVoiceInteractionManagerServiceUnregisterAccessibilityDetectionSettingsListener:
 		var _arg_listener IVoiceInteractionAccessibilitySettingsListener
@@ -5850,7 +5904,8 @@ func (s *VoiceInteractionManagerServiceStub) OnTransaction(
 				_arg_listener = NewVoiceInteractionAccessibilitySettingsListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.UnregisterAccessibilityDetectionSettingsListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.UnregisterAccessibilityDetectionSettingsListener(ctx, _arg_listener)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

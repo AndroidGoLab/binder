@@ -103,7 +103,8 @@ func (s *ControlStub) OnTransaction(
 
 	switch code {
 	case TransactionIControlContinue:
-		_err := s.Impl.Continue(ctx)
+		var _err error
+		_err = s.Impl.Continue(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

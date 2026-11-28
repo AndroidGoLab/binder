@@ -1558,7 +1558,9 @@ func (s *DeviceIdleControllerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.AddPowerSaveWhitelistApps(ctx, _arg_packageNames)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.AddPowerSaveWhitelistApps(ctx, _arg_packageNames)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1607,7 +1609,9 @@ func (s *DeviceIdleControllerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDeviceIdleControllerGetRemovedSystemPowerWhitelistApps:
-		_result, _err := s.Impl.GetRemovedSystemPowerWhitelistApps(ctx)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.GetRemovedSystemPowerWhitelistApps(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1624,7 +1628,9 @@ func (s *DeviceIdleControllerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDeviceIdleControllerGetSystemPowerWhitelistExceptIdle:
-		_result, _err := s.Impl.GetSystemPowerWhitelistExceptIdle(ctx)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.GetSystemPowerWhitelistExceptIdle(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1641,7 +1647,9 @@ func (s *DeviceIdleControllerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDeviceIdleControllerGetSystemPowerWhitelist:
-		_result, _err := s.Impl.GetSystemPowerWhitelist(ctx)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.GetSystemPowerWhitelist(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1658,7 +1666,9 @@ func (s *DeviceIdleControllerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDeviceIdleControllerGetUserPowerWhitelist:
-		_result, _err := s.Impl.GetUserPowerWhitelist(ctx)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.GetUserPowerWhitelist(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1675,7 +1685,9 @@ func (s *DeviceIdleControllerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDeviceIdleControllerGetFullPowerWhitelistExceptIdle:
-		_result, _err := s.Impl.GetFullPowerWhitelistExceptIdle(ctx)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.GetFullPowerWhitelistExceptIdle(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1692,7 +1704,9 @@ func (s *DeviceIdleControllerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDeviceIdleControllerGetFullPowerWhitelist:
-		_result, _err := s.Impl.GetFullPowerWhitelist(ctx)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.GetFullPowerWhitelist(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1709,7 +1723,9 @@ func (s *DeviceIdleControllerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDeviceIdleControllerGetAppIdWhitelistExceptIdle:
-		_result, _err := s.Impl.GetAppIdWhitelistExceptIdle(ctx)
+		var _result []int32
+		var _err error
+		_result, _err = s.Impl.GetAppIdWhitelistExceptIdle(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1726,7 +1742,9 @@ func (s *DeviceIdleControllerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDeviceIdleControllerGetAppIdWhitelist:
-		_result, _err := s.Impl.GetAppIdWhitelist(ctx)
+		var _result []int32
+		var _err error
+		_result, _err = s.Impl.GetAppIdWhitelist(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1743,7 +1761,9 @@ func (s *DeviceIdleControllerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDeviceIdleControllerGetAppIdUserWhitelist:
-		_result, _err := s.Impl.GetAppIdUserWhitelist(ctx)
+		var _result []int32
+		var _err error
+		_result, _err = s.Impl.GetAppIdUserWhitelist(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1760,7 +1780,9 @@ func (s *DeviceIdleControllerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDeviceIdleControllerGetAppIdTempWhitelist:
-		_result, _err := s.Impl.GetAppIdTempWhitelist(ctx)
+		var _result []int32
+		var _err error
+		_result, _err = s.Impl.GetAppIdTempWhitelist(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1781,7 +1803,8 @@ func (s *DeviceIdleControllerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsPowerSaveWhitelistExceptIdleApp(ctx, _arg_name)
+		var _result bool
+		_result, _err = s.Impl.IsPowerSaveWhitelistExceptIdleApp(ctx, _arg_name)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1795,7 +1818,8 @@ func (s *DeviceIdleControllerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsPowerSaveWhitelistApp(ctx, _arg_name)
+		var _result bool
+		_result, _err = s.Impl.IsPowerSaveWhitelistApp(ctx, _arg_name)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1848,7 +1872,8 @@ func (s *DeviceIdleControllerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.AddPowerSaveTempWhitelistAppForMms(ctx, _arg_name, _arg_reasonCode, _arg_reason)
+		var _result int64
+		_result, _err = s.Impl.AddPowerSaveTempWhitelistAppForMms(ctx, _arg_name, _arg_reasonCode, _arg_reason)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1873,7 +1898,8 @@ func (s *DeviceIdleControllerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.AddPowerSaveTempWhitelistAppForSms(ctx, _arg_name, _arg_reasonCode, _arg_reason)
+		var _result int64
+		_result, _err = s.Impl.AddPowerSaveTempWhitelistAppForSms(ctx, _arg_name, _arg_reasonCode, _arg_reason)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1898,7 +1924,8 @@ func (s *DeviceIdleControllerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.WhitelistAppTemporarily(ctx, _arg_name, _arg_reasonCode, _arg_reason)
+		var _result int64
+		_result, _err = s.Impl.WhitelistAppTemporarily(ctx, _arg_name, _arg_reasonCode, _arg_reason)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

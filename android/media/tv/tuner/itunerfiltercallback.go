@@ -242,7 +242,8 @@ func (s *TunerFilterCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnFilterEvent(ctx, _arg_events)
+		var _err error
+		_err = s.Impl.OnFilterEvent(ctx, _arg_events)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

@@ -153,7 +153,8 @@ func (s *CarTelemetryCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnChange(ctx, _arg_ids)
+		var _err error
+		_err = s.Impl.OnChange(ctx, _arg_ids)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

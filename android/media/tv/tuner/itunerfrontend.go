@@ -977,7 +977,8 @@ func (s *TunerFrontendStub) OnTransaction(
 				_arg_tunerFrontendCallback = NewTunerFrontendCallbackProxy(_tunerFrontendCallbackBinder)
 			}
 		}
-		_err := s.Impl.SetCallback(ctx, _arg_tunerFrontendCallback)
+		var _err error
+		_err = s.Impl.SetCallback(ctx, _arg_tunerFrontendCallback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1010,7 +1011,8 @@ func (s *TunerFrontendStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.Tune(ctx, _arg_settings)
+		var _err error
+		_err = s.Impl.Tune(ctx, _arg_settings)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1019,7 +1021,8 @@ func (s *TunerFrontendStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerFrontendStopTune:
-		_err := s.Impl.StopTune(ctx)
+		var _err error
+		_err = s.Impl.StopTune(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1054,7 +1057,8 @@ func (s *TunerFrontendStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerFrontendStopScan:
-		_err := s.Impl.StopScan(ctx)
+		var _err error
+		_err = s.Impl.StopScan(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1073,7 +1077,8 @@ func (s *TunerFrontendStub) OnTransaction(
 				_arg_lnb = NewTunerLnbProxy(_lnbBinder)
 			}
 		}
-		_err := s.Impl.SetLnb(ctx, _arg_lnb)
+		var _err error
+		_err = s.Impl.SetLnb(ctx, _arg_lnb)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1098,7 +1103,8 @@ func (s *TunerFrontendStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.LinkCiCamToFrontend(ctx, _arg_ciCamId)
+		var _result int32
+		_result, _err = s.Impl.LinkCiCamToFrontend(ctx, _arg_ciCamId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1121,7 +1127,8 @@ func (s *TunerFrontendStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerFrontendClose:
-		_err := s.Impl.Close(ctx)
+		var _err error
+		_err = s.Impl.Close(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1150,7 +1157,9 @@ func (s *TunerFrontendStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetStatus(ctx, _arg_statusTypes)
+		var _result []tvTuner.FrontendStatus
+		var _err error
+		_result, _err = s.Impl.GetStatus(ctx, _arg_statusTypes)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1168,7 +1177,9 @@ func (s *TunerFrontendStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionITunerFrontendGetFrontendId:
-		_result, _err := s.Impl.GetFrontendId(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetFrontendId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1178,7 +1189,9 @@ func (s *TunerFrontendStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionITunerFrontendGetHardwareInfo:
-		_result, _err := s.Impl.GetHardwareInfo(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetHardwareInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1221,7 +1234,9 @@ func (s *TunerFrontendStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetFrontendStatusReadiness(ctx, _arg_statusTypes)
+		var _result []tvTuner.FrontendStatusReadiness
+		var _err error
+		_result, _err = s.Impl.GetFrontendStatusReadiness(ctx, _arg_statusTypes)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

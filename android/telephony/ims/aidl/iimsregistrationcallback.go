@@ -478,7 +478,8 @@ func (s *ImsRegistrationCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnRegistered(ctx, _arg_attr)
+		var _err error
+		_err = s.Impl.OnRegistered(ctx, _arg_attr)
 		return nil, _err
 	case TransactionIImsRegistrationCallbackOnRegistering:
 		var _arg_attr ims.ImsRegistrationAttributes
@@ -493,7 +494,8 @@ func (s *ImsRegistrationCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnRegistering(ctx, _arg_attr)
+		var _err error
+		_err = s.Impl.OnRegistering(ctx, _arg_attr)
 		return nil, _err
 	case TransactionIImsRegistrationCallbackOnDeregistered:
 		var _arg_info ims.ImsReasonInfo
@@ -597,7 +599,8 @@ func (s *ImsRegistrationCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnSubscriberAssociatedUriChanged(ctx, _arg_uris)
+		var _err error
+		_err = s.Impl.OnSubscriberAssociatedUriChanged(ctx, _arg_uris)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

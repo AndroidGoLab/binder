@@ -762,7 +762,8 @@ func (s *SharedConnectivityServiceStub) OnTransaction(
 				_arg_callback = NewSharedConnectivityCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.RegisterCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.RegisterCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -793,7 +794,8 @@ func (s *SharedConnectivityServiceStub) OnTransaction(
 				_arg_callback = NewSharedConnectivityCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.UnregisterCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.UnregisterCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -824,7 +826,8 @@ func (s *SharedConnectivityServiceStub) OnTransaction(
 				return nil, fmt.Errorf("android.net.wifi.sharedconnectivity.app.HotspotNetwork _arg_network: %w", parcel.ErrIncompleteCodec)
 			}
 		}
-		_err := s.Impl.ConnectHotspotNetwork(ctx, _arg_network)
+		var _err error
+		_err = s.Impl.ConnectHotspotNetwork(ctx, _arg_network)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -843,7 +846,8 @@ func (s *SharedConnectivityServiceStub) OnTransaction(
 				return nil, fmt.Errorf("android.net.wifi.sharedconnectivity.app.HotspotNetwork _arg_network: %w", parcel.ErrIncompleteCodec)
 			}
 		}
-		_err := s.Impl.DisconnectHotspotNetwork(ctx, _arg_network)
+		var _err error
+		_err = s.Impl.DisconnectHotspotNetwork(ctx, _arg_network)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -862,7 +866,8 @@ func (s *SharedConnectivityServiceStub) OnTransaction(
 				return nil, fmt.Errorf("android.net.wifi.sharedconnectivity.app.KnownNetwork _arg_network: %w", parcel.ErrIncompleteCodec)
 			}
 		}
-		_err := s.Impl.ConnectKnownNetwork(ctx, _arg_network)
+		var _err error
+		_err = s.Impl.ConnectKnownNetwork(ctx, _arg_network)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -881,7 +886,8 @@ func (s *SharedConnectivityServiceStub) OnTransaction(
 				return nil, fmt.Errorf("android.net.wifi.sharedconnectivity.app.KnownNetwork _arg_network: %w", parcel.ErrIncompleteCodec)
 			}
 		}
-		_err := s.Impl.ForgetKnownNetwork(ctx, _arg_network)
+		var _err error
+		_err = s.Impl.ForgetKnownNetwork(ctx, _arg_network)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -890,7 +896,9 @@ func (s *SharedConnectivityServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISharedConnectivityServiceGetHotspotNetworks:
-		_result, _err := s.Impl.GetHotspotNetworks(ctx)
+		var _result []app.HotspotNetwork
+		var _err error
+		_result, _err = s.Impl.GetHotspotNetworks(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -907,7 +915,9 @@ func (s *SharedConnectivityServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISharedConnectivityServiceGetKnownNetworks:
-		_result, _err := s.Impl.GetKnownNetworks(ctx)
+		var _result []app.KnownNetwork
+		var _err error
+		_result, _err = s.Impl.GetKnownNetworks(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -924,7 +934,9 @@ func (s *SharedConnectivityServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISharedConnectivityServiceGetSettingsState:
-		_result, _err := s.Impl.GetSettingsState(ctx)
+		var _result *app.SharedConnectivitySettingsState
+		var _err error
+		_result, _err = s.Impl.GetSettingsState(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -937,7 +949,9 @@ func (s *SharedConnectivityServiceStub) OnTransaction(
 		_reply.WriteInt32(0)
 		return _reply, nil
 	case TransactionISharedConnectivityServiceGetHotspotNetworkConnectionStatus:
-		_result, _err := s.Impl.GetHotspotNetworkConnectionStatus(ctx)
+		var _result *app.HotspotNetworkConnectionStatus
+		var _err error
+		_result, _err = s.Impl.GetHotspotNetworkConnectionStatus(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -950,7 +964,9 @@ func (s *SharedConnectivityServiceStub) OnTransaction(
 		_reply.WriteInt32(0)
 		return _reply, nil
 	case TransactionISharedConnectivityServiceGetKnownNetworkConnectionStatus:
-		_result, _err := s.Impl.GetKnownNetworkConnectionStatus(ctx)
+		var _result *app.KnownNetworkConnectionStatus
+		var _err error
+		_result, _err = s.Impl.GetKnownNetworkConnectionStatus(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

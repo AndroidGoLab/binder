@@ -391,7 +391,8 @@ func (s *PdfEditorStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.OpenDocument(ctx, _arg_source)
+		var _result int32
+		_result, _err = s.Impl.OpenDocument(ctx, _arg_source)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -425,7 +426,8 @@ func (s *PdfEditorStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.RemovePages(ctx, _arg_pages)
+		var _err error
+		_err = s.Impl.RemovePages(ctx, _arg_pages)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -446,7 +448,8 @@ func (s *PdfEditorStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ApplyPrintAttributes(ctx, _arg_attributes)
+		var _err error
+		_err = s.Impl.ApplyPrintAttributes(ctx, _arg_attributes)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -468,7 +471,8 @@ func (s *PdfEditorStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPdfEditorCloseDocument:
-		_err := s.Impl.CloseDocument(ctx)
+		var _err error
+		_err = s.Impl.CloseDocument(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

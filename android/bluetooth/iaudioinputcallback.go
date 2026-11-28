@@ -349,13 +349,16 @@ func (s *AudioInputCallbackStub) OnTransaction(
 		_err = s.Impl.OnStateChanged(ctx, _arg_gainSetting, _arg_mute, _arg_gainMode)
 		return nil, _err
 	case TransactionIAudioInputCallbackOnSetGainSettingFailed:
-		_err := s.Impl.OnSetGainSettingFailed(ctx)
+		var _err error
+		_err = s.Impl.OnSetGainSettingFailed(ctx)
 		return nil, _err
 	case TransactionIAudioInputCallbackOnSetGainModeFailed:
-		_err := s.Impl.OnSetGainModeFailed(ctx)
+		var _err error
+		_err = s.Impl.OnSetGainModeFailed(ctx)
 		return nil, _err
 	case TransactionIAudioInputCallbackOnSetMuteFailed:
-		_err := s.Impl.OnSetMuteFailed(ctx)
+		var _err error
+		_err = s.Impl.OnSetMuteFailed(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

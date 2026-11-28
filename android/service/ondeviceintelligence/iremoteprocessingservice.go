@@ -156,7 +156,8 @@ func (s *RemoteProcessingServiceStub) OnTransaction(
 				_arg_callback = NewProcessingUpdateStatusCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.UpdateProcessingState(ctx, _arg_processingState, _arg_callback)
+		var _err error
+		_err = s.Impl.UpdateProcessingState(ctx, _arg_processingState, _arg_callback)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

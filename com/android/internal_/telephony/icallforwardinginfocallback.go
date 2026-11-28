@@ -184,7 +184,8 @@ func (s *CallForwardingInfoCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnCallForwardingInfoAvailable(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.OnCallForwardingInfoAvailable(ctx, _arg_info)
 		return nil, _err
 	case TransactionICallForwardingInfoCallbackOnError:
 		_arg_error_, _err := _data.ReadInt32()

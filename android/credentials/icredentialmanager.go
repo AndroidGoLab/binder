@@ -1226,7 +1226,9 @@ func (s *CredentialManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ExecuteGetCredential(ctx, _arg_request, _arg_callback)
+		var _result os.ICancellationSignal
+		var _err error
+		_result, _err = s.Impl.ExecuteGetCredential(ctx, _arg_request, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1285,7 +1287,9 @@ func (s *CredentialManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ExecutePrepareGetCredential(ctx, _arg_request, _arg_prepareGetCredentialCallback, _arg_getCredentialCallback)
+		var _result os.ICancellationSignal
+		var _err error
+		_result, _err = s.Impl.ExecutePrepareGetCredential(ctx, _arg_request, _arg_prepareGetCredentialCallback, _arg_getCredentialCallback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1334,7 +1338,9 @@ func (s *CredentialManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ExecuteCreateCredential(ctx, _arg_request, _arg_callback)
+		var _result os.ICancellationSignal
+		var _err error
+		_result, _err = s.Impl.ExecuteCreateCredential(ctx, _arg_request, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1391,7 +1397,9 @@ func (s *CredentialManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetCandidateCredentials(ctx, _arg_request, _arg_callback, _arg_clientCallback)
+		var _result os.ICancellationSignal
+		var _err error
+		_result, _err = s.Impl.GetCandidateCredentials(ctx, _arg_request, _arg_callback, _arg_clientCallback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1440,7 +1448,9 @@ func (s *CredentialManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ClearCredentialState(ctx, _arg_request, _arg_callback)
+		var _result os.ICancellationSignal
+		var _err error
+		_result, _err = s.Impl.ClearCredentialState(ctx, _arg_request, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1515,7 +1525,8 @@ func (s *CredentialManagerStub) OnTransaction(
 				_arg_callback = NewSetEnabledProvidersCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.SetEnabledProviders(ctx, _arg_primaryProviders, _arg_providers, _arg_callback)
+		var _err error
+		_err = s.Impl.SetEnabledProviders(ctx, _arg_primaryProviders, _arg_providers, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1551,7 +1562,8 @@ func (s *CredentialManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.RegisterCredentialDescription(ctx, _arg_request)
+		var _err error
+		_err = s.Impl.RegisterCredentialDescription(ctx, _arg_request)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1575,7 +1587,8 @@ func (s *CredentialManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.UnregisterCredentialDescription(ctx, _arg_request)
+		var _err error
+		_err = s.Impl.UnregisterCredentialDescription(ctx, _arg_request)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1599,7 +1612,9 @@ func (s *CredentialManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsEnabledCredentialProviderService(ctx, _arg_componentName)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsEnabledCredentialProviderService(ctx, _arg_componentName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1616,7 +1631,8 @@ func (s *CredentialManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetCredentialProviderServices(ctx, _arg_providerFilter)
+		var _result []CredentialProviderInfo
+		_result, _err = s.Impl.GetCredentialProviderServices(ctx, _arg_providerFilter)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1652,7 +1668,8 @@ func (s *CredentialManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetCredentialProviderServicesForTesting(ctx, _arg_providerFilter)
+		var _result []CredentialProviderInfo
+		_result, _err = s.Impl.GetCredentialProviderServicesForTesting(ctx, _arg_providerFilter)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1684,7 +1701,9 @@ func (s *CredentialManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionICredentialManagerIsServiceEnabled:
-		_result, _err := s.Impl.IsServiceEnabled(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsServiceEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

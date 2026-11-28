@@ -1709,7 +1709,8 @@ func (s *PlatformCompatStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.IsChangeEnabled(ctx, _arg_changeId, _arg_appInfo)
+		var _result bool
+		_result, _err = s.Impl.IsChangeEnabled(ctx, _arg_changeId, _arg_appInfo)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1730,7 +1731,8 @@ func (s *PlatformCompatStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsChangeEnabledByPackageName(ctx, _arg_changeId, _arg_packageName)
+		var _result bool
+		_result, _err = s.Impl.IsChangeEnabledByPackageName(ctx, _arg_changeId, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1748,7 +1750,8 @@ func (s *PlatformCompatStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsChangeEnabledByUid(ctx, _arg_changeId, _arg_uid)
+		var _result bool
+		_result, _err = s.Impl.IsChangeEnabledByUid(ctx, _arg_changeId, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1795,7 +1798,8 @@ func (s *PlatformCompatStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.PutAllOverridesOnReleaseBuilds(ctx, _arg_overridesByPackage)
+		var _err error
+		_err = s.Impl.PutAllOverridesOnReleaseBuilds(ctx, _arg_overridesByPackage)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1862,7 +1866,8 @@ func (s *PlatformCompatStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ClearOverride(ctx, _arg_changeId, _arg_packageName)
+		var _result bool
+		_result, _err = s.Impl.ClearOverride(ctx, _arg_changeId, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1880,7 +1885,8 @@ func (s *PlatformCompatStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ClearOverrideForTest(ctx, _arg_changeId, _arg_packageName)
+		var _result bool
+		_result, _err = s.Impl.ClearOverrideForTest(ctx, _arg_changeId, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1902,7 +1908,8 @@ func (s *PlatformCompatStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.RemoveAllOverridesOnReleaseBuilds(ctx, _arg_overridesToRemoveByPackage)
+		var _err error
+		_err = s.Impl.RemoveAllOverridesOnReleaseBuilds(ctx, _arg_overridesToRemoveByPackage)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1944,7 +1951,8 @@ func (s *PlatformCompatStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.EnableTargetSdkChanges(ctx, _arg_packageName, _arg_targetSdkVersion)
+		var _result int32
+		_result, _err = s.Impl.EnableTargetSdkChanges(ctx, _arg_packageName, _arg_targetSdkVersion)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1962,7 +1970,8 @@ func (s *PlatformCompatStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.DisableTargetSdkChanges(ctx, _arg_packageName, _arg_targetSdkVersion)
+		var _result int32
+		_result, _err = s.Impl.DisableTargetSdkChanges(ctx, _arg_packageName, _arg_targetSdkVersion)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2010,7 +2019,9 @@ func (s *PlatformCompatStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetAppConfig(ctx, _arg_appInfo)
+		var _result CompatibilityChangeConfig
+		var _err error
+		_result, _err = s.Impl.GetAppConfig(ctx, _arg_appInfo)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2023,7 +2034,9 @@ func (s *PlatformCompatStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIPlatformCompatListAllChanges:
-		_result, _err := s.Impl.ListAllChanges(ctx)
+		var _result []CompatibilityChangeInfo
+		var _err error
+		_result, _err = s.Impl.ListAllChanges(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2043,7 +2056,9 @@ func (s *PlatformCompatStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIPlatformCompatListUIChanges:
-		_result, _err := s.Impl.ListUIChanges(ctx)
+		var _result []CompatibilityChangeInfo
+		var _err error
+		_result, _err = s.Impl.ListUIChanges(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2063,7 +2078,9 @@ func (s *PlatformCompatStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIPlatformCompatGetOverrideValidator:
-		_result, _err := s.Impl.GetOverrideValidator(ctx)
+		var _result IOverrideValidator
+		var _err error
+		_result, _err = s.Impl.GetOverrideValidator(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

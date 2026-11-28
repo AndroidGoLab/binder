@@ -267,7 +267,9 @@ func (s *GraphicBufferAllocatorStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.Allocate(ctx, _arg_desc)
+		var _result IGraphicBufferAllocatorAllocation
+		var _err error
+		_result, _err = s.Impl.Allocate(ctx, _arg_desc)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -284,7 +286,8 @@ func (s *GraphicBufferAllocatorStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.Deallocate(ctx, _arg_id)
+		var _result bool
+		_result, _err = s.Impl.Deallocate(ctx, _arg_id)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -294,7 +297,9 @@ func (s *GraphicBufferAllocatorStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIGraphicBufferAllocatorGetWaitableFd:
-		_result, _err := s.Impl.GetWaitableFd(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetWaitableFd(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

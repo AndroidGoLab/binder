@@ -13,8 +13,7 @@ import (
 	"github.com/AndroidGoLab/binder/cmd/bindercli/output"
 	"github.com/spf13/cobra"
 
-	types2 "github.com/AndroidGoLab/binder/android/content/types"
-	"github.com/AndroidGoLab/binder/android/os/types"
+	"github.com/AndroidGoLab/binder/android/content/types"
 	"github.com/AndroidGoLab/binder/com/android/internal_/policy"
 )
 
@@ -369,7 +368,6 @@ func newCmdComAndroidInternalPolicyIKeyguardService() *cobra.Command {
 	cmd.AddCommand(newCmdComAndroidInternalPolicyIKeyguardService_OnScreenTurnedOff())
 	cmd.AddCommand(newCmdComAndroidInternalPolicyIKeyguardService_SetKeyguardEnabled())
 	cmd.AddCommand(newCmdComAndroidInternalPolicyIKeyguardService_OnSystemReady())
-	cmd.AddCommand(newCmdComAndroidInternalPolicyIKeyguardService_DoKeyguardTimeout())
 	cmd.AddCommand(newCmdComAndroidInternalPolicyIKeyguardService_SetSwitchingUser())
 	cmd.AddCommand(newCmdComAndroidInternalPolicyIKeyguardService_SetCurrentUser())
 	cmd.AddCommand(newCmdComAndroidInternalPolicyIKeyguardService_OnBootCompleted())
@@ -1181,51 +1179,6 @@ func newCmdComAndroidInternalPolicyIKeyguardService_OnSystemReady() *cobra.Comma
 	return cmd
 }
 
-func newCmdComAndroidInternalPolicyIKeyguardService_DoKeyguardTimeout() *cobra.Command {
-	cmd := &cobra.Command{
-		Use:   "do-keyguard-timeout",
-		Short: "Call DoKeyguardTimeout(options Bundle)",
-		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := cmd.Context()
-
-			conn, err := conn.Open(ctx, cmd)
-			if err != nil {
-				return err
-			}
-			defer conn.Close(ctx)
-
-			serviceName, _ := cmd.Flags().GetString("service-name")
-			var svc binder.IBinder
-			if serviceName != "" {
-				svc, err = conn.GetService(ctx, serviceName)
-			} else {
-				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.policy.IKeyguardService")
-			}
-			if err != nil {
-				return err
-			}
-
-			svcProxy := policy.NewKeyguardServiceProxy(svc)
-
-			var flagOptions types.Bundle
-
-			err = svcProxy.DoKeyguardTimeout(ctx, flagOptions)
-			if err != nil {
-				return fmt.Errorf("com.android.internal.policy.IKeyguardService.DoKeyguardTimeout: %w", err)
-			}
-
-			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("status", "ok")
-			return nil
-		},
-	}
-
-	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
-
-	return cmd
-}
-
 func newCmdComAndroidInternalPolicyIKeyguardService_SetSwitchingUser() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "set-switching-user",
@@ -1488,7 +1441,7 @@ func newCmdComAndroidInternalPolicyIKeyguardService_DismissKeyguardToLaunch() *c
 
 			svcProxy := policy.NewKeyguardServiceProxy(svc)
 
-			var flagIntentToLaunch types2.Intent
+			var flagIntentToLaunch types.Intent
 
 			err = svcProxy.DismissKeyguardToLaunch(ctx, flagIntentToLaunch)
 			if err != nil {

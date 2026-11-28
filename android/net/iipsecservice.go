@@ -1344,7 +1344,8 @@ func (s *IpSecServiceStub) OnTransaction(
 			}
 			_arg_binder_ = _binderBinder
 		}
-		_result, _err := s.Impl.AllocateSecurityParameterIndex(ctx, _arg_destinationAddress, _arg_requestedSpi, _arg_binder_)
+		var _result IpSecSpiResponse
+		_result, _err = s.Impl.AllocateSecurityParameterIndex(ctx, _arg_destinationAddress, _arg_requestedSpi, _arg_binder_)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1394,7 +1395,8 @@ func (s *IpSecServiceStub) OnTransaction(
 			}
 			_arg_binder_ = _binderBinder
 		}
-		_result, _err := s.Impl.OpenUdpEncapsulationSocket(ctx, _arg_port, _arg_binder_)
+		var _result *IpSecUdpEncapResponse
+		_result, _err = s.Impl.OpenUdpEncapsulationSocket(ctx, _arg_port, _arg_binder_)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1463,7 +1465,8 @@ func (s *IpSecServiceStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CreateTunnelInterface(ctx, _arg_localAddr, _arg_remoteAddr, _arg_underlyingNetwork, _arg_binder_)
+		var _result IpSecTunnelInterfaceResponse
+		_result, _err = s.Impl.CreateTunnelInterface(ctx, _arg_localAddr, _arg_remoteAddr, _arg_underlyingNetwork, _arg_binder_)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1605,7 +1608,9 @@ func (s *IpSecServiceStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CreateTransform(ctx, _arg_c, _arg_binder_)
+		var _result IpSecTransformResponse
+		var _err error
+		_result, _err = s.Impl.CreateTransform(ctx, _arg_c, _arg_binder_)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1671,7 +1676,8 @@ func (s *IpSecServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetTransformState(ctx, _arg_transformId)
+		var _result *IpSecTransformState
+		_result, _err = s.Impl.GetTransformState(ctx, _arg_transformId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

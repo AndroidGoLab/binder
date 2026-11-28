@@ -144,7 +144,8 @@ func (s *DirectReportChannelStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_rate := sensors.ISensorsRateLevel(_raw_rate)
-		_result, _err := s.Impl.Configure(ctx, _arg_sensorHandle, _arg_rate)
+		var _result int32
+		_result, _err = s.Impl.Configure(ctx, _arg_sensorHandle, _arg_rate)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

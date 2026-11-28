@@ -2922,7 +2922,9 @@ func (s *BluetoothVolumeControlStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetConnectedDevices(ctx, _arg_attributionSource)
+		var _result []BluetoothDevice
+		var _err error
+		_result, _err = s.Impl.GetConnectedDevices(ctx, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2985,7 +2987,9 @@ func (s *BluetoothVolumeControlStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetDevicesMatchingConnectionStates(ctx, _arg_states, _arg_attributionSource)
+		var _result []BluetoothDevice
+		var _err error
+		_result, _err = s.Impl.GetDevicesMatchingConnectionStates(ctx, _arg_states, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3041,7 +3045,9 @@ func (s *BluetoothVolumeControlStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetConnectionState(ctx, _arg_device, _arg_attributionSource)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetConnectionState(ctx, _arg_device, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3091,7 +3097,8 @@ func (s *BluetoothVolumeControlStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.SetConnectionPolicy(ctx, _arg_device, _arg_connectionPolicy, _arg_attributionSource)
+		var _result bool
+		_result, _err = s.Impl.SetConnectionPolicy(ctx, _arg_device, _arg_connectionPolicy, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3137,7 +3144,9 @@ func (s *BluetoothVolumeControlStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetConnectionPolicy(ctx, _arg_device, _arg_attributionSource)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetConnectionPolicy(ctx, _arg_device, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3183,7 +3192,9 @@ func (s *BluetoothVolumeControlStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.IsVolumeOffsetAvailable(ctx, _arg_device, _arg_attributionSource)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsVolumeOffsetAvailable(ctx, _arg_device, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3229,7 +3240,9 @@ func (s *BluetoothVolumeControlStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetNumberOfVolumeOffsetInstances(ctx, _arg_device, _arg_attributionSource)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetNumberOfVolumeOffsetInstances(ctx, _arg_device, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3343,7 +3356,8 @@ func (s *BluetoothVolumeControlStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.RegisterCallback(ctx, _arg_callback, _arg_attributionSource)
+		var _err error
+		_err = s.Impl.RegisterCallback(ctx, _arg_callback, _arg_attributionSource)
 		return nil, _err
 	case TransactionIBluetoothVolumeControlUnregisterCallback:
 		var _arg_callback IBluetoothVolumeControlCallback
@@ -3368,7 +3382,8 @@ func (s *BluetoothVolumeControlStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.UnregisterCallback(ctx, _arg_callback, _arg_attributionSource)
+		var _err error
+		_err = s.Impl.UnregisterCallback(ctx, _arg_callback, _arg_attributionSource)
 		return nil, _err
 	case TransactionIBluetoothVolumeControlNotifyNewRegisteredCallback:
 		var _arg_callback IBluetoothVolumeControlCallback
@@ -3393,7 +3408,8 @@ func (s *BluetoothVolumeControlStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.NotifyNewRegisteredCallback(ctx, _arg_callback, _arg_attributionSource)
+		var _err error
+		_err = s.Impl.NotifyNewRegisteredCallback(ctx, _arg_callback, _arg_attributionSource)
 		return nil, _err
 	case TransactionIBluetoothVolumeControlGetNumberOfAudioInputControlServices:
 		var _arg_attributionSource content.AttributionSource
@@ -3420,7 +3436,9 @@ func (s *BluetoothVolumeControlStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetNumberOfAudioInputControlServices(ctx, _arg_attributionSource, _arg_device)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetNumberOfAudioInputControlServices(ctx, _arg_attributionSource, _arg_device)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3552,7 +3570,8 @@ func (s *BluetoothVolumeControlStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAudioInputGainSettingUnit(ctx, _arg_attributionSource, _arg_device, _arg_instanceId)
+		var _result int32
+		_result, _err = s.Impl.GetAudioInputGainSettingUnit(ctx, _arg_attributionSource, _arg_device, _arg_instanceId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3602,7 +3621,8 @@ func (s *BluetoothVolumeControlStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAudioInputGainSettingMin(ctx, _arg_attributionSource, _arg_device, _arg_instanceId)
+		var _result int32
+		_result, _err = s.Impl.GetAudioInputGainSettingMin(ctx, _arg_attributionSource, _arg_device, _arg_instanceId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3652,7 +3672,8 @@ func (s *BluetoothVolumeControlStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAudioInputGainSettingMax(ctx, _arg_attributionSource, _arg_device, _arg_instanceId)
+		var _result int32
+		_result, _err = s.Impl.GetAudioInputGainSettingMax(ctx, _arg_attributionSource, _arg_device, _arg_instanceId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3702,7 +3723,8 @@ func (s *BluetoothVolumeControlStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAudioInputDescription(ctx, _arg_attributionSource, _arg_device, _arg_instanceId)
+		var _result string
+		_result, _err = s.Impl.GetAudioInputDescription(ctx, _arg_attributionSource, _arg_device, _arg_instanceId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3752,7 +3774,8 @@ func (s *BluetoothVolumeControlStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsAudioInputDescriptionWritable(ctx, _arg_attributionSource, _arg_device, _arg_instanceId)
+		var _result bool
+		_result, _err = s.Impl.IsAudioInputDescriptionWritable(ctx, _arg_attributionSource, _arg_device, _arg_instanceId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3806,7 +3829,8 @@ func (s *BluetoothVolumeControlStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetAudioInputDescription(ctx, _arg_attributionSource, _arg_device, _arg_instanceId, _arg_description)
+		var _result bool
+		_result, _err = s.Impl.SetAudioInputDescription(ctx, _arg_attributionSource, _arg_device, _arg_instanceId, _arg_description)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3856,7 +3880,8 @@ func (s *BluetoothVolumeControlStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAudioInputStatus(ctx, _arg_attributionSource, _arg_device, _arg_instanceId)
+		var _result int32
+		_result, _err = s.Impl.GetAudioInputStatus(ctx, _arg_attributionSource, _arg_device, _arg_instanceId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3906,7 +3931,8 @@ func (s *BluetoothVolumeControlStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAudioInputType(ctx, _arg_attributionSource, _arg_device, _arg_instanceId)
+		var _result int32
+		_result, _err = s.Impl.GetAudioInputType(ctx, _arg_attributionSource, _arg_device, _arg_instanceId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3956,7 +3982,8 @@ func (s *BluetoothVolumeControlStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAudioInputGainSetting(ctx, _arg_attributionSource, _arg_device, _arg_instanceId)
+		var _result int32
+		_result, _err = s.Impl.GetAudioInputGainSetting(ctx, _arg_attributionSource, _arg_device, _arg_instanceId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4010,7 +4037,8 @@ func (s *BluetoothVolumeControlStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetAudioInputGainSetting(ctx, _arg_attributionSource, _arg_device, _arg_instanceId, _arg_gainSetting)
+		var _result bool
+		_result, _err = s.Impl.SetAudioInputGainSetting(ctx, _arg_attributionSource, _arg_device, _arg_instanceId, _arg_gainSetting)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4060,7 +4088,8 @@ func (s *BluetoothVolumeControlStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAudioInputGainMode(ctx, _arg_attributionSource, _arg_device, _arg_instanceId)
+		var _result int32
+		_result, _err = s.Impl.GetAudioInputGainMode(ctx, _arg_attributionSource, _arg_device, _arg_instanceId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4114,7 +4143,8 @@ func (s *BluetoothVolumeControlStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetAudioInputGainMode(ctx, _arg_attributionSource, _arg_device, _arg_instanceId, _arg_gainMode)
+		var _result bool
+		_result, _err = s.Impl.SetAudioInputGainMode(ctx, _arg_attributionSource, _arg_device, _arg_instanceId, _arg_gainMode)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4164,7 +4194,8 @@ func (s *BluetoothVolumeControlStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAudioInputMute(ctx, _arg_attributionSource, _arg_device, _arg_instanceId)
+		var _result int32
+		_result, _err = s.Impl.GetAudioInputMute(ctx, _arg_attributionSource, _arg_device, _arg_instanceId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4218,7 +4249,8 @@ func (s *BluetoothVolumeControlStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetAudioInputMute(ctx, _arg_attributionSource, _arg_device, _arg_instanceId, _arg_mute)
+		var _result bool
+		_result, _err = s.Impl.SetAudioInputMute(ctx, _arg_attributionSource, _arg_device, _arg_instanceId, _arg_mute)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

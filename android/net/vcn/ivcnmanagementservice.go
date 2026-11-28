@@ -794,7 +794,8 @@ func (s *VcnManagementServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetConfiguredSubscriptionGroups(ctx, _arg_opPkgName)
+		var _result []os.ParcelUuid
+		_result, _err = s.Impl.GetConfiguredSubscriptionGroups(ctx, _arg_opPkgName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -824,7 +825,8 @@ func (s *VcnManagementServiceStub) OnTransaction(
 				_arg_listener = NewVcnUnderlyingNetworkPolicyListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.AddVcnUnderlyingNetworkPolicyListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.AddVcnUnderlyingNetworkPolicyListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -855,7 +857,8 @@ func (s *VcnManagementServiceStub) OnTransaction(
 				_arg_listener = NewVcnUnderlyingNetworkPolicyListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.RemoveVcnUnderlyingNetworkPolicyListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.RemoveVcnUnderlyingNetworkPolicyListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -896,7 +899,9 @@ func (s *VcnManagementServiceStub) OnTransaction(
 				return nil, fmt.Errorf("android.net.LinkProperties _arg_lp: %w", parcel.ErrIncompleteCodec)
 			}
 		}
-		_result, _err := s.Impl.GetUnderlyingNetworkPolicy(ctx, _arg_nc, _arg_lp)
+		var _result VcnUnderlyingNetworkPolicy
+		var _err error
+		_result, _err = s.Impl.GetUnderlyingNetworkPolicy(ctx, _arg_nc, _arg_lp)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -966,7 +971,8 @@ func (s *VcnManagementServiceStub) OnTransaction(
 				_arg_callback = NewVcnStatusCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.UnregisterVcnStatusCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.UnregisterVcnStatusCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

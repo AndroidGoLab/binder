@@ -1248,7 +1248,7 @@ func newCmdAndroidHardwareUsbIUsbManager_GetDeviceList() *cobra.Command {
 			svcProxy := usb.NewUsbManagerProxy(svc)
 
 			var flagDevices os2.Bundle
-			err = svcProxy.GetDeviceList(ctx, &flagDevices)
+			flagDevices, err = svcProxy.GetDeviceList(ctx)
 			if err != nil {
 				return fmt.Errorf("android.hardware.usb.IUsbManager.GetDeviceList: %w", err)
 			}

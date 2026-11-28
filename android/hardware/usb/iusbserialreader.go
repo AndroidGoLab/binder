@@ -133,7 +133,8 @@ func (s *UsbSerialReaderStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetSerial(ctx, _arg_packageName)
+		var _result string
+		_result, _err = s.Impl.GetSerial(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

@@ -38,7 +38,7 @@ type ITvInput interface {
 	OpenStream(ctx context.Context, deviceId int32, streamId int32) (common.NativeHandle, error)
 	SetCallback(ctx context.Context, callback ITvInputCallback) error
 	SetTvMessageEnabled(ctx context.Context, deviceId int32, streamId int32, type_ TvMessageEventType, enabled bool) error
-	GetTvMessageQueueDesc(ctx context.Context, queue *fmq.MQDescriptor, deviceId int32, streamId int32) error
+	GetTvMessageQueueDesc(ctx context.Context, deviceId int32, streamId int32) (fmq.MQDescriptor, error)
 }
 
 const (
@@ -441,13 +441,9 @@ func (p *TvInputProxy) SetTvMessageEnabled(
 
 func (p *TvInputProxy) GetTvMessageQueueDesc(
 	ctx context.Context,
-	queue *fmq.MQDescriptor,
 	deviceId int32,
 	streamId int32,
-) (_err error) {
-	if queue == nil {
-		return fmt.Errorf("%s: nil queue destination", DescriptorITvInput+"."+MethodITvInputGetTvMessageQueueDesc)
-	}
+) (_outQueue fmq.MQDescriptor, _err error) {
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -471,7 +467,7 @@ func (p *TvInputProxy) GetTvMessageQueueDesc(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
-					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInput+"."+MethodITvInputGetTvMessageQueueDesc, _di, _err)
+					return _outQueue, fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInput+"."+MethodITvInputGetTvMessageQueueDesc, _di, _err)
 				}
 			case 0:
 			case 1:
@@ -484,7 +480,7 @@ func (p *TvInputProxy) GetTvMessageQueueDesc(
 
 	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorITvInput, MethodITvInputGetTvMessageQueueDesc, TransactionITvInputGetTvMessageQueueDesc)
 	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInput, MethodITvInputGetTvMessageQueueDesc, _err)
+		return _outQueue, fmt.Errorf("resolving %s.%s: %w", DescriptorITvInput, MethodITvInputGetTvMessageQueueDesc, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
@@ -497,24 +493,24 @@ func (p *TvInputProxy) GetTvMessageQueueDesc(
 		}()
 	}
 	if _err != nil {
-		return _err
+		return _outQueue, _err
 	}
 	if !_replyOwned {
-		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInput+"."+MethodITvInputGetTvMessageQueueDesc)
+		return _outQueue, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITvInput+"."+MethodITvInputGetTvMessageQueueDesc)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _err
+		return _outQueue, _err
 	}
 	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _err
+				return _outQueue, _err
 			}
 			if _nullInd != 0 {
-				if _err = (*queue).UnmarshalParcel(_reply); _err != nil {
-					return _err
+				if _err = _outQueue.UnmarshalParcel(_reply); _err != nil {
+					return _outQueue, _err
 				}
 			}
 		}
@@ -525,11 +521,11 @@ func (p *TvInputProxy) GetTvMessageQueueDesc(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _err
+						return _outQueue, _err
 					}
 					if _nullInd != 0 {
-						if _err = (*queue).UnmarshalParcel(_reply); _err != nil {
-							return _err
+						if _err = _outQueue.UnmarshalParcel(_reply); _err != nil {
+							return _outQueue, _err
 						}
 					}
 				}
@@ -537,7 +533,7 @@ func (p *TvInputProxy) GetTvMessageQueueDesc(
 		}
 	}
 
-	return nil
+	return _outQueue, nil
 }
 
 // TvInputStub dispatches incoming binder transactions
@@ -585,7 +581,8 @@ func (s *TvInputStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetStreamConfigurations(ctx, _arg_deviceId)
+		var _result []TvStreamConfig
+		_result, _err = s.Impl.GetStreamConfigurations(ctx, _arg_deviceId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -611,7 +608,8 @@ func (s *TvInputStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.OpenStream(ctx, _arg_deviceId, _arg_streamId)
+		var _result common.NativeHandle
+		_result, _err = s.Impl.OpenStream(ctx, _arg_deviceId, _arg_streamId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -634,7 +632,8 @@ func (s *TvInputStub) OnTransaction(
 				_arg_callback = NewTvInputCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.SetCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.SetCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -681,7 +680,6 @@ func (s *TvInputStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITvInputGetTvMessageQueueDesc:
-		var _arg_queue fmq.MQDescriptor
 		_arg_deviceId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -690,7 +688,8 @@ func (s *TvInputStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_err = s.Impl.GetTvMessageQueueDesc(ctx, &_arg_queue, _arg_deviceId, _arg_streamId)
+		var _arg_queue fmq.MQDescriptor
+		_arg_queue, _err = s.Impl.GetTvMessageQueueDesc(ctx, _arg_deviceId, _arg_streamId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -716,7 +715,7 @@ type ITvInputServer interface {
 	OpenStream(ctx context.Context, deviceId int32, streamId int32) (common.NativeHandle, error)
 	SetCallback(ctx context.Context, callback ITvInputCallback) error
 	SetTvMessageEnabled(ctx context.Context, deviceId int32, streamId int32, type_ TvMessageEventType, enabled bool) error
-	GetTvMessageQueueDesc(ctx context.Context, queue *fmq.MQDescriptor, deviceId int32, streamId int32) error
+	GetTvMessageQueueDesc(ctx context.Context, deviceId int32, streamId int32) (fmq.MQDescriptor, error)
 }
 
 type tvInputStubWrapper struct {
@@ -770,11 +769,10 @@ func (w *tvInputStubWrapper) SetTvMessageEnabled(
 
 func (w *tvInputStubWrapper) GetTvMessageQueueDesc(
 	ctx context.Context,
-	queue *fmq.MQDescriptor,
 	deviceId int32,
 	streamId int32,
-) error {
-	return w.impl.GetTvMessageQueueDesc(ctx, queue, deviceId, streamId)
+) (fmq.MQDescriptor, error) {
+	return w.impl.GetTvMessageQueueDesc(ctx, deviceId, streamId)
 }
 
 var _ ITvInput = (*tvInputStubWrapper)(nil)

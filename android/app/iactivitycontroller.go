@@ -555,7 +555,8 @@ func (s *ActivityControllerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ActivityStarting(ctx, _arg_intent, _arg_pkg)
+		var _result bool
+		_result, _err = s.Impl.ActivityStarting(ctx, _arg_intent, _arg_pkg)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -581,7 +582,8 @@ func (s *ActivityControllerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ActivityResuming(ctx, _arg_pkg)
+		var _result bool
+		_result, _err = s.Impl.ActivityResuming(ctx, _arg_pkg)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -615,7 +617,8 @@ func (s *ActivityControllerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.AppCrashed(ctx, _arg_processName, _arg_pid, _arg_shortMsg, _arg_longMsg, _arg_timeMillis, _arg_stackTrace)
+		var _result bool
+		_result, _err = s.Impl.AppCrashed(ctx, _arg_processName, _arg_pid, _arg_shortMsg, _arg_longMsg, _arg_timeMillis, _arg_stackTrace)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -637,7 +640,8 @@ func (s *ActivityControllerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.AppEarlyNotResponding(ctx, _arg_processName, _arg_pid, _arg_annotation)
+		var _result int32
+		_result, _err = s.Impl.AppEarlyNotResponding(ctx, _arg_processName, _arg_pid, _arg_annotation)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -659,7 +663,8 @@ func (s *ActivityControllerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.AppNotResponding(ctx, _arg_processName, _arg_pid, _arg_processStats)
+		var _result int32
+		_result, _err = s.Impl.AppNotResponding(ctx, _arg_processName, _arg_pid, _arg_processStats)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -673,7 +678,8 @@ func (s *ActivityControllerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SystemNotResponding(ctx, _arg_msg)
+		var _result int32
+		_result, _err = s.Impl.SystemNotResponding(ctx, _arg_msg)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

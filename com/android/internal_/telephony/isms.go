@@ -3237,7 +3237,8 @@ func (s *SmsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAllMessagesFromIccEfForSubscriber(ctx, _arg_subId, _arg_callingPkg)
+		var _result []SmsRawData
+		_result, _err = s.Impl.GetAllMessagesFromIccEfForSubscriber(ctx, _arg_subId, _arg_callingPkg)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3281,7 +3282,8 @@ func (s *SmsStub) OnTransaction(
 			}
 			_arg_pdu = _bytes
 		}
-		_result, _err := s.Impl.UpdateMessageOnIccEfForSubscriber(ctx, _arg_subId, _arg_callingPkg, _arg_messageIndex, _arg_newStatus, _arg_pdu)
+		var _result bool
+		_result, _err = s.Impl.UpdateMessageOnIccEfForSubscriber(ctx, _arg_subId, _arg_callingPkg, _arg_messageIndex, _arg_newStatus, _arg_pdu)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3319,7 +3321,8 @@ func (s *SmsStub) OnTransaction(
 			}
 			_arg_smsc = _bytes
 		}
-		_result, _err := s.Impl.CopyMessageToIccEfForSubscriber(ctx, _arg_subId, _arg_callingPkg, _arg_status, _arg_pdu, _arg_smsc)
+		var _result bool
+		_result, _err = s.Impl.CopyMessageToIccEfForSubscriber(ctx, _arg_subId, _arg_callingPkg, _arg_status, _arg_pdu, _arg_smsc)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3869,7 +3872,8 @@ func (s *SmsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.EnableCellBroadcastForSubscriber(ctx, _arg_subId, _arg_messageIdentifier, _arg_ranType)
+		var _result bool
+		_result, _err = s.Impl.EnableCellBroadcastForSubscriber(ctx, _arg_subId, _arg_messageIdentifier, _arg_ranType)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3891,7 +3895,8 @@ func (s *SmsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.DisableCellBroadcastForSubscriber(ctx, _arg_subId, _arg_messageIdentifier, _arg_ranType)
+		var _result bool
+		_result, _err = s.Impl.DisableCellBroadcastForSubscriber(ctx, _arg_subId, _arg_messageIdentifier, _arg_ranType)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3917,7 +3922,8 @@ func (s *SmsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.EnableCellBroadcastRangeForSubscriber(ctx, _arg_subId, _arg_startMessageId, _arg_endMessageId, _arg_ranType)
+		var _result bool
+		_result, _err = s.Impl.EnableCellBroadcastRangeForSubscriber(ctx, _arg_subId, _arg_startMessageId, _arg_endMessageId, _arg_ranType)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3943,7 +3949,8 @@ func (s *SmsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.DisableCellBroadcastRangeForSubscriber(ctx, _arg_subId, _arg_startMessageId, _arg_endMessageId, _arg_ranType)
+		var _result bool
+		_result, _err = s.Impl.DisableCellBroadcastRangeForSubscriber(ctx, _arg_subId, _arg_startMessageId, _arg_endMessageId, _arg_ranType)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3957,7 +3964,8 @@ func (s *SmsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetPremiumSmsPermission(ctx, _arg_packageName)
+		var _result int32
+		_result, _err = s.Impl.GetPremiumSmsPermission(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3975,7 +3983,8 @@ func (s *SmsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetPremiumSmsPermissionForSubscriber(ctx, _arg_subId, _arg_packageName)
+		var _result int32
+		_result, _err = s.Impl.GetPremiumSmsPermissionForSubscriber(ctx, _arg_subId, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4027,7 +4036,8 @@ func (s *SmsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsImsSmsSupportedForSubscriber(ctx, _arg_subId)
+		var _result bool
+		_result, _err = s.Impl.IsImsSmsSupportedForSubscriber(ctx, _arg_subId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4041,7 +4051,8 @@ func (s *SmsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsSmsSimPickActivityNeeded(ctx, _arg_subId)
+		var _result bool
+		_result, _err = s.Impl.IsSmsSimPickActivityNeeded(ctx, _arg_subId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4051,7 +4062,9 @@ func (s *SmsStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionISmsGetPreferredSmsSubscription:
-		_result, _err := s.Impl.GetPreferredSmsSubscription(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetPreferredSmsSubscription(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4065,7 +4078,8 @@ func (s *SmsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetImsSmsFormatForSubscriber(ctx, _arg_subId)
+		var _result string
+		_result, _err = s.Impl.GetImsSmsFormatForSubscriber(ctx, _arg_subId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4075,7 +4089,9 @@ func (s *SmsStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionISmsIsSMSPromptEnabled:
-		_result, _err := s.Impl.IsSMSPromptEnabled(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsSMSPromptEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4259,7 +4275,8 @@ func (s *SmsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetCarrierConfigValuesForSubscriber(ctx, _arg_subId)
+		var _result osTypes.Bundle
+		_result, _err = s.Impl.GetCarrierConfigValuesForSubscriber(ctx, _arg_subId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4304,7 +4321,8 @@ func (s *SmsStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.CreateAppSpecificSmsToken(ctx, _arg_subId, _arg_callingPkg, _arg_intent)
+		var _result string
+		_result, _err = s.Impl.CreateAppSpecificSmsToken(ctx, _arg_subId, _arg_callingPkg, _arg_intent)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4350,7 +4368,8 @@ func (s *SmsStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.CreateAppSpecificSmsTokenWithPackageInfo(ctx, _arg_subId, _arg_callingPkg, _arg_prefixes, _arg_intent)
+		var _result string
+		_result, _err = s.Impl.CreateAppSpecificSmsTokenWithPackageInfo(ctx, _arg_subId, _arg_callingPkg, _arg_prefixes, _arg_intent)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4421,7 +4440,8 @@ func (s *SmsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CheckSmsShortCodeDestination(ctx, _arg_subId, _arg_callingApk, _arg_destAddress, _arg_countryIso)
+		var _result int32
+		_result, _err = s.Impl.CheckSmsShortCodeDestination(ctx, _arg_subId, _arg_callingApk, _arg_destAddress, _arg_countryIso)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4438,7 +4458,8 @@ func (s *SmsStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetSmscAddressFromIccEfForSubscriber(ctx, _arg_subId)
+		var _result string
+		_result, _err = s.Impl.GetSmscAddressFromIccEfForSubscriber(ctx, _arg_subId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4459,7 +4480,8 @@ func (s *SmsStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetSmscAddressOnIccEfForSubscriber(ctx, _arg_smsc, _arg_subId)
+		var _result bool
+		_result, _err = s.Impl.SetSmscAddressOnIccEfForSubscriber(ctx, _arg_smsc, _arg_subId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4473,7 +4495,8 @@ func (s *SmsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetSmsCapacityOnIccForSubscriber(ctx, _arg_subId)
+		var _result int32
+		_result, _err = s.Impl.GetSmsCapacityOnIccForSubscriber(ctx, _arg_subId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4487,7 +4510,8 @@ func (s *SmsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ResetAllCellBroadcastRanges(ctx, _arg_subId)
+		var _result bool
+		_result, _err = s.Impl.ResetAllCellBroadcastRanges(ctx, _arg_subId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4501,7 +4525,8 @@ func (s *SmsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetWapMessageSize(ctx, _arg_locationUrl)
+		var _result int64
+		_result, _err = s.Impl.GetWapMessageSize(ctx, _arg_locationUrl)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

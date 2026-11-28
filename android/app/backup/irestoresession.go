@@ -533,7 +533,9 @@ func (s *RestoreSessionStub) OnTransaction(
 				_arg_monitor = NewBackupManagerMonitorProxy(_monitorBinder)
 			}
 		}
-		_result, _err := s.Impl.GetAvailableRestoreSets(ctx, _arg_observer, _arg_monitor)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetAvailableRestoreSets(ctx, _arg_observer, _arg_monitor)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -579,7 +581,8 @@ func (s *RestoreSessionStub) OnTransaction(
 				_arg_monitor = NewBackupManagerMonitorProxy(_monitorBinder)
 			}
 		}
-		_result, _err := s.Impl.RestoreAll(ctx, _arg_token, _arg_observer, _arg_monitor)
+		var _result int32
+		_result, _err = s.Impl.RestoreAll(ctx, _arg_token, _arg_observer, _arg_monitor)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -644,7 +647,8 @@ func (s *RestoreSessionStub) OnTransaction(
 				_arg_monitor = NewBackupManagerMonitorProxy(_monitorBinder)
 			}
 		}
-		_result, _err := s.Impl.RestorePackages(ctx, _arg_token, _arg_observer, _arg_packages, _arg_monitor)
+		var _result int32
+		_result, _err = s.Impl.RestorePackages(ctx, _arg_token, _arg_observer, _arg_packages, _arg_monitor)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -690,7 +694,8 @@ func (s *RestoreSessionStub) OnTransaction(
 				_arg_monitor = NewBackupManagerMonitorProxy(_monitorBinder)
 			}
 		}
-		_result, _err := s.Impl.RestorePackage(ctx, _arg_packageName, _arg_observer, _arg_monitor)
+		var _result int32
+		_result, _err = s.Impl.RestorePackage(ctx, _arg_packageName, _arg_observer, _arg_monitor)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -712,7 +717,8 @@ func (s *RestoreSessionStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIRestoreSessionEndRestoreSession:
-		_err := s.Impl.EndRestoreSession(ctx)
+		var _err error
+		_err = s.Impl.EndRestoreSession(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

@@ -316,7 +316,8 @@ func (s *QuickAccessWalletServiceCallbacksStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnGetWalletCardsSuccess(ctx, _arg_response)
+		var _err error
+		_err = s.Impl.OnGetWalletCardsSuccess(ctx, _arg_response)
 		return nil, _err
 	case TransactionIQuickAccessWalletServiceCallbacksOnGetWalletCardsFailure:
 		var _arg_error_ GetWalletCardsError
@@ -331,7 +332,8 @@ func (s *QuickAccessWalletServiceCallbacksStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnGetWalletCardsFailure(ctx, _arg_error_)
+		var _err error
+		_err = s.Impl.OnGetWalletCardsFailure(ctx, _arg_error_)
 		return nil, _err
 	case TransactionIQuickAccessWalletServiceCallbacksOnWalletServiceEvent:
 		var _arg_event WalletServiceEvent
@@ -346,7 +348,8 @@ func (s *QuickAccessWalletServiceCallbacksStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnWalletServiceEvent(ctx, _arg_event)
+		var _err error
+		_err = s.Impl.OnWalletServiceEvent(ctx, _arg_event)
 		return nil, _err
 	case TransactionIQuickAccessWalletServiceCallbacksOnTargetActivityPendingIntentReceived:
 		var _arg_pendingIntent app.PendingIntent
@@ -361,7 +364,8 @@ func (s *QuickAccessWalletServiceCallbacksStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnTargetActivityPendingIntentReceived(ctx, _arg_pendingIntent)
+		var _err error
+		_err = s.Impl.OnTargetActivityPendingIntentReceived(ctx, _arg_pendingIntent)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

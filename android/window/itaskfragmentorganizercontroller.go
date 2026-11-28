@@ -732,7 +732,8 @@ func (s *TaskFragmentOrganizerControllerStub) OnTransaction(
 				_arg_organizer = NewTaskFragmentOrganizerProxy(_organizerBinder)
 			}
 		}
-		_err := s.Impl.UnregisterOrganizer(ctx, _arg_organizer)
+		var _err error
+		_err = s.Impl.UnregisterOrganizer(ctx, _arg_organizer)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -775,7 +776,8 @@ func (s *TaskFragmentOrganizerControllerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.RegisterRemoteAnimations(ctx, _arg_organizer, _arg_definition)
+		var _err error
+		_err = s.Impl.RegisterRemoteAnimations(ctx, _arg_organizer, _arg_definition)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -806,7 +808,8 @@ func (s *TaskFragmentOrganizerControllerStub) OnTransaction(
 				_arg_organizer = NewTaskFragmentOrganizerProxy(_organizerBinder)
 			}
 		}
-		_err := s.Impl.UnregisterRemoteAnimations(ctx, _arg_organizer)
+		var _err error
+		_err = s.Impl.UnregisterRemoteAnimations(ctx, _arg_organizer)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -835,7 +838,9 @@ func (s *TaskFragmentOrganizerControllerStub) OnTransaction(
 			}
 			_arg_activityToken = _activityTokenBinder
 		}
-		_result, _err := s.Impl.IsActivityEmbedded(ctx, _arg_activityToken)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsActivityEmbedded(ctx, _arg_activityToken)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

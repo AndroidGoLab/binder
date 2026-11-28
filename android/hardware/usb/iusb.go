@@ -600,7 +600,8 @@ func (s *UsbStub) OnTransaction(
 				_arg_callback = NewUsbCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.SetCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.SetCallback(ctx, _arg_callback)
 		return nil, _err
 	case TransactionIUsbSwitchRole:
 		_arg_portName, _err := _data.ReadString16()

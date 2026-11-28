@@ -7294,7 +7294,9 @@ func (s *UserManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetCredentialOwnerProfile(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetCredentialOwnerProfile(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7307,7 +7309,9 @@ func (s *UserManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetProfileParentId(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetProfileParentId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7329,7 +7333,8 @@ func (s *UserManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CreateUserWithThrow(ctx, _arg_name, _arg_userType, _arg_flags)
+		var _result types.UserInfo
+		_result, _err = s.Impl.CreateUserWithThrow(ctx, _arg_name, _arg_userType, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7346,7 +7351,8 @@ func (s *UserManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.PreCreateUserWithThrow(ctx, _arg_userType)
+		var _result types.UserInfo
+		_result, _err = s.Impl.PreCreateUserWithThrow(ctx, _arg_userType)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7393,7 +7399,8 @@ func (s *UserManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.CreateProfileForUserWithThrow(ctx, _arg_name, _arg_userType, _arg_flags, _arg_disallowedPackages)
+		var _result types.UserInfo
+		_result, _err = s.Impl.CreateProfileForUserWithThrow(ctx, _arg_name, _arg_userType, _arg_flags, _arg_disallowedPackages)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7414,7 +7421,8 @@ func (s *UserManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CreateRestrictedProfileWithThrow(ctx, _arg_name, _arg_parentUserHandle)
+		var _result types.UserInfo
+		_result, _err = s.Impl.CreateRestrictedProfileWithThrow(ctx, _arg_name, _arg_parentUserHandle)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7431,7 +7439,8 @@ func (s *UserManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetPreInstallableSystemPackages(ctx, _arg_userType)
+		var _result []string
+		_result, _err = s.Impl.GetPreInstallableSystemPackages(ctx, _arg_userType)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7451,7 +7460,8 @@ func (s *UserManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.SetUserEnabled(ctx)
+		var _err error
+		_err = s.Impl.SetUserEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7463,7 +7473,8 @@ func (s *UserManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.SetUserAdmin(ctx)
+		var _err error
+		_err = s.Impl.SetUserAdmin(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7475,7 +7486,8 @@ func (s *UserManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.RevokeUserAdmin(ctx)
+		var _err error
+		_err = s.Impl.RevokeUserAdmin(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7487,7 +7499,8 @@ func (s *UserManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.EvictCredentialEncryptionKey(ctx)
+		var _err error
+		_err = s.Impl.EvictCredentialEncryptionKey(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7499,7 +7512,9 @@ func (s *UserManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.RemoveUser(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.RemoveUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7512,7 +7527,9 @@ func (s *UserManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.RemoveUserEvenWhenDisallowed(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.RemoveUserEvenWhenDisallowed(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7553,7 +7570,8 @@ func (s *UserManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetUserIcon(ctx, _arg_icon)
+		var _err error
+		_err = s.Impl.SetUserIcon(ctx, _arg_icon)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7565,7 +7583,9 @@ func (s *UserManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetUserIcon(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetUserIcon(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7575,7 +7595,9 @@ func (s *UserManagerStub) OnTransaction(
 		_reply.WriteParcelFileDescriptor(_result)
 		return _reply, nil
 	case TransactionIUserManagerGetPrimaryUser:
-		_result, _err := s.Impl.GetPrimaryUser(ctx)
+		var _result types.UserInfo
+		var _err error
+		_result, _err = s.Impl.GetPrimaryUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7588,7 +7610,9 @@ func (s *UserManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIUserManagerGetMainUserId:
-		_result, _err := s.Impl.GetMainUserId(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetMainUserId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7598,7 +7622,9 @@ func (s *UserManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIUserManagerGetCommunalProfileId:
-		_result, _err := s.Impl.GetCommunalProfileId(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetCommunalProfileId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7608,7 +7634,9 @@ func (s *UserManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIUserManagerGetPreviousFullUserToEnterForeground:
-		_result, _err := s.Impl.GetPreviousFullUserToEnterForeground(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetPreviousFullUserToEnterForeground(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7630,7 +7658,8 @@ func (s *UserManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetUsers(ctx, _arg_excludePartial, _arg_excludeDying, _arg_excludePreCreated)
+		var _result []types.UserInfo
+		_result, _err = s.Impl.GetUsers(ctx, _arg_excludePartial, _arg_excludeDying, _arg_excludePreCreated)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7657,7 +7686,8 @@ func (s *UserManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetProfiles(ctx, _arg_enabledOnly)
+		var _result []types.UserInfo
+		_result, _err = s.Impl.GetProfiles(ctx, _arg_enabledOnly)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7684,7 +7714,8 @@ func (s *UserManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetProfileIds(ctx, _arg_enabledOnly)
+		var _result []int32
+		_result, _err = s.Impl.GetProfileIds(ctx, _arg_enabledOnly)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7705,7 +7736,8 @@ func (s *UserManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsUserTypeEnabled(ctx, _arg_userType)
+		var _result bool
+		_result, _err = s.Impl.IsUserTypeEnabled(ctx, _arg_userType)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7719,7 +7751,8 @@ func (s *UserManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CanAddMoreUsersOfType(ctx, _arg_userType)
+		var _result bool
+		_result, _err = s.Impl.CanAddMoreUsersOfType(ctx, _arg_userType)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7733,7 +7766,8 @@ func (s *UserManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetRemainingCreatableUserCount(ctx, _arg_userType)
+		var _result int32
+		_result, _err = s.Impl.GetRemainingCreatableUserCount(ctx, _arg_userType)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7750,7 +7784,8 @@ func (s *UserManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetRemainingCreatableProfileCount(ctx, _arg_userType)
+		var _result int32
+		_result, _err = s.Impl.GetRemainingCreatableProfileCount(ctx, _arg_userType)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7771,7 +7806,8 @@ func (s *UserManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CanAddMoreProfilesToUser(ctx, _arg_userType, _arg_allowedToRemoveOne)
+		var _result bool
+		_result, _err = s.Impl.CanAddMoreProfilesToUser(ctx, _arg_userType, _arg_allowedToRemoveOne)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7788,7 +7824,8 @@ func (s *UserManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CanAddMoreManagedProfiles(ctx, _arg_allowedToRemoveOne)
+		var _result bool
+		_result, _err = s.Impl.CanAddMoreManagedProfiles(ctx, _arg_allowedToRemoveOne)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7801,7 +7838,9 @@ func (s *UserManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetProfileParent(ctx)
+		var _result types.UserInfo
+		var _err error
+		_result, _err = s.Impl.GetProfileParent(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7821,7 +7860,8 @@ func (s *UserManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsSameProfileGroup(ctx, _arg_otherUserHandle)
+		var _result bool
+		_result, _err = s.Impl.IsSameProfileGroup(ctx, _arg_otherUserHandle)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7831,7 +7871,9 @@ func (s *UserManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIUserManagerIsHeadlessSystemUserMode:
-		_result, _err := s.Impl.IsHeadlessSystemUserMode(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsHeadlessSystemUserMode(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7848,7 +7890,8 @@ func (s *UserManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsUserOfType(ctx, _arg_userType)
+		var _result bool
+		_result, _err = s.Impl.IsUserOfType(ctx, _arg_userType)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7861,7 +7904,9 @@ func (s *UserManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetUserInfo(ctx)
+		var _result types.UserInfo
+		var _err error
+		_result, _err = s.Impl.GetUserInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7877,7 +7922,9 @@ func (s *UserManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetUserPropertiesCopy(ctx)
+		var _result types.UserProperties
+		var _err error
+		_result, _err = s.Impl.GetUserPropertiesCopy(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7893,7 +7940,9 @@ func (s *UserManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetUserAccount(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetUserAccount(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7922,7 +7971,9 @@ func (s *UserManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetUserCreationTime(ctx)
+		var _result int64
+		var _err error
+		_result, _err = s.Impl.GetUserCreationTime(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7935,7 +7986,9 @@ func (s *UserManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetUserSwitchability(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetUserSwitchability(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7953,7 +8006,8 @@ func (s *UserManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsUserSwitcherEnabled(ctx, _arg_showEvenIfNotActionable, _arg_mUserId)
+		var _result bool
+		_result, _err = s.Impl.IsUserSwitcherEnabled(ctx, _arg_showEvenIfNotActionable, _arg_mUserId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7966,7 +8020,9 @@ func (s *UserManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsRestricted(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsRestricted(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7979,7 +8035,9 @@ func (s *UserManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CanHaveRestrictedProfile(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.CanHaveRestrictedProfile(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7992,7 +8050,9 @@ func (s *UserManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetUserSerialNumber(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetUserSerialNumber(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -8006,7 +8066,8 @@ func (s *UserManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetUserHandle(ctx, _arg_userSerialNumber)
+		var _result int32
+		_result, _err = s.Impl.GetUserHandle(ctx, _arg_userSerialNumber)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -8023,7 +8084,8 @@ func (s *UserManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetUserRestrictionSource(ctx, _arg_restrictionKey)
+		var _result int32
+		_result, _err = s.Impl.GetUserRestrictionSource(ctx, _arg_restrictionKey)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -8040,7 +8102,8 @@ func (s *UserManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetUserRestrictionSources(ctx, _arg_restrictionKey)
+		var _result []UserManagerEnforcingUser
+		_result, _err = s.Impl.GetUserRestrictionSources(ctx, _arg_restrictionKey)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -8063,7 +8126,9 @@ func (s *UserManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetUserRestrictions(ctx)
+		var _result Bundle
+		var _err error
+		_result, _err = s.Impl.GetUserRestrictions(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -8095,7 +8160,8 @@ func (s *UserManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.HasBaseUserRestriction(ctx, _arg_restrictionKey)
+		var _result bool
+		_result, _err = s.Impl.HasBaseUserRestriction(ctx, _arg_restrictionKey)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -8112,7 +8178,8 @@ func (s *UserManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.HasUserRestriction(ctx, _arg_restrictionKey)
+		var _result bool
+		_result, _err = s.Impl.HasUserRestriction(ctx, _arg_restrictionKey)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -8126,7 +8193,8 @@ func (s *UserManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.HasUserRestrictionOnAnyUser(ctx, _arg_restrictionKey)
+		var _result bool
+		_result, _err = s.Impl.HasUserRestrictionOnAnyUser(ctx, _arg_restrictionKey)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -8150,7 +8218,8 @@ func (s *UserManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsSettingRestrictedForUser(ctx, _arg_setting, _arg_value)
+		var _result bool
+		_result, _err = s.Impl.IsSettingRestrictedForUser(ctx, _arg_setting, _arg_value)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -8170,7 +8239,8 @@ func (s *UserManagerStub) OnTransaction(
 				_arg_listener = NewUserRestrictionsListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.AddUserRestrictionsListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.AddUserRestrictionsListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -8255,7 +8325,8 @@ func (s *UserManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetApplicationRestrictions(ctx, _arg_packageName)
+		var _result Bundle
+		_result, _err = s.Impl.GetApplicationRestrictions(ctx, _arg_packageName)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -8287,7 +8358,8 @@ func (s *UserManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetApplicationRestrictionsForUser(ctx, _arg_packageName)
+		var _result Bundle
+		_result, _err = s.Impl.GetApplicationRestrictionsForUser(ctx, _arg_packageName)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -8324,7 +8396,8 @@ func (s *UserManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetDefaultGuestRestrictions(ctx, _arg_restrictions)
+		var _err error
+		_err = s.Impl.SetDefaultGuestRestrictions(ctx, _arg_restrictions)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -8345,7 +8418,9 @@ func (s *UserManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIUserManagerGetDefaultGuestRestrictions:
-		_result, _err := s.Impl.GetDefaultGuestRestrictions(ctx)
+		var _result Bundle
+		var _err error
+		_result, _err = s.Impl.GetDefaultGuestRestrictions(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -8377,7 +8452,8 @@ func (s *UserManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.RemoveUserWhenPossible(ctx, _arg_overrideDevicePolicy)
+		var _result int32
+		_result, _err = s.Impl.RemoveUserWhenPossible(ctx, _arg_overrideDevicePolicy)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -8390,7 +8466,9 @@ func (s *UserManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.MarkGuestForDeletion(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.MarkGuestForDeletion(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -8400,7 +8478,9 @@ func (s *UserManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIUserManagerGetGuestUsers:
-		_result, _err := s.Impl.GetGuestUsers(ctx)
+		var _result []types.UserInfo
+		var _err error
+		_result, _err = s.Impl.GetGuestUsers(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -8423,7 +8503,9 @@ func (s *UserManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsQuietModeEnabled(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsQuietModeEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -8477,7 +8559,8 @@ func (s *UserManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.CreateUserWithAttributes(ctx, _arg_userName, _arg_userType, _arg_flags, _arg_userIcon, _arg_accountName, _arg_accountType, _arg_accountOptions)
+		var _result UserHandle
+		_result, _err = s.Impl.CreateUserWithAttributes(ctx, _arg_userName, _arg_userType, _arg_flags, _arg_userIcon, _arg_accountName, _arg_accountType, _arg_accountOptions)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -8529,7 +8612,9 @@ func (s *UserManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetSeedAccountName(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetSeedAccountName(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -8542,7 +8627,9 @@ func (s *UserManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetSeedAccountType(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetSeedAccountType(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -8555,7 +8642,9 @@ func (s *UserManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetSeedAccountOptions(ctx)
+		var _result PersistableBundle
+		var _err error
+		_result, _err = s.Impl.GetSeedAccountOptions(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -8571,7 +8660,8 @@ func (s *UserManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.ClearSeedAccountData(ctx)
+		var _err error
+		_err = s.Impl.ClearSeedAccountData(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -8588,7 +8678,8 @@ func (s *UserManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SomeUserHasSeedAccount(ctx, _arg_accountName, _arg_accountType)
+		var _result bool
+		_result, _err = s.Impl.SomeUserHasSeedAccount(ctx, _arg_accountName, _arg_accountType)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -8606,7 +8697,8 @@ func (s *UserManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SomeUserHasAccount(ctx, _arg_accountName, _arg_accountType)
+		var _result bool
+		_result, _err = s.Impl.SomeUserHasAccount(ctx, _arg_accountName, _arg_accountType)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -8619,7 +8711,9 @@ func (s *UserManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetProfileType(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetProfileType(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -8632,7 +8726,9 @@ func (s *UserManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsDemoUser(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsDemoUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -8645,7 +8741,9 @@ func (s *UserManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsAdminUser(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsAdminUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -8658,7 +8756,9 @@ func (s *UserManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsPreCreated(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsPreCreated(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -8702,7 +8802,8 @@ func (s *UserManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.CreateProfileForUserEvenWhenDisallowedWithThrow(ctx, _arg_name, _arg_userType, _arg_flags, _arg_disallowedPackages)
+		var _result types.UserInfo
+		_result, _err = s.Impl.CreateProfileForUserEvenWhenDisallowedWithThrow(ctx, _arg_name, _arg_userType, _arg_flags, _arg_disallowedPackages)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -8718,7 +8819,9 @@ func (s *UserManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsUserUnlockingOrUnlocked(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsUserUnlockingOrUnlocked(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -8731,7 +8834,9 @@ func (s *UserManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetUserIconBadgeResId(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetUserIconBadgeResId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -8744,7 +8849,9 @@ func (s *UserManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetUserBadgeResId(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetUserBadgeResId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -8757,7 +8864,9 @@ func (s *UserManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetUserBadgeNoBackgroundResId(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetUserBadgeNoBackgroundResId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -8770,7 +8879,9 @@ func (s *UserManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetUserBadgeLabelResId(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetUserBadgeLabelResId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -8783,7 +8894,9 @@ func (s *UserManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetUserBadgeColorResId(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetUserBadgeColorResId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -8796,7 +8909,9 @@ func (s *UserManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetUserBadgeDarkColorResId(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetUserBadgeDarkColorResId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -8809,7 +8924,9 @@ func (s *UserManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetUserStatusBarIconResId(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetUserStatusBarIconResId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -8822,7 +8939,9 @@ func (s *UserManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.HasBadge(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.HasBadge(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -8835,7 +8954,9 @@ func (s *UserManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetProfileLabelResId(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetProfileLabelResId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -8848,7 +8969,9 @@ func (s *UserManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsUserUnlocked(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsUserUnlocked(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -8861,7 +8984,9 @@ func (s *UserManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsUserRunning(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsUserRunning(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -8874,7 +8999,9 @@ func (s *UserManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsUserForeground(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsUserForeground(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -8887,7 +9014,9 @@ func (s *UserManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsUserVisible(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsUserVisible(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -8897,7 +9026,9 @@ func (s *UserManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIUserManagerGetVisibleUsers:
-		_result, _err := s.Impl.GetVisibleUsers(ctx)
+		var _result []int32
+		var _err error
+		_result, _err = s.Impl.GetVisibleUsers(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -8914,7 +9045,9 @@ func (s *UserManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIUserManagerGetMainDisplayIdAssignedToUser:
-		_result, _err := s.Impl.GetMainDisplayIdAssignedToUser(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetMainDisplayIdAssignedToUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -8924,7 +9057,9 @@ func (s *UserManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIUserManagerIsForegroundUserAdmin:
-		_result, _err := s.Impl.IsForegroundUserAdmin(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsForegroundUserAdmin(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -8937,7 +9072,9 @@ func (s *UserManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsUserNameSet(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsUserNameSet(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -8950,7 +9087,9 @@ func (s *UserManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.HasRestrictedProfiles(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.HasRestrictedProfiles(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -8986,7 +9125,8 @@ func (s *UserManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.RequestQuietModeEnabled(ctx, _arg_enableQuietMode, _arg_target, _arg_flags)
+		var _result bool
+		_result, _err = s.Impl.RequestQuietModeEnabled(ctx, _arg_enableQuietMode, _arg_target, _arg_flags)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -9008,7 +9148,9 @@ func (s *UserManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIUserManagerGetUserName:
-		_result, _err := s.Impl.GetUserName(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetUserName(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -9018,7 +9160,9 @@ func (s *UserManagerStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIUserManagerGetUserStartRealtime:
-		_result, _err := s.Impl.GetUserStartRealtime(ctx)
+		var _result int64
+		var _err error
+		_result, _err = s.Impl.GetUserStartRealtime(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -9028,7 +9172,9 @@ func (s *UserManagerStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIUserManagerGetUserUnlockRealtime:
-		_result, _err := s.Impl.GetUserUnlockRealtime(ctx)
+		var _result int64
+		var _err error
+		_result, _err = s.Impl.GetUserUnlockRealtime(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -9045,7 +9191,8 @@ func (s *UserManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetUserEphemeral(ctx, _arg_enableEphemeral)
+		var _result bool
+		_result, _err = s.Impl.SetUserEphemeral(ctx, _arg_enableEphemeral)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -9058,7 +9205,8 @@ func (s *UserManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.SetBootUser(ctx)
+		var _err error
+		_err = s.Impl.SetBootUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -9067,7 +9215,9 @@ func (s *UserManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIUserManagerGetBootUser:
-		_result, _err := s.Impl.GetBootUser(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetBootUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -9084,7 +9234,8 @@ func (s *UserManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetProfileIdsExcludingHidden(ctx, _arg_enabledOnly)
+		var _result []int32
+		_result, _err = s.Impl.GetProfileIdsExcludingHidden(ctx, _arg_enabledOnly)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

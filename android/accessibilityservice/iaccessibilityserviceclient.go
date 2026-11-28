@@ -1239,7 +1239,8 @@ func (s *AccessibilityServiceClientStub) OnTransaction(
 		_err = s.Impl.OnAccessibilityEvent(ctx, _arg_event, _arg_serviceWantsEvent)
 		return nil, _err
 	case TransactionIAccessibilityServiceClientOnInterrupt:
-		_err := s.Impl.OnInterrupt(ctx)
+		var _err error
+		_err = s.Impl.OnInterrupt(ctx)
 		return nil, _err
 	case TransactionIAccessibilityServiceClientOnGesture:
 		var _arg_gestureEvent AccessibilityGestureEvent
@@ -1254,10 +1255,12 @@ func (s *AccessibilityServiceClientStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnGesture(ctx, _arg_gestureEvent)
+		var _err error
+		_err = s.Impl.OnGesture(ctx, _arg_gestureEvent)
 		return nil, _err
 	case TransactionIAccessibilityServiceClientClearAccessibilityCache:
-		_err := s.Impl.ClearAccessibilityCache(ctx)
+		var _err error
+		_err = s.Impl.ClearAccessibilityCache(ctx)
 		return nil, _err
 	case TransactionIAccessibilityServiceClientOnKeyEvent:
 		var _arg_event view.KeyEvent
@@ -1322,7 +1325,8 @@ func (s *AccessibilityServiceClientStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnMotionEvent(ctx, _arg_event)
+		var _err error
+		_err = s.Impl.OnMotionEvent(ctx, _arg_event)
 		return nil, _err
 	case TransactionIAccessibilityServiceClientOnTouchStateChanged:
 		_arg_displayId, _err := _data.ReadInt32()
@@ -1382,7 +1386,8 @@ func (s *AccessibilityServiceClientStub) OnTransaction(
 		_err = s.Impl.OnAccessibilityButtonAvailabilityChanged(ctx, _arg_available)
 		return nil, _err
 	case TransactionIAccessibilityServiceClientOnSystemActionsChanged:
-		_err := s.Impl.OnSystemActionsChanged(ctx)
+		var _err error
+		_err = s.Impl.OnSystemActionsChanged(ctx)
 		return nil, _err
 	case TransactionIAccessibilityServiceClientCreateImeSession:
 		var _arg_callback inputmethod.IAccessibilityInputMethodSessionCallback
@@ -1395,7 +1400,8 @@ func (s *AccessibilityServiceClientStub) OnTransaction(
 				_arg_callback = inputmethod.NewAccessibilityInputMethodSessionCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.CreateImeSession(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.CreateImeSession(ctx, _arg_callback)
 		return nil, _err
 	case TransactionIAccessibilityServiceClientSetImeSessionEnabled:
 		var _arg_session inputmethod.IAccessibilityInputMethodSession
@@ -1415,10 +1421,12 @@ func (s *AccessibilityServiceClientStub) OnTransaction(
 		_err = s.Impl.SetImeSessionEnabled(ctx, _arg_session, _arg_enabled)
 		return nil, _err
 	case TransactionIAccessibilityServiceClientBindInput:
-		_err := s.Impl.BindInput(ctx)
+		var _err error
+		_err = s.Impl.BindInput(ctx)
 		return nil, _err
 	case TransactionIAccessibilityServiceClientUnbindInput:
-		_err := s.Impl.UnbindInput(ctx)
+		var _err error
+		_err = s.Impl.UnbindInput(ctx)
 		return nil, _err
 	case TransactionIAccessibilityServiceClientStartInput:
 		var _arg_connection inputmethod.IRemoteAccessibilityInputConnection

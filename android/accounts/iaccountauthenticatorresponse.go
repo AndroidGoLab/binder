@@ -225,10 +225,12 @@ func (s *AccountAuthenticatorResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnResult(ctx, _arg_value)
+		var _err error
+		_err = s.Impl.OnResult(ctx, _arg_value)
 		return nil, _err
 	case TransactionIAccountAuthenticatorResponseOnRequestContinued:
-		_err := s.Impl.OnRequestContinued(ctx)
+		var _err error
+		_err = s.Impl.OnRequestContinued(ctx)
 		return nil, _err
 	case TransactionIAccountAuthenticatorResponseOnError:
 		_arg_errorCode, _err := _data.ReadInt32()

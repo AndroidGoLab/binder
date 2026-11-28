@@ -58,7 +58,7 @@ type IBluetoothAudioProvider interface {
 	StreamSuspended(ctx context.Context, status BluetoothAudioStatus) error
 	UpdateAudioConfiguration(ctx context.Context, audioConfig AudioConfiguration) error
 	SetLowLatencyModeAllowed(ctx context.Context, allowed bool) error
-	ParseA2dpConfiguration(ctx context.Context, codecId CodecId, configuration []byte, codecParameters *CodecParameters) (A2dpStatus, error)
+	ParseA2dpConfiguration(ctx context.Context, codecId CodecId, configuration []byte) (A2dpStatus, CodecParameters, error)
 	GetA2dpConfiguration(ctx context.Context, remoteA2dpCapabilities []A2dpRemoteCapabilities, hint A2dpConfigurationHint) (A2dpConfiguration, error)
 	SetCodecPriority(ctx context.Context, codecId CodecId, priority int32) error
 	GetLeAudioAseConfiguration(ctx context.Context, remoteSinkAudioCapabilities []IBluetoothAudioProviderLeAudioDeviceCapabilities, remoteSourceAudioCapabilities []IBluetoothAudioProviderLeAudioDeviceCapabilities, requirements []IBluetoothAudioProviderLeAudioConfigurationRequirement) ([]IBluetoothAudioProviderLeAudioAseConfigurationSetting, error)
@@ -493,11 +493,7 @@ func (p *BluetoothAudioProviderProxy) ParseA2dpConfiguration(
 	ctx context.Context,
 	codecId CodecId,
 	configuration []byte,
-	codecParameters *CodecParameters,
-) (_result A2dpStatus, _err error) {
-	if codecParameters == nil {
-		return _result, fmt.Errorf("%s: nil codecParameters destination", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderParseA2dpConfiguration)
-	}
+) (_result A2dpStatus, _outCodecParameters CodecParameters, _err error) {
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -515,7 +511,7 @@ func (p *BluetoothAudioProviderProxy) ParseA2dpConfiguration(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := codecId.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _result, _outCodecParameters, _err
 		}
 		if configuration == nil {
 			_data.WriteInt32(0)
@@ -528,12 +524,12 @@ func (p *BluetoothAudioProviderProxy) ParseA2dpConfiguration(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderParseA2dpConfiguration, _di, _err)
+					return _result, _outCodecParameters, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderParseA2dpConfiguration, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := codecId.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _result, _outCodecParameters, _err
 				}
 			case 1:
 				if configuration == nil {
@@ -548,7 +544,7 @@ func (p *BluetoothAudioProviderProxy) ParseA2dpConfiguration(
 
 	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderParseA2dpConfiguration, TransactionIBluetoothAudioProviderParseA2dpConfiguration)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderParseA2dpConfiguration, _err)
+		return _result, _outCodecParameters, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderParseA2dpConfiguration, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
@@ -561,30 +557,30 @@ func (p *BluetoothAudioProviderProxy) ParseA2dpConfiguration(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _result, _outCodecParameters, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderParseA2dpConfiguration)
+		return _result, _outCodecParameters, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderParseA2dpConfiguration)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _result, _outCodecParameters, _err
 	}
 
 	_raw, _err := _reply.ReadPaddedByte()
 	if _err != nil {
-		return _result, _err
+		return _result, _outCodecParameters, _err
 	}
 	_result = A2dpStatus(_raw)
 	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _result, _outCodecParameters, _err
 			}
 			if _nullInd != 0 {
-				if _err = (*codecParameters).UnmarshalParcel(_reply); _err != nil {
-					return _result, _err
+				if _err = _outCodecParameters.UnmarshalParcel(_reply); _err != nil {
+					return _result, _outCodecParameters, _err
 				}
 			}
 		}
@@ -595,11 +591,11 @@ func (p *BluetoothAudioProviderProxy) ParseA2dpConfiguration(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _result, _err
+						return _result, _outCodecParameters, _err
 					}
 					if _nullInd != 0 {
-						if _err = (*codecParameters).UnmarshalParcel(_reply); _err != nil {
-							return _result, _err
+						if _err = _outCodecParameters.UnmarshalParcel(_reply); _err != nil {
+							return _result, _outCodecParameters, _err
 						}
 					}
 				}
@@ -607,7 +603,7 @@ func (p *BluetoothAudioProviderProxy) ParseA2dpConfiguration(
 		}
 	}
 
-	return _result, nil
+	return _result, _outCodecParameters, nil
 }
 
 func (p *BluetoothAudioProviderProxy) GetA2dpConfiguration(
@@ -1518,7 +1514,8 @@ func (s *BluetoothAudioProviderStub) OnTransaction(
 
 	switch code {
 	case TransactionIBluetoothAudioProviderEndSession:
-		_err := s.Impl.EndSession(ctx)
+		var _err error
+		_err = s.Impl.EndSession(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1569,7 +1566,9 @@ func (s *BluetoothAudioProviderStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.StartSession(ctx, _arg_hostIf, _arg_audioConfig, _arg_supportedLatencyModes)
+		var _result fmq.MQDescriptor
+		var _err error
+		_result, _err = s.Impl.StartSession(ctx, _arg_hostIf, _arg_audioConfig, _arg_supportedLatencyModes)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1634,7 +1633,8 @@ func (s *BluetoothAudioProviderStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.UpdateAudioConfiguration(ctx, _arg_audioConfig)
+		var _err error
+		_err = s.Impl.UpdateAudioConfiguration(ctx, _arg_audioConfig)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1676,8 +1676,10 @@ func (s *BluetoothAudioProviderStub) OnTransaction(
 			}
 			_arg_configuration = _bytes
 		}
+		var _result A2dpStatus
 		var _arg_codecParameters CodecParameters
-		_result, _err := s.Impl.ParseA2dpConfiguration(ctx, _arg_codecId, _arg_configuration, &_arg_codecParameters)
+		var _err error
+		_result, _arg_codecParameters, _err = s.Impl.ParseA2dpConfiguration(ctx, _arg_codecId, _arg_configuration)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1727,7 +1729,9 @@ func (s *BluetoothAudioProviderStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetA2dpConfiguration(ctx, _arg_remoteA2dpCapabilities, _arg_hint)
+		var _result A2dpConfiguration
+		var _err error
+		_result, _err = s.Impl.GetA2dpConfiguration(ctx, _arg_remoteA2dpCapabilities, _arg_hint)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1837,7 +1841,9 @@ func (s *BluetoothAudioProviderStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetLeAudioAseConfiguration(ctx, _arg_remoteSinkAudioCapabilities, _arg_remoteSourceAudioCapabilities, _arg_requirements)
+		var _result []IBluetoothAudioProviderLeAudioAseConfigurationSetting
+		var _err error
+		_result, _err = s.Impl.GetLeAudioAseConfiguration(ctx, _arg_remoteSinkAudioCapabilities, _arg_remoteSourceAudioCapabilities, _arg_requirements)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1867,7 +1873,9 @@ func (s *BluetoothAudioProviderStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetLeAudioAseQosConfiguration(ctx, _arg_qosRequirement)
+		var _result IBluetoothAudioProviderLeAudioAseQosConfigurationPair
+		var _err error
+		_result, _err = s.Impl.GetLeAudioAseQosConfiguration(ctx, _arg_qosRequirement)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1906,7 +1914,9 @@ func (s *BluetoothAudioProviderStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetLeAudioAseDatapathConfiguration(ctx, _arg_sinkConfig, _arg_sourceConfig)
+		var _result IBluetoothAudioProviderLeAudioDataPathConfigurationPair
+		var _err error
+		_result, _err = s.Impl.GetLeAudioAseDatapathConfiguration(ctx, _arg_sinkConfig, _arg_sourceConfig)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2047,7 +2057,9 @@ func (s *BluetoothAudioProviderStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetLeAudioBroadcastConfiguration(ctx, _arg_remoteSinkAudioCapabilities, _arg_requirement)
+		var _result IBluetoothAudioProviderLeAudioBroadcastConfigurationSetting
+		var _err error
+		_result, _err = s.Impl.GetLeAudioBroadcastConfiguration(ctx, _arg_remoteSinkAudioCapabilities, _arg_requirement)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2096,7 +2108,9 @@ func (s *BluetoothAudioProviderStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetLeAudioBroadcastDatapathConfiguration(ctx, _arg_audioContext, _arg_streamMap)
+		var _result IBluetoothAudioProviderLeAudioDataPathConfiguration
+		var _err error
+		_result, _err = s.Impl.GetLeAudioBroadcastDatapathConfiguration(ctx, _arg_audioContext, _arg_streamMap)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2123,7 +2137,7 @@ type IBluetoothAudioProviderServer interface {
 	StreamSuspended(ctx context.Context, status BluetoothAudioStatus) error
 	UpdateAudioConfiguration(ctx context.Context, audioConfig AudioConfiguration) error
 	SetLowLatencyModeAllowed(ctx context.Context, allowed bool) error
-	ParseA2dpConfiguration(ctx context.Context, codecId CodecId, configuration []byte, codecParameters *CodecParameters) (A2dpStatus, error)
+	ParseA2dpConfiguration(ctx context.Context, codecId CodecId, configuration []byte) (A2dpStatus, CodecParameters, error)
 	GetA2dpConfiguration(ctx context.Context, remoteA2dpCapabilities []A2dpRemoteCapabilities, hint A2dpConfigurationHint) (A2dpConfiguration, error)
 	SetCodecPriority(ctx context.Context, codecId CodecId, priority int32) error
 	GetLeAudioAseConfiguration(ctx context.Context, remoteSinkAudioCapabilities []IBluetoothAudioProviderLeAudioDeviceCapabilities, remoteSourceAudioCapabilities []IBluetoothAudioProviderLeAudioDeviceCapabilities, requirements []IBluetoothAudioProviderLeAudioConfigurationRequirement) ([]IBluetoothAudioProviderLeAudioAseConfigurationSetting, error)
@@ -2191,9 +2205,8 @@ func (w *bluetoothAudioProviderStubWrapper) ParseA2dpConfiguration(
 	ctx context.Context,
 	codecId CodecId,
 	configuration []byte,
-	codecParameters *CodecParameters,
-) (A2dpStatus, error) {
-	return w.impl.ParseA2dpConfiguration(ctx, codecId, configuration, codecParameters)
+) (A2dpStatus, CodecParameters, error) {
+	return w.impl.ParseA2dpConfiguration(ctx, codecId, configuration)
 }
 
 func (w *bluetoothAudioProviderStubWrapper) GetA2dpConfiguration(

@@ -1054,7 +1054,9 @@ func (s *MediaMetricsManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetPlaybackSessionId(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetPlaybackSessionId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1067,7 +1069,9 @@ func (s *MediaMetricsManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetRecordingSessionId(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetRecordingSessionId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1220,7 +1224,9 @@ func (s *MediaMetricsManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetTranscodingSessionId(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetTranscodingSessionId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1233,7 +1239,9 @@ func (s *MediaMetricsManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetEditingSessionId(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetEditingSessionId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1246,7 +1254,9 @@ func (s *MediaMetricsManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetBundleSessionId(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetBundleSessionId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

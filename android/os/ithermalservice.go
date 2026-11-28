@@ -978,7 +978,9 @@ func (s *ThermalServiceStub) OnTransaction(
 				_arg_listener = NewThermalEventListenerProxy(_listenerBinder)
 			}
 		}
-		_result, _err := s.Impl.RegisterThermalEventListener(ctx, _arg_listener)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.RegisterThermalEventListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1014,7 +1016,8 @@ func (s *ThermalServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.RegisterThermalEventListenerWithType(ctx, _arg_listener, _arg_type_)
+		var _result bool
+		_result, _err = s.Impl.RegisterThermalEventListenerWithType(ctx, _arg_listener, _arg_type_)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1046,7 +1049,9 @@ func (s *ThermalServiceStub) OnTransaction(
 				_arg_listener = NewThermalEventListenerProxy(_listenerBinder)
 			}
 		}
-		_result, _err := s.Impl.UnregisterThermalEventListener(ctx, _arg_listener)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.UnregisterThermalEventListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1068,7 +1073,9 @@ func (s *ThermalServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIThermalServiceGetCurrentTemperatures:
-		_result, _err := s.Impl.GetCurrentTemperatures(ctx)
+		var _result []Temperature
+		var _err error
+		_result, _err = s.Impl.GetCurrentTemperatures(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1092,7 +1099,8 @@ func (s *ThermalServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetCurrentTemperaturesWithType(ctx, _arg_type_)
+		var _result []Temperature
+		_result, _err = s.Impl.GetCurrentTemperaturesWithType(ctx, _arg_type_)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1122,7 +1130,9 @@ func (s *ThermalServiceStub) OnTransaction(
 				_arg_listener = NewThermalStatusListenerProxy(_listenerBinder)
 			}
 		}
-		_result, _err := s.Impl.RegisterThermalStatusListener(ctx, _arg_listener)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.RegisterThermalStatusListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1154,7 +1164,9 @@ func (s *ThermalServiceStub) OnTransaction(
 				_arg_listener = NewThermalStatusListenerProxy(_listenerBinder)
 			}
 		}
-		_result, _err := s.Impl.UnregisterThermalStatusListener(ctx, _arg_listener)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.UnregisterThermalStatusListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1176,7 +1188,9 @@ func (s *ThermalServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIThermalServiceGetCurrentThermalStatus:
-		_result, _err := s.Impl.GetCurrentThermalStatus(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetCurrentThermalStatus(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1186,7 +1200,9 @@ func (s *ThermalServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIThermalServiceGetCurrentCoolingDevices:
-		_result, _err := s.Impl.GetCurrentCoolingDevices(ctx)
+		var _result []CoolingDevice
+		var _err error
+		_result, _err = s.Impl.GetCurrentCoolingDevices(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1210,7 +1226,8 @@ func (s *ThermalServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetCurrentCoolingDevicesWithType(ctx, _arg_type_)
+		var _result []CoolingDevice
+		_result, _err = s.Impl.GetCurrentCoolingDevicesWithType(ctx, _arg_type_)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1234,7 +1251,8 @@ func (s *ThermalServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetThermalHeadroom(ctx, _arg_forecastSeconds)
+		var _result float32
+		_result, _err = s.Impl.GetThermalHeadroom(ctx, _arg_forecastSeconds)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1244,7 +1262,9 @@ func (s *ThermalServiceStub) OnTransaction(
 		_reply.WriteFloat32(_result)
 		return _reply, nil
 	case TransactionIThermalServiceGetThermalHeadroomThresholds:
-		_result, _err := s.Impl.GetThermalHeadroomThresholds(ctx)
+		var _result []float32
+		var _err error
+		_result, _err = s.Impl.GetThermalHeadroomThresholds(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

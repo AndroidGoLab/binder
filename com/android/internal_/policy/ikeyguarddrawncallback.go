@@ -92,7 +92,8 @@ func (s *KeyguardDrawnCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIKeyguardDrawnCallbackOnDrawn:
-		_err := s.Impl.OnDrawn(ctx)
+		var _err error
+		_err = s.Impl.OnDrawn(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

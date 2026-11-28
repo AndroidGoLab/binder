@@ -520,7 +520,8 @@ func (s *LocationProviderManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnSetProperties(ctx, _arg_properties)
+		var _err error
+		_err = s.Impl.OnSetProperties(ctx, _arg_properties)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -541,7 +542,8 @@ func (s *LocationProviderManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnReportLocation(ctx, _arg_location)
+		var _err error
+		_err = s.Impl.OnReportLocation(ctx, _arg_location)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -574,7 +576,8 @@ func (s *LocationProviderManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnReportLocations(ctx, _arg_locations)
+		var _err error
+		_err = s.Impl.OnReportLocations(ctx, _arg_locations)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -583,7 +586,8 @@ func (s *LocationProviderManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionILocationProviderManagerOnFlushComplete:
-		_err := s.Impl.OnFlushComplete(ctx)
+		var _err error
+		_err = s.Impl.OnFlushComplete(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

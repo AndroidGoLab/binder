@@ -806,7 +806,8 @@ func (s *SoundTriggerInjectionStub) OnTransaction(
 				_arg_globalInjection = NewInjectGlobalEventProxy(_globalInjectionBinder)
 			}
 		}
-		_err := s.Impl.RegisterGlobalEventInjection(ctx, _arg_globalInjection)
+		var _err error
+		_err = s.Impl.RegisterGlobalEventInjection(ctx, _arg_globalInjection)
 		return nil, _err
 	case TransactionISoundTriggerInjectionOnRestarted:
 		var _arg_globalSession IInjectGlobalEvent
@@ -819,7 +820,8 @@ func (s *SoundTriggerInjectionStub) OnTransaction(
 				_arg_globalSession = NewInjectGlobalEventProxy(_globalSessionBinder)
 			}
 		}
-		_err := s.Impl.OnRestarted(ctx, _arg_globalSession)
+		var _err error
+		_err = s.Impl.OnRestarted(ctx, _arg_globalSession)
 		return nil, _err
 	case TransactionISoundTriggerInjectionOnFrameworkDetached:
 		var _arg_globalSession IInjectGlobalEvent
@@ -832,7 +834,8 @@ func (s *SoundTriggerInjectionStub) OnTransaction(
 				_arg_globalSession = NewInjectGlobalEventProxy(_globalSessionBinder)
 			}
 		}
-		_err := s.Impl.OnFrameworkDetached(ctx, _arg_globalSession)
+		var _err error
+		_err = s.Impl.OnFrameworkDetached(ctx, _arg_globalSession)
 		return nil, _err
 	case TransactionISoundTriggerInjectionOnClientAttached:
 		var _arg_token binder.IBinder
@@ -853,7 +856,8 @@ func (s *SoundTriggerInjectionStub) OnTransaction(
 				_arg_globalSession = NewInjectGlobalEventProxy(_globalSessionBinder)
 			}
 		}
-		_err := s.Impl.OnClientAttached(ctx, _arg_token, _arg_globalSession)
+		var _err error
+		_err = s.Impl.OnClientAttached(ctx, _arg_token, _arg_globalSession)
 		return nil, _err
 	case TransactionISoundTriggerInjectionOnClientDetached:
 		var _arg_token binder.IBinder
@@ -864,7 +868,8 @@ func (s *SoundTriggerInjectionStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_err := s.Impl.OnClientDetached(ctx, _arg_token)
+		var _err error
+		_err = s.Impl.OnClientDetached(ctx, _arg_token)
 		return nil, _err
 	case TransactionISoundTriggerInjectionOnSoundModelLoaded:
 		var _arg_model soundtrigger.SoundModel
@@ -923,7 +928,8 @@ func (s *SoundTriggerInjectionStub) OnTransaction(
 				_arg_globalSession = NewInjectGlobalEventProxy(_globalSessionBinder)
 			}
 		}
-		_err := s.Impl.OnSoundModelLoaded(ctx, _arg_model, _arg_phrases, _arg_modelInjection, _arg_globalSession)
+		var _err error
+		_err = s.Impl.OnSoundModelLoaded(ctx, _arg_model, _arg_phrases, _arg_modelInjection, _arg_globalSession)
 		return nil, _err
 	case TransactionISoundTriggerInjectionOnParamSet:
 		_arg_modelParam, _err := _data.ReadInt32()
@@ -996,7 +1002,8 @@ func (s *SoundTriggerInjectionStub) OnTransaction(
 				_arg_recognitionSession = NewInjectRecognitionEventProxy(_recognitionSessionBinder)
 			}
 		}
-		_err := s.Impl.OnRecognitionStopped(ctx, _arg_recognitionSession)
+		var _err error
+		_err = s.Impl.OnRecognitionStopped(ctx, _arg_recognitionSession)
 		return nil, _err
 	case TransactionISoundTriggerInjectionOnSoundModelUnloaded:
 		var _arg_modelSession IInjectModelEvent
@@ -1009,10 +1016,12 @@ func (s *SoundTriggerInjectionStub) OnTransaction(
 				_arg_modelSession = NewInjectModelEventProxy(_modelSessionBinder)
 			}
 		}
-		_err := s.Impl.OnSoundModelUnloaded(ctx, _arg_modelSession)
+		var _err error
+		_err = s.Impl.OnSoundModelUnloaded(ctx, _arg_modelSession)
 		return nil, _err
 	case TransactionISoundTriggerInjectionOnPreempted:
-		_err := s.Impl.OnPreempted(ctx)
+		var _err error
+		_err = s.Impl.OnPreempted(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

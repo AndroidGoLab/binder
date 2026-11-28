@@ -280,7 +280,8 @@ func (s *BrailleDisplayControllerStub) OnTransaction(
 			}
 			_arg_hidDescriptor = _bytes
 		}
-		_err := s.Impl.OnConnected(ctx, _arg_connection, _arg_hidDescriptor)
+		var _err error
+		_err = s.Impl.OnConnected(ctx, _arg_connection, _arg_hidDescriptor)
 		return nil, _err
 	case TransactionIBrailleDisplayControllerOnConnectionFailed:
 		_arg_error_, _err := _data.ReadInt32()
@@ -298,10 +299,12 @@ func (s *BrailleDisplayControllerStub) OnTransaction(
 			}
 			_arg_input = _bytes
 		}
-		_err := s.Impl.OnInput(ctx, _arg_input)
+		var _err error
+		_err = s.Impl.OnInput(ctx, _arg_input)
 		return nil, _err
 	case TransactionIBrailleDisplayControllerOnDisconnected:
-		_err := s.Impl.OnDisconnected(ctx)
+		var _err error
+		_err = s.Impl.OnDisconnected(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

@@ -251,7 +251,9 @@ func (s *ClientManagerStub) OnTransaction(
 				_arg_bufferPool = NewAccessorProxy(_bufferPoolBinder)
 			}
 		}
-		_result, _err := s.Impl.RegisterSender(ctx, _arg_bufferPool)
+		var _result IClientManagerRegistration
+		var _err error
+		_result, _err = s.Impl.RegisterSender(ctx, _arg_bufferPool)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -286,7 +288,9 @@ func (s *ClientManagerStub) OnTransaction(
 				_arg_bufferPool = NewAccessorProxy(_bufferPoolBinder)
 			}
 		}
-		_result, _err := s.Impl.RegisterPassiveSender(ctx, _arg_bufferPool)
+		var _result IClientManagerRegistration
+		var _err error
+		_result, _err = s.Impl.RegisterPassiveSender(ctx, _arg_bufferPool)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

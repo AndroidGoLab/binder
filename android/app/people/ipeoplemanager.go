@@ -985,7 +985,8 @@ func (s *PeopleManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetConversation(ctx, _arg_packageName, _arg_shortcutId)
+		var _result ConversationChannel
+		_result, _err = s.Impl.GetConversation(ctx, _arg_packageName, _arg_shortcutId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1010,7 +1011,9 @@ func (s *PeopleManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIPeopleManagerGetRecentConversations:
-		_result, _err := s.Impl.GetRecentConversations(ctx)
+		var _result pm.ParceledListSlice
+		var _err error
+		_result, _err = s.Impl.GetRecentConversations(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1043,7 +1046,8 @@ func (s *PeopleManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPeopleManagerRemoveAllRecentConversations:
-		_err := s.Impl.RemoveAllRecentConversations(ctx)
+		var _err error
+		_err = s.Impl.RemoveAllRecentConversations(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1063,7 +1067,8 @@ func (s *PeopleManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsConversation(ctx, _arg_packageName, _arg_shortcutId)
+		var _result bool
+		_result, _err = s.Impl.IsConversation(ctx, _arg_packageName, _arg_shortcutId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1084,7 +1089,8 @@ func (s *PeopleManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetLastInteraction(ctx, _arg_packageName, _arg_shortcutId)
+		var _result int64
+		_result, _err = s.Impl.GetLastInteraction(ctx, _arg_packageName, _arg_shortcutId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1181,7 +1187,8 @@ func (s *PeopleManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetStatuses(ctx, _arg_packageName, _arg_conversationId)
+		var _result pm.ParceledListSlice
+		_result, _err = s.Impl.GetStatuses(ctx, _arg_packageName, _arg_conversationId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1246,7 +1253,8 @@ func (s *PeopleManagerStub) OnTransaction(
 				_arg_callback = NewConversationListenerProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.UnregisterConversationListener(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.UnregisterConversationListener(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

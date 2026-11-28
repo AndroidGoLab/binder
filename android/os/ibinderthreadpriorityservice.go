@@ -320,7 +320,9 @@ func (s *BinderThreadPriorityServiceStub) OnTransaction(
 
 	switch code {
 	case TransactionIBinderThreadPriorityServiceGetThreadPriority:
-		_result, _err := s.Impl.GetThreadPriority(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetThreadPriority(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -330,7 +332,9 @@ func (s *BinderThreadPriorityServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIBinderThreadPriorityServiceGetThreadSchedulerGroup:
-		_result, _err := s.Impl.GetThreadSchedulerGroup(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetThreadSchedulerGroup(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -350,7 +354,8 @@ func (s *BinderThreadPriorityServiceStub) OnTransaction(
 				_arg_recurse = NewBinderThreadPriorityServiceProxy(_recurseBinder)
 			}
 		}
-		_err := s.Impl.CallBack(ctx, _arg_recurse)
+		var _err error
+		_err = s.Impl.CallBack(ctx, _arg_recurse)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

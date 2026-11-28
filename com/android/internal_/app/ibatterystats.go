@@ -6509,7 +6509,8 @@ func (s *BatteryStatsStub) OnTransaction(
 		_err = s.Impl.NoteStopAudio(ctx, _arg_uid)
 		return nil, _err
 	case TransactionIBatteryStatsNoteResetVideo:
-		_err := s.Impl.NoteResetVideo(ctx)
+		var _err error
+		_err = s.Impl.NoteResetVideo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6518,7 +6519,8 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsNoteResetAudio:
-		_err := s.Impl.NoteResetAudio(ctx)
+		var _err error
+		_err = s.Impl.NoteResetAudio(ctx)
 		return nil, _err
 	case TransactionIBatteryStatsNoteFlashlightOn:
 		_arg_uid, _err := _data.ReadInt32()
@@ -6573,7 +6575,8 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsNoteResetCamera:
-		_err := s.Impl.NoteResetCamera(ctx)
+		var _err error
+		_err = s.Impl.NoteResetCamera(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6582,7 +6585,8 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsNoteResetFlashlight:
-		_err := s.Impl.NoteResetFlashlight(ctx)
+		var _err error
+		_err = s.Impl.NoteResetFlashlight(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6636,7 +6640,9 @@ func (s *BatteryStatsStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetBatteryUsageStats(ctx, _arg_queries)
+		var _result []os.BatteryUsageStats
+		var _err error
+		_result, _err = s.Impl.GetBatteryUsageStats(ctx, _arg_queries)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6656,7 +6662,9 @@ func (s *BatteryStatsStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIBatteryStatsIsCharging:
-		_result, _err := s.Impl.IsCharging(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsCharging(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6666,7 +6674,9 @@ func (s *BatteryStatsStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIBatteryStatsComputeBatteryTimeRemaining:
-		_result, _err := s.Impl.ComputeBatteryTimeRemaining(ctx)
+		var _result int64
+		var _err error
+		_result, _err = s.Impl.ComputeBatteryTimeRemaining(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6676,7 +6686,9 @@ func (s *BatteryStatsStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIBatteryStatsComputeChargeTimeRemaining:
-		_result, _err := s.Impl.ComputeChargeTimeRemaining(ctx)
+		var _result int64
+		var _err error
+		_result, _err = s.Impl.ComputeChargeTimeRemaining(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6686,7 +6698,9 @@ func (s *BatteryStatsStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIBatteryStatsComputeBatteryScreenOffRealtimeMs:
-		_result, _err := s.Impl.ComputeBatteryScreenOffRealtimeMs(ctx)
+		var _result int64
+		var _err error
+		_result, _err = s.Impl.ComputeBatteryScreenOffRealtimeMs(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6696,7 +6710,9 @@ func (s *BatteryStatsStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIBatteryStatsGetScreenOffDischargeMah:
-		_result, _err := s.Impl.GetScreenOffDischargeMah(ctx)
+		var _result int64
+		var _err error
+		_result, _err = s.Impl.GetScreenOffDischargeMah(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7162,7 +7178,8 @@ func (s *BatteryStatsStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.NoteGpsChanged(ctx, _arg_oldSource, _arg_newSource)
+		var _err error
+		_err = s.Impl.NoteGpsChanged(ctx, _arg_oldSource, _arg_newSource)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7295,7 +7312,8 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsNotePhoneOn:
-		_err := s.Impl.NotePhoneOn(ctx)
+		var _err error
+		_err = s.Impl.NotePhoneOn(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7304,7 +7322,8 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsNotePhoneOff:
-		_err := s.Impl.NotePhoneOff(ctx)
+		var _err error
+		_err = s.Impl.NotePhoneOff(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7325,7 +7344,8 @@ func (s *BatteryStatsStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.NotePhoneSignalStrength(ctx, _arg_signalStrength)
+		var _err error
+		_err = s.Impl.NotePhoneSignalStrength(ctx, _arg_signalStrength)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7376,7 +7396,8 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsNoteWifiOn:
-		_err := s.Impl.NoteWifiOn(ctx)
+		var _err error
+		_err = s.Impl.NoteWifiOn(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7385,7 +7406,8 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsNoteWifiOff:
-		_err := s.Impl.NoteWifiOff(ctx)
+		var _err error
+		_err = s.Impl.NoteWifiOff(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7406,7 +7428,8 @@ func (s *BatteryStatsStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.NoteWifiRunning(ctx, _arg_ws)
+		var _err error
+		_err = s.Impl.NoteWifiRunning(ctx, _arg_ws)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7439,7 +7462,8 @@ func (s *BatteryStatsStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.NoteWifiRunningChanged(ctx, _arg_oldWs, _arg_newWs)
+		var _err error
+		_err = s.Impl.NoteWifiRunningChanged(ctx, _arg_oldWs, _arg_newWs)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7460,7 +7484,8 @@ func (s *BatteryStatsStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.NoteWifiStopped(ctx, _arg_ws)
+		var _err error
+		_err = s.Impl.NoteWifiStopped(ctx, _arg_ws)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7606,7 +7631,8 @@ func (s *BatteryStatsStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.NoteFullWifiLockAcquiredFromSource(ctx, _arg_ws)
+		var _err error
+		_err = s.Impl.NoteFullWifiLockAcquiredFromSource(ctx, _arg_ws)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7627,7 +7653,8 @@ func (s *BatteryStatsStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.NoteFullWifiLockReleasedFromSource(ctx, _arg_ws)
+		var _err error
+		_err = s.Impl.NoteFullWifiLockReleasedFromSource(ctx, _arg_ws)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7648,7 +7675,8 @@ func (s *BatteryStatsStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.NoteWifiScanStartedFromSource(ctx, _arg_ws)
+		var _err error
+		_err = s.Impl.NoteWifiScanStartedFromSource(ctx, _arg_ws)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7669,7 +7697,8 @@ func (s *BatteryStatsStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.NoteWifiScanStoppedFromSource(ctx, _arg_ws)
+		var _err error
+		_err = s.Impl.NoteWifiScanStoppedFromSource(ctx, _arg_ws)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7715,7 +7744,8 @@ func (s *BatteryStatsStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.NoteWifiBatchedScanStoppedFromSource(ctx, _arg_ws)
+		var _err error
+		_err = s.Impl.NoteWifiBatchedScanStoppedFromSource(ctx, _arg_ws)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7777,7 +7807,8 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsNoteNetworkStatsEnabled:
-		_err := s.Impl.NoteNetworkStatsEnabled(ctx)
+		var _err error
+		_err = s.Impl.NoteNetworkStatsEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7852,7 +7883,9 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsGetAwakeTimeBattery:
-		_result, _err := s.Impl.GetAwakeTimeBattery(ctx)
+		var _result int64
+		var _err error
+		_result, _err = s.Impl.GetAwakeTimeBattery(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7862,7 +7895,9 @@ func (s *BatteryStatsStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIBatteryStatsGetAwakeTimePlugged:
-		_result, _err := s.Impl.GetAwakeTimePlugged(ctx)
+		var _result int64
+		var _err error
+		_result, _err = s.Impl.GetAwakeTimePlugged(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7922,7 +7957,8 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsNoteBleScanReset:
-		_err := s.Impl.NoteBleScanReset(ctx)
+		var _err error
+		_err = s.Impl.NoteBleScanReset(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7956,7 +7992,9 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsGetCellularBatteryStats:
-		_result, _err := s.Impl.GetCellularBatteryStats(ctx)
+		var _result connectivity.CellularBatteryStats
+		var _err error
+		_result, _err = s.Impl.GetCellularBatteryStats(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7969,7 +8007,9 @@ func (s *BatteryStatsStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIBatteryStatsGetWifiBatteryStats:
-		_result, _err := s.Impl.GetWifiBatteryStats(ctx)
+		var _result connectivity.WifiBatteryStats
+		var _err error
+		_result, _err = s.Impl.GetWifiBatteryStats(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7982,7 +8022,9 @@ func (s *BatteryStatsStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIBatteryStatsGetGpsBatteryStats:
-		_result, _err := s.Impl.GetGpsBatteryStats(ctx)
+		var _result connectivity.GpsBatteryStats
+		var _err error
+		_result, _err = s.Impl.GetGpsBatteryStats(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7995,7 +8037,9 @@ func (s *BatteryStatsStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIBatteryStatsGetWakeLockStats:
-		_result, _err := s.Impl.GetWakeLockStats(ctx)
+		var _result os.WakeLockStats
+		var _err error
+		_result, _err = s.Impl.GetWakeLockStats(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -8008,7 +8052,9 @@ func (s *BatteryStatsStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIBatteryStatsGetBluetoothBatteryStats:
-		_result, _err := s.Impl.GetBluetoothBatteryStats(ctx)
+		var _result os.BluetoothBatteryStats
+		var _err error
+		_result, _err = s.Impl.GetBluetoothBatteryStats(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -8025,7 +8071,8 @@ func (s *BatteryStatsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.TakeUidSnapshot(ctx, _arg_uid)
+		var _result osHealth.HealthStatsParceler
+		_result, _err = s.Impl.TakeUidSnapshot(ctx, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -8057,7 +8104,9 @@ func (s *BatteryStatsStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.TakeUidSnapshots(ctx, _arg_uid)
+		var _result []osHealth.HealthStatsParceler
+		var _err error
+		_result, _err = s.Impl.TakeUidSnapshots(ctx, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -8089,7 +8138,8 @@ func (s *BatteryStatsStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.NoteBluetoothControllerActivity(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.NoteBluetoothControllerActivity(ctx, _arg_info)
 		return nil, _err
 	case TransactionIBatteryStatsNoteModemControllerActivity:
 		var _arg_info telephony.ModemActivityInfo
@@ -8104,7 +8154,8 @@ func (s *BatteryStatsStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.NoteModemControllerActivity(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.NoteModemControllerActivity(ctx, _arg_info)
 		return nil, _err
 	case TransactionIBatteryStatsNoteWifiControllerActivity:
 		var _arg_info connectivity.WifiActivityEnergyInfo
@@ -8119,14 +8170,16 @@ func (s *BatteryStatsStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.NoteWifiControllerActivity(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.NoteWifiControllerActivity(ctx, _arg_info)
 		return nil, _err
 	case TransactionIBatteryStatsSetChargingStateUpdateDelayMillis:
 		_arg_delay, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetChargingStateUpdateDelayMillis(ctx, _arg_delay)
+		var _result bool
+		_result, _err = s.Impl.SetChargingStateUpdateDelayMillis(ctx, _arg_delay)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -8196,7 +8249,8 @@ func (s *BatteryStatsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBatteryStatsSuspendBatteryInput:
-		_err := s.Impl.SuspendBatteryInput(ctx)
+		var _err error
+		_err = s.Impl.SuspendBatteryInput(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

@@ -157,7 +157,8 @@ func (s *ChooserTargetResultStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SendResult(ctx, _arg_targets)
+		var _err error
+		_err = s.Impl.SendResult(ctx, _arg_targets)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

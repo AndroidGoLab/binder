@@ -281,16 +281,20 @@ func (s *NetworkStatsProviderCallbackStub) OnTransaction(
 		_err = s.Impl.NotifyStatsUpdated(ctx, _arg_token, _arg_ifaceStats, _arg_uidStats)
 		return nil, _err
 	case TransactionINetworkStatsProviderCallbackNotifyAlertReached:
-		_err := s.Impl.NotifyAlertReached(ctx)
+		var _err error
+		_err = s.Impl.NotifyAlertReached(ctx)
 		return nil, _err
 	case TransactionINetworkStatsProviderCallbackNotifyWarningReached:
-		_err := s.Impl.NotifyWarningReached(ctx)
+		var _err error
+		_err = s.Impl.NotifyWarningReached(ctx)
 		return nil, _err
 	case TransactionINetworkStatsProviderCallbackNotifyLimitReached:
-		_err := s.Impl.NotifyLimitReached(ctx)
+		var _err error
+		_err = s.Impl.NotifyLimitReached(ctx)
 		return nil, _err
 	case TransactionINetworkStatsProviderCallbackUnregister:
-		_err := s.Impl.Unregister(ctx)
+		var _err error
+		_err = s.Impl.Unregister(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

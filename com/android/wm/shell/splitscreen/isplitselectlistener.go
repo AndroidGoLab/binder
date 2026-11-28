@@ -181,7 +181,8 @@ func (s *SplitSelectListenerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.OnRequestSplitSelect(ctx, _arg_taskInfo, _arg_splitPosition, _arg_taskBounds)
+		var _result bool
+		_result, _err = s.Impl.OnRequestSplitSelect(ctx, _arg_taskInfo, _arg_splitPosition, _arg_taskBounds)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

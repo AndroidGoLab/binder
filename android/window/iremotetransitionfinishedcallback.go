@@ -179,7 +179,8 @@ func (s *RemoteTransitionFinishedCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnTransitionFinished(ctx, _arg_wct, _arg_sct)
+		var _err error
+		_err = s.Impl.OnTransitionFinished(ctx, _arg_wct, _arg_sct)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

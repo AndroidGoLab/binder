@@ -485,7 +485,8 @@ func (s *BubblesStub) OnTransaction(
 				_arg_listener = NewBubblesListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.RegisterBubbleListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.RegisterBubbleListener(ctx, _arg_listener)
 		return nil, _err
 	case TransactionIBubblesUnregisterBubbleListener:
 		var _arg_listener IBubblesListener
@@ -498,7 +499,8 @@ func (s *BubblesStub) OnTransaction(
 				_arg_listener = NewBubblesListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.UnregisterBubbleListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.UnregisterBubbleListener(ctx, _arg_listener)
 		return nil, _err
 	case TransactionIBubblesShowBubble:
 		_arg_key, _err := _data.ReadString16()
@@ -527,10 +529,12 @@ func (s *BubblesStub) OnTransaction(
 		_err = s.Impl.RemoveBubble(ctx, _arg_key)
 		return nil, _err
 	case TransactionIBubblesRemoveAllBubbles:
-		_err := s.Impl.RemoveAllBubbles(ctx)
+		var _err error
+		_err = s.Impl.RemoveAllBubbles(ctx)
 		return nil, _err
 	case TransactionIBubblesCollapseBubbles:
-		_err := s.Impl.CollapseBubbles(ctx)
+		var _err error
+		_err = s.Impl.CollapseBubbles(ctx)
 		return nil, _err
 	case TransactionIBubblesOnBubbleDrag:
 		_arg_key, _err := _data.ReadString16()

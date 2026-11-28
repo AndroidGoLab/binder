@@ -587,7 +587,8 @@ func (s *CarrierConfigLoaderStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetConfigForSubId(ctx, _arg_subId)
+		var _result types.PersistableBundle
+		_result, _err = s.Impl.GetConfigForSubId(ctx, _arg_subId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -610,7 +611,8 @@ func (s *CarrierConfigLoaderStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetConfigForSubIdWithFeature(ctx, _arg_subId)
+		var _result types.PersistableBundle
+		_result, _err = s.Impl.GetConfigForSubIdWithFeature(ctx, _arg_subId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -682,7 +684,9 @@ func (s *CarrierConfigLoaderStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionICarrierConfigLoaderGetDefaultCarrierServicePackageName:
-		_result, _err := s.Impl.GetDefaultCarrierServicePackageName(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetDefaultCarrierServicePackageName(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -721,7 +725,8 @@ func (s *CarrierConfigLoaderStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetConfigSubsetForSubIdWithFeature(ctx, _arg_subId, _arg_carrierConfigs)
+		var _result types.PersistableBundle
+		_result, _err = s.Impl.GetConfigSubsetForSubIdWithFeature(ctx, _arg_subId, _arg_carrierConfigs)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

@@ -1199,7 +1199,8 @@ func (s *ServiceManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetService(ctx, _arg_name)
+		var _result binder.IBinder
+		_result, _err = s.Impl.GetService(ctx, _arg_name)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1227,7 +1228,8 @@ func (s *ServiceManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CheckService(ctx, _arg_name)
+		var _result binder.IBinder
+		_result, _err = s.Impl.CheckService(ctx, _arg_name)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1296,7 +1298,8 @@ func (s *ServiceManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ListServices(ctx, _arg_dumpPriority)
+		var _result []string
+		_result, _err = s.Impl.ListServices(ctx, _arg_dumpPriority)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1385,7 +1388,8 @@ func (s *ServiceManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsDeclared(ctx, _arg_name)
+		var _result bool
+		_result, _err = s.Impl.IsDeclared(ctx, _arg_name)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1399,7 +1403,8 @@ func (s *ServiceManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetDeclaredInstances(ctx, _arg_iface)
+		var _result []string
+		_result, _err = s.Impl.GetDeclaredInstances(ctx, _arg_iface)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1418,7 +1423,8 @@ func (s *ServiceManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.UpdatableViaApex(ctx, _arg_name)
+		var _result string
+		_result, _err = s.Impl.UpdatableViaApex(ctx, _arg_name)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1432,7 +1438,8 @@ func (s *ServiceManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetUpdatableNames(ctx, _arg_apexName)
+		var _result []string
+		_result, _err = s.Impl.GetUpdatableNames(ctx, _arg_apexName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1451,7 +1458,8 @@ func (s *ServiceManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetConnectionInfo(ctx, _arg_name)
+		var _result ConnectionInfo
+		_result, _err = s.Impl.GetConnectionInfo(ctx, _arg_name)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1540,7 +1548,9 @@ func (s *ServiceManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIServiceManagerGetServiceDebugInfo:
-		_result, _err := s.Impl.GetServiceDebugInfo(ctx)
+		var _result []ServiceDebugInfo
+		var _err error
+		_result, _err = s.Impl.GetServiceDebugInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

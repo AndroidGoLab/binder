@@ -416,7 +416,8 @@ func (s *BluetoothHciCallbacksStub) OnTransaction(
 			}
 			_arg_data = _bytes
 		}
-		_err := s.Impl.AclDataReceived(ctx, _arg_data)
+		var _err error
+		_err = s.Impl.AclDataReceived(ctx, _arg_data)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -433,7 +434,8 @@ func (s *BluetoothHciCallbacksStub) OnTransaction(
 			}
 			_arg_event = _bytes
 		}
-		_err := s.Impl.HciEventReceived(ctx, _arg_event)
+		var _err error
+		_err = s.Impl.HciEventReceived(ctx, _arg_event)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -464,7 +466,8 @@ func (s *BluetoothHciCallbacksStub) OnTransaction(
 			}
 			_arg_data = _bytes
 		}
-		_err := s.Impl.IsoDataReceived(ctx, _arg_data)
+		var _err error
+		_err = s.Impl.IsoDataReceived(ctx, _arg_data)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -481,7 +484,8 @@ func (s *BluetoothHciCallbacksStub) OnTransaction(
 			}
 			_arg_data = _bytes
 		}
-		_err := s.Impl.ScoDataReceived(ctx, _arg_data)
+		var _err error
+		_err = s.Impl.ScoDataReceived(ctx, _arg_data)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

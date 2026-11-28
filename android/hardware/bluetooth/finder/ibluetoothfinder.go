@@ -274,7 +274,8 @@ func (s *BluetoothFinderStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SendEids(ctx, _arg_eids)
+		var _err error
+		_err = s.Impl.SendEids(ctx, _arg_eids)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -296,7 +297,9 @@ func (s *BluetoothFinderStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBluetoothFinderGetPoweredOffFinderMode:
-		_result, _err := s.Impl.GetPoweredOffFinderMode(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.GetPoweredOffFinderMode(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

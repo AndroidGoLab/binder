@@ -4890,7 +4890,8 @@ func (s *BackupManagerStub) OnTransaction(
 				_arg_observer = NewBackupObserverProxy(_observerBinder)
 			}
 		}
-		_err := s.Impl.InitializeTransportsForUser(ctx, _arg_transportNames, _arg_observer)
+		var _err error
+		_err = s.Impl.InitializeTransportsForUser(ctx, _arg_transportNames, _arg_observer)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5123,7 +5124,9 @@ func (s *BackupManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsBackupEnabledForUser(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsBackupEnabledForUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5133,7 +5136,9 @@ func (s *BackupManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIBackupManagerIsBackupEnabled:
-		_result, _err := s.Impl.IsBackupEnabled(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsBackupEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5151,7 +5156,8 @@ func (s *BackupManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetBackupPassword(ctx, _arg_currentPw, _arg_newPw)
+		var _result bool
+		_result, _err = s.Impl.SetBackupPassword(ctx, _arg_currentPw, _arg_newPw)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5161,7 +5167,9 @@ func (s *BackupManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIBackupManagerHasBackupPassword:
-		_result, _err := s.Impl.HasBackupPassword(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.HasBackupPassword(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5174,7 +5182,8 @@ func (s *BackupManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.BackupNowForUser(ctx)
+		var _err error
+		_err = s.Impl.BackupNowForUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5183,7 +5192,8 @@ func (s *BackupManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBackupManagerBackupNow:
-		_err := s.Impl.BackupNow(ctx)
+		var _err error
+		_err = s.Impl.BackupNow(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5281,7 +5291,8 @@ func (s *BackupManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.FullTransportBackupForUser(ctx, _arg_packageNames)
+		var _err error
+		_err = s.Impl.FullTransportBackupForUser(ctx, _arg_packageNames)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5478,7 +5489,9 @@ func (s *BackupManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetCurrentTransportForUser(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetCurrentTransportForUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5488,7 +5501,9 @@ func (s *BackupManagerStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIBackupManagerGetCurrentTransport:
-		_result, _err := s.Impl.GetCurrentTransport(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetCurrentTransport(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5501,7 +5516,9 @@ func (s *BackupManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetCurrentTransportComponentForUser(ctx)
+		var _result content.ComponentName
+		var _err error
+		_result, _err = s.Impl.GetCurrentTransportComponentForUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5517,7 +5534,9 @@ func (s *BackupManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ListAllTransportsForUser(ctx)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.ListAllTransportsForUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5534,7 +5553,9 @@ func (s *BackupManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIBackupManagerListAllTransports:
-		_result, _err := s.Impl.ListAllTransports(ctx)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.ListAllTransports(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5554,7 +5575,9 @@ func (s *BackupManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ListAllTransportComponentsForUser(ctx)
+		var _result []content.ComponentName
+		var _err error
+		_result, _err = s.Impl.ListAllTransportComponentsForUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5574,7 +5597,9 @@ func (s *BackupManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIBackupManagerGetTransportWhitelist:
-		_result, _err := s.Impl.GetTransportWhitelist(ctx)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.GetTransportWhitelist(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5598,7 +5623,8 @@ func (s *BackupManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SelectBackupTransportForUser(ctx, _arg_transport)
+		var _result string
+		_result, _err = s.Impl.SelectBackupTransportForUser(ctx, _arg_transport)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5612,7 +5638,8 @@ func (s *BackupManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SelectBackupTransport(ctx, _arg_transport)
+		var _result string
+		_result, _err = s.Impl.SelectBackupTransport(ctx, _arg_transport)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5647,7 +5674,8 @@ func (s *BackupManagerStub) OnTransaction(
 				_arg_listener = NewSelectBackupTransportCallbackProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.SelectBackupTransportAsyncForUser(ctx, _arg_transport, _arg_listener)
+		var _err error
+		_err = s.Impl.SelectBackupTransportAsyncForUser(ctx, _arg_transport, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5675,7 +5703,8 @@ func (s *BackupManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetConfigurationIntentForUser(ctx, _arg_transport)
+		var _result content.Intent
+		_result, _err = s.Impl.GetConfigurationIntentForUser(ctx, _arg_transport)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5704,7 +5733,8 @@ func (s *BackupManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetConfigurationIntent(ctx, _arg_transport)
+		var _result content.Intent
+		_result, _err = s.Impl.GetConfigurationIntent(ctx, _arg_transport)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5736,7 +5766,8 @@ func (s *BackupManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetDestinationStringForUser(ctx, _arg_transport)
+		var _result string
+		_result, _err = s.Impl.GetDestinationStringForUser(ctx, _arg_transport)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5750,7 +5781,8 @@ func (s *BackupManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetDestinationString(ctx, _arg_transport)
+		var _result string
+		_result, _err = s.Impl.GetDestinationString(ctx, _arg_transport)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5767,7 +5799,8 @@ func (s *BackupManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetDataManagementIntentForUser(ctx, _arg_transport)
+		var _result content.Intent
+		_result, _err = s.Impl.GetDataManagementIntentForUser(ctx, _arg_transport)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5796,7 +5829,8 @@ func (s *BackupManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetDataManagementIntent(ctx, _arg_transport)
+		var _result content.Intent
+		_result, _err = s.Impl.GetDataManagementIntent(ctx, _arg_transport)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5828,7 +5862,8 @@ func (s *BackupManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetDataManagementLabelForUser(ctx, _arg_transport)
+		var _result string
+		_result, _err = s.Impl.GetDataManagementLabelForUser(ctx, _arg_transport)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5861,7 +5896,8 @@ func (s *BackupManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.BeginRestoreSessionForUser(ctx, _arg_packageName, _arg_transportID)
+		var _result IRestoreSession
+		_result, _err = s.Impl.BeginRestoreSessionForUser(ctx, _arg_packageName, _arg_transportID)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5943,7 +5979,8 @@ func (s *BackupManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsBackupServiceActive(ctx, _arg_whichUser)
+		var _result bool
+		_result, _err = s.Impl.IsBackupServiceActive(ctx, _arg_whichUser)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5956,7 +5993,9 @@ func (s *BackupManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsUserReadyForBackup(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsUserReadyForBackup(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5973,7 +6012,8 @@ func (s *BackupManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAvailableRestoreTokenForUser(ctx, _arg_packageName)
+		var _result int64
+		_result, _err = s.Impl.GetAvailableRestoreTokenForUser(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5990,7 +6030,8 @@ func (s *BackupManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsAppEligibleForBackupForUser(ctx, _arg_packageName)
+		var _result bool
+		_result, _err = s.Impl.IsAppEligibleForBackupForUser(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6022,7 +6063,9 @@ func (s *BackupManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.FilterAppsEligibleForBackupForUser(ctx, _arg_packages)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.FilterAppsEligibleForBackupForUser(ctx, _arg_packages)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6085,7 +6128,8 @@ func (s *BackupManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.RequestBackupForUser(ctx, _arg_packages, _arg_observer, _arg_monitor, _arg_flags)
+		var _result int32
+		_result, _err = s.Impl.RequestBackupForUser(ctx, _arg_packages, _arg_observer, _arg_monitor, _arg_flags)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6150,7 +6194,8 @@ func (s *BackupManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.RequestBackup(ctx, _arg_packages, _arg_observer, _arg_monitor, _arg_flags)
+		var _result int32
+		_result, _err = s.Impl.RequestBackup(ctx, _arg_packages, _arg_observer, _arg_monitor, _arg_flags)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6175,7 +6220,8 @@ func (s *BackupManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.CancelBackupsForUser(ctx)
+		var _err error
+		_err = s.Impl.CancelBackupsForUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6184,7 +6230,8 @@ func (s *BackupManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBackupManagerCancelBackups:
-		_err := s.Impl.CancelBackups(ctx)
+		var _err error
+		_err = s.Impl.CancelBackups(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6197,7 +6244,8 @@ func (s *BackupManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetUserForAncestralSerialNumber(ctx, _arg_ancestralSerialNumber)
+		var _result os.UserHandle
+		_result, _err = s.Impl.GetUserForAncestralSerialNumber(ctx, _arg_ancestralSerialNumber)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

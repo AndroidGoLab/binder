@@ -231,7 +231,9 @@ func (s *BluetoothStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.SetScoConfig(ctx, _arg_config)
+		var _result IBluetoothScoConfig
+		var _err error
+		_result, _err = s.Impl.SetScoConfig(ctx, _arg_config)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -256,7 +258,9 @@ func (s *BluetoothStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.SetHfpConfig(ctx, _arg_config)
+		var _result IBluetoothHfpConfig
+		var _err error
+		_result, _err = s.Impl.SetHfpConfig(ctx, _arg_config)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

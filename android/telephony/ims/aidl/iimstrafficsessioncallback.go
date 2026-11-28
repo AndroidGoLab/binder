@@ -151,7 +151,8 @@ func (s *ImsTrafficSessionCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIImsTrafficSessionCallbackOnReady:
-		_err := s.Impl.OnReady(ctx)
+		var _err error
+		_err = s.Impl.OnReady(ctx)
 		return nil, _err
 	case TransactionIImsTrafficSessionCallbackOnError:
 		var _arg_info feature.ConnectionFailureInfo
@@ -166,7 +167,8 @@ func (s *ImsTrafficSessionCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnError(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.OnError(ctx, _arg_info)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

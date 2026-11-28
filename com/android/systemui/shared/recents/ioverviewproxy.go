@@ -922,7 +922,8 @@ func (s *OverviewProxyStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnActiveNavBarRegionChanges(ctx, _arg_activeRegion)
+		var _err error
+		_err = s.Impl.OnActiveNavBarRegionChanges(ctx, _arg_activeRegion)
 		return nil, _err
 	case TransactionIOverviewProxyOnInitialize:
 		var _arg_params os.Bundle
@@ -937,10 +938,12 @@ func (s *OverviewProxyStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnInitialize(ctx, _arg_params)
+		var _err error
+		_err = s.Impl.OnInitialize(ctx, _arg_params)
 		return nil, _err
 	case TransactionIOverviewProxyOnOverviewToggle:
-		_err := s.Impl.OnOverviewToggle(ctx)
+		var _err error
+		_err = s.Impl.OnOverviewToggle(ctx)
 		return nil, _err
 	case TransactionIOverviewProxyOnOverviewShown:
 		_arg_triggeredFromAltTab, _err := _data.ReadBool()
@@ -1059,7 +1062,8 @@ func (s *OverviewProxyStub) OnTransaction(
 		_err = s.Impl.EnterStageSplitFromRunningApp(ctx, _arg_leftOrTop)
 		return nil, _err
 	case TransactionIOverviewProxyOnTaskbarToggled:
-		_err := s.Impl.OnTaskbarToggled(ctx)
+		var _err error
+		_err = s.Impl.OnTaskbarToggled(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

@@ -149,7 +149,8 @@ func (s *SetEnabledProvidersCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionISetEnabledProvidersCallbackOnResponse:
-		_err := s.Impl.OnResponse(ctx)
+		var _err error
+		_err = s.Impl.OnResponse(ctx)
 		return nil, _err
 	case TransactionISetEnabledProvidersCallbackOnError:
 		_arg_errorType, _err := _data.ReadString16()

@@ -844,7 +844,8 @@ func (s *RemoteAccessibilityInputConnectionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SendKeyEvent(ctx, _arg_header, _arg_event)
+		var _err error
+		_err = s.Impl.SendKeyEvent(ctx, _arg_header, _arg_event)
 		return nil, _err
 	case TransactionIRemoteAccessibilityInputConnectionPerformEditorAction:
 		var _arg_header InputConnectionCommandHeader

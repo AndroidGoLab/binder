@@ -5257,7 +5257,8 @@ func (s *StatusBarServiceStub) OnTransaction(
 
 	switch code {
 	case TransactionIStatusBarServiceExpandNotificationsPanel:
-		_err := s.Impl.ExpandNotificationsPanel(ctx)
+		var _err error
+		_err = s.Impl.ExpandNotificationsPanel(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5266,7 +5267,8 @@ func (s *StatusBarServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStatusBarServiceCollapsePanels:
-		_err := s.Impl.CollapsePanels(ctx)
+		var _err error
+		_err = s.Impl.CollapsePanels(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5275,7 +5277,8 @@ func (s *StatusBarServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStatusBarServiceTogglePanel:
-		_err := s.Impl.TogglePanel(ctx)
+		var _err error
+		_err = s.Impl.TogglePanel(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5449,7 +5452,9 @@ func (s *StatusBarServiceStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetDisableFlags(ctx, _arg_token)
+		var _result []int32
+		var _err error
+		_result, _err = s.Impl.GetDisableFlags(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5605,7 +5610,9 @@ func (s *StatusBarServiceStub) OnTransaction(
 				_arg_callbacks = NewStatusBarProxy(_callbacksBinder)
 			}
 		}
-		_result, _err := s.Impl.RegisterStatusBar(ctx, _arg_callbacks)
+		var _result RegisterStatusBarResult
+		var _err error
+		_result, _err = s.Impl.RegisterStatusBar(ctx, _arg_callbacks)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5647,7 +5654,8 @@ func (s *StatusBarServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStatusBarServiceOnPanelHidden:
-		_err := s.Impl.OnPanelHidden(ctx)
+		var _err error
+		_err = s.Impl.OnPanelHidden(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5656,7 +5664,8 @@ func (s *StatusBarServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStatusBarServiceClearNotificationEffects:
-		_err := s.Impl.ClearNotificationEffects(ctx)
+		var _err error
+		_err = s.Impl.ClearNotificationEffects(ctx)
 		return nil, _err
 	case TransactionIStatusBarServiceOnNotificationClick:
 		_arg_key, _err := _data.ReadString16()
@@ -5768,7 +5777,8 @@ func (s *StatusBarServiceStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.OnClearAllNotifications(ctx)
+		var _err error
+		_err = s.Impl.OnClearAllNotifications(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5865,7 +5875,8 @@ func (s *StatusBarServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnNotificationVisibilityChanged(ctx, _arg_newlyVisibleKeys, _arg_noLongerVisibleKeys)
+		var _err error
+		_err = s.Impl.OnNotificationVisibilityChanged(ctx, _arg_newlyVisibleKeys, _arg_noLongerVisibleKeys)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6143,7 +6154,8 @@ func (s *StatusBarServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIStatusBarServiceOnGlobalActionsShown:
-		_err := s.Impl.OnGlobalActionsShown(ctx)
+		var _err error
+		_err = s.Impl.OnGlobalActionsShown(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6152,7 +6164,8 @@ func (s *StatusBarServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStatusBarServiceOnGlobalActionsHidden:
-		_err := s.Impl.OnGlobalActionsHidden(ctx)
+		var _err error
+		_err = s.Impl.OnGlobalActionsHidden(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6161,7 +6174,8 @@ func (s *StatusBarServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStatusBarServiceShutdown:
-		_err := s.Impl.Shutdown(ctx)
+		var _err error
+		_err = s.Impl.Shutdown(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6183,7 +6197,8 @@ func (s *StatusBarServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStatusBarServiceRestart:
-		_err := s.Impl.Restart(ctx)
+		var _err error
+		_err = s.Impl.Restart(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6204,7 +6219,8 @@ func (s *StatusBarServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.AddTile(ctx, _arg_tile)
+		var _err error
+		_err = s.Impl.AddTile(ctx, _arg_tile)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6225,7 +6241,8 @@ func (s *StatusBarServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.RemTile(ctx, _arg_tile)
+		var _err error
+		_err = s.Impl.RemTile(ctx, _arg_tile)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6246,7 +6263,8 @@ func (s *StatusBarServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ClickTile(ctx, _arg_tile)
+		var _err error
+		_err = s.Impl.ClickTile(ctx, _arg_tile)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6267,7 +6285,8 @@ func (s *StatusBarServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.HandleSystemKey(ctx, _arg_key)
+		var _err error
+		_err = s.Impl.HandleSystemKey(ctx, _arg_key)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6276,7 +6295,9 @@ func (s *StatusBarServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStatusBarServiceGetLastSystemKey:
-		_result, _err := s.Impl.GetLastSystemKey(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetLastSystemKey(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6299,7 +6320,8 @@ func (s *StatusBarServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStatusBarServiceShowPinningEscapeToast:
-		_err := s.Impl.ShowPinningEscapeToast(ctx)
+		var _err error
+		_err = s.Impl.ShowPinningEscapeToast(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6466,7 +6488,8 @@ func (s *StatusBarServiceStub) OnTransaction(
 				_arg_listener = biometrics.NewBiometricContextListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.SetBiometicContextListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.SetBiometicContextListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6497,7 +6520,8 @@ func (s *StatusBarServiceStub) OnTransaction(
 				_arg_callback = fingerprint.NewUdfpsRefreshRateRequestCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.SetUdfpsRefreshRateCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.SetUdfpsRefreshRateCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6518,7 +6542,8 @@ func (s *StatusBarServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIStatusBarServiceShowInattentiveSleepWarning:
-		_err := s.Impl.ShowInattentiveSleepWarning(ctx)
+		var _err error
+		_err = s.Impl.ShowInattentiveSleepWarning(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6540,7 +6565,8 @@ func (s *StatusBarServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStatusBarServiceStartTracing:
-		_err := s.Impl.StartTracing(ctx)
+		var _err error
+		_err = s.Impl.StartTracing(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6549,7 +6575,8 @@ func (s *StatusBarServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStatusBarServiceStopTracing:
-		_err := s.Impl.StopTracing(ctx)
+		var _err error
+		_err = s.Impl.StopTracing(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6558,7 +6585,9 @@ func (s *StatusBarServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStatusBarServiceIsTracing:
-		_result, _err := s.Impl.IsTracing(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsTracing(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6596,7 +6625,8 @@ func (s *StatusBarServiceStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.RequestTileServiceListeningState(ctx, _arg_componentName)
+		var _err error
+		_err = s.Impl.RequestTileServiceListeningState(ctx, _arg_componentName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6693,7 +6723,9 @@ func (s *StatusBarServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStatusBarServiceGetNavBarMode:
-		_result, _err := s.Impl.GetNavBarMode(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetNavBarMode(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6933,7 +6965,8 @@ func (s *StatusBarServiceStub) OnTransaction(
 				_arg_provider = media.NewNearbyMediaDevicesProviderProxy(_providerBinder)
 			}
 		}
-		_err := s.Impl.RegisterNearbyMediaDevicesProvider(ctx, _arg_provider)
+		var _err error
+		_err = s.Impl.RegisterNearbyMediaDevicesProvider(ctx, _arg_provider)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6964,7 +6997,8 @@ func (s *StatusBarServiceStub) OnTransaction(
 				_arg_provider = media.NewNearbyMediaDevicesProviderProxy(_providerBinder)
 			}
 		}
-		_err := s.Impl.UnregisterNearbyMediaDevicesProvider(ctx, _arg_provider)
+		var _err error
+		_err = s.Impl.UnregisterNearbyMediaDevicesProvider(ctx, _arg_provider)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

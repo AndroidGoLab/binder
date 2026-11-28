@@ -750,7 +750,9 @@ func (s *NfcFCardEmulationStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetSystemCodeForService(ctx, _arg_service)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetSystemCodeForService(ctx, _arg_service)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -779,7 +781,8 @@ func (s *NfcFCardEmulationStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.RegisterSystemCodeForService(ctx, _arg_service, _arg_systemCode)
+		var _result bool
+		_result, _err = s.Impl.RegisterSystemCodeForService(ctx, _arg_service, _arg_systemCode)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -804,7 +807,9 @@ func (s *NfcFCardEmulationStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.RemoveSystemCodeForService(ctx, _arg_service)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.RemoveSystemCodeForService(ctx, _arg_service)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -829,7 +834,9 @@ func (s *NfcFCardEmulationStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetNfcid2ForService(ctx, _arg_service)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetNfcid2ForService(ctx, _arg_service)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -858,7 +865,8 @@ func (s *NfcFCardEmulationStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetNfcid2ForService(ctx, _arg_service, _arg_nfcid2)
+		var _result bool
+		_result, _err = s.Impl.SetNfcid2ForService(ctx, _arg_service, _arg_nfcid2)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -880,7 +888,9 @@ func (s *NfcFCardEmulationStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.EnableNfcFForegroundService(ctx, _arg_service)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.EnableNfcFForegroundService(ctx, _arg_service)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -890,7 +900,9 @@ func (s *NfcFCardEmulationStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINfcFCardEmulationDisableNfcFForegroundService:
-		_result, _err := s.Impl.DisableNfcFForegroundService(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.DisableNfcFForegroundService(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -903,7 +915,9 @@ func (s *NfcFCardEmulationStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetNfcFServices(ctx)
+		var _result []cardemulation.NfcFServiceInfo
+		var _err error
+		_result, _err = s.Impl.GetNfcFServices(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -935,7 +949,9 @@ func (s *NfcFCardEmulationStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINfcFCardEmulationGetMaxNumOfRegisterableSystemCodes:
-		_result, _err := s.Impl.GetMaxNumOfRegisterableSystemCodes(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetMaxNumOfRegisterableSystemCodes(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

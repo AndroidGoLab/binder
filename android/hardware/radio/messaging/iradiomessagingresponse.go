@@ -1456,7 +1456,8 @@ func (s *RadioMessagingResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.AcknowledgeIncomingGsmSmsWithPduResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.AcknowledgeIncomingGsmSmsWithPduResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioMessagingResponseAcknowledgeLastIncomingCdmaSmsResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -1471,7 +1472,8 @@ func (s *RadioMessagingResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.AcknowledgeLastIncomingCdmaSmsResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.AcknowledgeLastIncomingCdmaSmsResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioMessagingResponseAcknowledgeLastIncomingGsmSmsResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -1486,7 +1488,8 @@ func (s *RadioMessagingResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.AcknowledgeLastIncomingGsmSmsResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.AcknowledgeLastIncomingGsmSmsResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioMessagingResponseAcknowledgeRequest:
 		_arg_serial, _err := _data.ReadInt32()
@@ -1508,7 +1511,8 @@ func (s *RadioMessagingResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.DeleteSmsOnRuimResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.DeleteSmsOnRuimResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioMessagingResponseDeleteSmsOnSimResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -1523,7 +1527,8 @@ func (s *RadioMessagingResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.DeleteSmsOnSimResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.DeleteSmsOnSimResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioMessagingResponseGetCdmaBroadcastConfigResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -1562,7 +1567,8 @@ func (s *RadioMessagingResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.GetCdmaBroadcastConfigResponse(ctx, _arg_info, _arg_configs)
+		var _err error
+		_err = s.Impl.GetCdmaBroadcastConfigResponse(ctx, _arg_info, _arg_configs)
 		return nil, _err
 	case TransactionIRadioMessagingResponseGetGsmBroadcastConfigResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -1601,7 +1607,8 @@ func (s *RadioMessagingResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.GetGsmBroadcastConfigResponse(ctx, _arg_info, _arg_configs)
+		var _err error
+		_err = s.Impl.GetGsmBroadcastConfigResponse(ctx, _arg_info, _arg_configs)
 		return nil, _err
 	case TransactionIRadioMessagingResponseGetSmscAddressResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -1635,7 +1642,8 @@ func (s *RadioMessagingResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ReportSmsMemoryStatusResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.ReportSmsMemoryStatusResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioMessagingResponseSendCdmaSmsExpectMoreResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -1662,7 +1670,8 @@ func (s *RadioMessagingResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SendCdmaSmsExpectMoreResponse(ctx, _arg_info, _arg_sms)
+		var _err error
+		_err = s.Impl.SendCdmaSmsExpectMoreResponse(ctx, _arg_info, _arg_sms)
 		return nil, _err
 	case TransactionIRadioMessagingResponseSendCdmaSmsResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -1689,7 +1698,8 @@ func (s *RadioMessagingResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SendCdmaSmsResponse(ctx, _arg_info, _arg_sms)
+		var _err error
+		_err = s.Impl.SendCdmaSmsResponse(ctx, _arg_info, _arg_sms)
 		return nil, _err
 	case TransactionIRadioMessagingResponseSendImsSmsResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -1716,7 +1726,8 @@ func (s *RadioMessagingResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SendImsSmsResponse(ctx, _arg_info, _arg_sms)
+		var _err error
+		_err = s.Impl.SendImsSmsResponse(ctx, _arg_info, _arg_sms)
 		return nil, _err
 	case TransactionIRadioMessagingResponseSendSmsExpectMoreResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -1743,7 +1754,8 @@ func (s *RadioMessagingResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SendSmsExpectMoreResponse(ctx, _arg_info, _arg_sms)
+		var _err error
+		_err = s.Impl.SendSmsExpectMoreResponse(ctx, _arg_info, _arg_sms)
 		return nil, _err
 	case TransactionIRadioMessagingResponseSendSmsResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -1770,7 +1782,8 @@ func (s *RadioMessagingResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SendSmsResponse(ctx, _arg_info, _arg_sms)
+		var _err error
+		_err = s.Impl.SendSmsResponse(ctx, _arg_info, _arg_sms)
 		return nil, _err
 	case TransactionIRadioMessagingResponseSetCdmaBroadcastActivationResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -1785,7 +1798,8 @@ func (s *RadioMessagingResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetCdmaBroadcastActivationResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.SetCdmaBroadcastActivationResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioMessagingResponseSetCdmaBroadcastConfigResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -1800,7 +1814,8 @@ func (s *RadioMessagingResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetCdmaBroadcastConfigResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.SetCdmaBroadcastConfigResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioMessagingResponseSetGsmBroadcastActivationResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -1815,7 +1830,8 @@ func (s *RadioMessagingResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetGsmBroadcastActivationResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.SetGsmBroadcastActivationResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioMessagingResponseSetGsmBroadcastConfigResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -1830,7 +1846,8 @@ func (s *RadioMessagingResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetGsmBroadcastConfigResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.SetGsmBroadcastConfigResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioMessagingResponseSetSmscAddressResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -1845,7 +1862,8 @@ func (s *RadioMessagingResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetSmscAddressResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.SetSmscAddressResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioMessagingResponseWriteSmsToRuimResponse:
 		var _arg_info radio.RadioResponseInfo

@@ -472,7 +472,8 @@ func (s *LocaleManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetApplicationLocales(ctx, _arg_packageName)
+		var _result os.LocaleList
+		_result, _err = s.Impl.GetApplicationLocales(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -485,7 +486,9 @@ func (s *LocaleManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionILocaleManagerGetSystemLocales:
-		_result, _err := s.Impl.GetSystemLocales(ctx)
+		var _result os.LocaleList
+		var _err error
+		_result, _err = s.Impl.GetSystemLocales(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -533,7 +536,8 @@ func (s *LocaleManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetOverrideLocaleConfig(ctx, _arg_packageName)
+		var _result LocaleConfig
+		_result, _err = s.Impl.GetOverrideLocaleConfig(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

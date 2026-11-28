@@ -95,8 +95,7 @@ func main() {
 		// getProperty returns the value written to the BatteryProperty out
 		// parameter; the method's result is only a status code.
 		getProperty := func(id int32) (int64, error) {
-			var prop genOs.BatteryProperty
-			status, err := battery.GetProperty(ctx, id, &prop)
+			status, prop, err := battery.GetProperty(ctx, id)
 			if err != nil {
 				return 0, err
 			}

@@ -132,7 +132,8 @@ func (s *UnfoldAnimationStub) OnTransaction(
 				_arg_listener = NewUnfoldTransitionListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.SetListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.SetListener(ctx, _arg_listener)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

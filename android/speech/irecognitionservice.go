@@ -472,7 +472,8 @@ func (s *RecognitionServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.StartListening(ctx, _arg_recognizerIntent, _arg_listener, _arg_attributionSource)
+		var _err error
+		_err = s.Impl.StartListening(ctx, _arg_recognizerIntent, _arg_listener, _arg_attributionSource)
 		return nil, _err
 	case TransactionIRecognitionServiceStopListening:
 		var _arg_listener IRecognitionListener
@@ -485,7 +486,8 @@ func (s *RecognitionServiceStub) OnTransaction(
 				_arg_listener = NewRecognitionListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.StopListening(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.StopListening(ctx, _arg_listener)
 		return nil, _err
 	case TransactionIRecognitionServiceCancel:
 		var _arg_listener IRecognitionListener
@@ -539,7 +541,8 @@ func (s *RecognitionServiceStub) OnTransaction(
 				_arg_listener = NewRecognitionSupportCallbackProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.CheckRecognitionSupport(ctx, _arg_recognizerIntent, _arg_attributionSource, _arg_listener)
+		var _err error
+		_err = s.Impl.CheckRecognitionSupport(ctx, _arg_recognizerIntent, _arg_attributionSource, _arg_listener)
 		return nil, _err
 	case TransactionIRecognitionServiceTriggerModelDownload:
 		var _arg_recognizerIntent content.Intent
@@ -576,7 +579,8 @@ func (s *RecognitionServiceStub) OnTransaction(
 				_arg_listener = NewModelDownloadListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.TriggerModelDownload(ctx, _arg_recognizerIntent, _arg_attributionSource, _arg_listener)
+		var _err error
+		_err = s.Impl.TriggerModelDownload(ctx, _arg_recognizerIntent, _arg_attributionSource, _arg_listener)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

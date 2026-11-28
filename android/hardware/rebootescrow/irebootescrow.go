@@ -187,7 +187,8 @@ func (s *RebootEscrowStub) OnTransaction(
 			}
 			_arg_kek = _bytes
 		}
-		_err := s.Impl.StoreKey(ctx, _arg_kek)
+		var _err error
+		_err = s.Impl.StoreKey(ctx, _arg_kek)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -196,7 +197,9 @@ func (s *RebootEscrowStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIRebootEscrowRetrieveKey:
-		_result, _err := s.Impl.RetrieveKey(ctx)
+		var _result []byte
+		var _err error
+		_result, _err = s.Impl.RetrieveKey(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

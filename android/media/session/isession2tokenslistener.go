@@ -138,7 +138,8 @@ func (s *Session2TokensListenerStub) OnTransaction(
 				_arg_tokens = []types.Session2Token{}
 			}
 		}
-		_err := s.Impl.OnSession2TokensChanged(ctx, _arg_tokens)
+		var _err error
+		_err = s.Impl.OnSession2TokensChanged(ctx, _arg_tokens)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

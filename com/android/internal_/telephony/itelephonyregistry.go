@@ -4784,7 +4784,8 @@ func (s *TelephonyRegistryStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.NotifyCellInfo(ctx, _arg_cellInfo)
+		var _err error
+		_err = s.Impl.NotifyCellInfo(ctx, _arg_cellInfo)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5015,7 +5016,8 @@ func (s *TelephonyRegistryStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITelephonyRegistryNotifySubscriptionInfoChanged:
-		_err := s.Impl.NotifySubscriptionInfoChanged(ctx)
+		var _err error
+		_err = s.Impl.NotifySubscriptionInfoChanged(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5024,7 +5026,8 @@ func (s *TelephonyRegistryStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITelephonyRegistryNotifyOpportunisticSubscriptionInfoChanged:
-		_err := s.Impl.NotifyOpportunisticSubscriptionInfoChanged(ctx)
+		var _err error
+		_err = s.Impl.NotifyOpportunisticSubscriptionInfoChanged(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5125,7 +5128,8 @@ func (s *TelephonyRegistryStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.NotifyPhoneCapabilityChanged(ctx, _arg_capability)
+		var _err error
+		_err = s.Impl.NotifyPhoneCapabilityChanged(ctx, _arg_capability)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5555,7 +5559,8 @@ func (s *TelephonyRegistryStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.NotifySimultaneousCellularCallingSubscriptionsChanged(ctx, _arg_subIds)
+		var _err error
+		_err = s.Impl.NotifySimultaneousCellularCallingSubscriptionsChanged(ctx, _arg_subIds)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

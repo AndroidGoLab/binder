@@ -156,7 +156,8 @@ func (s *CallScreeningServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ScreenCall(ctx, _arg_adapter, _arg_call)
+		var _err error
+		_err = s.Impl.ScreenCall(ctx, _arg_adapter, _arg_call)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

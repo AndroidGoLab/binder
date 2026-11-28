@@ -266,7 +266,9 @@ func (s *CustomVibratorStub) OnTransaction(
 
 	switch code {
 	case TransactionICustomVibratorGetVendorCapabilities:
-		_result, _err := s.Impl.GetVendorCapabilities(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetVendorCapabilities(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -305,7 +307,8 @@ func (s *CustomVibratorStub) OnTransaction(
 				_arg_callback = hardwareVibrator.NewVibratorCallbackProxy(_callbackBinder)
 			}
 		}
-		_result, _err := s.Impl.Perform(ctx, _arg_effect, _arg_callback)
+		var _result int32
+		_result, _err = s.Impl.Perform(ctx, _arg_effect, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

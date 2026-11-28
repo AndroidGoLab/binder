@@ -424,7 +424,8 @@ func (s *DescramblerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.Descramble(ctx, _arg_scramblingControl, _arg_subSamples, _arg_srcBuffer, _arg_srcOffset, _arg_dstBuffer, _arg_dstOffset)
+		var _result int32
+		_result, _err = s.Impl.Descramble(ctx, _arg_scramblingControl, _arg_subSamples, _arg_srcBuffer, _arg_srcOffset, _arg_dstBuffer, _arg_dstOffset)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -434,7 +435,8 @@ func (s *DescramblerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIDescramblerRelease:
-		_err := s.Impl.Release(ctx)
+		var _err error
+		_err = s.Impl.Release(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -447,7 +449,8 @@ func (s *DescramblerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.RequiresSecureDecoderComponent(ctx, _arg_mime)
+		var _result bool
+		_result, _err = s.Impl.RequiresSecureDecoderComponent(ctx, _arg_mime)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -465,7 +468,8 @@ func (s *DescramblerStub) OnTransaction(
 			}
 			_arg_sessionId = _bytes
 		}
-		_err := s.Impl.SetMediaCasSession(ctx, _arg_sessionId)
+		var _err error
+		_err = s.Impl.SetMediaCasSession(ctx, _arg_sessionId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

@@ -1242,7 +1242,8 @@ func (s *ImsServiceControllerStub) OnTransaction(
 				_arg_l = NewImsServiceControllerListenerProxy(_lBinder)
 			}
 		}
-		_err := s.Impl.SetListener(ctx, _arg_l)
+		var _err error
+		_err = s.Impl.SetListener(ctx, _arg_l)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1271,7 +1272,8 @@ func (s *ImsServiceControllerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CreateMmTelFeature(ctx, _arg_slotId, _arg_subId)
+		var _result IImsMmTelFeature
+		_result, _err = s.Impl.CreateMmTelFeature(ctx, _arg_slotId, _arg_subId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1299,7 +1301,8 @@ func (s *ImsServiceControllerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CreateEmergencyOnlyMmTelFeature(ctx, _arg_slotId)
+		var _result IImsMmTelFeature
+		_result, _err = s.Impl.CreateEmergencyOnlyMmTelFeature(ctx, _arg_slotId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1331,7 +1334,8 @@ func (s *ImsServiceControllerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CreateRcsFeature(ctx, _arg_slotId, _arg_subId)
+		var _result IImsRcsFeature
+		_result, _err = s.Impl.CreateRcsFeature(ctx, _arg_slotId, _arg_subId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1355,7 +1359,9 @@ func (s *ImsServiceControllerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsServiceControllerQuerySupportedImsFeatures:
-		_result, _err := s.Impl.QuerySupportedImsFeatures(ctx)
+		var _result stub.ImsFeatureConfiguration
+		var _err error
+		_result, _err = s.Impl.QuerySupportedImsFeatures(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1368,7 +1374,9 @@ func (s *ImsServiceControllerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIImsServiceControllerGetImsServiceCapabilities:
-		_result, _err := s.Impl.GetImsServiceCapabilities(ctx)
+		var _result int64
+		var _err error
+		_result, _err = s.Impl.GetImsServiceCapabilities(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1456,7 +1464,8 @@ func (s *ImsServiceControllerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsServiceControllerNotifyImsServiceReadyForFeatureCreation:
-		_err := s.Impl.NotifyImsServiceReadyForFeatureCreation(ctx)
+		var _err error
+		_err = s.Impl.NotifyImsServiceReadyForFeatureCreation(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1494,7 +1503,8 @@ func (s *ImsServiceControllerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetConfig(ctx, _arg_slotId, _arg_subId)
+		var _result IImsConfig
+		_result, _err = s.Impl.GetConfig(ctx, _arg_slotId, _arg_subId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1526,7 +1536,8 @@ func (s *ImsServiceControllerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetRegistration(ctx, _arg_slotId, _arg_subId)
+		var _result IImsRegistration
+		_result, _err = s.Impl.GetRegistration(ctx, _arg_slotId, _arg_subId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1554,7 +1565,8 @@ func (s *ImsServiceControllerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetSipTransport(ctx, _arg_slotId)
+		var _result ISipTransport
+		_result, _err = s.Impl.GetSipTransport(ctx, _arg_slotId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

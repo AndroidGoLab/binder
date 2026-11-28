@@ -1666,7 +1666,8 @@ func (s *SatelliteStub) OnTransaction(
 				_arg_listener = NewSatelliteListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.SetSatelliteListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.SetSatelliteListener(ctx, _arg_listener)
 		return nil, _err
 	case TransactionISatelliteRequestSatelliteListeningEnabled:
 		_arg_enable, _err := _data.ReadBool()
@@ -1752,7 +1753,8 @@ func (s *SatelliteStub) OnTransaction(
 				_arg_callback = telephony.NewBooleanConsumerProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.RequestIsSatelliteEnabled(ctx, _arg_resultCallback, _arg_callback)
+		var _err error
+		_err = s.Impl.RequestIsSatelliteEnabled(ctx, _arg_resultCallback, _arg_callback)
 		return nil, _err
 	case TransactionISatelliteRequestIsSatelliteSupported:
 		var _arg_resultCallback telephony.IIntegerConsumer
@@ -1775,7 +1777,8 @@ func (s *SatelliteStub) OnTransaction(
 				_arg_callback = telephony.NewBooleanConsumerProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.RequestIsSatelliteSupported(ctx, _arg_resultCallback, _arg_callback)
+		var _err error
+		_err = s.Impl.RequestIsSatelliteSupported(ctx, _arg_resultCallback, _arg_callback)
 		return nil, _err
 	case TransactionISatelliteRequestSatelliteCapabilities:
 		var _arg_resultCallback telephony.IIntegerConsumer
@@ -1798,7 +1801,8 @@ func (s *SatelliteStub) OnTransaction(
 				_arg_callback = NewSatelliteCapabilitiesConsumerProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.RequestSatelliteCapabilities(ctx, _arg_resultCallback, _arg_callback)
+		var _err error
+		_err = s.Impl.RequestSatelliteCapabilities(ctx, _arg_resultCallback, _arg_callback)
 		return nil, _err
 	case TransactionISatelliteStartSendingSatellitePointingInfo:
 		var _arg_resultCallback telephony.IIntegerConsumer
@@ -1811,7 +1815,8 @@ func (s *SatelliteStub) OnTransaction(
 				_arg_resultCallback = telephony.NewIntegerConsumerProxy(_resultCallbackBinder)
 			}
 		}
-		_err := s.Impl.StartSendingSatellitePointingInfo(ctx, _arg_resultCallback)
+		var _err error
+		_err = s.Impl.StartSendingSatellitePointingInfo(ctx, _arg_resultCallback)
 		return nil, _err
 	case TransactionISatelliteStopSendingSatellitePointingInfo:
 		var _arg_resultCallback telephony.IIntegerConsumer
@@ -1824,7 +1829,8 @@ func (s *SatelliteStub) OnTransaction(
 				_arg_resultCallback = telephony.NewIntegerConsumerProxy(_resultCallbackBinder)
 			}
 		}
-		_err := s.Impl.StopSendingSatellitePointingInfo(ctx, _arg_resultCallback)
+		var _err error
+		_err = s.Impl.StopSendingSatellitePointingInfo(ctx, _arg_resultCallback)
 		return nil, _err
 	case TransactionISatelliteProvisionSatelliteService:
 		_arg_token, _err := _data.ReadString16()
@@ -1889,7 +1895,8 @@ func (s *SatelliteStub) OnTransaction(
 				_arg_callback = telephony.NewBooleanConsumerProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.RequestIsSatelliteProvisioned(ctx, _arg_resultCallback, _arg_callback)
+		var _err error
+		_err = s.Impl.RequestIsSatelliteProvisioned(ctx, _arg_resultCallback, _arg_callback)
 		return nil, _err
 	case TransactionISatellitePollPendingSatelliteDatagrams:
 		var _arg_resultCallback telephony.IIntegerConsumer
@@ -1902,7 +1909,8 @@ func (s *SatelliteStub) OnTransaction(
 				_arg_resultCallback = telephony.NewIntegerConsumerProxy(_resultCallbackBinder)
 			}
 		}
-		_err := s.Impl.PollPendingSatelliteDatagrams(ctx, _arg_resultCallback)
+		var _err error
+		_err = s.Impl.PollPendingSatelliteDatagrams(ctx, _arg_resultCallback)
 		return nil, _err
 	case TransactionISatelliteSendSatelliteDatagram:
 		var _arg_datagram SatelliteDatagram
@@ -1954,7 +1962,8 @@ func (s *SatelliteStub) OnTransaction(
 				_arg_callback = telephony.NewIntegerConsumerProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.RequestSatelliteModemState(ctx, _arg_resultCallback, _arg_callback)
+		var _err error
+		_err = s.Impl.RequestSatelliteModemState(ctx, _arg_resultCallback, _arg_callback)
 		return nil, _err
 	case TransactionISatelliteRequestTimeForNextSatelliteVisibility:
 		var _arg_resultCallback telephony.IIntegerConsumer
@@ -1977,7 +1986,8 @@ func (s *SatelliteStub) OnTransaction(
 				_arg_callback = telephony.NewIntegerConsumerProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.RequestTimeForNextSatelliteVisibility(ctx, _arg_resultCallback, _arg_callback)
+		var _err error
+		_err = s.Impl.RequestTimeForNextSatelliteVisibility(ctx, _arg_resultCallback, _arg_callback)
 		return nil, _err
 	case TransactionISatelliteSetSatellitePlmn:
 		_arg_simSlot, _err := _data.ReadInt32()
@@ -2103,7 +2113,8 @@ func (s *SatelliteStub) OnTransaction(
 				_arg_callback = NewNtnSignalStrengthConsumerProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.RequestSignalStrength(ctx, _arg_resultCallback, _arg_callback)
+		var _err error
+		_err = s.Impl.RequestSignalStrength(ctx, _arg_resultCallback, _arg_callback)
 		return nil, _err
 	case TransactionISatelliteStartSendingNtnSignalStrength:
 		var _arg_resultCallback telephony.IIntegerConsumer
@@ -2116,7 +2127,8 @@ func (s *SatelliteStub) OnTransaction(
 				_arg_resultCallback = telephony.NewIntegerConsumerProxy(_resultCallbackBinder)
 			}
 		}
-		_err := s.Impl.StartSendingNtnSignalStrength(ctx, _arg_resultCallback)
+		var _err error
+		_err = s.Impl.StartSendingNtnSignalStrength(ctx, _arg_resultCallback)
 		return nil, _err
 	case TransactionISatelliteStopSendingNtnSignalStrength:
 		var _arg_resultCallback telephony.IIntegerConsumer
@@ -2129,7 +2141,8 @@ func (s *SatelliteStub) OnTransaction(
 				_arg_resultCallback = telephony.NewIntegerConsumerProxy(_resultCallbackBinder)
 			}
 		}
-		_err := s.Impl.StopSendingNtnSignalStrength(ctx, _arg_resultCallback)
+		var _err error
+		_err = s.Impl.StopSendingNtnSignalStrength(ctx, _arg_resultCallback)
 		return nil, _err
 	case TransactionISatelliteAbortSendingSatelliteDatagrams:
 		var _arg_resultCallback telephony.IIntegerConsumer
@@ -2142,7 +2155,8 @@ func (s *SatelliteStub) OnTransaction(
 				_arg_resultCallback = telephony.NewIntegerConsumerProxy(_resultCallbackBinder)
 			}
 		}
-		_err := s.Impl.AbortSendingSatelliteDatagrams(ctx, _arg_resultCallback)
+		var _err error
+		_err = s.Impl.AbortSendingSatelliteDatagrams(ctx, _arg_resultCallback)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

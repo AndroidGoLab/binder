@@ -132,7 +132,8 @@ func (s *AppOpsAsyncNotedCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OpNoted(ctx, _arg_op)
+		var _err error
+		_err = s.Impl.OpNoted(ctx, _arg_op)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

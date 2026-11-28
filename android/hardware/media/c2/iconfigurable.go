@@ -528,7 +528,8 @@ func (s *ConfigurableStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.Config(ctx, _arg_inParams, _arg_mayBlock)
+		var _result IConfigurableConfigResult
+		_result, _err = s.Impl.Config(ctx, _arg_inParams, _arg_mayBlock)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -541,7 +542,9 @@ func (s *ConfigurableStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIConfigurableGetId:
-		_result, _err := s.Impl.GetId(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -551,7 +554,9 @@ func (s *ConfigurableStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIConfigurableGetName:
-		_result, _err := s.Impl.GetName(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetName(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -584,7 +589,8 @@ func (s *ConfigurableStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.Query(ctx, _arg_indices, _arg_mayBlock)
+		var _result IConfigurableQueryResult
+		_result, _err = s.Impl.Query(ctx, _arg_indices, _arg_mayBlock)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -605,7 +611,8 @@ func (s *ConfigurableStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.QuerySupportedParams(ctx, _arg_start, _arg_count)
+		var _result []ParamDescriptor
+		_result, _err = s.Impl.QuerySupportedParams(ctx, _arg_start, _arg_count)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -651,7 +658,8 @@ func (s *ConfigurableStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.QuerySupportedValues(ctx, _arg_inFields, _arg_mayBlock)
+		var _result IConfigurableQuerySupportedValuesResult
+		_result, _err = s.Impl.QuerySupportedValues(ctx, _arg_inFields, _arg_mayBlock)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

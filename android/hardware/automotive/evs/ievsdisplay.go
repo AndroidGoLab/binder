@@ -345,7 +345,9 @@ func (s *EvsDisplayStub) OnTransaction(
 
 	switch code {
 	case TransactionIEvsDisplayGetDisplayInfo:
-		_result, _err := s.Impl.GetDisplayInfo(ctx)
+		var _result DisplayDesc
+		var _err error
+		_result, _err = s.Impl.GetDisplayInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -358,7 +360,9 @@ func (s *EvsDisplayStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIEvsDisplayGetDisplayState:
-		_result, _err := s.Impl.GetDisplayState(ctx)
+		var _result DisplayState
+		var _err error
+		_result, _err = s.Impl.GetDisplayState(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -368,7 +372,9 @@ func (s *EvsDisplayStub) OnTransaction(
 		_reply.WriteInt32(int32(_result))
 		return _reply, nil
 	case TransactionIEvsDisplayGetTargetBuffer:
-		_result, _err := s.Impl.GetTargetBuffer(ctx)
+		var _result BufferDesc
+		var _err error
+		_result, _err = s.Impl.GetTargetBuffer(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -393,7 +399,8 @@ func (s *EvsDisplayStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ReturnTargetBufferForDisplay(ctx, _arg_buffer)
+		var _err error
+		_err = s.Impl.ReturnTargetBufferForDisplay(ctx, _arg_buffer)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

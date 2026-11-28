@@ -489,7 +489,9 @@ func (s *SearchManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetSearchableInfo(ctx, _arg_launchActivity)
+		var _result SearchableInfo
+		var _err error
+		_result, _err = s.Impl.GetSearchableInfo(ctx, _arg_launchActivity)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -502,7 +504,9 @@ func (s *SearchManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISearchManagerGetSearchablesInGlobalSearch:
-		_result, _err := s.Impl.GetSearchablesInGlobalSearch(ctx)
+		var _result []SearchableInfo
+		var _err error
+		_result, _err = s.Impl.GetSearchablesInGlobalSearch(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -522,7 +526,9 @@ func (s *SearchManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISearchManagerGetGlobalSearchActivities:
-		_result, _err := s.Impl.GetGlobalSearchActivities(ctx)
+		var _result []types.ResolveInfo
+		var _err error
+		_result, _err = s.Impl.GetGlobalSearchActivities(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -554,7 +560,9 @@ func (s *SearchManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISearchManagerGetGlobalSearchActivity:
-		_result, _err := s.Impl.GetGlobalSearchActivity(ctx)
+		var _result content.ComponentName
+		var _err error
+		_result, _err = s.Impl.GetGlobalSearchActivity(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -567,7 +575,9 @@ func (s *SearchManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISearchManagerGetWebSearchActivity:
-		_result, _err := s.Impl.GetWebSearchActivity(ctx)
+		var _result content.ComponentName
+		var _err error
+		_result, _err = s.Impl.GetWebSearchActivity(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -595,7 +605,8 @@ func (s *SearchManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.LaunchAssist(ctx, _arg_args)
+		var _err error
+		_err = s.Impl.LaunchAssist(ctx, _arg_args)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

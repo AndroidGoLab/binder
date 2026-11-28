@@ -208,7 +208,8 @@ func (s *MediaCommunicationServiceCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnSession2Changed(ctx, _arg_tokens)
+		var _err error
+		_err = s.Impl.OnSession2Changed(ctx, _arg_tokens)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

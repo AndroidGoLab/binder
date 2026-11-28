@@ -256,10 +256,12 @@ func (s *MbmsDownloadSessionCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnFileServicesUpdated(ctx, _arg_services)
+		var _err error
+		_err = s.Impl.OnFileServicesUpdated(ctx, _arg_services)
 		return nil, _err
 	case TransactionIMbmsDownloadSessionCallbackOnMiddlewareReady:
-		_err := s.Impl.OnMiddlewareReady(ctx)
+		var _err error
+		_err = s.Impl.OnMiddlewareReady(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

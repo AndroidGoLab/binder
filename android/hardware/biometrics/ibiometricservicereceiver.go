@@ -374,7 +374,8 @@ func (s *BiometricServiceReceiverStub) OnTransaction(
 		_err = s.Impl.OnAuthenticationSucceeded(ctx, _arg_authenticationType)
 		return nil, _err
 	case TransactionIBiometricServiceReceiverOnAuthenticationFailed:
-		_err := s.Impl.OnAuthenticationFailed(ctx)
+		var _err error
+		_err = s.Impl.OnAuthenticationFailed(ctx)
 		return nil, _err
 	case TransactionIBiometricServiceReceiverOnError:
 		_arg_modality, _err := _data.ReadInt32()

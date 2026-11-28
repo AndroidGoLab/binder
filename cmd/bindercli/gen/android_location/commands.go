@@ -5031,7 +5031,7 @@ func newCmdAndroidLocationILocationManager_SendExtraCommand() *cobra.Command {
 
 			var flagExtras os2.Bundle
 
-			err = svcProxy.SendExtraCommand(ctx, flagProvider, flagCommand, &flagExtras)
+			flagExtras, err = svcProxy.SendExtraCommand(ctx, flagProvider, flagCommand, flagExtras)
 			if err != nil {
 				return fmt.Errorf("android.location.ILocationManager.SendExtraCommand: %w", err)
 			}

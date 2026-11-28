@@ -4325,7 +4325,8 @@ func (s *SupplicantStaIfaceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.AddDppPeerUri(ctx, _arg_uri)
+		var _result int32
+		_result, _err = s.Impl.AddDppPeerUri(ctx, _arg_uri)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4347,7 +4348,8 @@ func (s *SupplicantStaIfaceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.AddExtRadioWork(ctx, _arg_name, _arg_freqInMhz, _arg_timeoutInSec)
+		var _result int32
+		_result, _err = s.Impl.AddExtRadioWork(ctx, _arg_name, _arg_freqInMhz, _arg_timeoutInSec)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4357,7 +4359,9 @@ func (s *SupplicantStaIfaceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionISupplicantStaIfaceAddNetwork:
-		_result, _err := s.Impl.AddNetwork(ctx)
+		var _result ISupplicantStaNetwork
+		var _err error
+		_result, _err = s.Impl.AddNetwork(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4395,7 +4399,8 @@ func (s *SupplicantStaIfaceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISupplicantStaIfaceCancelWps:
-		_err := s.Impl.CancelWps(ctx)
+		var _err error
+		_err = s.Impl.CancelWps(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4404,7 +4409,8 @@ func (s *SupplicantStaIfaceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISupplicantStaIfaceDisconnect:
-		_err := s.Impl.Disconnect(ctx)
+		var _err error
+		_err = s.Impl.Disconnect(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4442,7 +4448,8 @@ func (s *SupplicantStaIfaceStub) OnTransaction(
 			}
 			_arg_pkt = _bytes
 		}
-		_err := s.Impl.FilsHlpAddRequest(ctx, _arg_dst_mac, _arg_pkt)
+		var _err error
+		_err = s.Impl.FilsHlpAddRequest(ctx, _arg_dst_mac, _arg_pkt)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4451,7 +4458,8 @@ func (s *SupplicantStaIfaceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISupplicantStaIfaceFilsHlpFlushRequest:
-		_err := s.Impl.FilsHlpFlushRequest(ctx)
+		var _err error
+		_err = s.Impl.FilsHlpFlushRequest(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4477,7 +4485,8 @@ func (s *SupplicantStaIfaceStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_curve := DppCurve(_raw_curve)
-		_result, _err := s.Impl.GenerateDppBootstrapInfoForResponder(ctx, _arg_macAddress, _arg_deviceInfo, _arg_curve)
+		var _result DppResponderBootstrapInfo
+		_result, _err = s.Impl.GenerateDppBootstrapInfoForResponder(ctx, _arg_macAddress, _arg_deviceInfo, _arg_curve)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4511,7 +4520,9 @@ func (s *SupplicantStaIfaceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISupplicantStaIfaceGetConnectionCapabilities:
-		_result, _err := s.Impl.GetConnectionCapabilities(ctx)
+		var _result ConnectionCapabilities
+		var _err error
+		_result, _err = s.Impl.GetConnectionCapabilities(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4524,7 +4535,9 @@ func (s *SupplicantStaIfaceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISupplicantStaIfaceGetConnectionMloLinksInfo:
-		_result, _err := s.Impl.GetConnectionMloLinksInfo(ctx)
+		var _result MloLinksInfo
+		var _err error
+		_result, _err = s.Impl.GetConnectionMloLinksInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4537,7 +4550,9 @@ func (s *SupplicantStaIfaceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISupplicantStaIfaceGetKeyMgmtCapabilities:
-		_result, _err := s.Impl.GetKeyMgmtCapabilities(ctx)
+		var _result KeyMgmtMask
+		var _err error
+		_result, _err = s.Impl.GetKeyMgmtCapabilities(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4547,7 +4562,9 @@ func (s *SupplicantStaIfaceStub) OnTransaction(
 		_reply.WriteInt32(int32(_result))
 		return _reply, nil
 	case TransactionISupplicantStaIfaceGetMacAddress:
-		_result, _err := s.Impl.GetMacAddress(ctx)
+		var _result []byte
+		var _err error
+		_result, _err = s.Impl.GetMacAddress(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4561,7 +4578,9 @@ func (s *SupplicantStaIfaceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISupplicantStaIfaceGetName:
-		_result, _err := s.Impl.GetName(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetName(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4575,7 +4594,8 @@ func (s *SupplicantStaIfaceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetNetwork(ctx, _arg_id)
+		var _result ISupplicantStaNetwork
+		_result, _err = s.Impl.GetNetwork(ctx, _arg_id)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4599,7 +4619,9 @@ func (s *SupplicantStaIfaceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISupplicantStaIfaceGetType:
-		_result, _err := s.Impl.GetType(ctx)
+		var _result IfaceType
+		var _err error
+		_result, _err = s.Impl.GetType(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4609,7 +4631,9 @@ func (s *SupplicantStaIfaceStub) OnTransaction(
 		_reply.WriteInt32(int32(_result))
 		return _reply, nil
 	case TransactionISupplicantStaIfaceGetWpaDriverCapabilities:
-		_result, _err := s.Impl.GetWpaDriverCapabilities(ctx)
+		var _result WpaDriverCapabilitiesMask
+		var _err error
+		_result, _err = s.Impl.GetWpaDriverCapabilities(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4667,7 +4691,8 @@ func (s *SupplicantStaIfaceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.InitiateAnqpQuery(ctx, _arg_macAddress, _arg_infoElements, _arg_subTypes)
+		var _err error
+		_err = s.Impl.InitiateAnqpQuery(ctx, _arg_macAddress, _arg_infoElements, _arg_subTypes)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4705,7 +4730,8 @@ func (s *SupplicantStaIfaceStub) OnTransaction(
 			}
 			_arg_macAddress = _bytes
 		}
-		_err := s.Impl.InitiateTdlsDiscover(ctx, _arg_macAddress)
+		var _err error
+		_err = s.Impl.InitiateTdlsDiscover(ctx, _arg_macAddress)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4722,7 +4748,8 @@ func (s *SupplicantStaIfaceStub) OnTransaction(
 			}
 			_arg_macAddress = _bytes
 		}
-		_err := s.Impl.InitiateTdlsSetup(ctx, _arg_macAddress)
+		var _err error
+		_err = s.Impl.InitiateTdlsSetup(ctx, _arg_macAddress)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4739,7 +4766,8 @@ func (s *SupplicantStaIfaceStub) OnTransaction(
 			}
 			_arg_macAddress = _bytes
 		}
-		_err := s.Impl.InitiateTdlsTeardown(ctx, _arg_macAddress)
+		var _err error
+		_err = s.Impl.InitiateTdlsTeardown(ctx, _arg_macAddress)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4756,7 +4784,8 @@ func (s *SupplicantStaIfaceStub) OnTransaction(
 			}
 			_arg_macAddress = _bytes
 		}
-		_err := s.Impl.InitiateVenueUrlAnqpQuery(ctx, _arg_macAddress)
+		var _err error
+		_err = s.Impl.InitiateVenueUrlAnqpQuery(ctx, _arg_macAddress)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4765,7 +4794,9 @@ func (s *SupplicantStaIfaceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISupplicantStaIfaceListNetworks:
-		_result, _err := s.Impl.ListNetworks(ctx)
+		var _result []int32
+		var _err error
+		_result, _err = s.Impl.ListNetworks(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4780,7 +4811,8 @@ func (s *SupplicantStaIfaceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISupplicantStaIfaceReassociate:
-		_err := s.Impl.Reassociate(ctx)
+		var _err error
+		_err = s.Impl.Reassociate(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4789,7 +4821,8 @@ func (s *SupplicantStaIfaceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISupplicantStaIfaceReconnect:
-		_err := s.Impl.Reconnect(ctx)
+		var _err error
+		_err = s.Impl.Reconnect(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4808,7 +4841,8 @@ func (s *SupplicantStaIfaceStub) OnTransaction(
 				_arg_callback = NewSupplicantStaIfaceCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.RegisterCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.RegisterCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4883,7 +4917,8 @@ func (s *SupplicantStaIfaceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISupplicantStaIfaceRemoveAllQosPolicies:
-		_err := s.Impl.RemoveAllQosPolicies(ctx)
+		var _err error
+		_err = s.Impl.RemoveAllQosPolicies(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4980,7 +5015,8 @@ func (s *SupplicantStaIfaceStub) OnTransaction(
 			}
 			_arg_code = _bytes
 		}
-		_err := s.Impl.SetCountryCode(ctx, _arg_code)
+		var _err error
+		_err = s.Impl.SetCountryCode(ctx, _arg_code)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5076,7 +5112,8 @@ func (s *SupplicantStaIfaceStub) OnTransaction(
 			}
 			_arg_type_ = _bytes
 		}
-		_err := s.Impl.SetWpsDeviceType(ctx, _arg_type_)
+		var _err error
+		_err = s.Impl.SetWpsDeviceType(ctx, _arg_type_)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5175,7 +5212,8 @@ func (s *SupplicantStaIfaceStub) OnTransaction(
 			}
 			_arg_privEcKey = _bytes
 		}
-		_result, _err := s.Impl.StartDppConfiguratorInitiator(ctx, _arg_peerBootstrapId, _arg_ownBootstrapId, _arg_ssid, _arg_password, _arg_psk, _arg_netRole, _arg_securityAkm, _arg_privEcKey)
+		var _result []byte
+		_result, _err = s.Impl.StartDppConfiguratorInitiator(ctx, _arg_peerBootstrapId, _arg_ownBootstrapId, _arg_ssid, _arg_password, _arg_psk, _arg_netRole, _arg_securityAkm, _arg_privEcKey)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5219,7 +5257,8 @@ func (s *SupplicantStaIfaceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISupplicantStaIfaceStartRxFilter:
-		_err := s.Impl.StartRxFilter(ctx)
+		var _err error
+		_err = s.Impl.StartRxFilter(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5236,7 +5275,8 @@ func (s *SupplicantStaIfaceStub) OnTransaction(
 			}
 			_arg_bssid = _bytes
 		}
-		_err := s.Impl.StartWpsPbc(ctx, _arg_bssid)
+		var _err error
+		_err = s.Impl.StartWpsPbc(ctx, _arg_bssid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5253,7 +5293,9 @@ func (s *SupplicantStaIfaceStub) OnTransaction(
 			}
 			_arg_bssid = _bytes
 		}
-		_result, _err := s.Impl.StartWpsPinDisplay(ctx, _arg_bssid)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.StartWpsPinDisplay(ctx, _arg_bssid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5297,7 +5339,8 @@ func (s *SupplicantStaIfaceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISupplicantStaIfaceStopDppInitiator:
-		_err := s.Impl.StopDppInitiator(ctx)
+		var _err error
+		_err = s.Impl.StopDppInitiator(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5319,7 +5362,8 @@ func (s *SupplicantStaIfaceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISupplicantStaIfaceStopRxFilter:
-		_err := s.Impl.StopRxFilter(ctx)
+		var _err error
+		_err = s.Impl.StopRxFilter(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5328,7 +5372,9 @@ func (s *SupplicantStaIfaceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISupplicantStaIfaceGetSignalPollResults:
-		_result, _err := s.Impl.GetSignalPollResults(ctx)
+		var _result []SignalPollResult
+		var _err error
+		_result, _err = s.Impl.GetSignalPollResults(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5370,7 +5416,9 @@ func (s *SupplicantStaIfaceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.AddQosPolicyRequestForScs(ctx, _arg_qosPolicyData)
+		var _result []QosPolicyScsRequestStatus
+		var _err error
+		_result, _err = s.Impl.AddQosPolicyRequestForScs(ctx, _arg_qosPolicyData)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5396,7 +5444,9 @@ func (s *SupplicantStaIfaceStub) OnTransaction(
 			}
 			_arg_scsPolicyIds = _bytes
 		}
-		_result, _err := s.Impl.RemoveQosPolicyForScs(ctx, _arg_scsPolicyIds)
+		var _result []QosPolicyScsRequestStatus
+		var _err error
+		_result, _err = s.Impl.RemoveQosPolicyForScs(ctx, _arg_scsPolicyIds)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5426,7 +5476,8 @@ func (s *SupplicantStaIfaceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ConfigureMscs(ctx, _arg_params)
+		var _err error
+		_err = s.Impl.ConfigureMscs(ctx, _arg_params)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5435,7 +5486,8 @@ func (s *SupplicantStaIfaceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISupplicantStaIfaceDisableMscs:
-		_err := s.Impl.DisableMscs(ctx)
+		var _err error
+		_err = s.Impl.DisableMscs(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

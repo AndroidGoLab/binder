@@ -860,7 +860,8 @@ func (s *TvInputServiceStub) OnTransaction(
 				_arg_callback = NewTvInputServiceCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.RegisterCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.RegisterCallback(ctx, _arg_callback)
 		return nil, _err
 	case TransactionITvInputServiceUnregisterCallback:
 		var _arg_callback ITvInputServiceCallback
@@ -873,7 +874,8 @@ func (s *TvInputServiceStub) OnTransaction(
 				_arg_callback = NewTvInputServiceCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.UnregisterCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.UnregisterCallback(ctx, _arg_callback)
 		return nil, _err
 	case TransactionITvInputServiceCreateSession:
 		var _arg_channel view.InputChannel
@@ -942,7 +944,9 @@ func (s *TvInputServiceStub) OnTransaction(
 		_err = s.Impl.CreateRecordingSession(ctx, _arg_callback, _arg_inputId, _arg_sessionId)
 		return nil, _err
 	case TransactionITvInputServiceGetAvailableExtensionInterfaceNames:
-		_result, _err := s.Impl.GetAvailableExtensionInterfaceNames(ctx)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.GetAvailableExtensionInterfaceNames(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -963,7 +967,8 @@ func (s *TvInputServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetExtensionInterface(ctx, _arg_name)
+		var _result binder.IBinder
+		_result, _err = s.Impl.GetExtensionInterface(ctx, _arg_name)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -991,7 +996,8 @@ func (s *TvInputServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetExtensionInterfacePermission(ctx, _arg_name)
+		var _result string
+		_result, _err = s.Impl.GetExtensionInterfacePermission(ctx, _arg_name)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1013,7 +1019,8 @@ func (s *TvInputServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.NotifyHardwareAdded(ctx, _arg_hardwareInfo)
+		var _err error
+		_err = s.Impl.NotifyHardwareAdded(ctx, _arg_hardwareInfo)
 		return nil, _err
 	case TransactionITvInputServiceNotifyHardwareRemoved:
 		var _arg_hardwareInfo TvInputHardwareInfo
@@ -1028,7 +1035,8 @@ func (s *TvInputServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.NotifyHardwareRemoved(ctx, _arg_hardwareInfo)
+		var _err error
+		_err = s.Impl.NotifyHardwareRemoved(ctx, _arg_hardwareInfo)
 		return nil, _err
 	case TransactionITvInputServiceNotifyHdmiDeviceAdded:
 		var _arg_deviceInfo hdmi.HdmiDeviceInfo
@@ -1043,7 +1051,8 @@ func (s *TvInputServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.NotifyHdmiDeviceAdded(ctx, _arg_deviceInfo)
+		var _err error
+		_err = s.Impl.NotifyHdmiDeviceAdded(ctx, _arg_deviceInfo)
 		return nil, _err
 	case TransactionITvInputServiceNotifyHdmiDeviceRemoved:
 		var _arg_deviceInfo hdmi.HdmiDeviceInfo
@@ -1058,7 +1067,8 @@ func (s *TvInputServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.NotifyHdmiDeviceRemoved(ctx, _arg_deviceInfo)
+		var _err error
+		_err = s.Impl.NotifyHdmiDeviceRemoved(ctx, _arg_deviceInfo)
 		return nil, _err
 	case TransactionITvInputServiceNotifyHdmiDeviceUpdated:
 		var _arg_deviceInfo hdmi.HdmiDeviceInfo
@@ -1073,7 +1083,8 @@ func (s *TvInputServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.NotifyHdmiDeviceUpdated(ctx, _arg_deviceInfo)
+		var _err error
+		_err = s.Impl.NotifyHdmiDeviceUpdated(ctx, _arg_deviceInfo)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

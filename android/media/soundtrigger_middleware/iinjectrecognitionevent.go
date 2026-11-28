@@ -202,10 +202,12 @@ func (s *InjectRecognitionEventStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.TriggerRecognitionEvent(ctx, _arg_data, _arg_phraseExtras)
+		var _err error
+		_err = s.Impl.TriggerRecognitionEvent(ctx, _arg_data, _arg_phraseExtras)
 		return nil, _err
 	case TransactionIInjectRecognitionEventTriggerAbortRecognition:
-		_err := s.Impl.TriggerAbortRecognition(ctx)
+		var _err error
+		_err = s.Impl.TriggerAbortRecognition(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

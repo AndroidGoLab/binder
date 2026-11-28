@@ -3077,7 +3077,9 @@ func (s *VirtualDeviceStub) OnTransaction(
 
 	switch code {
 	case TransactionIVirtualDeviceGetAssociationId:
-		_result, _err := s.Impl.GetAssociationId(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetAssociationId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3087,7 +3089,9 @@ func (s *VirtualDeviceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIVirtualDeviceGetDeviceId:
-		_result, _err := s.Impl.GetDeviceId(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetDeviceId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3097,7 +3101,9 @@ func (s *VirtualDeviceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIVirtualDeviceGetPersistentDeviceId:
-		_result, _err := s.Impl.GetPersistentDeviceId(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetPersistentDeviceId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3107,7 +3113,9 @@ func (s *VirtualDeviceStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIVirtualDeviceGetDisplayIds:
-		_result, _err := s.Impl.GetDisplayIds(ctx)
+		var _result []int32
+		var _err error
+		_result, _err = s.Impl.GetDisplayIds(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3128,7 +3136,8 @@ func (s *VirtualDeviceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetDevicePolicy(ctx, _arg_policyType)
+		var _result int32
+		_result, _err = s.Impl.GetDevicePolicy(ctx, _arg_policyType)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3138,7 +3147,8 @@ func (s *VirtualDeviceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIVirtualDeviceClose:
-		_err := s.Impl.Close(ctx)
+		var _err error
+		_err = s.Impl.Close(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3176,7 +3186,8 @@ func (s *VirtualDeviceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.AddActivityPolicyExemption(ctx, _arg_exemption)
+		var _err error
+		_err = s.Impl.AddActivityPolicyExemption(ctx, _arg_exemption)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3197,7 +3208,8 @@ func (s *VirtualDeviceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.RemoveActivityPolicyExemption(ctx, _arg_exemption)
+		var _err error
+		_err = s.Impl.RemoveActivityPolicyExemption(ctx, _arg_exemption)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3251,7 +3263,8 @@ func (s *VirtualDeviceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVirtualDeviceOnAudioSessionEnded:
-		_err := s.Impl.OnAudioSessionEnded(ctx)
+		var _err error
+		_err = s.Impl.OnAudioSessionEnded(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3280,7 +3293,8 @@ func (s *VirtualDeviceStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_err := s.Impl.CreateVirtualDpad(ctx, _arg_config, _arg_token)
+		var _err error
+		_err = s.Impl.CreateVirtualDpad(ctx, _arg_config, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3321,7 +3335,8 @@ func (s *VirtualDeviceStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_err := s.Impl.CreateVirtualKeyboard(ctx, _arg_config, _arg_token)
+		var _err error
+		_err = s.Impl.CreateVirtualKeyboard(ctx, _arg_config, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3362,7 +3377,8 @@ func (s *VirtualDeviceStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_err := s.Impl.CreateVirtualMouse(ctx, _arg_config, _arg_token)
+		var _err error
+		_err = s.Impl.CreateVirtualMouse(ctx, _arg_config, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3403,7 +3419,8 @@ func (s *VirtualDeviceStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_err := s.Impl.CreateVirtualTouchscreen(ctx, _arg_config, _arg_token)
+		var _err error
+		_err = s.Impl.CreateVirtualTouchscreen(ctx, _arg_config, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3444,7 +3461,8 @@ func (s *VirtualDeviceStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_err := s.Impl.CreateVirtualNavigationTouchpad(ctx, _arg_config, _arg_token)
+		var _err error
+		_err = s.Impl.CreateVirtualNavigationTouchpad(ctx, _arg_config, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3485,7 +3503,8 @@ func (s *VirtualDeviceStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_err := s.Impl.CreateVirtualStylus(ctx, _arg_config, _arg_token)
+		var _err error
+		_err = s.Impl.CreateVirtualStylus(ctx, _arg_config, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3514,7 +3533,8 @@ func (s *VirtualDeviceStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_err := s.Impl.UnregisterInputDevice(ctx, _arg_token)
+		var _err error
+		_err = s.Impl.UnregisterInputDevice(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3543,7 +3563,9 @@ func (s *VirtualDeviceStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_result, _err := s.Impl.GetInputDeviceId(ctx, _arg_token)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetInputDeviceId(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3585,7 +3607,9 @@ func (s *VirtualDeviceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.SendDpadKeyEvent(ctx, _arg_token, _arg_event)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.SendDpadKeyEvent(ctx, _arg_token, _arg_event)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3627,7 +3651,9 @@ func (s *VirtualDeviceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.SendKeyEvent(ctx, _arg_token, _arg_event)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.SendKeyEvent(ctx, _arg_token, _arg_event)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3669,7 +3695,9 @@ func (s *VirtualDeviceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.SendButtonEvent(ctx, _arg_token, _arg_event)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.SendButtonEvent(ctx, _arg_token, _arg_event)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3711,7 +3739,9 @@ func (s *VirtualDeviceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.SendRelativeEvent(ctx, _arg_token, _arg_event)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.SendRelativeEvent(ctx, _arg_token, _arg_event)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3753,7 +3783,9 @@ func (s *VirtualDeviceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.SendScrollEvent(ctx, _arg_token, _arg_event)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.SendScrollEvent(ctx, _arg_token, _arg_event)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3795,7 +3827,9 @@ func (s *VirtualDeviceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.SendTouchEvent(ctx, _arg_token, _arg_event)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.SendTouchEvent(ctx, _arg_token, _arg_event)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3837,7 +3871,9 @@ func (s *VirtualDeviceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.SendStylusMotionEvent(ctx, _arg_token, _arg_event)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.SendStylusMotionEvent(ctx, _arg_token, _arg_event)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3879,7 +3915,9 @@ func (s *VirtualDeviceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.SendStylusButtonEvent(ctx, _arg_token, _arg_event)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.SendStylusButtonEvent(ctx, _arg_token, _arg_event)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3901,7 +3939,9 @@ func (s *VirtualDeviceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVirtualDeviceGetVirtualSensorList:
-		_result, _err := s.Impl.GetVirtualSensorList(ctx)
+		var _result []sensor.VirtualSensor
+		var _err error
+		_result, _err = s.Impl.GetVirtualSensorList(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3953,7 +3993,9 @@ func (s *VirtualDeviceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.SendSensorEvent(ctx, _arg_token, _arg_event)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.SendSensorEvent(ctx, _arg_token, _arg_event)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4032,7 +4074,9 @@ func (s *VirtualDeviceStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_result, _err := s.Impl.GetCursorPosition(ctx, _arg_token)
+		var _result graphics.PointF
+		var _err error
+		_result, _err = s.Impl.GetCursorPosition(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4109,7 +4153,8 @@ func (s *VirtualDeviceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.RegisterIntentInterceptor(ctx, _arg_intentInterceptor, _arg_filter)
+		var _err error
+		_err = s.Impl.RegisterIntentInterceptor(ctx, _arg_intentInterceptor, _arg_filter)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4140,7 +4185,8 @@ func (s *VirtualDeviceStub) OnTransaction(
 				_arg_intentInterceptor = NewVirtualDeviceIntentInterceptorProxy(_intentInterceptorBinder)
 			}
 		}
-		_err := s.Impl.UnregisterIntentInterceptor(ctx, _arg_intentInterceptor)
+		var _err error
+		_err = s.Impl.UnregisterIntentInterceptor(ctx, _arg_intentInterceptor)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4173,7 +4219,8 @@ func (s *VirtualDeviceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.RegisterVirtualCamera(ctx, _arg_camera)
+		var _err error
+		_err = s.Impl.RegisterVirtualCamera(ctx, _arg_camera)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4194,7 +4241,8 @@ func (s *VirtualDeviceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.UnregisterVirtualCamera(ctx, _arg_camera)
+		var _err error
+		_err = s.Impl.UnregisterVirtualCamera(ctx, _arg_camera)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4215,7 +4263,9 @@ func (s *VirtualDeviceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetVirtualCameraId(ctx, _arg_camera)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetVirtualCameraId(ctx, _arg_camera)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

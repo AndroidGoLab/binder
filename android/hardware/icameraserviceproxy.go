@@ -364,7 +364,8 @@ func (s *CameraServiceProxyStub) OnTransaction(
 
 	switch code {
 	case TransactionICameraServiceProxyPingForUserUpdate:
-		_err := s.Impl.PingForUserUpdate(ctx)
+		var _err error
+		_err = s.Impl.PingForUserUpdate(ctx)
 		return nil, _err
 	case TransactionICameraServiceProxyNotifyCameraState:
 		var _arg_cameraSessionStats CameraSessionStats
@@ -379,7 +380,8 @@ func (s *CameraServiceProxyStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.NotifyCameraState(ctx, _arg_cameraSessionStats)
+		var _err error
+		_err = s.Impl.NotifyCameraState(ctx, _arg_cameraSessionStats)
 		return nil, _err
 	case TransactionICameraServiceProxyGetRotateAndCropOverride:
 		_arg_packageName, _err := _data.ReadString16()
@@ -393,7 +395,8 @@ func (s *CameraServiceProxyStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetRotateAndCropOverride(ctx, _arg_packageName, _arg_lensFacing)
+		var _result int32
+		_result, _err = s.Impl.GetRotateAndCropOverride(ctx, _arg_packageName, _arg_lensFacing)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -407,7 +410,8 @@ func (s *CameraServiceProxyStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAutoframingOverride(ctx, _arg_packageName)
+		var _result int32
+		_result, _err = s.Impl.GetAutoframingOverride(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -420,7 +424,9 @@ func (s *CameraServiceProxyStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsCameraDisabled(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsCameraDisabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

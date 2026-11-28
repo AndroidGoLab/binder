@@ -373,7 +373,8 @@ func (s *TrustListenerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.OnEnabledTrustAgentsChanged(ctx)
+		var _err error
+		_err = s.Impl.OnEnabledTrustAgentsChanged(ctx)
 		return nil, _err
 	case TransactionITrustListenerOnTrustChanged:
 		_arg_enabled, _err := _data.ReadBool()

@@ -28,8 +28,8 @@ const (
 type IRemotelyProvisionedComponent interface {
 	AsBinder() binder.IBinder
 	GetHardwareInfo(ctx context.Context) (RpcHardwareInfo, error)
-	GenerateEcdsaP256KeyPair(ctx context.Context, testMode bool, macedPublicKey *MacedPublicKey) ([]byte, error)
-	GenerateCertificateRequest(ctx context.Context, testMode bool, keysToSign []MacedPublicKey, endpointEncryptionCertChain []byte, challenge []byte, deviceInfo *DeviceInfo, protectedData *ProtectedData) ([]byte, error)
+	GenerateEcdsaP256KeyPair(ctx context.Context, testMode bool) ([]byte, MacedPublicKey, error)
+	GenerateCertificateRequest(ctx context.Context, testMode bool, keysToSign []MacedPublicKey, endpointEncryptionCertChain []byte, challenge []byte) ([]byte, DeviceInfo, ProtectedData, error)
 	GenerateCertificateRequestV2(ctx context.Context, keysToSign []MacedPublicKey, challenge []byte) ([]byte, error)
 }
 
@@ -110,11 +110,7 @@ func (p *RemotelyProvisionedComponentProxy) GetHardwareInfo(
 func (p *RemotelyProvisionedComponentProxy) GenerateEcdsaP256KeyPair(
 	ctx context.Context,
 	testMode bool,
-	macedPublicKey *MacedPublicKey,
-) (_result []byte, _err error) {
-	if macedPublicKey == nil {
-		return _result, fmt.Errorf("%s: nil macedPublicKey destination", DescriptorIRemotelyProvisionedComponent+"."+MethodIRemotelyProvisionedComponentGenerateEcdsaP256KeyPair)
-	}
+) (_result []byte, _outMacedPublicKey MacedPublicKey, _err error) {
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -136,7 +132,7 @@ func (p *RemotelyProvisionedComponentProxy) GenerateEcdsaP256KeyPair(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemotelyProvisionedComponent+"."+MethodIRemotelyProvisionedComponentGenerateEcdsaP256KeyPair, _di, _err)
+					return _result, _outMacedPublicKey, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemotelyProvisionedComponent+"."+MethodIRemotelyProvisionedComponentGenerateEcdsaP256KeyPair, _di, _err)
 				}
 			case 0:
 				_data.WriteBool(testMode)
@@ -147,7 +143,7 @@ func (p *RemotelyProvisionedComponentProxy) GenerateEcdsaP256KeyPair(
 
 	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRemotelyProvisionedComponent, MethodIRemotelyProvisionedComponentGenerateEcdsaP256KeyPair, TransactionIRemotelyProvisionedComponentGenerateEcdsaP256KeyPair)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRemotelyProvisionedComponent, MethodIRemotelyProvisionedComponentGenerateEcdsaP256KeyPair, _err)
+		return _result, _outMacedPublicKey, fmt.Errorf("resolving %s.%s: %w", DescriptorIRemotelyProvisionedComponent, MethodIRemotelyProvisionedComponentGenerateEcdsaP256KeyPair, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
@@ -160,29 +156,29 @@ func (p *RemotelyProvisionedComponentProxy) GenerateEcdsaP256KeyPair(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _result, _outMacedPublicKey, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRemotelyProvisionedComponent+"."+MethodIRemotelyProvisionedComponentGenerateEcdsaP256KeyPair)
+		return _result, _outMacedPublicKey, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRemotelyProvisionedComponent+"."+MethodIRemotelyProvisionedComponentGenerateEcdsaP256KeyPair)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _result, _outMacedPublicKey, _err
 	}
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
-		return _result, _err
+		return _result, _outMacedPublicKey, _err
 	}
 	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _result, _outMacedPublicKey, _err
 			}
 			if _nullInd != 0 {
-				if _err = (*macedPublicKey).UnmarshalParcel(_reply); _err != nil {
-					return _result, _err
+				if _err = _outMacedPublicKey.UnmarshalParcel(_reply); _err != nil {
+					return _result, _outMacedPublicKey, _err
 				}
 			}
 		}
@@ -193,11 +189,11 @@ func (p *RemotelyProvisionedComponentProxy) GenerateEcdsaP256KeyPair(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _result, _err
+						return _result, _outMacedPublicKey, _err
 					}
 					if _nullInd != 0 {
-						if _err = (*macedPublicKey).UnmarshalParcel(_reply); _err != nil {
-							return _result, _err
+						if _err = _outMacedPublicKey.UnmarshalParcel(_reply); _err != nil {
+							return _result, _outMacedPublicKey, _err
 						}
 					}
 				}
@@ -205,7 +201,7 @@ func (p *RemotelyProvisionedComponentProxy) GenerateEcdsaP256KeyPair(
 		}
 	}
 
-	return _result, nil
+	return _result, _outMacedPublicKey, nil
 }
 
 func (p *RemotelyProvisionedComponentProxy) GenerateCertificateRequest(
@@ -214,15 +210,7 @@ func (p *RemotelyProvisionedComponentProxy) GenerateCertificateRequest(
 	keysToSign []MacedPublicKey,
 	endpointEncryptionCertChain []byte,
 	challenge []byte,
-	deviceInfo *DeviceInfo,
-	protectedData *ProtectedData,
-) (_result []byte, _err error) {
-	if deviceInfo == nil {
-		return _result, fmt.Errorf("%s: nil deviceInfo destination", DescriptorIRemotelyProvisionedComponent+"."+MethodIRemotelyProvisionedComponentGenerateCertificateRequest)
-	}
-	if protectedData == nil {
-		return _result, fmt.Errorf("%s: nil protectedData destination", DescriptorIRemotelyProvisionedComponent+"."+MethodIRemotelyProvisionedComponentGenerateCertificateRequest)
-	}
+) (_result []byte, _outDeviceInfo DeviceInfo, _outProtectedData ProtectedData, _err error) {
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -247,7 +235,7 @@ func (p *RemotelyProvisionedComponentProxy) GenerateCertificateRequest(
 			for _, _item := range keysToSign {
 				_data.WriteInt32(1)
 				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _result, _outDeviceInfo, _outProtectedData, _err
 				}
 			}
 		}
@@ -267,7 +255,7 @@ func (p *RemotelyProvisionedComponentProxy) GenerateCertificateRequest(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemotelyProvisionedComponent+"."+MethodIRemotelyProvisionedComponentGenerateCertificateRequest, _di, _err)
+					return _result, _outDeviceInfo, _outProtectedData, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemotelyProvisionedComponent+"."+MethodIRemotelyProvisionedComponentGenerateCertificateRequest, _di, _err)
 				}
 			case 0:
 				_data.WriteBool(testMode)
@@ -277,7 +265,7 @@ func (p *RemotelyProvisionedComponentProxy) GenerateCertificateRequest(
 					for _, _item := range keysToSign {
 						_data.WriteInt32(1)
 						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
-							return _result, _err
+							return _result, _outDeviceInfo, _outProtectedData, _err
 						}
 					}
 				}
@@ -301,7 +289,7 @@ func (p *RemotelyProvisionedComponentProxy) GenerateCertificateRequest(
 
 	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRemotelyProvisionedComponent, MethodIRemotelyProvisionedComponentGenerateCertificateRequest, TransactionIRemotelyProvisionedComponentGenerateCertificateRequest)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRemotelyProvisionedComponent, MethodIRemotelyProvisionedComponentGenerateCertificateRequest, _err)
+		return _result, _outDeviceInfo, _outProtectedData, fmt.Errorf("resolving %s.%s: %w", DescriptorIRemotelyProvisionedComponent, MethodIRemotelyProvisionedComponentGenerateCertificateRequest, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
@@ -314,40 +302,40 @@ func (p *RemotelyProvisionedComponentProxy) GenerateCertificateRequest(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _result, _outDeviceInfo, _outProtectedData, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRemotelyProvisionedComponent+"."+MethodIRemotelyProvisionedComponentGenerateCertificateRequest)
+		return _result, _outDeviceInfo, _outProtectedData, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIRemotelyProvisionedComponent+"."+MethodIRemotelyProvisionedComponentGenerateCertificateRequest)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _result, _outDeviceInfo, _outProtectedData, _err
 	}
 
 	_result, _err = _reply.ReadByteArray()
 	if _err != nil {
-		return _result, _err
+		return _result, _outDeviceInfo, _outProtectedData, _err
 	}
 	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _result, _outDeviceInfo, _outProtectedData, _err
 			}
 			if _nullInd != 0 {
-				if _err = (*deviceInfo).UnmarshalParcel(_reply); _err != nil {
-					return _result, _err
+				if _err = _outDeviceInfo.UnmarshalParcel(_reply); _err != nil {
+					return _result, _outDeviceInfo, _outProtectedData, _err
 				}
 			}
 		}
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _result, _outDeviceInfo, _outProtectedData, _err
 			}
 			if _nullInd != 0 {
-				if _err = (*protectedData).UnmarshalParcel(_reply); _err != nil {
-					return _result, _err
+				if _err = _outProtectedData.UnmarshalParcel(_reply); _err != nil {
+					return _result, _outDeviceInfo, _outProtectedData, _err
 				}
 			}
 		}
@@ -358,11 +346,11 @@ func (p *RemotelyProvisionedComponentProxy) GenerateCertificateRequest(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _result, _err
+						return _result, _outDeviceInfo, _outProtectedData, _err
 					}
 					if _nullInd != 0 {
-						if _err = (*deviceInfo).UnmarshalParcel(_reply); _err != nil {
-							return _result, _err
+						if _err = _outDeviceInfo.UnmarshalParcel(_reply); _err != nil {
+							return _result, _outDeviceInfo, _outProtectedData, _err
 						}
 					}
 				}
@@ -370,11 +358,11 @@ func (p *RemotelyProvisionedComponentProxy) GenerateCertificateRequest(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _result, _err
+						return _result, _outDeviceInfo, _outProtectedData, _err
 					}
 					if _nullInd != 0 {
-						if _err = (*protectedData).UnmarshalParcel(_reply); _err != nil {
-							return _result, _err
+						if _err = _outProtectedData.UnmarshalParcel(_reply); _err != nil {
+							return _result, _outDeviceInfo, _outProtectedData, _err
 						}
 					}
 				}
@@ -382,7 +370,7 @@ func (p *RemotelyProvisionedComponentProxy) GenerateCertificateRequest(
 		}
 	}
 
-	return _result, nil
+	return _result, _outDeviceInfo, _outProtectedData, nil
 }
 
 func (p *RemotelyProvisionedComponentProxy) GenerateCertificateRequestV2(
@@ -503,7 +491,9 @@ func (s *RemotelyProvisionedComponentStub) OnTransaction(
 
 	switch code {
 	case TransactionIRemotelyProvisionedComponentGetHardwareInfo:
-		_result, _err := s.Impl.GetHardwareInfo(ctx)
+		var _result RpcHardwareInfo
+		var _err error
+		_result, _err = s.Impl.GetHardwareInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -520,8 +510,9 @@ func (s *RemotelyProvisionedComponentStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		var _result []byte
 		var _arg_macedPublicKey MacedPublicKey
-		_result, _err := s.Impl.GenerateEcdsaP256KeyPair(ctx, _arg_testMode, &_arg_macedPublicKey)
+		_result, _arg_macedPublicKey, _err = s.Impl.GenerateEcdsaP256KeyPair(ctx, _arg_testMode)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -583,9 +574,10 @@ func (s *RemotelyProvisionedComponentStub) OnTransaction(
 			}
 			_arg_challenge = _bytes
 		}
+		var _result []byte
 		var _arg_deviceInfo DeviceInfo
 		var _arg_protectedData ProtectedData
-		_result, _err := s.Impl.GenerateCertificateRequest(ctx, _arg_testMode, _arg_keysToSign, _arg_endpointEncryptionCertChain, _arg_challenge, &_arg_deviceInfo, &_arg_protectedData)
+		_result, _arg_deviceInfo, _arg_protectedData, _err = s.Impl.GenerateCertificateRequest(ctx, _arg_testMode, _arg_keysToSign, _arg_endpointEncryptionCertChain, _arg_challenge)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -639,7 +631,9 @@ func (s *RemotelyProvisionedComponentStub) OnTransaction(
 			}
 			_arg_challenge = _bytes
 		}
-		_result, _err := s.Impl.GenerateCertificateRequestV2(ctx, _arg_keysToSign, _arg_challenge)
+		var _result []byte
+		var _err error
+		_result, _err = s.Impl.GenerateCertificateRequestV2(ctx, _arg_keysToSign, _arg_challenge)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -662,8 +656,8 @@ func (s *RemotelyProvisionedComponentStub) OnTransaction(
 // without AsBinder (which is provided by the stub itself).
 type IRemotelyProvisionedComponentServer interface {
 	GetHardwareInfo(ctx context.Context) (RpcHardwareInfo, error)
-	GenerateEcdsaP256KeyPair(ctx context.Context, testMode bool, macedPublicKey *MacedPublicKey) ([]byte, error)
-	GenerateCertificateRequest(ctx context.Context, testMode bool, keysToSign []MacedPublicKey, endpointEncryptionCertChain []byte, challenge []byte, deviceInfo *DeviceInfo, protectedData *ProtectedData) ([]byte, error)
+	GenerateEcdsaP256KeyPair(ctx context.Context, testMode bool) ([]byte, MacedPublicKey, error)
+	GenerateCertificateRequest(ctx context.Context, testMode bool, keysToSign []MacedPublicKey, endpointEncryptionCertChain []byte, challenge []byte) ([]byte, DeviceInfo, ProtectedData, error)
 	GenerateCertificateRequestV2(ctx context.Context, keysToSign []MacedPublicKey, challenge []byte) ([]byte, error)
 }
 
@@ -685,9 +679,8 @@ func (w *remotelyProvisionedComponentStubWrapper) GetHardwareInfo(
 func (w *remotelyProvisionedComponentStubWrapper) GenerateEcdsaP256KeyPair(
 	ctx context.Context,
 	testMode bool,
-	macedPublicKey *MacedPublicKey,
-) ([]byte, error) {
-	return w.impl.GenerateEcdsaP256KeyPair(ctx, testMode, macedPublicKey)
+) ([]byte, MacedPublicKey, error) {
+	return w.impl.GenerateEcdsaP256KeyPair(ctx, testMode)
 }
 
 func (w *remotelyProvisionedComponentStubWrapper) GenerateCertificateRequest(
@@ -696,10 +689,8 @@ func (w *remotelyProvisionedComponentStubWrapper) GenerateCertificateRequest(
 	keysToSign []MacedPublicKey,
 	endpointEncryptionCertChain []byte,
 	challenge []byte,
-	deviceInfo *DeviceInfo,
-	protectedData *ProtectedData,
-) ([]byte, error) {
-	return w.impl.GenerateCertificateRequest(ctx, testMode, keysToSign, endpointEncryptionCertChain, challenge, deviceInfo, protectedData)
+) ([]byte, DeviceInfo, ProtectedData, error) {
+	return w.impl.GenerateCertificateRequest(ctx, testMode, keysToSign, endpointEncryptionCertChain, challenge)
 }
 
 func (w *remotelyProvisionedComponentStubWrapper) GenerateCertificateRequestV2(

@@ -397,7 +397,8 @@ func (s *GnssBatchingStub) OnTransaction(
 				_arg_callback = NewGnssBatchingCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.Init(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.Init(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -418,7 +419,9 @@ func (s *GnssBatchingStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIGnssBatchingGetBatchSize:
-		_result, _err := s.Impl.GetBatchSize(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetBatchSize(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -440,7 +443,8 @@ func (s *GnssBatchingStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.Start(ctx, _arg_options)
+		var _err error
+		_err = s.Impl.Start(ctx, _arg_options)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -449,7 +453,8 @@ func (s *GnssBatchingStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIGnssBatchingFlush:
-		_err := s.Impl.Flush(ctx)
+		var _err error
+		_err = s.Impl.Flush(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -458,7 +463,8 @@ func (s *GnssBatchingStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIGnssBatchingStop:
-		_err := s.Impl.Stop(ctx)
+		var _err error
+		_err = s.Impl.Stop(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -467,7 +473,8 @@ func (s *GnssBatchingStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIGnssBatchingCleanup:
-		_err := s.Impl.Cleanup(ctx)
+		var _err error
+		_err = s.Impl.Cleanup(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

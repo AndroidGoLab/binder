@@ -183,7 +183,8 @@ func (s *RecognitionSupportCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnSupportResult(ctx, _arg_recognitionSupport)
+		var _err error
+		_err = s.Impl.OnSupportResult(ctx, _arg_recognitionSupport)
 		return nil, _err
 	case TransactionIRecognitionSupportCallbackOnError:
 		_arg_error_, _err := _data.ReadInt32()

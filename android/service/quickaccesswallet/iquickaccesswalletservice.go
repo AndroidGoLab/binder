@@ -435,7 +435,8 @@ func (s *QuickAccessWalletServiceStub) OnTransaction(
 				_arg_callback = NewQuickAccessWalletServiceCallbacksProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.OnWalletCardsRequested(ctx, _arg_request, _arg_callback)
+		var _err error
+		_err = s.Impl.OnWalletCardsRequested(ctx, _arg_request, _arg_callback)
 		return nil, _err
 	case TransactionIQuickAccessWalletServiceOnWalletCardSelected:
 		var _arg_request SelectWalletCardRequest
@@ -450,10 +451,12 @@ func (s *QuickAccessWalletServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnWalletCardSelected(ctx, _arg_request)
+		var _err error
+		_err = s.Impl.OnWalletCardSelected(ctx, _arg_request)
 		return nil, _err
 	case TransactionIQuickAccessWalletServiceOnWalletDismissed:
-		_err := s.Impl.OnWalletDismissed(ctx)
+		var _err error
+		_err = s.Impl.OnWalletDismissed(ctx)
 		return nil, _err
 	case TransactionIQuickAccessWalletServiceRegisterWalletServiceEventListener:
 		var _arg_request WalletServiceEventListenerRequest
@@ -478,7 +481,8 @@ func (s *QuickAccessWalletServiceStub) OnTransaction(
 				_arg_callback = NewQuickAccessWalletServiceCallbacksProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.RegisterWalletServiceEventListener(ctx, _arg_request, _arg_callback)
+		var _err error
+		_err = s.Impl.RegisterWalletServiceEventListener(ctx, _arg_request, _arg_callback)
 		return nil, _err
 	case TransactionIQuickAccessWalletServiceUnregisterWalletServiceEventListener:
 		var _arg_request WalletServiceEventListenerRequest
@@ -493,7 +497,8 @@ func (s *QuickAccessWalletServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.UnregisterWalletServiceEventListener(ctx, _arg_request)
+		var _err error
+		_err = s.Impl.UnregisterWalletServiceEventListener(ctx, _arg_request)
 		return nil, _err
 	case TransactionIQuickAccessWalletServiceOnTargetActivityIntentRequested:
 		var _arg_callbacks IQuickAccessWalletServiceCallbacks
@@ -506,7 +511,8 @@ func (s *QuickAccessWalletServiceStub) OnTransaction(
 				_arg_callbacks = NewQuickAccessWalletServiceCallbacksProxy(_callbacksBinder)
 			}
 		}
-		_err := s.Impl.OnTargetActivityIntentRequested(ctx, _arg_callbacks)
+		var _err error
+		_err = s.Impl.OnTargetActivityIntentRequested(ctx, _arg_callbacks)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

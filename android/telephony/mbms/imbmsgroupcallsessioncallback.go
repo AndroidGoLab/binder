@@ -316,7 +316,8 @@ func (s *MbmsGroupCallSessionCallbackStub) OnTransaction(
 				_arg_availableSais = make([]any, _count)
 			}
 		}
-		_err := s.Impl.OnAvailableSaisUpdated(ctx, _arg_currentSai, _arg_availableSais)
+		var _err error
+		_err = s.Impl.OnAvailableSaisUpdated(ctx, _arg_currentSai, _arg_availableSais)
 		return nil, _err
 	case TransactionIMbmsGroupCallSessionCallbackOnServiceInterfaceAvailable:
 		_arg_interfaceName, _err := _data.ReadString16()
@@ -330,7 +331,8 @@ func (s *MbmsGroupCallSessionCallbackStub) OnTransaction(
 		_err = s.Impl.OnServiceInterfaceAvailable(ctx, _arg_interfaceName, _arg_index)
 		return nil, _err
 	case TransactionIMbmsGroupCallSessionCallbackOnMiddlewareReady:
-		_err := s.Impl.OnMiddlewareReady(ctx)
+		var _err error
+		_err = s.Impl.OnMiddlewareReady(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

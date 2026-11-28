@@ -92,7 +92,8 @@ func (s *OemNetdUnsolicitedEventListenerStub) OnTransaction(
 
 	switch code {
 	case TransactionIOemNetdUnsolicitedEventListenerOnRegistered:
-		_err := s.Impl.OnRegistered(ctx)
+		var _err error
+		_err = s.Impl.OnRegistered(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

@@ -901,7 +901,8 @@ func (s *AlarmManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetTime(ctx, _arg_millis)
+		var _result bool
+		_result, _err = s.Impl.SetTime(ctx, _arg_millis)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -946,7 +947,8 @@ func (s *AlarmManagerStub) OnTransaction(
 				_arg_listener = NewAlarmListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.Remove(ctx, _arg_operation, _arg_listener)
+		var _err error
+		_err = s.Impl.Remove(ctx, _arg_operation, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -980,7 +982,9 @@ func (s *AlarmManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAlarmManagerGetNextWakeFromIdleTime:
-		_result, _err := s.Impl.GetNextWakeFromIdleTime(ctx)
+		var _result int64
+		var _err error
+		_result, _err = s.Impl.GetNextWakeFromIdleTime(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -993,7 +997,9 @@ func (s *AlarmManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetNextAlarmClock(ctx)
+		var _result AlarmManagerAlarmClockInfo
+		var _err error
+		_result, _err = s.Impl.GetNextAlarmClock(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1010,7 +1016,8 @@ func (s *AlarmManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CanScheduleExactAlarms(ctx, _arg_packageName)
+		var _result bool
+		_result, _err = s.Impl.CanScheduleExactAlarms(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1027,7 +1034,8 @@ func (s *AlarmManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.HasScheduleExactAlarm(ctx, _arg_packageName)
+		var _result bool
+		_result, _err = s.Impl.HasScheduleExactAlarm(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1037,7 +1045,9 @@ func (s *AlarmManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIAlarmManagerGetConfigVersion:
-		_result, _err := s.Impl.GetConfigVersion(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetConfigVersion(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

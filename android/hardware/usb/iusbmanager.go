@@ -112,7 +112,7 @@ const (
 
 type IUsbManager interface {
 	AsBinder() binder.IBinder
-	GetDeviceList(ctx context.Context, devices *os.Bundle) error
+	GetDeviceList(ctx context.Context) (os.Bundle, error)
 	OpenDevice(ctx context.Context, deviceName string, packageName string) (int32, error)
 	GetCurrentAccessory(ctx context.Context) (UsbAccessory, error)
 	OpenAccessory(ctx context.Context, accessory UsbAccessory) (int32, error)
@@ -177,11 +177,7 @@ var _ IUsbManager = (*UsbManagerProxy)(nil)
 
 func (p *UsbManagerProxy) GetDeviceList(
 	ctx context.Context,
-	devices *os.Bundle,
-) (_err error) {
-	if devices == nil {
-		return fmt.Errorf("%s: nil devices destination", DescriptorIUsbManager+"."+MethodIUsbManagerGetDeviceList)
-	}
+) (_outDevices os.Bundle, _err error) {
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -206,7 +202,7 @@ func (p *UsbManagerProxy) GetDeviceList(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
-					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsbManager+"."+MethodIUsbManagerGetDeviceList, _di, _err)
+					return _outDevices, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsbManager+"."+MethodIUsbManagerGetDeviceList, _di, _err)
 				}
 			case 0:
 			}
@@ -215,7 +211,7 @@ func (p *UsbManagerProxy) GetDeviceList(
 
 	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerGetDeviceList)
 	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerGetDeviceList, _err)
+		return _outDevices, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerGetDeviceList, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
@@ -228,10 +224,10 @@ func (p *UsbManagerProxy) GetDeviceList(
 		}()
 	}
 	if _err != nil {
-		return _err
+		return _outDevices, _err
 	}
 	if !_replyOwned {
-		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUsbManager+"."+MethodIUsbManagerGetDeviceList)
+		return _outDevices, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUsbManager+"."+MethodIUsbManagerGetDeviceList)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -243,17 +239,17 @@ func (p *UsbManagerProxy) GetDeviceList(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _err
+		return _outDevices, _err
 	}
 	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _err
+				return _outDevices, _err
 			}
 			if _nullInd != 0 {
-				if _err = (*devices).UnmarshalParcel(_reply); _err != nil {
-					return _err
+				if _err = _outDevices.UnmarshalParcel(_reply); _err != nil {
+					return _outDevices, _err
 				}
 			}
 		}
@@ -264,11 +260,11 @@ func (p *UsbManagerProxy) GetDeviceList(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _err
+						return _outDevices, _err
 					}
 					if _nullInd != 0 {
-						if _err = (*devices).UnmarshalParcel(_reply); _err != nil {
-							return _err
+						if _err = _outDevices.UnmarshalParcel(_reply); _err != nil {
+							return _outDevices, _err
 						}
 					}
 				}
@@ -276,7 +272,7 @@ func (p *UsbManagerProxy) GetDeviceList(
 		}
 	}
 
-	return nil
+	return _outDevices, nil
 }
 
 func (p *UsbManagerProxy) OpenDevice(
@@ -3697,7 +3693,8 @@ func (s *UsbManagerStub) OnTransaction(
 	switch code {
 	case TransactionIUsbManagerGetDeviceList:
 		var _arg_devices os.Bundle
-		_err := s.Impl.GetDeviceList(ctx, &_arg_devices)
+		var _err error
+		_arg_devices, _err = s.Impl.GetDeviceList(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3730,7 +3727,8 @@ func (s *UsbManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.OpenDevice(ctx, _arg_deviceName, _arg_packageName)
+		var _result int32
+		_result, _err = s.Impl.OpenDevice(ctx, _arg_deviceName, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3740,7 +3738,9 @@ func (s *UsbManagerStub) OnTransaction(
 		_reply.WriteParcelFileDescriptor(_result)
 		return _reply, nil
 	case TransactionIUsbManagerGetCurrentAccessory:
-		_result, _err := s.Impl.GetCurrentAccessory(ctx)
+		var _result UsbAccessory
+		var _err error
+		_result, _err = s.Impl.GetCurrentAccessory(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3777,7 +3777,9 @@ func (s *UsbManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.OpenAccessory(ctx, _arg_accessory)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.OpenAccessory(ctx, _arg_accessory)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3922,7 +3924,8 @@ func (s *UsbManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.AddDevicePackagesToPreferenceDenied(ctx, _arg_device, _arg_packageNames, _arg_user)
+		var _err error
+		_err = s.Impl.AddDevicePackagesToPreferenceDenied(ctx, _arg_device, _arg_packageNames, _arg_user)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3986,7 +3989,8 @@ func (s *UsbManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.AddAccessoryPackagesToPreferenceDenied(ctx, _arg_accessory, _arg_packageNames, _arg_user)
+		var _err error
+		_err = s.Impl.AddAccessoryPackagesToPreferenceDenied(ctx, _arg_accessory, _arg_packageNames, _arg_user)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4050,7 +4054,8 @@ func (s *UsbManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.RemoveDevicePackagesFromPreferenceDenied(ctx, _arg_device, _arg_packageNames, _arg_user)
+		var _err error
+		_err = s.Impl.RemoveDevicePackagesFromPreferenceDenied(ctx, _arg_device, _arg_packageNames, _arg_user)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4114,7 +4119,8 @@ func (s *UsbManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.RemoveAccessoryPackagesFromPreferenceDenied(ctx, _arg_device, _arg_packageNames, _arg_user)
+		var _err error
+		_err = s.Impl.RemoveAccessoryPackagesFromPreferenceDenied(ctx, _arg_device, _arg_packageNames, _arg_user)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4257,7 +4263,8 @@ func (s *UsbManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.HasDevicePermission(ctx, _arg_device, _arg_packageName)
+		var _result bool
+		_result, _err = s.Impl.HasDevicePermission(ctx, _arg_device, _arg_packageName)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4303,7 +4310,8 @@ func (s *UsbManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.HasDevicePermissionWithIdentity(ctx, _arg_device, _arg_packageName, _arg_pid, _arg_uid)
+		var _result bool
+		_result, _err = s.Impl.HasDevicePermissionWithIdentity(ctx, _arg_device, _arg_packageName, _arg_pid, _arg_uid)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4337,7 +4345,9 @@ func (s *UsbManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.HasAccessoryPermission(ctx, _arg_accessory)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.HasAccessoryPermission(ctx, _arg_accessory)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4379,7 +4389,8 @@ func (s *UsbManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.HasAccessoryPermissionWithIdentity(ctx, _arg_accessory, _arg_pid, _arg_uid)
+		var _result bool
+		_result, _err = s.Impl.HasAccessoryPermissionWithIdentity(ctx, _arg_accessory, _arg_pid, _arg_uid)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4580,7 +4591,8 @@ func (s *UsbManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.HasDefaults(ctx, _arg_packageName)
+		var _result bool
+		_result, _err = s.Impl.HasDefaults(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4610,7 +4622,8 @@ func (s *UsbManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsFunctionEnabled(ctx, _arg_function)
+		var _result bool
+		_result, _err = s.Impl.IsFunctionEnabled(ctx, _arg_function)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4658,7 +4671,9 @@ func (s *UsbManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIUsbManagerGetCurrentFunctions:
-		_result, _err := s.Impl.GetCurrentFunctions(ctx)
+		var _result int64
+		var _err error
+		_result, _err = s.Impl.GetCurrentFunctions(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4668,7 +4683,9 @@ func (s *UsbManagerStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIUsbManagerGetCurrentUsbSpeed:
-		_result, _err := s.Impl.GetCurrentUsbSpeed(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetCurrentUsbSpeed(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4678,7 +4695,9 @@ func (s *UsbManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIUsbManagerGetGadgetHalVersion:
-		_result, _err := s.Impl.GetGadgetHalVersion(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetGadgetHalVersion(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4701,7 +4720,9 @@ func (s *UsbManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIUsbManagerGetScreenUnlockedFunctions:
-		_result, _err := s.Impl.GetScreenUnlockedFunctions(ctx)
+		var _result int64
+		var _err error
+		_result, _err = s.Impl.GetScreenUnlockedFunctions(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4711,7 +4732,8 @@ func (s *UsbManagerStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIUsbManagerResetUsbGadget:
-		_err := s.Impl.ResetUsbGadget(ctx)
+		var _err error
+		_err = s.Impl.ResetUsbGadget(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4781,7 +4803,8 @@ func (s *UsbManagerStub) OnTransaction(
 				_arg_callback = NewUsbOperationInternalProxy(_callbackBinder)
 			}
 		}
-		_result, _err := s.Impl.EnableUsbData(ctx, _arg_portId, _arg_enable, _arg_operationId, _arg_callback)
+		var _result bool
+		_result, _err = s.Impl.EnableUsbData(ctx, _arg_portId, _arg_enable, _arg_operationId, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4842,7 +4865,9 @@ func (s *UsbManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIUsbManagerGetUsbHalVersion:
-		_result, _err := s.Impl.GetUsbHalVersion(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetUsbHalVersion(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4856,7 +4881,8 @@ func (s *UsbManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetControlFd(ctx, _arg_function)
+		var _result int32
+		_result, _err = s.Impl.GetControlFd(ctx, _arg_function)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4866,7 +4892,9 @@ func (s *UsbManagerStub) OnTransaction(
 		_reply.WriteParcelFileDescriptor(_result)
 		return _reply, nil
 	case TransactionIUsbManagerGetPorts:
-		_result, _err := s.Impl.GetPorts(ctx)
+		var _result []ParcelableUsbPort
+		var _err error
+		_result, _err = s.Impl.GetPorts(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4890,7 +4918,8 @@ func (s *UsbManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetPortStatus(ctx, _arg_portId)
+		var _result UsbPortStatus
+		_result, _err = s.Impl.GetPortStatus(ctx, _arg_portId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4907,7 +4936,8 @@ func (s *UsbManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsModeChangeSupported(ctx, _arg_portId)
+		var _result bool
+		_result, _err = s.Impl.IsModeChangeSupported(ctx, _arg_portId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5010,7 +5040,8 @@ func (s *UsbManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetUsbDeviceConnectionHandler(ctx, _arg_usbDeviceConnectionHandler)
+		var _err error
+		_err = s.Impl.SetUsbDeviceConnectionHandler(ctx, _arg_usbDeviceConnectionHandler)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5029,7 +5060,9 @@ func (s *UsbManagerStub) OnTransaction(
 				_arg_listener = NewDisplayPortAltModeInfoListenerProxy(_listenerBinder)
 			}
 		}
-		_result, _err := s.Impl.RegisterForDisplayPortEvents(ctx, _arg_listener)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.RegisterForDisplayPortEvents(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5061,7 +5094,8 @@ func (s *UsbManagerStub) OnTransaction(
 				_arg_listener = NewDisplayPortAltModeInfoListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.UnregisterForDisplayPortEvents(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.UnregisterForDisplayPortEvents(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5090,7 +5124,7 @@ func (s *UsbManagerStub) OnTransaction(
 // provide to NewUsbManagerStub. It contains only the business methods,
 // without AsBinder (which is provided by the stub itself).
 type IUsbManagerServer interface {
-	GetDeviceList(ctx context.Context, devices *os.Bundle) error
+	GetDeviceList(ctx context.Context) (os.Bundle, error)
 	OpenDevice(ctx context.Context, deviceName string, packageName string) (int32, error)
 	GetCurrentAccessory(ctx context.Context) (UsbAccessory, error)
 	OpenAccessory(ctx context.Context, accessory UsbAccessory) (int32, error)
@@ -5148,9 +5182,8 @@ func (w *usbManagerStubWrapper) AsBinder() binder.IBinder {
 
 func (w *usbManagerStubWrapper) GetDeviceList(
 	ctx context.Context,
-	devices *os.Bundle,
-) error {
-	return w.impl.GetDeviceList(ctx, devices)
+) (os.Bundle, error) {
+	return w.impl.GetDeviceList(ctx)
 }
 
 func (w *usbManagerStubWrapper) OpenDevice(

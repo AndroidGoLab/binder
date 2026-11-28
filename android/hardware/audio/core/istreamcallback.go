@@ -154,13 +154,16 @@ func (s *StreamCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIStreamCallbackOnTransferReady:
-		_err := s.Impl.OnTransferReady(ctx)
+		var _err error
+		_err = s.Impl.OnTransferReady(ctx)
 		return nil, _err
 	case TransactionIStreamCallbackOnError:
-		_err := s.Impl.OnError(ctx)
+		var _err error
+		_err = s.Impl.OnError(ctx)
 		return nil, _err
 	case TransactionIStreamCallbackOnDrainReady:
-		_err := s.Impl.OnDrainReady(ctx)
+		var _err error
+		_err = s.Impl.OnDrainReady(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

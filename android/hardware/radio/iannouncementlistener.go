@@ -157,7 +157,8 @@ func (s *AnnouncementListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnListUpdated(ctx, _arg_activeAnnouncements)
+		var _err error
+		_err = s.Impl.OnListUpdated(ctx, _arg_activeAnnouncements)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

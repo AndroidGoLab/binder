@@ -187,7 +187,8 @@ func (s *ScrollCaptureCallbacksStub) OnTransaction(
 
 	switch code {
 	case TransactionIScrollCaptureCallbacksOnCaptureStarted:
-		_err := s.Impl.OnCaptureStarted(ctx)
+		var _err error
+		_err = s.Impl.OnCaptureStarted(ctx)
 		return nil, _err
 	case TransactionIScrollCaptureCallbacksOnImageRequestCompleted:
 		_arg_flags, _err := _data.ReadInt32()
@@ -209,7 +210,8 @@ func (s *ScrollCaptureCallbacksStub) OnTransaction(
 		_err = s.Impl.OnImageRequestCompleted(ctx, _arg_flags, _arg_capturedArea)
 		return nil, _err
 	case TransactionIScrollCaptureCallbacksOnCaptureEnded:
-		_err := s.Impl.OnCaptureEnded(ctx)
+		var _err error
+		_err = s.Impl.OnCaptureEnded(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

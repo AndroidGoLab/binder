@@ -193,7 +193,8 @@ func (s *TvRemoteProviderStub) OnTransaction(
 				_arg_tvServiceInput = NewTvRemoteServiceInputProxy(_tvServiceInputBinder)
 			}
 		}
-		_err := s.Impl.SetRemoteServiceInputSink(ctx, _arg_tvServiceInput)
+		var _err error
+		_err = s.Impl.SetRemoteServiceInputSink(ctx, _arg_tvServiceInput)
 		return nil, _err
 	case TransactionITvRemoteProviderOnInputBridgeConnected:
 		var _arg_token binder.IBinder
@@ -204,7 +205,8 @@ func (s *TvRemoteProviderStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_err := s.Impl.OnInputBridgeConnected(ctx, _arg_token)
+		var _err error
+		_err = s.Impl.OnInputBridgeConnected(ctx, _arg_token)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

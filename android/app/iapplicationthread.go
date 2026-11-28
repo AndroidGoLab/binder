@@ -4681,7 +4681,8 @@ func (s *ApplicationThreadStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ScheduleReceiverList(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.ScheduleReceiverList(ctx, _arg_info)
 		return nil, _err
 	case TransactionIApplicationThreadScheduleCreateService:
 		var _arg_token binder.IBinder
@@ -4731,7 +4732,8 @@ func (s *ApplicationThreadStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_err := s.Impl.ScheduleStopService(ctx, _arg_token)
+		var _err error
+		_err = s.Impl.ScheduleStopService(ctx, _arg_token)
 		return nil, _err
 	case TransactionIApplicationThreadBindApplication:
 		_arg_packageName, _err := _data.ReadString16()
@@ -5003,7 +5005,8 @@ func (s *ApplicationThreadStub) OnTransaction(
 		_err = s.Impl.RunIsolatedEntryPoint(ctx, _arg_entryPoint, _arg_entryPointArgs)
 		return nil, _err
 	case TransactionIApplicationThreadScheduleExit:
-		_err := s.Impl.ScheduleExit(ctx)
+		var _err error
+		_err = s.Impl.ScheduleExit(ctx)
 		return nil, _err
 	case TransactionIApplicationThreadScheduleServiceArgs:
 		var _arg_token binder.IBinder
@@ -5026,13 +5029,16 @@ func (s *ApplicationThreadStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ScheduleServiceArgs(ctx, _arg_token, _arg_args)
+		var _err error
+		_err = s.Impl.ScheduleServiceArgs(ctx, _arg_token, _arg_args)
 		return nil, _err
 	case TransactionIApplicationThreadUpdateTimeZone:
-		_err := s.Impl.UpdateTimeZone(ctx)
+		var _err error
+		_err = s.Impl.UpdateTimeZone(ctx)
 		return nil, _err
 	case TransactionIApplicationThreadProcessInBackground:
-		_err := s.Impl.ProcessInBackground(ctx)
+		var _err error
+		_err = s.Impl.ProcessInBackground(ctx)
 		return nil, _err
 	case TransactionIApplicationThreadScheduleBindService:
 		var _arg_token binder.IBinder
@@ -5090,7 +5096,8 @@ func (s *ApplicationThreadStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ScheduleUnbindService(ctx, _arg_token, _arg_intent)
+		var _err error
+		_err = s.Impl.ScheduleUnbindService(ctx, _arg_token, _arg_intent)
 		return nil, _err
 	case TransactionIApplicationThreadDumpService:
 		_arg_fd, _err := _data.ReadParcelFileDescriptor()
@@ -5200,7 +5207,8 @@ func (s *ApplicationThreadStub) OnTransaction(
 		_err = s.Impl.ScheduleRegisteredReceiver(ctx, _arg_receiver, _arg_intent, _arg_resultCode, _arg_data, _arg_extras, _arg_ordered, _arg_sticky, _arg_assumeDelivered, _arg_sendingUser, _arg_processState, _arg_sentFromUid, _arg_sentFromPackage)
 		return nil, _err
 	case TransactionIApplicationThreadScheduleLowMemory:
-		_err := s.Impl.ScheduleLowMemory(ctx)
+		var _err error
+		_err = s.Impl.ScheduleLowMemory(ctx)
 		return nil, _err
 	case TransactionIApplicationThreadProfilerControl:
 		_arg_start, _err := _data.ReadBool()
@@ -5274,7 +5282,8 @@ func (s *ApplicationThreadStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.ScheduleDestroyBackupAgent(ctx, _arg_app)
+		var _err error
+		_err = s.Impl.ScheduleDestroyBackupAgent(ctx, _arg_app)
 		return nil, _err
 	case TransactionIApplicationThreadScheduleOnNewSceneTransitionInfo:
 		var _arg_token binder.IBinder
@@ -5297,10 +5306,12 @@ func (s *ApplicationThreadStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ScheduleOnNewSceneTransitionInfo(ctx, _arg_token, _arg_info)
+		var _err error
+		_err = s.Impl.ScheduleOnNewSceneTransitionInfo(ctx, _arg_token, _arg_info)
 		return nil, _err
 	case TransactionIApplicationThreadScheduleSuicide:
-		_err := s.Impl.ScheduleSuicide(ctx)
+		var _err error
+		_err = s.Impl.ScheduleSuicide(ctx)
 		return nil, _err
 	case TransactionIApplicationThreadDispatchPackageBroadcast:
 		_arg_cmd, _err := _data.ReadInt32()
@@ -5444,10 +5455,12 @@ func (s *ApplicationThreadStub) OnTransaction(
 		_err = s.Impl.DumpResources(ctx, _arg_fd, _arg_finishCallback)
 		return nil, _err
 	case TransactionIApplicationThreadClearDnsCache:
-		_err := s.Impl.ClearDnsCache(ctx)
+		var _err error
+		_err = s.Impl.ClearDnsCache(ctx)
 		return nil, _err
 	case TransactionIApplicationThreadUpdateHttpProxy:
-		_err := s.Impl.UpdateHttpProxy(ctx)
+		var _err error
+		_err = s.Impl.UpdateHttpProxy(ctx)
 		return nil, _err
 	case TransactionIApplicationThreadSetCoreSettings:
 		var _arg_coreSettings os.Bundle
@@ -5462,7 +5475,8 @@ func (s *ApplicationThreadStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetCoreSettings(ctx, _arg_coreSettings)
+		var _err error
+		_err = s.Impl.SetCoreSettings(ctx, _arg_coreSettings)
 		return nil, _err
 	case TransactionIApplicationThreadUpdatePackageCompatibilityInfo:
 		_arg_pkg, _err := _data.ReadString16()
@@ -5727,7 +5741,8 @@ func (s *ApplicationThreadStub) OnTransaction(
 			}
 			_arg_provider = _providerBinder
 		}
-		_err := s.Impl.UnstableProviderDied(ctx, _arg_provider)
+		var _err error
+		_err = s.Impl.UnstableProviderDied(ctx, _arg_provider)
 		return nil, _err
 	case TransactionIApplicationThreadRequestAssistContextExtras:
 		var _arg_activityToken binder.IBinder
@@ -5795,7 +5810,8 @@ func (s *ApplicationThreadStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ScheduleInstallProvider(ctx, _arg_provider)
+		var _err error
+		_err = s.Impl.ScheduleInstallProvider(ctx, _arg_provider)
 		return nil, _err
 	case TransactionIApplicationThreadUpdateTimePrefs:
 		_arg_timeFormatPreference, _err := _data.ReadInt32()
@@ -5813,7 +5829,8 @@ func (s *ApplicationThreadStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_err := s.Impl.ScheduleEnterAnimationComplete(ctx, _arg_token)
+		var _err error
+		_err = s.Impl.ScheduleEnterAnimationComplete(ctx, _arg_token)
 		return nil, _err
 	case TransactionIApplicationThreadNotifyCleartextNetwork:
 		var _arg_firstPacket []byte
@@ -5824,10 +5841,12 @@ func (s *ApplicationThreadStub) OnTransaction(
 			}
 			_arg_firstPacket = _bytes
 		}
-		_err := s.Impl.NotifyCleartextNetwork(ctx, _arg_firstPacket)
+		var _err error
+		_err = s.Impl.NotifyCleartextNetwork(ctx, _arg_firstPacket)
 		return nil, _err
 	case TransactionIApplicationThreadStartBinderTracking:
-		_err := s.Impl.StartBinderTracking(ctx)
+		var _err error
+		_err = s.Impl.StartBinderTracking(ctx)
 		return nil, _err
 	case TransactionIApplicationThreadStopBinderTrackingAndDump:
 		_arg_fd, _err := _data.ReadParcelFileDescriptor()
@@ -5855,10 +5874,12 @@ func (s *ApplicationThreadStub) OnTransaction(
 				_arg_voiceInteractor = internalApp.NewVoiceInteractorProxy(_voiceInteractorBinder)
 			}
 		}
-		_err := s.Impl.ScheduleLocalVoiceInteractionStarted(ctx, _arg_token, _arg_voiceInteractor)
+		var _err error
+		_err = s.Impl.ScheduleLocalVoiceInteractionStarted(ctx, _arg_token, _arg_voiceInteractor)
 		return nil, _err
 	case TransactionIApplicationThreadHandleTrustStorageUpdate:
-		_err := s.Impl.HandleTrustStorageUpdate(ctx)
+		var _err error
+		_err = s.Impl.HandleTrustStorageUpdate(ctx)
 		return nil, _err
 	case TransactionIApplicationThreadAttachAgent:
 		_arg_path, _err := _data.ReadString16()
@@ -5887,7 +5908,8 @@ func (s *ApplicationThreadStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ScheduleApplicationInfoChanged(ctx, _arg_ai)
+		var _err error
+		_err = s.Impl.ScheduleApplicationInfoChanged(ctx, _arg_ai)
 		return nil, _err
 	case TransactionIApplicationThreadSetNetworkBlockSeq:
 		_arg_procStateSeq, _err := _data.ReadInt64()
@@ -5909,7 +5931,8 @@ func (s *ApplicationThreadStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ScheduleTransaction(ctx, _arg_transaction)
+		var _err error
+		_err = s.Impl.ScheduleTransaction(ctx, _arg_transaction)
 		return nil, _err
 	case TransactionIApplicationThreadScheduleTaskFragmentTransaction:
 		var _arg_organizer window.ITaskFragmentOrganizer
@@ -5934,7 +5957,8 @@ func (s *ApplicationThreadStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ScheduleTaskFragmentTransaction(ctx, _arg_organizer, _arg_transaction)
+		var _err error
+		_err = s.Impl.ScheduleTaskFragmentTransaction(ctx, _arg_organizer, _arg_transaction)
 		return nil, _err
 	case TransactionIApplicationThreadRequestDirectActions:
 		var _arg_activityToken binder.IBinder
@@ -5979,7 +6003,8 @@ func (s *ApplicationThreadStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.RequestDirectActions(ctx, _arg_activityToken, _arg_intractor, _arg_cancellationCallback, _arg_callback)
+		var _err error
+		_err = s.Impl.RequestDirectActions(ctx, _arg_activityToken, _arg_intractor, _arg_cancellationCallback, _arg_callback)
 		return nil, _err
 	case TransactionIApplicationThreadPerformDirectAction:
 		var _arg_activityToken binder.IBinder
@@ -6115,7 +6140,8 @@ func (s *ApplicationThreadStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.InstrumentWithoutRestart(ctx, _arg_instrumentationName, _arg_instrumentationArgs, _arg_instrumentationWatcher, _arg_instrumentationUiConnection, _arg_targetInfo)
+		var _err error
+		_err = s.Impl.InstrumentWithoutRestart(ctx, _arg_instrumentationName, _arg_instrumentationArgs, _arg_instrumentationWatcher, _arg_instrumentationUiConnection, _arg_targetInfo)
 		return nil, _err
 	case TransactionIApplicationThreadUpdateUiTranslationState:
 		var _arg_activityToken binder.IBinder
@@ -6239,7 +6265,8 @@ func (s *ApplicationThreadStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SchedulePing(ctx, _arg_pong)
+		var _err error
+		_err = s.Impl.SchedulePing(ctx, _arg_pong)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

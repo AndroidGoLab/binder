@@ -815,7 +815,8 @@ func (s *GnssCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.GnssSvStatusCb(ctx, _arg_svInfoList)
+		var _err error
+		_err = s.Impl.GnssSvStatusCb(ctx, _arg_svInfoList)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -836,7 +837,8 @@ func (s *GnssCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.GnssLocationCb(ctx, _arg_location)
+		var _err error
+		_err = s.Impl.GnssLocationCb(ctx, _arg_location)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -862,7 +864,8 @@ func (s *GnssCallbackStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIGnssCallbackGnssAcquireWakelockCb:
-		_err := s.Impl.GnssAcquireWakelockCb(ctx)
+		var _err error
+		_err = s.Impl.GnssAcquireWakelockCb(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -871,7 +874,8 @@ func (s *GnssCallbackStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIGnssCallbackGnssReleaseWakelockCb:
-		_err := s.Impl.GnssReleaseWakelockCb(ctx)
+		var _err error
+		_err = s.Impl.GnssReleaseWakelockCb(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -892,7 +896,8 @@ func (s *GnssCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.GnssSetSystemInfoCb(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.GnssSetSystemInfoCb(ctx, _arg_info)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -901,7 +906,8 @@ func (s *GnssCallbackStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIGnssCallbackGnssRequestTimeCb:
-		_err := s.Impl.GnssRequestTimeCb(ctx)
+		var _err error
+		_err = s.Impl.GnssRequestTimeCb(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -951,7 +957,8 @@ func (s *GnssCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.GnssSetSignalTypeCapabilitiesCb(ctx, _arg_gnssSignalTypes)
+		var _err error
+		_err = s.Impl.GnssSetSignalTypeCapabilitiesCb(ctx, _arg_gnssSignalTypes)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

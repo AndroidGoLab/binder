@@ -179,7 +179,8 @@ func (s *AGnssRilCallbackStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAGnssRilCallbackRequestRefLocCb:
-		_err := s.Impl.RequestRefLocCb(ctx)
+		var _err error
+		_err = s.Impl.RequestRefLocCb(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

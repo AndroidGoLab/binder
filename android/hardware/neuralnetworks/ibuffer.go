@@ -245,7 +245,8 @@ func (s *BufferStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.CopyFrom(ctx, _arg_src, _arg_dimensions)
+		var _err error
+		_err = s.Impl.CopyFrom(ctx, _arg_src, _arg_dimensions)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -266,7 +267,8 @@ func (s *BufferStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.CopyTo(ctx, _arg_dst)
+		var _err error
+		_err = s.Impl.CopyTo(ctx, _arg_dst)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

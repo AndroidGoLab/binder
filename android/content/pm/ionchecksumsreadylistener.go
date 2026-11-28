@@ -157,7 +157,8 @@ func (s *OnChecksumsReadyListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnChecksumsReady(ctx, _arg_checksums)
+		var _err error
+		_err = s.Impl.OnChecksumsReady(ctx, _arg_checksums)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

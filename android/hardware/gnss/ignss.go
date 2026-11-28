@@ -1615,7 +1615,8 @@ func (s *GnssStub) OnTransaction(
 				_arg_callback = NewGnssCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.SetCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.SetCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1636,7 +1637,8 @@ func (s *GnssStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIGnssClose:
-		_err := s.Impl.Close(ctx)
+		var _err error
+		_err = s.Impl.Close(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1645,7 +1647,9 @@ func (s *GnssStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIGnssGetExtensionPsds:
-		_result, _err := s.Impl.GetExtensionPsds(ctx)
+		var _result IGnssPsds
+		var _err error
+		_result, _err = s.Impl.GetExtensionPsds(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1669,7 +1673,9 @@ func (s *GnssStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIGnssGetExtensionGnssConfiguration:
-		_result, _err := s.Impl.GetExtensionGnssConfiguration(ctx)
+		var _result IGnssConfiguration
+		var _err error
+		_result, _err = s.Impl.GetExtensionGnssConfiguration(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1693,7 +1699,9 @@ func (s *GnssStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIGnssGetExtensionGnssMeasurement:
-		_result, _err := s.Impl.GetExtensionGnssMeasurement(ctx)
+		var _result IGnssMeasurementInterface
+		var _err error
+		_result, _err = s.Impl.GetExtensionGnssMeasurement(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1717,7 +1725,9 @@ func (s *GnssStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIGnssGetExtensionGnssPowerIndication:
-		_result, _err := s.Impl.GetExtensionGnssPowerIndication(ctx)
+		var _result IGnssPowerIndication
+		var _err error
+		_result, _err = s.Impl.GetExtensionGnssPowerIndication(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1741,7 +1751,9 @@ func (s *GnssStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIGnssGetExtensionGnssBatching:
-		_result, _err := s.Impl.GetExtensionGnssBatching(ctx)
+		var _result IGnssBatching
+		var _err error
+		_result, _err = s.Impl.GetExtensionGnssBatching(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1765,7 +1777,9 @@ func (s *GnssStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIGnssGetExtensionGnssGeofence:
-		_result, _err := s.Impl.GetExtensionGnssGeofence(ctx)
+		var _result IGnssGeofence
+		var _err error
+		_result, _err = s.Impl.GetExtensionGnssGeofence(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1789,7 +1803,9 @@ func (s *GnssStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIGnssGetExtensionGnssNavigationMessage:
-		_result, _err := s.Impl.GetExtensionGnssNavigationMessage(ctx)
+		var _result IGnssNavigationMessageInterface
+		var _err error
+		_result, _err = s.Impl.GetExtensionGnssNavigationMessage(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1813,7 +1829,9 @@ func (s *GnssStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIGnssGetExtensionAGnss:
-		_result, _err := s.Impl.GetExtensionAGnss(ctx)
+		var _result IAGnss
+		var _err error
+		_result, _err = s.Impl.GetExtensionAGnss(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1837,7 +1855,9 @@ func (s *GnssStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIGnssGetExtensionAGnssRil:
-		_result, _err := s.Impl.GetExtensionAGnssRil(ctx)
+		var _result IAGnssRil
+		var _err error
+		_result, _err = s.Impl.GetExtensionAGnssRil(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1861,7 +1881,9 @@ func (s *GnssStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIGnssGetExtensionGnssDebug:
-		_result, _err := s.Impl.GetExtensionGnssDebug(ctx)
+		var _result IGnssDebug
+		var _err error
+		_result, _err = s.Impl.GetExtensionGnssDebug(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1885,7 +1907,9 @@ func (s *GnssStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIGnssGetExtensionGnssVisibilityControl:
-		_result, _err := s.Impl.GetExtensionGnssVisibilityControl(ctx)
+		var _result visibility_control.IGnssVisibilityControl
+		var _err error
+		_result, _err = s.Impl.GetExtensionGnssVisibilityControl(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1909,7 +1933,8 @@ func (s *GnssStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIGnssStart:
-		_err := s.Impl.Start(ctx)
+		var _err error
+		_err = s.Impl.Start(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1918,7 +1943,8 @@ func (s *GnssStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIGnssStop:
-		_err := s.Impl.Stop(ctx)
+		var _err error
+		_err = s.Impl.Stop(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1960,7 +1986,8 @@ func (s *GnssStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.InjectLocation(ctx, _arg_location)
+		var _err error
+		_err = s.Impl.InjectLocation(ctx, _arg_location)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1981,7 +2008,8 @@ func (s *GnssStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.InjectBestLocation(ctx, _arg_location)
+		var _err error
+		_err = s.Impl.InjectBestLocation(ctx, _arg_location)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2016,7 +2044,8 @@ func (s *GnssStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetPositionMode(ctx, _arg_options)
+		var _err error
+		_err = s.Impl.SetPositionMode(ctx, _arg_options)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2025,7 +2054,9 @@ func (s *GnssStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIGnssGetExtensionGnssAntennaInfo:
-		_result, _err := s.Impl.GetExtensionGnssAntennaInfo(ctx)
+		var _result IGnssAntennaInfo
+		var _err error
+		_result, _err = s.Impl.GetExtensionGnssAntennaInfo(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2049,7 +2080,9 @@ func (s *GnssStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIGnssGetExtensionMeasurementCorrections:
-		_result, _err := s.Impl.GetExtensionMeasurementCorrections(ctx)
+		var _result measurement_corrections.IMeasurementCorrectionsInterface
+		var _err error
+		_result, _err = s.Impl.GetExtensionMeasurementCorrections(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2073,7 +2106,8 @@ func (s *GnssStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIGnssStartSvStatus:
-		_err := s.Impl.StartSvStatus(ctx)
+		var _err error
+		_err = s.Impl.StartSvStatus(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2082,7 +2116,8 @@ func (s *GnssStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIGnssStopSvStatus:
-		_err := s.Impl.StopSvStatus(ctx)
+		var _err error
+		_err = s.Impl.StopSvStatus(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2091,7 +2126,8 @@ func (s *GnssStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIGnssStartNmea:
-		_err := s.Impl.StartNmea(ctx)
+		var _err error
+		_err = s.Impl.StartNmea(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2100,7 +2136,8 @@ func (s *GnssStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIGnssStopNmea:
-		_err := s.Impl.StopNmea(ctx)
+		var _err error
+		_err = s.Impl.StopNmea(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

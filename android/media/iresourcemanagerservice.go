@@ -1106,7 +1106,8 @@ func (s *ResourceManagerServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.Config(ctx, _arg_policies)
+		var _err error
+		_err = s.Impl.Config(ctx, _arg_policies)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1161,7 +1162,8 @@ func (s *ResourceManagerServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.AddResource(ctx, _arg_clientInfo, _arg_client, _arg_resources)
+		var _err error
+		_err = s.Impl.AddResource(ctx, _arg_clientInfo, _arg_client, _arg_resources)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1218,7 +1220,8 @@ func (s *ResourceManagerServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.RemoveResource(ctx, _arg_clientInfo, _arg_resources)
+		var _err error
+		_err = s.Impl.RemoveResource(ctx, _arg_clientInfo, _arg_resources)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1239,7 +1242,8 @@ func (s *ResourceManagerServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.RemoveClient(ctx, _arg_clientInfo)
+		var _err error
+		_err = s.Impl.RemoveClient(ctx, _arg_clientInfo)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1284,7 +1288,9 @@ func (s *ResourceManagerServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.ReclaimResource(ctx, _arg_clientInfo, _arg_resources)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.ReclaimResource(ctx, _arg_clientInfo, _arg_resources)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1366,7 +1372,8 @@ func (s *ResourceManagerServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.MarkClientForPendingRemoval(ctx, _arg_clientInfo)
+		var _err error
+		_err = s.Impl.MarkClientForPendingRemoval(ctx, _arg_clientInfo)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1400,7 +1407,8 @@ func (s *ResourceManagerServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.NotifyClientCreated(ctx, _arg_clientInfo)
+		var _err error
+		_err = s.Impl.NotifyClientCreated(ctx, _arg_clientInfo)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1421,7 +1429,8 @@ func (s *ResourceManagerServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.NotifyClientStarted(ctx, _arg_clientConfig)
+		var _err error
+		_err = s.Impl.NotifyClientStarted(ctx, _arg_clientConfig)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1442,7 +1451,8 @@ func (s *ResourceManagerServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.NotifyClientStopped(ctx, _arg_clientConfig)
+		var _err error
+		_err = s.Impl.NotifyClientStopped(ctx, _arg_clientConfig)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1463,7 +1473,8 @@ func (s *ResourceManagerServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.NotifyClientConfigChanged(ctx, _arg_clientConfig)
+		var _err error
+		_err = s.Impl.NotifyClientConfigChanged(ctx, _arg_clientConfig)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

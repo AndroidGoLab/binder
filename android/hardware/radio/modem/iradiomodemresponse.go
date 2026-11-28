@@ -1169,7 +1169,8 @@ func (s *RadioModemResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.EnableModemResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.EnableModemResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioModemResponseGetBasebandVersionResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -1258,7 +1259,8 @@ func (s *RadioModemResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.GetHardwareConfigResponse(ctx, _arg_info, _arg_config)
+		var _err error
+		_err = s.Impl.GetHardwareConfigResponse(ctx, _arg_info, _arg_config)
 		return nil, _err
 	case TransactionIRadioModemResponseGetModemActivityInfoResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -1285,7 +1287,8 @@ func (s *RadioModemResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.GetModemActivityInfoResponse(ctx, _arg_info, _arg_activityInfo)
+		var _err error
+		_err = s.Impl.GetModemActivityInfoResponse(ctx, _arg_info, _arg_activityInfo)
 		return nil, _err
 	case TransactionIRadioModemResponseGetModemStackStatusResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -1331,7 +1334,8 @@ func (s *RadioModemResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.GetRadioCapabilityResponse(ctx, _arg_info, _arg_rc)
+		var _err error
+		_err = s.Impl.GetRadioCapabilityResponse(ctx, _arg_info, _arg_rc)
 		return nil, _err
 	case TransactionIRadioModemResponseNvReadItemResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -1365,7 +1369,8 @@ func (s *RadioModemResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.NvResetConfigResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.NvResetConfigResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioModemResponseNvWriteCdmaPrlResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -1380,7 +1385,8 @@ func (s *RadioModemResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.NvWriteCdmaPrlResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.NvWriteCdmaPrlResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioModemResponseNvWriteItemResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -1395,7 +1401,8 @@ func (s *RadioModemResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.NvWriteItemResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.NvWriteItemResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioModemResponseRequestShutdownResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -1410,7 +1417,8 @@ func (s *RadioModemResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.RequestShutdownResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.RequestShutdownResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioModemResponseSendDeviceStateResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -1425,7 +1433,8 @@ func (s *RadioModemResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SendDeviceStateResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.SendDeviceStateResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioModemResponseSetRadioCapabilityResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -1452,7 +1461,8 @@ func (s *RadioModemResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetRadioCapabilityResponse(ctx, _arg_info, _arg_rc)
+		var _err error
+		_err = s.Impl.SetRadioCapabilityResponse(ctx, _arg_info, _arg_rc)
 		return nil, _err
 	case TransactionIRadioModemResponseSetRadioPowerResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -1467,7 +1477,8 @@ func (s *RadioModemResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetRadioPowerResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.SetRadioPowerResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioModemResponseGetImeiResponse:
 		var _arg_responseInfo radio.RadioResponseInfo
@@ -1495,7 +1506,8 @@ func (s *RadioModemResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.GetImeiResponse(ctx, _arg_responseInfo, _arg_imeiInfo)
+		var _err error
+		_err = s.Impl.GetImeiResponse(ctx, _arg_responseInfo, _arg_imeiInfo)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

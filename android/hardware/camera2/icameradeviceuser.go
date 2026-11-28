@@ -1623,7 +1623,8 @@ func (s *CameraDeviceUserStub) OnTransaction(
 
 	switch code {
 	case TransactionICameraDeviceUserDisconnect:
-		_err := s.Impl.Disconnect(ctx)
+		var _err error
+		_err = s.Impl.Disconnect(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1648,7 +1649,8 @@ func (s *CameraDeviceUserStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SubmitRequest(ctx, _arg_request, _arg_streaming)
+		var _result utils.SubmitInfo
+		_result, _err = s.Impl.SubmitRequest(ctx, _arg_request, _arg_streaming)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1689,7 +1691,8 @@ func (s *CameraDeviceUserStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SubmitRequestList(ctx, _arg_requestList, _arg_streaming)
+		var _result utils.SubmitInfo
+		_result, _err = s.Impl.SubmitRequestList(ctx, _arg_requestList, _arg_streaming)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1706,7 +1709,8 @@ func (s *CameraDeviceUserStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CancelRequest(ctx, _arg_requestId)
+		var _result int64
+		_result, _err = s.Impl.CancelRequest(ctx, _arg_requestId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1716,7 +1720,8 @@ func (s *CameraDeviceUserStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionICameraDeviceUserBeginConfigure:
-		_err := s.Impl.BeginConfigure(ctx)
+		var _err error
+		_err = s.Impl.BeginConfigure(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1745,7 +1750,8 @@ func (s *CameraDeviceUserStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.EndConfigure(ctx, _arg_operatingMode, _arg_sessionParams, _arg_startTimeMs)
+		var _result []int32
+		_result, _err = s.Impl.EndConfigure(ctx, _arg_operatingMode, _arg_sessionParams, _arg_startTimeMs)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1772,7 +1778,9 @@ func (s *CameraDeviceUserStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.IsSessionConfigurationSupported(ctx, _arg_sessionConfiguration)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsSessionConfigurationSupported(ctx, _arg_sessionConfiguration)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1807,7 +1815,9 @@ func (s *CameraDeviceUserStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.CreateStream(ctx, _arg_outputConfiguration)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.CreateStream(ctx, _arg_outputConfiguration)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1833,7 +1843,8 @@ func (s *CameraDeviceUserStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CreateInputStream(ctx, _arg_width, _arg_height, _arg_format, _arg_isMultiResolution)
+		var _result int32
+		_result, _err = s.Impl.CreateInputStream(ctx, _arg_width, _arg_height, _arg_format, _arg_isMultiResolution)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1843,7 +1854,9 @@ func (s *CameraDeviceUserStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionICameraDeviceUserGetInputSurface:
-		_result, _err := s.Impl.GetInputSurface(ctx)
+		var _result view.Surface
+		var _err error
+		_result, _err = s.Impl.GetInputSurface(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1860,7 +1873,8 @@ func (s *CameraDeviceUserStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CreateDefaultRequest(ctx, _arg_templateId)
+		var _result impl.CameraMetadataNative
+		_result, _err = s.Impl.CreateDefaultRequest(ctx, _arg_templateId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1873,7 +1887,9 @@ func (s *CameraDeviceUserStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionICameraDeviceUserGetCameraInfo:
-		_result, _err := s.Impl.GetCameraInfo(ctx)
+		var _result impl.CameraMetadataNative
+		var _err error
+		_result, _err = s.Impl.GetCameraInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1886,7 +1902,8 @@ func (s *CameraDeviceUserStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionICameraDeviceUserWaitUntilIdle:
-		_err := s.Impl.WaitUntilIdle(ctx)
+		var _err error
+		_err = s.Impl.WaitUntilIdle(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1895,7 +1912,9 @@ func (s *CameraDeviceUserStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionICameraDeviceUserFlush:
-		_result, _err := s.Impl.Flush(ctx)
+		var _result int64
+		var _err error
+		_result, _err = s.Impl.Flush(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2011,7 +2030,9 @@ func (s *CameraDeviceUserStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionICameraDeviceUserGetGlobalAudioRestriction:
-		_result, _err := s.Impl.GetGlobalAudioRestriction(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetGlobalAudioRestriction(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2050,7 +2071,9 @@ func (s *CameraDeviceUserStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.SwitchToOffline(ctx, _arg_callbacks, _arg_offlineOutputIds)
+		var _result ICameraOfflineSession
+		var _err error
+		_result, _err = s.Impl.SwitchToOffline(ctx, _arg_callbacks, _arg_offlineOutputIds)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

@@ -389,7 +389,8 @@ func (s *FastbootStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.DoOemCommand(ctx, _arg_oemCmd)
+		var _result string
+		_result, _err = s.Impl.DoOemCommand(ctx, _arg_oemCmd)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -399,7 +400,8 @@ func (s *FastbootStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIFastbootDoOemSpecificErase:
-		_err := s.Impl.DoOemSpecificErase(ctx)
+		var _err error
+		_err = s.Impl.DoOemSpecificErase(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -408,7 +410,9 @@ func (s *FastbootStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIFastbootGetBatteryVoltageFlashingThreshold:
-		_result, _err := s.Impl.GetBatteryVoltageFlashingThreshold(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetBatteryVoltageFlashingThreshold(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -418,7 +422,9 @@ func (s *FastbootStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIFastbootGetOffModeChargeState:
-		_result, _err := s.Impl.GetOffModeChargeState(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.GetOffModeChargeState(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -432,7 +438,8 @@ func (s *FastbootStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetPartitionType(ctx, _arg_partitionName)
+		var _result FileSystemType
+		_result, _err = s.Impl.GetPartitionType(ctx, _arg_partitionName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -442,7 +449,9 @@ func (s *FastbootStub) OnTransaction(
 		_reply.WritePaddedByte(byte(_result))
 		return _reply, nil
 	case TransactionIFastbootGetVariant:
-		_result, _err := s.Impl.GetVariant(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetVariant(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

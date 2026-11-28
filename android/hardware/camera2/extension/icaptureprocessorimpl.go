@@ -495,7 +495,8 @@ func (s *CaptureProcessorImplStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnPostviewOutputSurface(ctx, _arg_surface)
+		var _err error
+		_err = s.Impl.OnPostviewOutputSurface(ctx, _arg_surface)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -528,7 +529,8 @@ func (s *CaptureProcessorImplStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnResolutionUpdate(ctx, _arg_size, _arg_postviewSize)
+		var _err error
+		_err = s.Impl.OnResolutionUpdate(ctx, _arg_size, _arg_postviewSize)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

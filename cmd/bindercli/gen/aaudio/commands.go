@@ -251,7 +251,7 @@ func newCmdAaudioIAAudioService_OpenStream() *cobra.Command {
 			flagRequest.InService, _ = cmd.Flags().GetBool("request-in-service")
 
 			var flagParamsOut aaudio2.StreamParameters
-			result, err := svcProxy.OpenStream(ctx, flagRequest, &flagParamsOut)
+			result, flagParamsOut, err := svcProxy.OpenStream(ctx, flagRequest)
 			if err != nil {
 				return fmt.Errorf("aaudio.IAAudioService.OpenStream: %w", err)
 			}
@@ -385,7 +385,7 @@ func newCmdAaudioIAAudioService_GetStreamDescription() *cobra.Command {
 			}
 
 			var flagEndpoint aaudio2.Endpoint
-			result, err := svcProxy.GetStreamDescription(ctx, flagStreamHandle, &flagEndpoint)
+			result, flagEndpoint, err := svcProxy.GetStreamDescription(ctx, flagStreamHandle)
 			if err != nil {
 				return fmt.Errorf("aaudio.IAAudioService.GetStreamDescription: %w", err)
 			}
@@ -760,7 +760,7 @@ func newCmdAaudioIAAudioService_ExitStandby() *cobra.Command {
 			}
 
 			var flagEndpoint aaudio2.Endpoint
-			result, err := svcProxy.ExitStandby(ctx, flagStreamHandle, &flagEndpoint)
+			result, flagEndpoint, err := svcProxy.ExitStandby(ctx, flagStreamHandle)
 			if err != nil {
 				return fmt.Errorf("aaudio.IAAudioService.ExitStandby: %w", err)
 			}

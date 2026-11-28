@@ -7859,7 +7859,8 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.StartActivity(ctx, _arg_caller, _arg_intent, _arg_resolvedType, _arg_resultTo, _arg_resultWho, _arg_requestCode, _arg_flags, _arg_profilerInfo, _arg_options)
+		var _result int32
+		_result, _err = s.Impl.StartActivity(ctx, _arg_caller, _arg_intent, _arg_resolvedType, _arg_resultTo, _arg_resultWho, _arg_requestCode, _arg_flags, _arg_profilerInfo, _arg_options)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -7963,7 +7964,9 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.StartActivities(ctx, _arg_caller, _arg_intents, _arg_resolvedTypes, _arg_resultTo, _arg_options)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.StartActivities(ctx, _arg_caller, _arg_intents, _arg_resolvedTypes, _arg_resultTo, _arg_options)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -8064,7 +8067,8 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.StartActivityAsUser(ctx, _arg_caller, _arg_intent, _arg_resolvedType, _arg_resultTo, _arg_resultWho, _arg_requestCode, _arg_flags, _arg_profilerInfo, _arg_options)
+		var _result int32
+		_result, _err = s.Impl.StartActivityAsUser(ctx, _arg_caller, _arg_intent, _arg_resolvedType, _arg_resultTo, _arg_resultWho, _arg_requestCode, _arg_flags, _arg_profilerInfo, _arg_options)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -8118,7 +8122,9 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.StartNextMatchingActivity(ctx, _arg_callingActivity, _arg_intent, _arg_options)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.StartNextMatchingActivity(ctx, _arg_callingActivity, _arg_intent, _arg_options)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -8220,7 +8226,8 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.StartActivityIntentSender(ctx, _arg_caller, _arg_target, _arg_whitelistToken, _arg_fillInIntent, _arg_resolvedType, _arg_resultTo, _arg_resultWho, _arg_requestCode, _arg_flagsMask, _arg_flagsValues, _arg_options)
+		var _result int32
+		_result, _err = s.Impl.StartActivityIntentSender(ctx, _arg_caller, _arg_target, _arg_whitelistToken, _arg_fillInIntent, _arg_resolvedType, _arg_resultTo, _arg_resultWho, _arg_requestCode, _arg_flagsMask, _arg_flagsValues, _arg_options)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -8321,7 +8328,8 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.StartActivityAndWait(ctx, _arg_caller, _arg_intent, _arg_resolvedType, _arg_resultTo, _arg_resultWho, _arg_requestCode, _arg_flags, _arg_profilerInfo, _arg_options)
+		var _result WaitResult
+		_result, _err = s.Impl.StartActivityAndWait(ctx, _arg_caller, _arg_intent, _arg_resolvedType, _arg_resultTo, _arg_resultWho, _arg_requestCode, _arg_flags, _arg_profilerInfo, _arg_options)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -8425,7 +8433,8 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.StartActivityWithConfig(ctx, _arg_caller, _arg_intent, _arg_resolvedType, _arg_resultTo, _arg_resultWho, _arg_requestCode, _arg_startFlags, _arg_newConfig, _arg_options)
+		var _result int32
+		_result, _err = s.Impl.StartActivityWithConfig(ctx, _arg_caller, _arg_intent, _arg_resolvedType, _arg_resultTo, _arg_resultWho, _arg_requestCode, _arg_startFlags, _arg_newConfig, _arg_options)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -8526,7 +8535,8 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.StartVoiceActivity(ctx, _arg_intent, _arg_resolvedType, _arg_session, _arg_interactor, _arg_flags, _arg_profilerInfo, _arg_options)
+		var _result int32
+		_result, _err = s.Impl.StartVoiceActivity(ctx, _arg_intent, _arg_resolvedType, _arg_session, _arg_interactor, _arg_flags, _arg_profilerInfo, _arg_options)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -8556,7 +8566,9 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 			}
 			_arg_callingVoiceInteractor = _callingVoiceInteractorBinder
 		}
-		_result, _err := s.Impl.GetVoiceInteractorPackageName(ctx, _arg_callingVoiceInteractor)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetVoiceInteractorPackageName(ctx, _arg_callingVoiceInteractor)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -8621,7 +8633,8 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.StartAssistantActivity(ctx, _arg_intent, _arg_resolvedType, _arg_options)
+		var _result int32
+		_result, _err = s.Impl.StartAssistantActivity(ctx, _arg_intent, _arg_resolvedType, _arg_options)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -8684,7 +8697,8 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.StartActivityFromGameSession(ctx, _arg_caller, _arg_intent, _arg_taskId)
+		var _result int32
+		_result, _err = s.Impl.StartActivityFromGameSession(ctx, _arg_caller, _arg_intent, _arg_taskId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -8769,7 +8783,8 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.StartActivityFromRecents(ctx, _arg_taskId, _arg_options)
+		var _result int32
+		_result, _err = s.Impl.StartActivityFromRecents(ctx, _arg_taskId, _arg_options)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -8871,7 +8886,8 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.StartActivityAsCaller(ctx, _arg_caller, _arg_intent, _arg_resolvedType, _arg_resultTo, _arg_resultWho, _arg_requestCode, _arg_flags, _arg_profilerInfo, _arg_options, _arg_ignoreTargetSecurity)
+		var _result int32
+		_result, _err = s.Impl.StartActivityAsCaller(ctx, _arg_caller, _arg_intent, _arg_resolvedType, _arg_resultTo, _arg_resultWho, _arg_requestCode, _arg_flags, _arg_profilerInfo, _arg_options, _arg_ignoreTargetSecurity)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -8916,7 +8932,8 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsActivityStartAllowedOnDisplay(ctx, _arg_displayId, _arg_intent, _arg_resolvedType)
+		var _result bool
+		_result, _err = s.Impl.IsActivityStartAllowedOnDisplay(ctx, _arg_displayId, _arg_intent, _arg_resolvedType)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -8938,7 +8955,8 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIActivityTaskManagerUnhandledBack:
-		_err := s.Impl.UnhandledBack(ctx)
+		var _err error
+		_err = s.Impl.UnhandledBack(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -8947,7 +8965,9 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIActivityTaskManagerGetActivityClientController:
-		_result, _err := s.Impl.GetActivityClientController(ctx)
+		var _result IActivityClientController
+		var _err error
+		_result, _err = s.Impl.GetActivityClientController(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -8971,7 +8991,9 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIActivityTaskManagerGetFrontActivityScreenCompatMode:
-		_result, _err := s.Impl.GetFrontActivityScreenCompatMode(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetFrontActivityScreenCompatMode(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -9011,7 +9033,8 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.RemoveTask(ctx, _arg_taskId)
+		var _result bool
+		_result, _err = s.Impl.RemoveTask(ctx, _arg_taskId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -9021,7 +9044,8 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIActivityTaskManagerRemoveAllVisibleRecentTasks:
-		_err := s.Impl.RemoveAllVisibleRecentTasks(ctx)
+		var _err error
+		_err = s.Impl.RemoveAllVisibleRecentTasks(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -9046,7 +9070,8 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetTasks(ctx, _arg_maxNum, _arg_filterOnlyVisibleRecents, _arg_keepIntentExtra, _arg_displayId)
+		var _result []ActivityManagerRunningTaskInfo
+		_result, _err = s.Impl.GetTasks(ctx, _arg_maxNum, _arg_filterOnlyVisibleRecents, _arg_keepIntentExtra, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -9131,7 +9156,8 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetRecentTasks(ctx, _arg_maxNum, _arg_flags)
+		var _result types.ParceledListSlice
+		_result, _err = s.Impl.GetRecentTasks(ctx, _arg_maxNum, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -9144,7 +9170,9 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIActivityTaskManagerIsTopActivityImmersive:
-		_result, _err := s.Impl.IsTopActivityImmersive(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsTopActivityImmersive(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -9158,7 +9186,8 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetTaskDescription(ctx, _arg_taskId)
+		var _result ActivityManagerTaskDescription
+		_result, _err = s.Impl.GetTaskDescription(ctx, _arg_taskId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -9227,7 +9256,8 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ReportAssistContextExtras(ctx, _arg_assistToken, _arg_extras, _arg_structure, _arg_content, _arg_referrer)
+		var _err error
+		_err = s.Impl.ReportAssistContextExtras(ctx, _arg_assistToken, _arg_extras, _arg_structure, _arg_content, _arg_referrer)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -9261,7 +9291,9 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIActivityTaskManagerGetFocusedRootTaskInfo:
-		_result, _err := s.Impl.GetFocusedRootTaskInfo(ctx)
+		var _result ActivityTaskManagerRootTaskInfo
+		var _err error
+		_result, _err = s.Impl.GetFocusedRootTaskInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -9278,7 +9310,8 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetTaskBounds(ctx, _arg_taskId)
+		var _result graphics.Rect
+		_result, _err = s.Impl.GetTaskBounds(ctx, _arg_taskId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -9339,7 +9372,8 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.UpdateLockTaskPackages(ctx, _arg_packages)
+		var _err error
+		_err = s.Impl.UpdateLockTaskPackages(ctx, _arg_packages)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -9348,7 +9382,9 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIActivityTaskManagerIsInLockTaskMode:
-		_result, _err := s.Impl.IsInLockTaskMode(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsInLockTaskMode(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -9358,7 +9394,9 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIActivityTaskManagerGetLockTaskModeState:
-		_result, _err := s.Impl.GetLockTaskModeState(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetLockTaskModeState(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -9371,7 +9409,9 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAppTasks(ctx)
+		var _result []binder.IBinder
+		var _err error
+		_result, _err = s.Impl.GetAppTasks(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -9415,7 +9455,8 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIActivityTaskManagerStopSystemLockTaskMode:
-		_err := s.Impl.StopSystemLockTaskMode(ctx)
+		var _err error
+		_err = s.Impl.StopSystemLockTaskMode(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -9434,7 +9475,8 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 				_arg_session = voice.NewVoiceInteractionSessionProxy(_sessionBinder)
 			}
 		}
-		_err := s.Impl.FinishVoiceTask(ctx, _arg_session)
+		var _err error
+		_err = s.Impl.FinishVoiceTask(ctx, _arg_session)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -9499,7 +9541,9 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.AddAppTask(ctx, _arg_activityToken, _arg_intent, _arg_description, _arg_thumbnail)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.AddAppTask(ctx, _arg_activityToken, _arg_intent, _arg_description, _arg_thumbnail)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -9521,7 +9565,9 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIActivityTaskManagerGetAppTaskThumbnailSize:
-		_result, _err := s.Impl.GetAppTaskThumbnailSize(ctx)
+		var _result graphics.Point
+		var _err error
+		_result, _err = s.Impl.GetAppTaskThumbnailSize(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -9544,7 +9590,8 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 				_arg_app = NewApplicationThreadProxy(_appBinder)
 			}
 		}
-		_err := s.Impl.ReleaseSomeActivities(ctx, _arg_app)
+		var _err error
+		_err = s.Impl.ReleaseSomeActivities(ctx, _arg_app)
 		return nil, _err
 	case TransactionIActivityTaskManagerGetTaskDescriptionIcon:
 		_arg_filename, _err := _data.ReadString16()
@@ -9554,7 +9601,8 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetTaskDescriptionIcon(ctx, _arg_filename)
+		var _result graphics.Bitmap
+		_result, _err = s.Impl.GetTaskDescriptionIcon(ctx, _arg_filename)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -9577,7 +9625,8 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 				_arg_listener = NewTaskStackListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.RegisterTaskStackListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.RegisterTaskStackListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -9608,7 +9657,8 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 				_arg_listener = NewTaskStackListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.UnregisterTaskStackListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.UnregisterTaskStackListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -9732,7 +9782,8 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.RemoveRootTasksInWindowingModes(ctx, _arg_windowingModes)
+		var _err error
+		_err = s.Impl.RemoveRootTasksInWindowingModes(ctx, _arg_windowingModes)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -9760,7 +9811,8 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.RemoveRootTasksWithActivityTypes(ctx, _arg_activityTypes)
+		var _err error
+		_err = s.Impl.RemoveRootTasksWithActivityTypes(ctx, _arg_activityTypes)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -9769,7 +9821,9 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIActivityTaskManagerGetAllRootTaskInfos:
-		_result, _err := s.Impl.GetAllRootTaskInfos(ctx)
+		var _result []ActivityTaskManagerRootTaskInfo
+		var _err error
+		_result, _err = s.Impl.GetAllRootTaskInfos(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -9797,7 +9851,8 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetRootTaskInfo(ctx, _arg_windowingMode, _arg_activityType)
+		var _result ActivityTaskManagerRootTaskInfo
+		_result, _err = s.Impl.GetRootTaskInfo(ctx, _arg_windowingMode, _arg_activityType)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -9814,7 +9869,8 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAllRootTaskInfosOnDisplay(ctx, _arg_displayId)
+		var _result []ActivityTaskManagerRootTaskInfo
+		_result, _err = s.Impl.GetAllRootTaskInfosOnDisplay(ctx, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -9846,7 +9902,8 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetRootTaskInfoOnDisplay(ctx, _arg_windowingMode, _arg_activityType, _arg_displayId)
+		var _result ActivityTaskManagerRootTaskInfo
+		_result, _err = s.Impl.GetRootTaskInfoOnDisplay(ctx, _arg_windowingMode, _arg_activityType, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -9880,7 +9937,8 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAssistContextExtras(ctx, _arg_requestType)
+		var _result os.Bundle
+		_result, _err = s.Impl.GetAssistContextExtras(ctx, _arg_requestType)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -9947,7 +10005,8 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.RequestAssistContextExtras(ctx, _arg_requestType, _arg_receiver, _arg_receiverExtras, _arg_activityToken, _arg_focused, _arg_newSessionId)
+		var _result bool
+		_result, _err = s.Impl.RequestAssistContextExtras(ctx, _arg_requestType, _arg_receiver, _arg_receiverExtras, _arg_activityToken, _arg_focused, _arg_newSessionId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -10003,7 +10062,8 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.RequestAutofillData(ctx, _arg_receiver, _arg_receiverExtras, _arg_activityToken, _arg_flags)
+		var _result bool
+		_result, _err = s.Impl.RequestAutofillData(ctx, _arg_receiver, _arg_receiverExtras, _arg_activityToken, _arg_flags)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -10025,7 +10085,9 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIActivityTaskManagerIsAssistDataAllowed:
-		_result, _err := s.Impl.IsAssistDataAllowed(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsAssistDataAllowed(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -10057,7 +10119,8 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.RequestAssistDataForTask(ctx, _arg_receiver, _arg_taskId, _arg_callingPackageName, _arg_callingAttributionTag)
+		var _result bool
+		_result, _err = s.Impl.RequestAssistDataForTask(ctx, _arg_receiver, _arg_taskId, _arg_callingPackageName, _arg_callingAttributionTag)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -10105,7 +10168,9 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIActivityTaskManagerGetWindowOrganizerController:
-		_result, _err := s.Impl.GetWindowOrganizerController(ctx)
+		var _result window.IWindowOrganizerController
+		var _err error
+		_result, _err = s.Impl.GetWindowOrganizerController(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -10129,7 +10194,9 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIActivityTaskManagerSupportsLocalVoiceInteraction:
-		_result, _err := s.Impl.SupportsLocalVoiceInteraction(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.SupportsLocalVoiceInteraction(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -10139,7 +10206,9 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIActivityTaskManagerGetDeviceConfigurationInfo:
-		_result, _err := s.Impl.GetDeviceConfigurationInfo(ctx)
+		var _result types.ConfigurationInfo
+		var _err error
+		_result, _err = s.Impl.GetDeviceConfigurationInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -10173,7 +10242,8 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetTaskSnapshot(ctx, _arg_taskId, _arg_isLowResolution)
+		var _result window.TaskSnapshot
+		_result, _err = s.Impl.GetTaskSnapshot(ctx, _arg_taskId, _arg_isLowResolution)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -10194,7 +10264,8 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.TakeTaskSnapshot(ctx, _arg_taskId, _arg_updateCache)
+		var _result window.TaskSnapshot
+		_result, _err = s.Impl.TakeTaskSnapshot(ctx, _arg_taskId, _arg_updateCache)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -10207,7 +10278,9 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIActivityTaskManagerGetLastResumedActivityUserId:
-		_result, _err := s.Impl.GetLastResumedActivityUserId(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetLastResumedActivityUserId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -10229,7 +10302,9 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.UpdateConfiguration(ctx, _arg_values)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.UpdateConfiguration(ctx, _arg_values)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -10337,7 +10412,8 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.AlwaysShowUnsupportedCompileSdkWarning(ctx, _arg_activity)
+		var _err error
+		_err = s.Impl.AlwaysShowUnsupportedCompileSdkWarning(ctx, _arg_activity)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -10372,7 +10448,8 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIActivityTaskManagerStopAppSwitches:
-		_err := s.Impl.StopAppSwitches(ctx)
+		var _err error
+		_err = s.Impl.StopAppSwitches(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -10381,7 +10458,8 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIActivityTaskManagerResumeAppSwitches:
-		_err := s.Impl.ResumeAppSwitches(ctx)
+		var _err error
+		_err = s.Impl.ResumeAppSwitches(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -10464,7 +10542,8 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetPackageScreenCompatMode(ctx, _arg_packageName)
+		var _result int32
+		_result, _err = s.Impl.GetPackageScreenCompatMode(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -10495,7 +10574,8 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetPackageAskScreenCompat(ctx, _arg_packageName)
+		var _result bool
+		_result, _err = s.Impl.GetPackageAskScreenCompat(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -10541,7 +10621,8 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ClearLaunchParamsForPackages(ctx, _arg_packageNames)
+		var _err error
+		_err = s.Impl.ClearLaunchParamsForPackages(ctx, _arg_packageNames)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -10588,7 +10669,8 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnPictureInPictureUiStateChanged(ctx, _arg_pipState)
+		var _err error
+		_err = s.Impl.OnPictureInPictureUiStateChanged(ctx, _arg_pipState)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -10605,7 +10687,8 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 			}
 			_arg_transition = _transitionBinder
 		}
-		_err := s.Impl.DetachNavigationBarFromApp(ctx, _arg_transition)
+		var _err error
+		_err = s.Impl.DetachNavigationBarFromApp(ctx, _arg_transition)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -10636,7 +10719,8 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 				_arg_caller = NewApplicationThreadProxy(_callerBinder)
 			}
 		}
-		_err := s.Impl.SetRunningRemoteTransitionDelegate(ctx, _arg_caller)
+		var _err error
+		_err = s.Impl.SetRunningRemoteTransitionDelegate(ctx, _arg_caller)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -10681,7 +10765,9 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.StartBackNavigation(ctx, _arg_navigationObserver, _arg_adaptor)
+		var _result window.BackNavigationInfo
+		var _err error
+		_result, _err = s.Impl.StartBackNavigation(ctx, _arg_navigationObserver, _arg_adaptor)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -10724,7 +10810,8 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 				_arg_observer = NewScreenCaptureObserverProxy(_observerBinder)
 			}
 		}
-		_err := s.Impl.RegisterScreenCaptureObserver(ctx, _arg_activityToken, _arg_observer)
+		var _err error
+		_err = s.Impl.RegisterScreenCaptureObserver(ctx, _arg_activityToken, _arg_observer)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -10763,7 +10850,8 @@ func (s *ActivityTaskManagerStub) OnTransaction(
 				_arg_observer = NewScreenCaptureObserverProxy(_observerBinder)
 			}
 		}
-		_err := s.Impl.UnregisterScreenCaptureObserver(ctx, _arg_activityToken, _arg_observer)
+		var _err error
+		_err = s.Impl.UnregisterScreenCaptureObserver(ctx, _arg_activityToken, _arg_observer)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

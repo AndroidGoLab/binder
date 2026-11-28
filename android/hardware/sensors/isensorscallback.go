@@ -237,7 +237,8 @@ func (s *SensorsCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnDynamicSensorsConnected(ctx, _arg_sensorInfos)
+		var _err error
+		_err = s.Impl.OnDynamicSensorsConnected(ctx, _arg_sensorInfos)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -265,7 +266,8 @@ func (s *SensorsCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnDynamicSensorsDisconnected(ctx, _arg_sensorHandles)
+		var _err error
+		_err = s.Impl.OnDynamicSensorsDisconnected(ctx, _arg_sensorHandles)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

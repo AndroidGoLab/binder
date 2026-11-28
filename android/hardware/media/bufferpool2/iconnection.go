@@ -229,7 +229,9 @@ func (s *ConnectionStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.Fetch(ctx, _arg_fetchInfos)
+		var _result []IConnectionFetchResult
+		var _err error
+		_result, _err = s.Impl.Fetch(ctx, _arg_fetchInfos)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -247,7 +249,8 @@ func (s *ConnectionStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIConnectionSync:
-		_err := s.Impl.Sync(ctx)
+		var _err error
+		_err = s.Impl.Sync(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

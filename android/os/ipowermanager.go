@@ -4735,7 +4735,8 @@ func (s *PowerManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.UpdateWakeLockUids(ctx, _arg_lock, _arg_uids)
+		var _err error
+		_err = s.Impl.UpdateWakeLockUids(ctx, _arg_lock, _arg_uids)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4786,7 +4787,8 @@ func (s *PowerManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetPowerModeChecked(ctx, _arg_mode, _arg_enabled)
+		var _result bool
+		_result, _err = s.Impl.SetPowerModeChecked(ctx, _arg_mode, _arg_enabled)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4859,7 +4861,8 @@ func (s *PowerManagerStub) OnTransaction(
 				_arg_callback = NewWakeLockCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.UpdateWakeLockCallback(ctx, _arg_lock, _arg_callback)
+		var _err error
+		_err = s.Impl.UpdateWakeLockCallback(ctx, _arg_lock, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4884,7 +4887,8 @@ func (s *PowerManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsWakeLockLevelSupported(ctx, _arg_level)
+		var _result bool
+		_result, _err = s.Impl.IsWakeLockLevelSupported(ctx, _arg_level)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5006,7 +5010,8 @@ func (s *PowerManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetBrightnessConstraint(ctx, _arg_constraint)
+		var _result float32
+		_result, _err = s.Impl.GetBrightnessConstraint(ctx, _arg_constraint)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5016,7 +5021,9 @@ func (s *PowerManagerStub) OnTransaction(
 		_reply.WriteFloat32(_result)
 		return _reply, nil
 	case TransactionIPowerManagerIsInteractive:
-		_result, _err := s.Impl.IsInteractive(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsInteractive(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5030,7 +5037,8 @@ func (s *PowerManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsDisplayInteractive(ctx, _arg_displayId)
+		var _result bool
+		_result, _err = s.Impl.IsDisplayInteractive(ctx, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5040,7 +5048,9 @@ func (s *PowerManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIPowerManagerAreAutoPowerSaveModesEnabled:
-		_result, _err := s.Impl.AreAutoPowerSaveModesEnabled(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.AreAutoPowerSaveModesEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5050,7 +5060,9 @@ func (s *PowerManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIPowerManagerIsPowerSaveMode:
-		_result, _err := s.Impl.IsPowerSaveMode(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsPowerSaveMode(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5064,7 +5076,8 @@ func (s *PowerManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetPowerSaveState(ctx, _arg_serviceType)
+		var _result PowerSaveState
+		_result, _err = s.Impl.GetPowerSaveState(ctx, _arg_serviceType)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5081,7 +5094,8 @@ func (s *PowerManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetPowerSaveModeEnabled(ctx, _arg_mode)
+		var _result bool
+		_result, _err = s.Impl.SetPowerSaveModeEnabled(ctx, _arg_mode)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5091,7 +5105,9 @@ func (s *PowerManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIPowerManagerIsBatterySaverSupported:
-		_result, _err := s.Impl.IsBatterySaverSupported(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsBatterySaverSupported(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5101,7 +5117,9 @@ func (s *PowerManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIPowerManagerGetFullPowerSavePolicy:
-		_result, _err := s.Impl.GetFullPowerSavePolicy(ctx)
+		var _result BatterySaverPolicyConfig
+		var _err error
+		_result, _err = s.Impl.GetFullPowerSavePolicy(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5126,7 +5144,9 @@ func (s *PowerManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.SetFullPowerSavePolicy(ctx, _arg_config)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.SetFullPowerSavePolicy(ctx, _arg_config)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5144,7 +5164,8 @@ func (s *PowerManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetDynamicPowerSaveHint(ctx, _arg_powerSaveHint, _arg_disableThreshold)
+		var _result bool
+		_result, _err = s.Impl.SetDynamicPowerSaveHint(ctx, _arg_powerSaveHint, _arg_disableThreshold)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5166,7 +5187,9 @@ func (s *PowerManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.SetAdaptivePowerSavePolicy(ctx, _arg_config)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.SetAdaptivePowerSavePolicy(ctx, _arg_config)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5180,7 +5203,8 @@ func (s *PowerManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetAdaptivePowerSaveEnabled(ctx, _arg_enabled)
+		var _result bool
+		_result, _err = s.Impl.SetAdaptivePowerSaveEnabled(ctx, _arg_enabled)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5190,7 +5214,9 @@ func (s *PowerManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIPowerManagerGetPowerSaveModeTrigger:
-		_result, _err := s.Impl.GetPowerSaveModeTrigger(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetPowerSaveModeTrigger(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5225,7 +5251,9 @@ func (s *PowerManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPowerManagerGetBatteryDischargePrediction:
-		_result, _err := s.Impl.GetBatteryDischargePrediction(ctx)
+		var _result ParcelDuration
+		var _err error
+		_result, _err = s.Impl.GetBatteryDischargePrediction(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5238,7 +5266,9 @@ func (s *PowerManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIPowerManagerIsBatteryDischargePredictionPersonalized:
-		_result, _err := s.Impl.IsBatteryDischargePredictionPersonalized(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsBatteryDischargePredictionPersonalized(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5248,7 +5278,9 @@ func (s *PowerManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIPowerManagerIsDeviceIdleMode:
-		_result, _err := s.Impl.IsDeviceIdleMode(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsDeviceIdleMode(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5258,7 +5290,9 @@ func (s *PowerManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIPowerManagerIsLightDeviceIdleMode:
-		_result, _err := s.Impl.IsLightDeviceIdleMode(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsLightDeviceIdleMode(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5268,7 +5302,9 @@ func (s *PowerManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIPowerManagerIsLowPowerStandbySupported:
-		_result, _err := s.Impl.IsLowPowerStandbySupported(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsLowPowerStandbySupported(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5278,7 +5314,9 @@ func (s *PowerManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIPowerManagerIsLowPowerStandbyEnabled:
-		_result, _err := s.Impl.IsLowPowerStandbyEnabled(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsLowPowerStandbyEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5340,7 +5378,8 @@ func (s *PowerManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetLowPowerStandbyPolicy(ctx, _arg_policy)
+		var _err error
+		_err = s.Impl.SetLowPowerStandbyPolicy(ctx, _arg_policy)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5349,7 +5388,9 @@ func (s *PowerManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPowerManagerGetLowPowerStandbyPolicy:
-		_result, _err := s.Impl.GetLowPowerStandbyPolicy(ctx)
+		var _result IPowerManagerLowPowerStandbyPolicy
+		var _err error
+		_result, _err = s.Impl.GetLowPowerStandbyPolicy(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5362,7 +5403,9 @@ func (s *PowerManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIPowerManagerIsExemptFromLowPowerStandby:
-		_result, _err := s.Impl.IsExemptFromLowPowerStandby(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsExemptFromLowPowerStandby(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5376,7 +5419,8 @@ func (s *PowerManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsReasonAllowedInLowPowerStandby(ctx, _arg_reason)
+		var _result bool
+		_result, _err = s.Impl.IsReasonAllowedInLowPowerStandby(ctx, _arg_reason)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5390,7 +5434,8 @@ func (s *PowerManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsFeatureAllowedInLowPowerStandby(ctx, _arg_feature)
+		var _result bool
+		_result, _err = s.Impl.IsFeatureAllowedInLowPowerStandby(ctx, _arg_feature)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5432,7 +5477,8 @@ func (s *PowerManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.AcquireLowPowerStandbyPorts(ctx, _arg_token, _arg_ports)
+		var _err error
+		_err = s.Impl.AcquireLowPowerStandbyPorts(ctx, _arg_token, _arg_ports)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5461,7 +5507,8 @@ func (s *PowerManagerStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_err := s.Impl.ReleaseLowPowerStandbyPorts(ctx, _arg_token)
+		var _err error
+		_err = s.Impl.ReleaseLowPowerStandbyPorts(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5482,7 +5529,9 @@ func (s *PowerManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIPowerManagerGetActiveLowPowerStandbyPorts:
-		_result, _err := s.Impl.GetActiveLowPowerStandbyPorts(ctx)
+		var _result []IPowerManagerLowPowerStandbyPortDescription
+		var _err error
+		_result, _err = s.Impl.GetActiveLowPowerStandbyPorts(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5574,7 +5623,9 @@ func (s *PowerManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPowerManagerGetLastShutdownReason:
-		_result, _err := s.Impl.GetLastShutdownReason(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetLastShutdownReason(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5584,7 +5635,9 @@ func (s *PowerManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIPowerManagerGetLastSleepReason:
-		_result, _err := s.Impl.GetLastSleepReason(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetLastSleepReason(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5701,10 +5754,13 @@ func (s *PowerManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.UpdateWakeLockUidsAsync(ctx, _arg_lock, _arg_uids)
+		var _err error
+		_err = s.Impl.UpdateWakeLockUidsAsync(ctx, _arg_lock, _arg_uids)
 		return nil, _err
 	case TransactionIPowerManagerIsScreenBrightnessBoosted:
-		_result, _err := s.Impl.IsScreenBrightnessBoosted(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsScreenBrightnessBoosted(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5744,7 +5800,9 @@ func (s *PowerManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPowerManagerIsAmbientDisplayAvailable:
-		_result, _err := s.Impl.IsAmbientDisplayAvailable(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsAmbientDisplayAvailable(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5775,7 +5833,8 @@ func (s *PowerManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsAmbientDisplaySuppressedForToken(ctx, _arg_token)
+		var _result bool
+		_result, _err = s.Impl.IsAmbientDisplaySuppressedForToken(ctx, _arg_token)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5785,7 +5844,9 @@ func (s *PowerManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIPowerManagerIsAmbientDisplaySuppressed:
-		_result, _err := s.Impl.IsAmbientDisplaySuppressed(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsAmbientDisplaySuppressed(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5802,7 +5863,8 @@ func (s *PowerManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsAmbientDisplaySuppressedForTokenByApp(ctx, _arg_token)
+		var _result bool
+		_result, _err = s.Impl.IsAmbientDisplaySuppressedForTokenByApp(ctx, _arg_token)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5812,7 +5874,9 @@ func (s *PowerManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIPowerManagerForceSuspend:
-		_result, _err := s.Impl.ForceSuspend(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.ForceSuspend(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

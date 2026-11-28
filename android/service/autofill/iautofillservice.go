@@ -502,7 +502,8 @@ func (s *AutoFillServiceStub) OnTransaction(
 				_arg_callback = NewFillCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.OnFillRequest(ctx, _arg_request, _arg_callback)
+		var _err error
+		_err = s.Impl.OnFillRequest(ctx, _arg_request, _arg_callback)
 		return nil, _err
 	case TransactionIAutoFillServiceOnFillCredentialRequest:
 		var _arg_request FillRequest
@@ -537,7 +538,8 @@ func (s *AutoFillServiceStub) OnTransaction(
 				_arg_client = types.NewAutoFillManagerClientProxy(_clientBinder)
 			}
 		}
-		_err := s.Impl.OnFillCredentialRequest(ctx, _arg_request, _arg_callback, _arg_client)
+		var _err error
+		_err = s.Impl.OnFillCredentialRequest(ctx, _arg_request, _arg_callback, _arg_client)
 		return nil, _err
 	case TransactionIAutoFillServiceOnSaveRequest:
 		var _arg_request SaveRequest
@@ -562,7 +564,8 @@ func (s *AutoFillServiceStub) OnTransaction(
 				_arg_callback = NewSaveCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.OnSaveRequest(ctx, _arg_request, _arg_callback)
+		var _err error
+		_err = s.Impl.OnSaveRequest(ctx, _arg_request, _arg_callback)
 		return nil, _err
 	case TransactionIAutoFillServiceOnSavedPasswordCountRequest:
 		var _arg_receiver os.IResultReceiver
@@ -575,7 +578,8 @@ func (s *AutoFillServiceStub) OnTransaction(
 				_arg_receiver = os.NewResultReceiverProxy(_receiverBinder)
 			}
 		}
-		_err := s.Impl.OnSavedPasswordCountRequest(ctx, _arg_receiver)
+		var _err error
+		_err = s.Impl.OnSavedPasswordCountRequest(ctx, _arg_receiver)
 		return nil, _err
 	case TransactionIAutoFillServiceOnConvertCredentialRequest:
 		var _arg_convertCredentialRequest ConvertCredentialRequest
@@ -600,7 +604,8 @@ func (s *AutoFillServiceStub) OnTransaction(
 				_arg_convertCredentialCallback = NewConvertCredentialCallbackProxy(_convertCredentialCallbackBinder)
 			}
 		}
-		_err := s.Impl.OnConvertCredentialRequest(ctx, _arg_convertCredentialRequest, _arg_convertCredentialCallback)
+		var _err error
+		_err = s.Impl.OnConvertCredentialRequest(ctx, _arg_convertCredentialRequest, _arg_convertCredentialCallback)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

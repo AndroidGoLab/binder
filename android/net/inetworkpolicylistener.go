@@ -544,7 +544,8 @@ func (s *NetworkPolicyListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnMeteredIfacesChanged(ctx, _arg_meteredIfaces)
+		var _err error
+		_err = s.Impl.OnMeteredIfacesChanged(ctx, _arg_meteredIfaces)
 		return nil, _err
 	case TransactionINetworkPolicyListenerOnRestrictBackgroundChanged:
 		_arg_restrictBackground, _err := _data.ReadBool()

@@ -406,13 +406,16 @@ func (s *AdapterStub) OnTransaction(
 		_err = s.Impl.OffToBleOn(ctx, _arg_quietMode, _arg_hciInstanceName)
 		return nil, _err
 	case TransactionIAdapterOnToBleOn:
-		_err := s.Impl.OnToBleOn(ctx)
+		var _err error
+		_err = s.Impl.OnToBleOn(ctx)
 		return nil, _err
 	case TransactionIAdapterBleOnToOn:
-		_err := s.Impl.BleOnToOn(ctx)
+		var _err error
+		_err = s.Impl.BleOnToOn(ctx)
 		return nil, _err
 	case TransactionIAdapterBleOnToOff:
-		_err := s.Impl.BleOnToOff(ctx)
+		var _err error
+		_err = s.Impl.BleOnToOff(ctx)
 		return nil, _err
 	case TransactionIAdapterRegisterCallback:
 		var _arg_callback IBluetoothCallback
@@ -425,7 +428,8 @@ func (s *AdapterStub) OnTransaction(
 				_arg_callback = NewBluetoothCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.RegisterCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.RegisterCallback(ctx, _arg_callback)
 		return nil, _err
 	case TransactionIAdapterUnregisterCallback:
 		var _arg_callback IBluetoothCallback
@@ -438,13 +442,16 @@ func (s *AdapterStub) OnTransaction(
 				_arg_callback = NewBluetoothCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.UnregisterCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.UnregisterCallback(ctx, _arg_callback)
 		return nil, _err
 	case TransactionIAdapterUnregAllGattClient:
-		_err := s.Impl.UnregAllGattClient(ctx)
+		var _err error
+		_err = s.Impl.UnregAllGattClient(ctx)
 		return nil, _err
 	case TransactionIAdapterKillBluetoothProcess:
-		_err := s.Impl.KillBluetoothProcess(ctx)
+		var _err error
+		_err = s.Impl.KillBluetoothProcess(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

@@ -1008,7 +1008,8 @@ func (s *SupplicantStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.AddP2pInterface(ctx, _arg_ifName)
+		var _result ISupplicantP2pIface
+		_result, _err = s.Impl.AddP2pInterface(ctx, _arg_ifName)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1036,7 +1037,8 @@ func (s *SupplicantStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.AddStaInterface(ctx, _arg_ifName)
+		var _result ISupplicantStaIface
+		_result, _err = s.Impl.AddStaInterface(ctx, _arg_ifName)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1060,7 +1062,9 @@ func (s *SupplicantStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISupplicantGetDebugLevel:
-		_result, _err := s.Impl.GetDebugLevel(ctx)
+		var _result DebugLevel
+		var _err error
+		_result, _err = s.Impl.GetDebugLevel(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1074,7 +1078,8 @@ func (s *SupplicantStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetP2pInterface(ctx, _arg_ifName)
+		var _result ISupplicantP2pIface
+		_result, _err = s.Impl.GetP2pInterface(ctx, _arg_ifName)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1102,7 +1107,8 @@ func (s *SupplicantStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetStaInterface(ctx, _arg_ifName)
+		var _result ISupplicantStaIface
+		_result, _err = s.Impl.GetStaInterface(ctx, _arg_ifName)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1126,7 +1132,9 @@ func (s *SupplicantStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISupplicantIsDebugShowKeysEnabled:
-		_result, _err := s.Impl.IsDebugShowKeysEnabled(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsDebugShowKeysEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1136,7 +1144,9 @@ func (s *SupplicantStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionISupplicantIsDebugShowTimestampEnabled:
-		_result, _err := s.Impl.IsDebugShowTimestampEnabled(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsDebugShowTimestampEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1146,7 +1156,9 @@ func (s *SupplicantStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionISupplicantListInterfaces:
-		_result, _err := s.Impl.ListInterfaces(ctx)
+		var _result []IfaceInfo
+		var _err error
+		_result, _err = s.Impl.ListInterfaces(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1174,7 +1186,8 @@ func (s *SupplicantStub) OnTransaction(
 				_arg_callback = NewSupplicantCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.RegisterCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.RegisterCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1207,7 +1220,8 @@ func (s *SupplicantStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.RemoveInterface(ctx, _arg_ifaceInfo)
+		var _err error
+		_err = s.Impl.RemoveInterface(ctx, _arg_ifaceInfo)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1252,7 +1266,8 @@ func (s *SupplicantStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISupplicantTerminate:
-		_err := s.Impl.Terminate(ctx)
+		var _err error
+		_err = s.Impl.Terminate(ctx)
 		return nil, _err
 	case TransactionISupplicantRegisterNonStandardCertCallback:
 		var _arg_callback INonStandardCertCallback
@@ -1265,7 +1280,8 @@ func (s *SupplicantStub) OnTransaction(
 				_arg_callback = NewNonStandardCertCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.RegisterNonStandardCertCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.RegisterNonStandardCertCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

@@ -733,7 +733,8 @@ func (s *IncidentManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ReportIncident(ctx, _arg_args)
+		var _err error
+		_err = s.Impl.ReportIncident(ctx, _arg_args)
 		return nil, _err
 	case TransactionIIncidentManagerReportIncidentToStream:
 		var _arg_args IncidentReportArgs
@@ -810,7 +811,8 @@ func (s *IncidentManagerStub) OnTransaction(
 		_err = s.Impl.UnregisterSection(ctx, _arg_id)
 		return nil, _err
 	case TransactionIIncidentManagerSystemRunning:
-		_err := s.Impl.SystemRunning(ctx)
+		var _err error
+		_err = s.Impl.SystemRunning(ctx)
 		return nil, _err
 	case TransactionIIncidentManagerGetIncidentReportList:
 		_arg_pkg, _err := _data.ReadString16()
@@ -821,7 +823,8 @@ func (s *IncidentManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetIncidentReportList(ctx, _arg_pkg, _arg_cls)
+		var _result []string
+		_result, _err = s.Impl.GetIncidentReportList(ctx, _arg_pkg, _arg_cls)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -850,7 +853,8 @@ func (s *IncidentManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetIncidentReport(ctx, _arg_pkg, _arg_cls, _arg_id)
+		var _result IncidentManagerIncidentReport
+		_result, _err = s.Impl.GetIncidentReport(ctx, _arg_pkg, _arg_cls, _arg_id)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

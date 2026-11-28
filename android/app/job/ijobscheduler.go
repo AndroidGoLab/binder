@@ -1386,7 +1386,8 @@ func (s *JobSchedulerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.Schedule(ctx, _arg_namespace, _arg_job)
+		var _result int32
+		_result, _err = s.Impl.Schedule(ctx, _arg_namespace, _arg_job)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1436,7 +1437,8 @@ func (s *JobSchedulerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.Enqueue(ctx, _arg_namespace, _arg_job, _arg_work)
+		var _result int32
+		_result, _err = s.Impl.Enqueue(ctx, _arg_namespace, _arg_job, _arg_work)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1485,7 +1487,8 @@ func (s *JobSchedulerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ScheduleAsPackage(ctx, _arg_namespace, _arg_job, _arg_packageName, _arg_tag)
+		var _result int32
+		_result, _err = s.Impl.ScheduleAsPackage(ctx, _arg_namespace, _arg_job, _arg_packageName, _arg_tag)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1524,7 +1527,8 @@ func (s *JobSchedulerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIJobSchedulerCancelAll:
-		_err := s.Impl.CancelAll(ctx)
+		var _err error
+		_err = s.Impl.CancelAll(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1546,7 +1550,9 @@ func (s *JobSchedulerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIJobSchedulerGetAllPendingJobs:
-		_result, _err := s.Impl.GetAllPendingJobs(ctx)
+		var _result map[string]pm.ParceledListSlice
+		var _err error
+		_result, _err = s.Impl.GetAllPendingJobs(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1583,7 +1589,8 @@ func (s *JobSchedulerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAllPendingJobsInNamespace(ctx, _arg_namespace)
+		var _result pm.ParceledListSlice
+		_result, _err = s.Impl.GetAllPendingJobsInNamespace(ctx, _arg_namespace)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1616,7 +1623,8 @@ func (s *JobSchedulerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetPendingJob(ctx, _arg_namespace, _arg_jobId)
+		var _result JobInfo
+		_result, _err = s.Impl.GetPendingJob(ctx, _arg_namespace, _arg_jobId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1649,7 +1657,8 @@ func (s *JobSchedulerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetPendingJobReason(ctx, _arg_namespace, _arg_jobId)
+		var _result int32
+		_result, _err = s.Impl.GetPendingJobReason(ctx, _arg_namespace, _arg_jobId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1663,7 +1672,8 @@ func (s *JobSchedulerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CanRunUserInitiatedJobs(ctx, _arg_packageName)
+		var _result bool
+		_result, _err = s.Impl.CanRunUserInitiatedJobs(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1680,7 +1690,8 @@ func (s *JobSchedulerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.HasRunUserInitiatedJobsPermission(ctx, _arg_packageName)
+		var _result bool
+		_result, _err = s.Impl.HasRunUserInitiatedJobsPermission(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1690,7 +1701,9 @@ func (s *JobSchedulerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIJobSchedulerGetStartedJobs:
-		_result, _err := s.Impl.GetStartedJobs(ctx)
+		var _result []JobInfo
+		var _err error
+		_result, _err = s.Impl.GetStartedJobs(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1722,7 +1735,9 @@ func (s *JobSchedulerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIJobSchedulerGetAllJobSnapshots:
-		_result, _err := s.Impl.GetAllJobSnapshots(ctx)
+		var _result pm.ParceledListSlice
+		var _err error
+		_result, _err = s.Impl.GetAllJobSnapshots(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1745,7 +1760,8 @@ func (s *JobSchedulerStub) OnTransaction(
 				_arg_observer = NewUserVisibleJobObserverProxy(_observerBinder)
 			}
 		}
-		_err := s.Impl.RegisterUserVisibleJobObserver(ctx, _arg_observer)
+		var _err error
+		_err = s.Impl.RegisterUserVisibleJobObserver(ctx, _arg_observer)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1776,7 +1792,8 @@ func (s *JobSchedulerStub) OnTransaction(
 				_arg_observer = NewUserVisibleJobObserverProxy(_observerBinder)
 			}
 		}
-		_err := s.Impl.UnregisterUserVisibleJobObserver(ctx, _arg_observer)
+		var _err error
+		_err = s.Impl.UnregisterUserVisibleJobObserver(ctx, _arg_observer)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

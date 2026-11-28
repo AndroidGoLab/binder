@@ -386,7 +386,8 @@ func (s *SubscribeResponseCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnNetworkResponse(ctx, _arg_detail)
+		var _err error
+		_err = s.Impl.OnNetworkResponse(ctx, _arg_detail)
 		return nil, _err
 	case TransactionISubscribeResponseCallbackOnNotifyCapabilitiesUpdate:
 		var _arg_pidfXmls []string
@@ -408,7 +409,8 @@ func (s *SubscribeResponseCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnNotifyCapabilitiesUpdate(ctx, _arg_pidfXmls)
+		var _err error
+		_err = s.Impl.OnNotifyCapabilitiesUpdate(ctx, _arg_pidfXmls)
 		return nil, _err
 	case TransactionISubscribeResponseCallbackOnResourceTerminated:
 		var _arg_uriTerminatedReason []ims.RcsContactTerminatedReason
@@ -435,7 +437,8 @@ func (s *SubscribeResponseCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnResourceTerminated(ctx, _arg_uriTerminatedReason)
+		var _err error
+		_err = s.Impl.OnResourceTerminated(ctx, _arg_uriTerminatedReason)
 		return nil, _err
 	case TransactionISubscribeResponseCallbackOnTerminated:
 		_arg_reason, _err := _data.ReadString16()

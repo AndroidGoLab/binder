@@ -366,7 +366,9 @@ func (s *PinItemRequestStub) OnTransaction(
 
 	switch code {
 	case TransactionIPinItemRequestIsValid:
-		_result, _err := s.Impl.IsValid(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsValid(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -388,7 +390,9 @@ func (s *PinItemRequestStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.Accept(ctx, _arg_options)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.Accept(ctx, _arg_options)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -410,7 +414,9 @@ func (s *PinItemRequestStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIPinItemRequestGetShortcutInfo:
-		_result, _err := s.Impl.GetShortcutInfo(ctx)
+		var _result ShortcutInfo
+		var _err error
+		_result, _err = s.Impl.GetShortcutInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -423,7 +429,9 @@ func (s *PinItemRequestStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIPinItemRequestGetAppWidgetProviderInfo:
-		_result, _err := s.Impl.GetAppWidgetProviderInfo(ctx)
+		var _result appwidget.AppWidgetProviderInfo
+		var _err error
+		_result, _err = s.Impl.GetAppWidgetProviderInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -436,7 +444,9 @@ func (s *PinItemRequestStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIPinItemRequestGetExtras:
-		_result, _err := s.Impl.GetExtras(ctx)
+		var _result os.Bundle
+		var _err error
+		_result, _err = s.Impl.GetExtras(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

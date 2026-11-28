@@ -959,7 +959,9 @@ func (s *VoiceInteractorStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.StartConfirmation(ctx, _arg_callback, _arg_prompt, _arg_extras)
+		var _result IVoiceInteractorRequest
+		var _err error
+		_result, _err = s.Impl.StartConfirmation(ctx, _arg_callback, _arg_prompt, _arg_extras)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1044,7 +1046,9 @@ func (s *VoiceInteractorStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.StartPickOption(ctx, _arg_callback, _arg_prompt, _arg_options, _arg_extras)
+		var _result IVoiceInteractorRequest
+		var _err error
+		_result, _err = s.Impl.StartPickOption(ctx, _arg_callback, _arg_prompt, _arg_options, _arg_extras)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1105,7 +1109,9 @@ func (s *VoiceInteractorStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.StartCompleteVoice(ctx, _arg_callback, _arg_prompt, _arg_extras)
+		var _result IVoiceInteractorRequest
+		var _err error
+		_result, _err = s.Impl.StartCompleteVoice(ctx, _arg_callback, _arg_prompt, _arg_extras)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1166,7 +1172,9 @@ func (s *VoiceInteractorStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.StartAbortVoice(ctx, _arg_callback, _arg_prompt, _arg_extras)
+		var _result IVoiceInteractorRequest
+		var _err error
+		_result, _err = s.Impl.StartAbortVoice(ctx, _arg_callback, _arg_prompt, _arg_extras)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1219,7 +1227,8 @@ func (s *VoiceInteractorStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.StartCommand(ctx, _arg_callback, _arg_command, _arg_extras)
+		var _result IVoiceInteractorRequest
+		_result, _err = s.Impl.StartCommand(ctx, _arg_callback, _arg_command, _arg_extras)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1265,7 +1274,9 @@ func (s *VoiceInteractorStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.SupportsCommands(ctx, _arg_commands)
+		var _result []bool
+		var _err error
+		_result, _err = s.Impl.SupportsCommands(ctx, _arg_commands)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1325,7 +1336,8 @@ func (s *VoiceInteractorStub) OnTransaction(
 				_arg_callback = os.NewCancellationSignalProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.SetKillCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.SetKillCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

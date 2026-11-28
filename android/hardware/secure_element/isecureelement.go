@@ -604,7 +604,9 @@ func (s *SecureElementStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISecureElementGetAtr:
-		_result, _err := s.Impl.GetAtr(ctx)
+		var _result []byte
+		var _err error
+		_result, _err = s.Impl.GetAtr(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -628,7 +630,8 @@ func (s *SecureElementStub) OnTransaction(
 				_arg_clientCallback = NewSecureElementCallbackProxy(_clientCallbackBinder)
 			}
 		}
-		_err := s.Impl.Init(ctx, _arg_clientCallback)
+		var _err error
+		_err = s.Impl.Init(ctx, _arg_clientCallback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -649,7 +652,9 @@ func (s *SecureElementStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISecureElementIsCardPresent:
-		_result, _err := s.Impl.IsCardPresent(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsCardPresent(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -671,7 +676,8 @@ func (s *SecureElementStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.OpenBasicChannel(ctx, _arg_aid, _arg_p2)
+		var _result []byte
+		_result, _err = s.Impl.OpenBasicChannel(ctx, _arg_aid, _arg_p2)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -697,7 +703,8 @@ func (s *SecureElementStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.OpenLogicalChannel(ctx, _arg_aid, _arg_p2)
+		var _result LogicalChannelResponse
+		_result, _err = s.Impl.OpenLogicalChannel(ctx, _arg_aid, _arg_p2)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -710,7 +717,8 @@ func (s *SecureElementStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISecureElementReset:
-		_err := s.Impl.Reset(ctx)
+		var _err error
+		_err = s.Impl.Reset(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -727,7 +735,9 @@ func (s *SecureElementStub) OnTransaction(
 			}
 			_arg_data = _bytes
 		}
-		_result, _err := s.Impl.Transmit(ctx, _arg_data)
+		var _result []byte
+		var _err error
+		_result, _err = s.Impl.Transmit(ctx, _arg_data)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

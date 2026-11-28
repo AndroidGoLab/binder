@@ -777,7 +777,7 @@ type IAudioService interface {
 	SetSpatializerGlobalTransform(ctx context.Context, transform []float32) error
 	RecenterHeadTracker(ctx context.Context) error
 	SetSpatializerParameter(ctx context.Context, key int32, value []byte) error
-	GetSpatializerParameter(ctx context.Context, key int32, value *[]byte) error
+	GetSpatializerParameter(ctx context.Context, key int32, value []byte) ([]byte, error)
 	GetSpatializerOutput(ctx context.Context) (int32, error)
 	RegisterSpatializerOutputCallback(ctx context.Context, cb ISpatializerOutputCallback) error
 	UnregisterSpatializerOutputCallback(ctx context.Context, cb ISpatializerOutputCallback) error
@@ -15843,11 +15843,9 @@ func (p *AudioServiceProxy) SetSpatializerParameter(
 func (p *AudioServiceProxy) GetSpatializerParameter(
 	ctx context.Context,
 	key int32,
-	value *[]byte,
-) (_err error) {
-	if value == nil {
-		return fmt.Errorf("%s: nil value destination", DescriptorIAudioService+"."+MethodIAudioServiceGetSpatializerParameter)
-	}
+	value []byte,
+) (_outValue []byte, _err error) {
+	_outValue = value
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -15863,26 +15861,26 @@ func (p *AudioServiceProxy) GetSpatializerParameter(
 	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(key)
-		_data.WriteByteArray((*value))
+		_data.WriteByteArray(_outValue)
 	} else {
 		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
-					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetSpatializerParameter, _di, _err)
+					return _outValue, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetSpatializerParameter, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(key)
 			case 1:
-				_data.WriteByteArray((*value))
+				_data.WriteByteArray(_outValue)
 			}
 		}
 	}
 
 	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioService, MethodIAudioServiceGetSpatializerParameter)
 	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioService, MethodIAudioServiceGetSpatializerParameter, _err)
+		return _outValue, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioService, MethodIAudioServiceGetSpatializerParameter, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
@@ -15895,33 +15893,33 @@ func (p *AudioServiceProxy) GetSpatializerParameter(
 		}()
 	}
 	if _err != nil {
-		return _err
+		return _outValue, _err
 	}
 	if !_replyOwned {
-		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAudioService+"."+MethodIAudioServiceGetSpatializerParameter)
+		return _outValue, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAudioService+"."+MethodIAudioServiceGetSpatializerParameter)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _err
+		return _outValue, _err
 	}
 	if _paramMap == nil {
-		(*value), _err = _reply.ReadByteArray()
+		_outValue, _err = _reply.ReadByteArray()
 		if _err != nil {
-			return _err
+			return _outValue, _err
 		}
 	} else {
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 1:
-				(*value), _err = _reply.ReadByteArray()
+				_outValue, _err = _reply.ReadByteArray()
 				if _err != nil {
-					return _err
+					return _outValue, _err
 				}
 			}
 		}
 	}
 
-	return nil
+	return _outValue, nil
 }
 
 func (p *AudioServiceProxy) GetSpatializerOutput(
@@ -18520,7 +18518,9 @@ func (s *AudioServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.TrackPlayer(ctx, _arg_pic)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.TrackPlayer(ctx, _arg_pic)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -18579,7 +18579,9 @@ func (s *AudioServiceStub) OnTransaction(
 			}
 			_arg_recorder = _recorderBinder
 		}
-		_result, _err := s.Impl.TrackRecorder(ctx, _arg_recorder)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.TrackRecorder(ctx, _arg_recorder)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -18783,7 +18785,8 @@ func (s *AudioServiceStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.SetDeviceVolume(ctx, _arg_vi, _arg_ada)
+		var _err error
+		_err = s.Impl.SetDeviceVolume(ctx, _arg_vi, _arg_ada)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -18819,7 +18822,9 @@ func (s *AudioServiceStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetDeviceVolume(ctx, _arg_vi, _arg_ada)
+		var _result VolumeInfo
+		var _err error
+		_result, _err = s.Impl.GetDeviceVolume(ctx, _arg_vi, _arg_ada)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -18862,7 +18867,8 @@ func (s *AudioServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsStreamMute(ctx, _arg_streamType)
+		var _result bool
+		_result, _err = s.Impl.IsStreamMute(ctx, _arg_streamType)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -18905,7 +18911,9 @@ func (s *AudioServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAudioServiceIsMasterMute:
-		_result, _err := s.Impl.IsMasterMute(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsMasterMute(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -18945,7 +18953,8 @@ func (s *AudioServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetStreamVolume(ctx, _arg_streamType)
+		var _result int32
+		_result, _err = s.Impl.GetStreamVolume(ctx, _arg_streamType)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -18959,7 +18968,8 @@ func (s *AudioServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetStreamMinVolume(ctx, _arg_streamType)
+		var _result int32
+		_result, _err = s.Impl.GetStreamMinVolume(ctx, _arg_streamType)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -18973,7 +18983,8 @@ func (s *AudioServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetStreamMaxVolume(ctx, _arg_streamType)
+		var _result int32
+		_result, _err = s.Impl.GetStreamMaxVolume(ctx, _arg_streamType)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -18983,7 +18994,9 @@ func (s *AudioServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAudioServiceGetAudioVolumeGroups:
-		_result, _err := s.Impl.GetAudioVolumeGroups(ctx)
+		var _result []audiopolicy.AudioVolumeGroup
+		var _err error
+		_result, _err = s.Impl.GetAudioVolumeGroups(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -19034,7 +19047,8 @@ func (s *AudioServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetVolumeGroupVolumeIndex(ctx, _arg_groupId)
+		var _result int32
+		_result, _err = s.Impl.GetVolumeGroupVolumeIndex(ctx, _arg_groupId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -19048,7 +19062,8 @@ func (s *AudioServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetVolumeGroupMaxVolumeIndex(ctx, _arg_groupId)
+		var _result int32
+		_result, _err = s.Impl.GetVolumeGroupMaxVolumeIndex(ctx, _arg_groupId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -19062,7 +19077,8 @@ func (s *AudioServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetVolumeGroupMinVolumeIndex(ctx, _arg_groupId)
+		var _result int32
+		_result, _err = s.Impl.GetVolumeGroupMinVolumeIndex(ctx, _arg_groupId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -19076,7 +19092,8 @@ func (s *AudioServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetLastAudibleVolumeForVolumeGroup(ctx, _arg_groupId)
+		var _result int32
+		_result, _err = s.Impl.GetLastAudibleVolumeForVolumeGroup(ctx, _arg_groupId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -19090,7 +19107,8 @@ func (s *AudioServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsVolumeGroupMuted(ctx, _arg_groupId)
+		var _result bool
+		_result, _err = s.Impl.IsVolumeGroupMuted(ctx, _arg_groupId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -19128,7 +19146,8 @@ func (s *AudioServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetLastAudibleStreamVolume(ctx, _arg_streamType)
+		var _result int32
+		_result, _err = s.Impl.GetLastAudibleStreamVolume(ctx, _arg_streamType)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -19157,7 +19176,8 @@ func (s *AudioServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetSupportedSystemUsages(ctx, _arg_systemUsages)
+		var _err error
+		_err = s.Impl.SetSupportedSystemUsages(ctx, _arg_systemUsages)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -19166,7 +19186,9 @@ func (s *AudioServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioServiceGetSupportedSystemUsages:
-		_result, _err := s.Impl.GetSupportedSystemUsages(ctx)
+		var _result []int32
+		var _err error
+		_result, _err = s.Impl.GetSupportedSystemUsages(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -19183,7 +19205,9 @@ func (s *AudioServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAudioServiceGetAudioProductStrategies:
-		_result, _err := s.Impl.GetAudioProductStrategies(ctx)
+		var _result []audiopolicy.AudioProductStrategy
+		var _err error
+		_result, _err = s.Impl.GetAudioProductStrategies(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -19203,7 +19227,9 @@ func (s *AudioServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAudioServiceIsMicrophoneMuted:
-		_result, _err := s.Impl.IsMicrophoneMuted(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsMicrophoneMuted(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -19213,7 +19239,9 @@ func (s *AudioServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIAudioServiceIsUltrasoundSupported:
-		_result, _err := s.Impl.IsUltrasoundSupported(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsUltrasoundSupported(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -19227,7 +19255,8 @@ func (s *AudioServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsHotwordStreamSupported(ctx, _arg_lookbackAudio)
+		var _result bool
+		_result, _err = s.Impl.IsHotwordStreamSupported(ctx, _arg_lookbackAudio)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -19300,7 +19329,9 @@ func (s *AudioServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioServiceGetRingerModeExternal:
-		_result, _err := s.Impl.GetRingerModeExternal(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetRingerModeExternal(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -19310,7 +19341,9 @@ func (s *AudioServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAudioServiceGetRingerModeInternal:
-		_result, _err := s.Impl.GetRingerModeInternal(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetRingerModeInternal(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -19324,7 +19357,8 @@ func (s *AudioServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsValidRingerMode(ctx, _arg_ringerMode)
+		var _result bool
+		_result, _err = s.Impl.IsValidRingerMode(ctx, _arg_ringerMode)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -19355,7 +19389,8 @@ func (s *AudioServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetVibrateSetting(ctx, _arg_vibrateType)
+		var _result int32
+		_result, _err = s.Impl.GetVibrateSetting(ctx, _arg_vibrateType)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -19369,7 +19404,8 @@ func (s *AudioServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ShouldVibrate(ctx, _arg_vibrateType)
+		var _result bool
+		_result, _err = s.Impl.ShouldVibrate(ctx, _arg_vibrateType)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -19415,7 +19451,9 @@ func (s *AudioServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAudioServiceGetMode:
-		_result, _err := s.Impl.GetMode(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetMode(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -19446,7 +19484,9 @@ func (s *AudioServiceStub) OnTransaction(
 		_err = s.Impl.PlaySoundEffectVolume(ctx, _arg_effectType, _arg_volume)
 		return nil, _err
 	case TransactionIAudioServiceLoadSoundEffects:
-		_result, _err := s.Impl.LoadSoundEffects(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.LoadSoundEffects(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -19456,13 +19496,17 @@ func (s *AudioServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIAudioServiceUnloadSoundEffects:
-		_err := s.Impl.UnloadSoundEffects(ctx)
+		var _err error
+		_err = s.Impl.UnloadSoundEffects(ctx)
 		return nil, _err
 	case TransactionIAudioServiceReloadAudioSettings:
-		_err := s.Impl.ReloadAudioSettings(ctx)
+		var _err error
+		_err = s.Impl.ReloadAudioSettings(ctx)
 		return nil, _err
 	case TransactionIAudioServiceGetSurroundFormats:
-		_result, _err := s.Impl.GetSurroundFormats(ctx)
+		var _result map[any]any
+		var _err error
+		_result, _err = s.Impl.GetSurroundFormats(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -19480,7 +19524,9 @@ func (s *AudioServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAudioServiceGetReportedSurroundFormats:
-		_result, _err := s.Impl.GetReportedSurroundFormats(ctx)
+		var _result []any
+		var _err error
+		_result, _err = s.Impl.GetReportedSurroundFormats(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -19502,7 +19548,8 @@ func (s *AudioServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetSurroundFormatEnabled(ctx, _arg_audioFormat, _arg_enabled)
+		var _result bool
+		_result, _err = s.Impl.SetSurroundFormatEnabled(ctx, _arg_audioFormat, _arg_enabled)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -19516,7 +19563,8 @@ func (s *AudioServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsSurroundFormatEnabled(ctx, _arg_audioFormat)
+		var _result bool
+		_result, _err = s.Impl.IsSurroundFormatEnabled(ctx, _arg_audioFormat)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -19530,7 +19578,8 @@ func (s *AudioServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetEncodedSurroundMode(ctx, _arg_mode)
+		var _result bool
+		_result, _err = s.Impl.SetEncodedSurroundMode(ctx, _arg_mode)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -19544,7 +19593,8 @@ func (s *AudioServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetEncodedSurroundMode(ctx, _arg_targetSdkVersion)
+		var _result int32
+		_result, _err = s.Impl.GetEncodedSurroundMode(ctx, _arg_targetSdkVersion)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -19587,7 +19637,9 @@ func (s *AudioServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAudioServiceIsSpeakerphoneOn:
-		_result, _err := s.Impl.IsSpeakerphoneOn(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsSpeakerphoneOn(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -19636,7 +19688,9 @@ func (s *AudioServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioServiceIsBluetoothScoOn:
-		_result, _err := s.Impl.IsBluetoothScoOn(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsBluetoothScoOn(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -19659,7 +19713,9 @@ func (s *AudioServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioServiceIsBluetoothA2dpOn:
-		_result, _err := s.Impl.IsBluetoothA2dpOn(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsBluetoothA2dpOn(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -19732,7 +19788,8 @@ func (s *AudioServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.RequestAudioFocus(ctx, _arg_aa, _arg_durationHint, _arg_cb, _arg_fd, _arg_clientId, _arg_callingPackageName, _arg_flags, _arg_pcb, _arg_sdk)
+		var _result int32
+		_result, _err = s.Impl.RequestAudioFocus(ctx, _arg_aa, _arg_durationHint, _arg_cb, _arg_fd, _arg_clientId, _arg_callingPackageName, _arg_flags, _arg_pcb, _arg_sdk)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -19784,7 +19841,8 @@ func (s *AudioServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.AbandonAudioFocus(ctx, _arg_fd, _arg_clientId, _arg_aa, _arg_callingPackageName)
+		var _result int32
+		_result, _err = s.Impl.AbandonAudioFocus(ctx, _arg_fd, _arg_clientId, _arg_aa, _arg_callingPackageName)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -19819,7 +19877,9 @@ func (s *AudioServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioServiceGetCurrentAudioFocus:
-		_result, _err := s.Impl.GetCurrentAudioFocus(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetCurrentAudioFocus(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -19870,7 +19930,8 @@ func (s *AudioServiceStub) OnTransaction(
 			}
 			_arg_cb = _cbBinder
 		}
-		_err := s.Impl.StartBluetoothScoVirtualCall(ctx, _arg_cb)
+		var _err error
+		_err = s.Impl.StartBluetoothScoVirtualCall(ctx, _arg_cb)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -19899,7 +19960,8 @@ func (s *AudioServiceStub) OnTransaction(
 			}
 			_arg_cb = _cbBinder
 		}
-		_err := s.Impl.StopBluetoothSco(ctx, _arg_cb)
+		var _err error
+		_err = s.Impl.StopBluetoothSco(ctx, _arg_cb)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -19963,7 +20025,8 @@ func (s *AudioServiceStub) OnTransaction(
 				_arg_player = NewRingtonePlayerProxy(_playerBinder)
 			}
 		}
-		_err := s.Impl.SetRingtonePlayer(ctx, _arg_player)
+		var _err error
+		_err = s.Impl.SetRingtonePlayer(ctx, _arg_player)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -19984,7 +20047,9 @@ func (s *AudioServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAudioServiceGetRingtonePlayer:
-		_result, _err := s.Impl.GetRingtonePlayer(ctx)
+		var _result IRingtonePlayer
+		var _err error
+		_result, _err = s.Impl.GetRingtonePlayer(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -20008,7 +20073,9 @@ func (s *AudioServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAudioServiceGetUiSoundsStreamType:
-		_result, _err := s.Impl.GetUiSoundsStreamType(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetUiSoundsStreamType(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -20018,7 +20085,9 @@ func (s *AudioServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAudioServiceGetIndependentStreamTypes:
-		_result, _err := s.Impl.GetIndependentStreamTypes(ctx)
+		var _result []any
+		var _err error
+		_result, _err = s.Impl.GetIndependentStreamTypes(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -20036,7 +20105,8 @@ func (s *AudioServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetStreamTypeAlias(ctx, _arg_streamType)
+		var _result int32
+		_result, _err = s.Impl.GetStreamTypeAlias(ctx, _arg_streamType)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -20046,7 +20116,9 @@ func (s *AudioServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAudioServiceIsVolumeControlUsingVolumeGroups:
-		_result, _err := s.Impl.IsVolumeControlUsingVolumeGroups(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsVolumeControlUsingVolumeGroups(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -20143,7 +20215,9 @@ func (s *AudioServiceStub) OnTransaction(
 				_arg_observer = NewAudioRoutesObserverProxy(_observerBinder)
 			}
 		}
-		_result, _err := s.Impl.StartWatchingRoutes(ctx, _arg_observer)
+		var _result AudioRoutesInfo
+		var _err error
+		_result, _err = s.Impl.StartWatchingRoutes(ctx, _arg_observer)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -20168,7 +20242,9 @@ func (s *AudioServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAudioServiceIsCameraSoundForced:
-		_result, _err := s.Impl.IsCameraSoundForced(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsCameraSoundForced(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -20188,7 +20264,8 @@ func (s *AudioServiceStub) OnTransaction(
 				_arg_controller = NewVolumeControllerProxy(_controllerBinder)
 			}
 		}
-		_err := s.Impl.SetVolumeController(ctx, _arg_controller)
+		var _err error
+		_err = s.Impl.SetVolumeController(ctx, _arg_controller)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -20209,7 +20286,9 @@ func (s *AudioServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAudioServiceGetVolumeController:
-		_result, _err := s.Impl.GetVolumeController(ctx)
+		var _result IVolumeController
+		var _err error
+		_result, _err = s.Impl.GetVolumeController(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -20272,7 +20351,8 @@ func (s *AudioServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsStreamAffectedByRingerMode(ctx, _arg_streamType)
+		var _result bool
+		_result, _err = s.Impl.IsStreamAffectedByRingerMode(ctx, _arg_streamType)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -20286,7 +20366,8 @@ func (s *AudioServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsStreamAffectedByMute(ctx, _arg_streamType)
+		var _result bool
+		_result, _err = s.Impl.IsStreamAffectedByMute(ctx, _arg_streamType)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -20299,7 +20380,8 @@ func (s *AudioServiceStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.DisableSafeMediaVolume(ctx)
+		var _err error
+		_err = s.Impl.DisableSafeMediaVolume(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -20311,10 +20393,13 @@ func (s *AudioServiceStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.LowerVolumeToRs1(ctx)
+		var _err error
+		_err = s.Impl.LowerVolumeToRs1(ctx)
 		return nil, _err
 	case TransactionIAudioServiceGetOutputRs2UpperBound:
-		_result, _err := s.Impl.GetOutputRs2UpperBound(ctx)
+		var _result float32
+		var _err error
+		_result, _err = s.Impl.GetOutputRs2UpperBound(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -20331,7 +20416,9 @@ func (s *AudioServiceStub) OnTransaction(
 		_err = s.Impl.SetOutputRs2UpperBound(ctx, _arg_rs2Value)
 		return nil, _err
 	case TransactionIAudioServiceGetCsd:
-		_result, _err := s.Impl.GetCsd(ctx)
+		var _result float32
+		var _err error
+		_result, _err = s.Impl.GetCsd(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -20362,7 +20449,9 @@ func (s *AudioServiceStub) OnTransaction(
 		_err = s.Impl.ForceComputeCsdOnAllDevices(ctx, _arg_computeCsdOnAllDevices)
 		return nil, _err
 	case TransactionIAudioServiceIsCsdEnabled:
-		_result, _err := s.Impl.IsCsdEnabled(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsCsdEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -20372,7 +20461,9 @@ func (s *AudioServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIAudioServiceIsCsdAsAFeatureAvailable:
-		_result, _err := s.Impl.IsCsdAsAFeatureAvailable(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsCsdAsAFeatureAvailable(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -20382,7 +20473,9 @@ func (s *AudioServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIAudioServiceIsCsdAsAFeatureEnabled:
-		_result, _err := s.Impl.IsCsdAsAFeatureEnabled(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsCsdAsAFeatureEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -20422,7 +20515,8 @@ func (s *AudioServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetBluetoothAudioDeviceCategory_legacy(ctx, _arg_address, _arg_isBle)
+		var _result int32
+		_result, _err = s.Impl.GetBluetoothAudioDeviceCategory_legacy(ctx, _arg_address, _arg_isBle)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -20440,7 +20534,8 @@ func (s *AudioServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetBluetoothAudioDeviceCategory(ctx, _arg_address, _arg_deviceCategory)
+		var _result bool
+		_result, _err = s.Impl.SetBluetoothAudioDeviceCategory(ctx, _arg_address, _arg_deviceCategory)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -20454,7 +20549,8 @@ func (s *AudioServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetBluetoothAudioDeviceCategory(ctx, _arg_address)
+		var _result int32
+		_result, _err = s.Impl.GetBluetoothAudioDeviceCategory(ctx, _arg_address)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -20468,7 +20564,8 @@ func (s *AudioServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsBluetoothAudioDeviceCategoryFixed(ctx, _arg_address)
+		var _result bool
+		_result, _err = s.Impl.IsBluetoothAudioDeviceCategoryFixed(ctx, _arg_address)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -20482,7 +20579,8 @@ func (s *AudioServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetHdmiSystemAudioSupported(ctx, _arg_on)
+		var _result int32
+		_result, _err = s.Impl.SetHdmiSystemAudioSupported(ctx, _arg_on)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -20492,7 +20590,9 @@ func (s *AudioServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAudioServiceIsHdmiSystemAudioSupported:
-		_result, _err := s.Impl.IsHdmiSystemAudioSupported(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsHdmiSystemAudioSupported(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -20550,7 +20650,8 @@ func (s *AudioServiceStub) OnTransaction(
 				_arg_projection = mediaProjection.NewMediaProjectionProxy(_projectionBinder)
 			}
 		}
-		_result, _err := s.Impl.RegisterAudioPolicy(ctx, _arg_policyConfig, _arg_pcb, _arg_hasFocusListener, _arg_isFocusPolicy, _arg_isTestFocusPolicy, _arg_isVolumeController, _arg_projection)
+		var _result string
+		_result, _err = s.Impl.RegisterAudioPolicy(ctx, _arg_policyConfig, _arg_pcb, _arg_hasFocusListener, _arg_isFocusPolicy, _arg_isTestFocusPolicy, _arg_isVolumeController, _arg_projection)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -20582,10 +20683,13 @@ func (s *AudioServiceStub) OnTransaction(
 				_arg_pcb = audiopolicy.NewAudioPolicyCallbackProxy(_pcbBinder)
 			}
 		}
-		_err := s.Impl.UnregisterAudioPolicyAsync(ctx, _arg_pcb)
+		var _err error
+		_err = s.Impl.UnregisterAudioPolicyAsync(ctx, _arg_pcb)
 		return nil, _err
 	case TransactionIAudioServiceGetRegisteredPolicyMixes:
-		_result, _err := s.Impl.GetRegisteredPolicyMixes(ctx)
+		var _result []audiopolicy.AudioMix
+		var _err error
+		_result, _err = s.Impl.GetRegisteredPolicyMixes(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -20627,7 +20731,8 @@ func (s *AudioServiceStub) OnTransaction(
 				_arg_pcb = audiopolicy.NewAudioPolicyCallbackProxy(_pcbBinder)
 			}
 		}
-		_err := s.Impl.UnregisterAudioPolicy(ctx, _arg_pcb)
+		var _err error
+		_err = s.Impl.UnregisterAudioPolicy(ctx, _arg_pcb)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -20670,7 +20775,9 @@ func (s *AudioServiceStub) OnTransaction(
 				_arg_pcb = audiopolicy.NewAudioPolicyCallbackProxy(_pcbBinder)
 			}
 		}
-		_result, _err := s.Impl.AddMixForPolicy(ctx, _arg_policyConfig, _arg_pcb)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.AddMixForPolicy(ctx, _arg_policyConfig, _arg_pcb)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -20714,7 +20821,9 @@ func (s *AudioServiceStub) OnTransaction(
 				_arg_pcb = audiopolicy.NewAudioPolicyCallbackProxy(_pcbBinder)
 			}
 		}
-		_result, _err := s.Impl.RemoveMixForPolicy(ctx, _arg_policyConfig, _arg_pcb)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.RemoveMixForPolicy(ctx, _arg_policyConfig, _arg_pcb)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -20794,7 +20903,9 @@ func (s *AudioServiceStub) OnTransaction(
 				_arg_pcb = audiopolicy.NewAudioPolicyCallbackProxy(_pcbBinder)
 			}
 		}
-		_result, _err := s.Impl.UpdateMixingRulesForPolicy(ctx, _arg_mixesToUpdate, _arg_updatedMixingRules, _arg_pcb)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.UpdateMixingRulesForPolicy(ctx, _arg_mixesToUpdate, _arg_updatedMixingRules, _arg_pcb)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -20830,7 +20941,8 @@ func (s *AudioServiceStub) OnTransaction(
 				_arg_pcb = audiopolicy.NewAudioPolicyCallbackProxy(_pcbBinder)
 			}
 		}
-		_result, _err := s.Impl.SetFocusPropertiesForPolicy(ctx, _arg_duckingBehavior, _arg_pcb)
+		var _result int32
+		_result, _err = s.Impl.SetFocusPropertiesForPolicy(ctx, _arg_duckingBehavior, _arg_pcb)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -20864,7 +20976,8 @@ func (s *AudioServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetVolumePolicy(ctx, _arg_policy)
+		var _err error
+		_err = s.Impl.SetVolumePolicy(ctx, _arg_policy)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -20873,7 +20986,9 @@ func (s *AudioServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioServiceHasRegisteredDynamicPolicy:
-		_result, _err := s.Impl.HasRegisteredDynamicPolicy(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.HasRegisteredDynamicPolicy(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -20893,7 +21008,8 @@ func (s *AudioServiceStub) OnTransaction(
 				_arg_rcdb = NewRecordingConfigDispatcherProxy(_rcdbBinder)
 			}
 		}
-		_err := s.Impl.RegisterRecordingCallback(ctx, _arg_rcdb)
+		var _err error
+		_err = s.Impl.RegisterRecordingCallback(ctx, _arg_rcdb)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -20924,10 +21040,13 @@ func (s *AudioServiceStub) OnTransaction(
 				_arg_rcdb = NewRecordingConfigDispatcherProxy(_rcdbBinder)
 			}
 		}
-		_err := s.Impl.UnregisterRecordingCallback(ctx, _arg_rcdb)
+		var _err error
+		_err = s.Impl.UnregisterRecordingCallback(ctx, _arg_rcdb)
 		return nil, _err
 	case TransactionIAudioServiceGetActiveRecordingConfigurations:
-		_result, _err := s.Impl.GetActiveRecordingConfigurations(ctx)
+		var _result []AudioRecordingConfiguration
+		var _err error
+		_result, _err = s.Impl.GetActiveRecordingConfigurations(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -20957,7 +21076,8 @@ func (s *AudioServiceStub) OnTransaction(
 				_arg_pcdb = NewPlaybackConfigDispatcherProxy(_pcdbBinder)
 			}
 		}
-		_err := s.Impl.RegisterPlaybackCallback(ctx, _arg_pcdb)
+		var _err error
+		_err = s.Impl.RegisterPlaybackCallback(ctx, _arg_pcdb)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -20988,10 +21108,13 @@ func (s *AudioServiceStub) OnTransaction(
 				_arg_pcdb = NewPlaybackConfigDispatcherProxy(_pcdbBinder)
 			}
 		}
-		_err := s.Impl.UnregisterPlaybackCallback(ctx, _arg_pcdb)
+		var _err error
+		_err = s.Impl.UnregisterPlaybackCallback(ctx, _arg_pcdb)
 		return nil, _err
 	case TransactionIAudioServiceGetActivePlaybackConfigurations:
-		_result, _err := s.Impl.GetActivePlaybackConfigurations(ctx)
+		var _result []AudioPlaybackConfiguration
+		var _err error
+		_result, _err = s.Impl.GetActivePlaybackConfigurations(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -21027,7 +21150,8 @@ func (s *AudioServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetFocusRampTimeMs(ctx, _arg_focusGain, _arg_attr)
+		var _result int32
+		_result, _err = s.Impl.GetFocusRampTimeMs(ctx, _arg_focusGain, _arg_attr)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -21063,7 +21187,8 @@ func (s *AudioServiceStub) OnTransaction(
 				_arg_pcb = audiopolicy.NewAudioPolicyCallbackProxy(_pcbBinder)
 			}
 		}
-		_result, _err := s.Impl.DispatchFocusChange(ctx, _arg_afi, _arg_focusChange, _arg_pcb)
+		var _result int32
+		_result, _err = s.Impl.DispatchFocusChange(ctx, _arg_afi, _arg_focusChange, _arg_pcb)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -21147,7 +21272,8 @@ func (s *AudioServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.DispatchFocusChangeWithFade(ctx, _arg_afi, _arg_focusChange, _arg_pcb, _arg_otherActiveAfis, _arg_transientFadeMgrConfig)
+		var _result int32
+		_result, _err = s.Impl.DispatchFocusChangeWithFade(ctx, _arg_afi, _arg_focusChange, _arg_pcb, _arg_otherActiveAfis, _arg_transientFadeMgrConfig)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -21216,7 +21342,8 @@ func (s *AudioServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.HandleBluetoothActiveDeviceChanged(ctx, _arg_newDevice, _arg_previousDevice, _arg_info)
+		var _err error
+		_err = s.Impl.HandleBluetoothActiveDeviceChanged(ctx, _arg_newDevice, _arg_previousDevice, _arg_info)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -21264,7 +21391,8 @@ func (s *AudioServiceStub) OnTransaction(
 				_arg_asd = NewAudioServerStateDispatcherProxy(_asdBinder)
 			}
 		}
-		_err := s.Impl.RegisterAudioServerStateDispatcher(ctx, _arg_asd)
+		var _err error
+		_err = s.Impl.RegisterAudioServerStateDispatcher(ctx, _arg_asd)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -21295,10 +21423,13 @@ func (s *AudioServiceStub) OnTransaction(
 				_arg_asd = NewAudioServerStateDispatcherProxy(_asdBinder)
 			}
 		}
-		_err := s.Impl.UnregisterAudioServerStateDispatcher(ctx, _arg_asd)
+		var _err error
+		_err = s.Impl.UnregisterAudioServerStateDispatcher(ctx, _arg_asd)
 		return nil, _err
 	case TransactionIAudioServiceIsAudioServerRunning:
-		_result, _err := s.Impl.IsAudioServerRunning(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsAudioServerRunning(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -21360,7 +21491,8 @@ func (s *AudioServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.SetUidDeviceAffinity(ctx, _arg_pcb, _arg_uid, _arg_deviceTypes, _arg_deviceAddresses)
+		var _result int32
+		_result, _err = s.Impl.SetUidDeviceAffinity(ctx, _arg_pcb, _arg_uid, _arg_deviceTypes, _arg_deviceAddresses)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -21396,7 +21528,8 @@ func (s *AudioServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.RemoveUidDeviceAffinity(ctx, _arg_pcb, _arg_uid)
+		var _result int32
+		_result, _err = s.Impl.RemoveUidDeviceAffinity(ctx, _arg_pcb, _arg_uid)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -21469,7 +21602,9 @@ func (s *AudioServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.SetUserIdDeviceAffinity(ctx, _arg_pcb, _arg_deviceTypes, _arg_deviceAddresses)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.SetUserIdDeviceAffinity(ctx, _arg_pcb, _arg_deviceTypes, _arg_deviceAddresses)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -21504,7 +21639,9 @@ func (s *AudioServiceStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.RemoveUserIdDeviceAffinity(ctx, _arg_pcb)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.RemoveUserIdDeviceAffinity(ctx, _arg_pcb)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -21538,7 +21675,9 @@ func (s *AudioServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.HasHapticChannels(ctx, _arg_uri)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.HasHapticChannels(ctx, _arg_uri)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -21560,7 +21699,9 @@ func (s *AudioServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAudioServiceIsCallScreeningModeSupported:
-		_result, _err := s.Impl.IsCallScreeningModeSupported(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsCallScreeningModeSupported(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -21598,7 +21739,8 @@ func (s *AudioServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.SetPreferredDevicesForStrategy(ctx, _arg_strategy, _arg_devices)
+		var _result int32
+		_result, _err = s.Impl.SetPreferredDevicesForStrategy(ctx, _arg_strategy, _arg_devices)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -21612,7 +21754,8 @@ func (s *AudioServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.RemovePreferredDevicesForStrategy(ctx, _arg_strategy)
+		var _result int32
+		_result, _err = s.Impl.RemovePreferredDevicesForStrategy(ctx, _arg_strategy)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -21626,7 +21769,8 @@ func (s *AudioServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetPreferredDevicesForStrategy(ctx, _arg_strategy)
+		var _result []AudioDeviceAttributes
+		_result, _err = s.Impl.GetPreferredDevicesForStrategy(ctx, _arg_strategy)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -21662,7 +21806,8 @@ func (s *AudioServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.SetDeviceAsNonDefaultForStrategy(ctx, _arg_strategy, _arg_device)
+		var _result int32
+		_result, _err = s.Impl.SetDeviceAsNonDefaultForStrategy(ctx, _arg_strategy, _arg_device)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -21688,7 +21833,8 @@ func (s *AudioServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.RemoveDeviceAsNonDefaultForStrategy(ctx, _arg_strategy, _arg_device)
+		var _result int32
+		_result, _err = s.Impl.RemoveDeviceAsNonDefaultForStrategy(ctx, _arg_strategy, _arg_device)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -21702,7 +21848,8 @@ func (s *AudioServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetNonDefaultDevicesForStrategy(ctx, _arg_strategy)
+		var _result []AudioDeviceAttributes
+		_result, _err = s.Impl.GetNonDefaultDevicesForStrategy(ctx, _arg_strategy)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -21734,7 +21881,9 @@ func (s *AudioServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetDevicesForAttributes(ctx, _arg_attributes)
+		var _result []AudioDeviceAttributes
+		var _err error
+		_result, _err = s.Impl.GetDevicesForAttributes(ctx, _arg_attributes)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -21766,7 +21915,9 @@ func (s *AudioServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetDevicesForAttributesUnprotected(ctx, _arg_attributes)
+		var _result []AudioDeviceAttributes
+		var _err error
+		_result, _err = s.Impl.GetDevicesForAttributesUnprotected(ctx, _arg_attributes)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -21808,7 +21959,8 @@ func (s *AudioServiceStub) OnTransaction(
 				_arg_callback = NewDevicesForAttributesCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.AddOnDevicesForAttributesChangedListener(ctx, _arg_attributes, _arg_callback)
+		var _err error
+		_err = s.Impl.AddOnDevicesForAttributesChangedListener(ctx, _arg_attributes, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -21839,14 +21991,16 @@ func (s *AudioServiceStub) OnTransaction(
 				_arg_callback = NewDevicesForAttributesCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.RemoveOnDevicesForAttributesChangedListener(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.RemoveOnDevicesForAttributesChangedListener(ctx, _arg_callback)
 		return nil, _err
 	case TransactionIAudioServiceSetAllowedCapturePolicy:
 		_arg_capturePolicy, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetAllowedCapturePolicy(ctx, _arg_capturePolicy)
+		var _result int32
+		_result, _err = s.Impl.SetAllowedCapturePolicy(ctx, _arg_capturePolicy)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -21856,7 +22010,9 @@ func (s *AudioServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAudioServiceGetAllowedCapturePolicy:
-		_result, _err := s.Impl.GetAllowedCapturePolicy(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetAllowedCapturePolicy(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -21876,7 +22032,8 @@ func (s *AudioServiceStub) OnTransaction(
 				_arg_dispatcher = NewStrategyPreferredDevicesDispatcherProxy(_dispatcherBinder)
 			}
 		}
-		_err := s.Impl.RegisterStrategyPreferredDevicesDispatcher(ctx, _arg_dispatcher)
+		var _err error
+		_err = s.Impl.RegisterStrategyPreferredDevicesDispatcher(ctx, _arg_dispatcher)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -21907,7 +22064,8 @@ func (s *AudioServiceStub) OnTransaction(
 				_arg_dispatcher = NewStrategyPreferredDevicesDispatcherProxy(_dispatcherBinder)
 			}
 		}
-		_err := s.Impl.UnregisterStrategyPreferredDevicesDispatcher(ctx, _arg_dispatcher)
+		var _err error
+		_err = s.Impl.UnregisterStrategyPreferredDevicesDispatcher(ctx, _arg_dispatcher)
 		return nil, _err
 	case TransactionIAudioServiceRegisterStrategyNonDefaultDevicesDispatcher:
 		var _arg_dispatcher IStrategyNonDefaultDevicesDispatcher
@@ -21920,7 +22078,8 @@ func (s *AudioServiceStub) OnTransaction(
 				_arg_dispatcher = NewStrategyNonDefaultDevicesDispatcherProxy(_dispatcherBinder)
 			}
 		}
-		_err := s.Impl.RegisterStrategyNonDefaultDevicesDispatcher(ctx, _arg_dispatcher)
+		var _err error
+		_err = s.Impl.RegisterStrategyNonDefaultDevicesDispatcher(ctx, _arg_dispatcher)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -21951,7 +22110,8 @@ func (s *AudioServiceStub) OnTransaction(
 				_arg_dispatcher = NewStrategyNonDefaultDevicesDispatcherProxy(_dispatcherBinder)
 			}
 		}
-		_err := s.Impl.UnregisterStrategyNonDefaultDevicesDispatcher(ctx, _arg_dispatcher)
+		var _err error
+		_err = s.Impl.UnregisterStrategyNonDefaultDevicesDispatcher(ctx, _arg_dispatcher)
 		return nil, _err
 	case TransactionIAudioServiceSetRttEnabled:
 		_arg_rttEnabled, _err := _data.ReadBool()
@@ -22002,7 +22162,9 @@ func (s *AudioServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetDeviceVolumeBehavior(ctx, _arg_device)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetDeviceVolumeBehavior(ctx, _arg_device)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -22047,7 +22209,8 @@ func (s *AudioServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.SetPreferredDevicesForCapturePreset(ctx, _arg_capturePreset, _arg_devices)
+		var _result int32
+		_result, _err = s.Impl.SetPreferredDevicesForCapturePreset(ctx, _arg_capturePreset, _arg_devices)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -22061,7 +22224,8 @@ func (s *AudioServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ClearPreferredDevicesForCapturePreset(ctx, _arg_capturePreset)
+		var _result int32
+		_result, _err = s.Impl.ClearPreferredDevicesForCapturePreset(ctx, _arg_capturePreset)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -22075,7 +22239,8 @@ func (s *AudioServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetPreferredDevicesForCapturePreset(ctx, _arg_capturePreset)
+		var _result []AudioDeviceAttributes
+		_result, _err = s.Impl.GetPreferredDevicesForCapturePreset(ctx, _arg_capturePreset)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -22105,7 +22270,8 @@ func (s *AudioServiceStub) OnTransaction(
 				_arg_dispatcher = NewCapturePresetDevicesRoleDispatcherProxy(_dispatcherBinder)
 			}
 		}
-		_err := s.Impl.RegisterCapturePresetDevicesRoleDispatcher(ctx, _arg_dispatcher)
+		var _err error
+		_err = s.Impl.RegisterCapturePresetDevicesRoleDispatcher(ctx, _arg_dispatcher)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -22136,7 +22302,8 @@ func (s *AudioServiceStub) OnTransaction(
 				_arg_dispatcher = NewCapturePresetDevicesRoleDispatcherProxy(_dispatcherBinder)
 			}
 		}
-		_err := s.Impl.UnregisterCapturePresetDevicesRoleDispatcher(ctx, _arg_dispatcher)
+		var _err error
+		_err = s.Impl.UnregisterCapturePresetDevicesRoleDispatcher(ctx, _arg_dispatcher)
 		return nil, _err
 	case TransactionIAudioServiceAdjustStreamVolumeForUid:
 		_arg_streamType, _err := _data.ReadInt32()
@@ -22298,7 +22465,8 @@ func (s *AudioServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsMusicActive(ctx, _arg_remotely)
+		var _result bool
+		_result, _err = s.Impl.IsMusicActive(ctx, _arg_remotely)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -22312,7 +22480,8 @@ func (s *AudioServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetDeviceMaskForStream(ctx, _arg_streamType)
+		var _result int32
+		_result, _err = s.Impl.GetDeviceMaskForStream(ctx, _arg_streamType)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -22322,7 +22491,9 @@ func (s *AudioServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAudioServiceGetAvailableCommunicationDeviceIds:
-		_result, _err := s.Impl.GetAvailableCommunicationDeviceIds(ctx)
+		var _result []int32
+		var _err error
+		_result, _err = s.Impl.GetAvailableCommunicationDeviceIds(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -22351,7 +22522,8 @@ func (s *AudioServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetCommunicationDevice(ctx, _arg_cb, _arg_portId)
+		var _result bool
+		_result, _err = s.Impl.SetCommunicationDevice(ctx, _arg_cb, _arg_portId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -22373,7 +22545,9 @@ func (s *AudioServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAudioServiceGetCommunicationDevice:
-		_result, _err := s.Impl.GetCommunicationDevice(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetCommunicationDevice(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -22393,7 +22567,8 @@ func (s *AudioServiceStub) OnTransaction(
 				_arg_dispatcher = NewCommunicationDeviceDispatcherProxy(_dispatcherBinder)
 			}
 		}
-		_err := s.Impl.RegisterCommunicationDeviceDispatcher(ctx, _arg_dispatcher)
+		var _err error
+		_err = s.Impl.RegisterCommunicationDeviceDispatcher(ctx, _arg_dispatcher)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -22424,10 +22599,13 @@ func (s *AudioServiceStub) OnTransaction(
 				_arg_dispatcher = NewCommunicationDeviceDispatcherProxy(_dispatcherBinder)
 			}
 		}
-		_err := s.Impl.UnregisterCommunicationDeviceDispatcher(ctx, _arg_dispatcher)
+		var _err error
+		_err = s.Impl.UnregisterCommunicationDeviceDispatcher(ctx, _arg_dispatcher)
 		return nil, _err
 	case TransactionIAudioServiceAreNavigationRepeatSoundEffectsEnabled:
-		_result, _err := s.Impl.AreNavigationRepeatSoundEffectsEnabled(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.AreNavigationRepeatSoundEffectsEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -22444,7 +22622,9 @@ func (s *AudioServiceStub) OnTransaction(
 		_err = s.Impl.SetNavigationRepeatSoundEffectsEnabled(ctx, _arg_enabled)
 		return nil, _err
 	case TransactionIAudioServiceIsHomeSoundEffectEnabled:
-		_result, _err := s.Impl.IsHomeSoundEffectEnabled(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsHomeSoundEffectEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -22477,7 +22657,8 @@ func (s *AudioServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetAdditionalOutputDeviceDelay(ctx, _arg_device, _arg_delayMillis)
+		var _result bool
+		_result, _err = s.Impl.SetAdditionalOutputDeviceDelay(ctx, _arg_device, _arg_delayMillis)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -22499,7 +22680,9 @@ func (s *AudioServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetAdditionalOutputDeviceDelay(ctx, _arg_device)
+		var _result int64
+		var _err error
+		_result, _err = s.Impl.GetAdditionalOutputDeviceDelay(ctx, _arg_device)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -22521,7 +22704,9 @@ func (s *AudioServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetMaxAdditionalOutputDeviceDelay(ctx, _arg_device)
+		var _result int64
+		var _err error
+		_result, _err = s.Impl.GetMaxAdditionalOutputDeviceDelay(ctx, _arg_device)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -22585,7 +22770,8 @@ func (s *AudioServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.RequestAudioFocusForTest(ctx, _arg_aa, _arg_durationHint, _arg_cb, _arg_fd, _arg_clientId, _arg_callingPackageName, _arg_flags, _arg_uid, _arg_sdk)
+		var _result int32
+		_result, _err = s.Impl.RequestAudioFocusForTest(ctx, _arg_aa, _arg_durationHint, _arg_cb, _arg_fd, _arg_clientId, _arg_callingPackageName, _arg_flags, _arg_uid, _arg_sdk)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -22637,7 +22823,8 @@ func (s *AudioServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.AbandonAudioFocusForTest(ctx, _arg_fd, _arg_clientId, _arg_aa, _arg_callingPackageName)
+		var _result int32
+		_result, _err = s.Impl.AbandonAudioFocusForTest(ctx, _arg_fd, _arg_clientId, _arg_aa, _arg_callingPackageName)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -22671,7 +22858,9 @@ func (s *AudioServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetFadeOutDurationOnFocusLossMillis(ctx, _arg_aa)
+		var _result int64
+		var _err error
+		_result, _err = s.Impl.GetFadeOutDurationOnFocusLossMillis(ctx, _arg_aa)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -22681,7 +22870,9 @@ func (s *AudioServiceStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIAudioServiceGetFocusDuckedUidsForTest:
-		_result, _err := s.Impl.GetFocusDuckedUidsForTest(ctx)
+		var _result []any
+		var _err error
+		_result, _err = s.Impl.GetFocusDuckedUidsForTest(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -22695,7 +22886,9 @@ func (s *AudioServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAudioServiceGetFocusFadeOutDurationForTest:
-		_result, _err := s.Impl.GetFocusFadeOutDurationForTest(ctx)
+		var _result int64
+		var _err error
+		_result, _err = s.Impl.GetFocusFadeOutDurationForTest(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -22705,7 +22898,9 @@ func (s *AudioServiceStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIAudioServiceGetFocusUnmuteDelayAfterFadeOutForTest:
-		_result, _err := s.Impl.GetFocusUnmuteDelayAfterFadeOutForTest(ctx)
+		var _result int64
+		var _err error
+		_result, _err = s.Impl.GetFocusUnmuteDelayAfterFadeOutForTest(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -22742,7 +22937,9 @@ func (s *AudioServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.EnterAudioFocusFreezeForTest(ctx, _arg_cb, _arg_uids)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.EnterAudioFocusFreezeForTest(ctx, _arg_cb, _arg_uids)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -22772,7 +22969,9 @@ func (s *AudioServiceStub) OnTransaction(
 			}
 			_arg_cb = _cbBinder
 		}
-		_result, _err := s.Impl.ExitAudioFocusFreezeForTest(ctx, _arg_cb)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.ExitAudioFocusFreezeForTest(ctx, _arg_cb)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -22804,7 +23003,8 @@ func (s *AudioServiceStub) OnTransaction(
 				_arg_dispatcher = NewAudioModeDispatcherProxy(_dispatcherBinder)
 			}
 		}
-		_err := s.Impl.RegisterModeDispatcher(ctx, _arg_dispatcher)
+		var _err error
+		_err = s.Impl.RegisterModeDispatcher(ctx, _arg_dispatcher)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -22835,10 +23035,13 @@ func (s *AudioServiceStub) OnTransaction(
 				_arg_dispatcher = NewAudioModeDispatcherProxy(_dispatcherBinder)
 			}
 		}
-		_err := s.Impl.UnregisterModeDispatcher(ctx, _arg_dispatcher)
+		var _err error
+		_err = s.Impl.UnregisterModeDispatcher(ctx, _arg_dispatcher)
 		return nil, _err
 	case TransactionIAudioServiceGetSpatializerImmersiveAudioLevel:
-		_result, _err := s.Impl.GetSpatializerImmersiveAudioLevel(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetSpatializerImmersiveAudioLevel(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -22848,7 +23051,9 @@ func (s *AudioServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAudioServiceIsSpatializerEnabled:
-		_result, _err := s.Impl.IsSpatializerEnabled(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsSpatializerEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -22858,7 +23063,9 @@ func (s *AudioServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIAudioServiceIsSpatializerAvailable:
-		_result, _err := s.Impl.IsSpatializerAvailable(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsSpatializerAvailable(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -22880,7 +23087,9 @@ func (s *AudioServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.IsSpatializerAvailableForDevice(ctx, _arg_device)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsSpatializerAvailableForDevice(ctx, _arg_device)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -22902,7 +23111,9 @@ func (s *AudioServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.HasHeadTracker(ctx, _arg_device)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.HasHeadTracker(ctx, _arg_device)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -22949,7 +23160,9 @@ func (s *AudioServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.IsHeadTrackerEnabled(ctx, _arg_device)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsHeadTrackerEnabled(ctx, _arg_device)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -22959,7 +23172,9 @@ func (s *AudioServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIAudioServiceIsHeadTrackerAvailable:
-		_result, _err := s.Impl.IsHeadTrackerAvailable(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsHeadTrackerAvailable(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -23041,7 +23256,9 @@ func (s *AudioServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.CanBeSpatialized(ctx, _arg_aa, _arg_af)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.CanBeSpatialized(ctx, _arg_aa, _arg_af)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -23061,7 +23278,8 @@ func (s *AudioServiceStub) OnTransaction(
 				_arg_cb = NewSpatializerCallbackProxy(_cbBinder)
 			}
 		}
-		_err := s.Impl.RegisterSpatializerCallback(ctx, _arg_cb)
+		var _err error
+		_err = s.Impl.RegisterSpatializerCallback(ctx, _arg_cb)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -23092,7 +23310,8 @@ func (s *AudioServiceStub) OnTransaction(
 				_arg_cb = NewSpatializerCallbackProxy(_cbBinder)
 			}
 		}
-		_err := s.Impl.UnregisterSpatializerCallback(ctx, _arg_cb)
+		var _err error
+		_err = s.Impl.UnregisterSpatializerCallback(ctx, _arg_cb)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -23123,7 +23342,8 @@ func (s *AudioServiceStub) OnTransaction(
 				_arg_cb = NewSpatializerHeadTrackingModeCallbackProxy(_cbBinder)
 			}
 		}
-		_err := s.Impl.RegisterSpatializerHeadTrackingCallback(ctx, _arg_cb)
+		var _err error
+		_err = s.Impl.RegisterSpatializerHeadTrackingCallback(ctx, _arg_cb)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -23154,7 +23374,8 @@ func (s *AudioServiceStub) OnTransaction(
 				_arg_cb = NewSpatializerHeadTrackingModeCallbackProxy(_cbBinder)
 			}
 		}
-		_err := s.Impl.UnregisterSpatializerHeadTrackingCallback(ctx, _arg_cb)
+		var _err error
+		_err = s.Impl.UnregisterSpatializerHeadTrackingCallback(ctx, _arg_cb)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -23185,7 +23406,8 @@ func (s *AudioServiceStub) OnTransaction(
 				_arg_cb = NewSpatializerHeadToSoundStagePoseCallbackProxy(_cbBinder)
 			}
 		}
-		_err := s.Impl.RegisterHeadToSoundstagePoseCallback(ctx, _arg_cb)
+		var _err error
+		_err = s.Impl.RegisterHeadToSoundstagePoseCallback(ctx, _arg_cb)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -23216,7 +23438,8 @@ func (s *AudioServiceStub) OnTransaction(
 				_arg_cb = NewSpatializerHeadToSoundStagePoseCallbackProxy(_cbBinder)
 			}
 		}
-		_err := s.Impl.UnregisterHeadToSoundstagePoseCallback(ctx, _arg_cb)
+		var _err error
+		_err = s.Impl.UnregisterHeadToSoundstagePoseCallback(ctx, _arg_cb)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -23237,7 +23460,9 @@ func (s *AudioServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAudioServiceGetSpatializerCompatibleAudioDevices:
-		_result, _err := s.Impl.GetSpatializerCompatibleAudioDevices(ctx)
+		var _result []AudioDeviceAttributes
+		var _err error
+		_result, _err = s.Impl.GetSpatializerCompatibleAudioDevices(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -23269,7 +23494,8 @@ func (s *AudioServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.AddSpatializerCompatibleAudioDevice(ctx, _arg_ada)
+		var _err error
+		_err = s.Impl.AddSpatializerCompatibleAudioDevice(ctx, _arg_ada)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -23290,7 +23516,8 @@ func (s *AudioServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.RemoveSpatializerCompatibleAudioDevice(ctx, _arg_ada)
+		var _err error
+		_err = s.Impl.RemoveSpatializerCompatibleAudioDevice(ctx, _arg_ada)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -23312,7 +23539,9 @@ func (s *AudioServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioServiceGetDesiredHeadTrackingMode:
-		_result, _err := s.Impl.GetDesiredHeadTrackingMode(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetDesiredHeadTrackingMode(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -23322,7 +23551,9 @@ func (s *AudioServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAudioServiceGetSupportedHeadTrackingModes:
-		_result, _err := s.Impl.GetSupportedHeadTrackingModes(ctx)
+		var _result []int32
+		var _err error
+		_result, _err = s.Impl.GetSupportedHeadTrackingModes(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -23339,7 +23570,9 @@ func (s *AudioServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAudioServiceGetActualHeadTrackingMode:
-		_result, _err := s.Impl.GetActualHeadTrackingMode(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetActualHeadTrackingMode(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -23368,10 +23601,12 @@ func (s *AudioServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetSpatializerGlobalTransform(ctx, _arg_transform)
+		var _err error
+		_err = s.Impl.SetSpatializerGlobalTransform(ctx, _arg_transform)
 		return nil, _err
 	case TransactionIAudioServiceRecenterHeadTracker:
-		_err := s.Impl.RecenterHeadTracker(ctx)
+		var _err error
+		_err = s.Impl.RecenterHeadTracker(ctx)
 		return nil, _err
 	case TransactionIAudioServiceSetSpatializerParameter:
 		_arg_key, _err := _data.ReadInt32()
@@ -23407,7 +23642,7 @@ func (s *AudioServiceStub) OnTransaction(
 			}
 			_arg_value = _bytes
 		}
-		_err = s.Impl.GetSpatializerParameter(ctx, _arg_key, &_arg_value)
+		_arg_value, _err = s.Impl.GetSpatializerParameter(ctx, _arg_key, _arg_value)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -23417,7 +23652,9 @@ func (s *AudioServiceStub) OnTransaction(
 		_reply.WriteByteArray(_arg_value)
 		return _reply, nil
 	case TransactionIAudioServiceGetSpatializerOutput:
-		_result, _err := s.Impl.GetSpatializerOutput(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetSpatializerOutput(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -23437,7 +23674,8 @@ func (s *AudioServiceStub) OnTransaction(
 				_arg_cb = NewSpatializerOutputCallbackProxy(_cbBinder)
 			}
 		}
-		_err := s.Impl.RegisterSpatializerOutputCallback(ctx, _arg_cb)
+		var _err error
+		_err = s.Impl.RegisterSpatializerOutputCallback(ctx, _arg_cb)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -23468,7 +23706,8 @@ func (s *AudioServiceStub) OnTransaction(
 				_arg_cb = NewSpatializerOutputCallbackProxy(_cbBinder)
 			}
 		}
-		_err := s.Impl.UnregisterSpatializerOutputCallback(ctx, _arg_cb)
+		var _err error
+		_err = s.Impl.UnregisterSpatializerOutputCallback(ctx, _arg_cb)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -23489,7 +23728,9 @@ func (s *AudioServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAudioServiceIsVolumeFixed:
-		_result, _err := s.Impl.IsVolumeFixed(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsVolumeFixed(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -23499,7 +23740,9 @@ func (s *AudioServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIAudioServiceGetDefaultVolumeInfo:
-		_result, _err := s.Impl.GetDefaultVolumeInfo(ctx)
+		var _result VolumeInfo
+		var _err error
+		_result, _err = s.Impl.GetDefaultVolumeInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -23512,7 +23755,9 @@ func (s *AudioServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAudioServiceIsPstnCallAudioInterceptable:
-		_result, _err := s.Impl.IsPstnCallAudioInterceptable(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsPstnCallAudioInterceptable(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -23572,10 +23817,13 @@ func (s *AudioServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.CancelMuteAwaitConnection(ctx, _arg_dev)
+		var _err error
+		_err = s.Impl.CancelMuteAwaitConnection(ctx, _arg_dev)
 		return nil, _err
 	case TransactionIAudioServiceGetMutingExpectedDevice:
-		_result, _err := s.Impl.GetMutingExpectedDevice(ctx)
+		var _result AudioDeviceAttributes
+		var _err error
+		_result, _err = s.Impl.GetMutingExpectedDevice(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -23683,7 +23931,9 @@ func (s *AudioServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAudioServiceGetFocusStack:
-		_result, _err := s.Impl.GetFocusStack(ctx)
+		var _result []AudioFocusInfo
+		var _err error
+		_result, _err = s.Impl.GetFocusStack(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -23725,7 +23975,9 @@ func (s *AudioServiceStub) OnTransaction(
 				_arg_apcb = audiopolicy.NewAudioPolicyCallbackProxy(_apcbBinder)
 			}
 		}
-		_result, _err := s.Impl.SendFocusLoss(ctx, _arg_focusLoser, _arg_apcb)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.SendFocusLoss(ctx, _arg_focusLoser, _arg_apcb)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -23766,7 +24018,8 @@ func (s *AudioServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.AddAssistantServicesUids(ctx, _arg_assistantUID)
+		var _err error
+		_err = s.Impl.AddAssistantServicesUids(ctx, _arg_assistantUID)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -23794,7 +24047,8 @@ func (s *AudioServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.RemoveAssistantServicesUids(ctx, _arg_assistantUID)
+		var _err error
+		_err = s.Impl.RemoveAssistantServicesUids(ctx, _arg_assistantUID)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -23822,7 +24076,8 @@ func (s *AudioServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetActiveAssistantServiceUids(ctx, _arg_activeUids)
+		var _err error
+		_err = s.Impl.SetActiveAssistantServiceUids(ctx, _arg_activeUids)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -23831,7 +24086,9 @@ func (s *AudioServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioServiceGetAssistantServicesUids:
-		_result, _err := s.Impl.GetAssistantServicesUids(ctx)
+		var _result []int32
+		var _err error
+		_result, _err = s.Impl.GetAssistantServicesUids(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -23848,7 +24105,9 @@ func (s *AudioServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAudioServiceGetActiveAssistantServiceUids:
-		_result, _err := s.Impl.GetActiveAssistantServiceUids(ctx)
+		var _result []int32
+		var _err error
+		_result, _err = s.Impl.GetActiveAssistantServiceUids(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -23948,7 +24207,9 @@ func (s *AudioServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAudioServiceGetHalVersion:
-		_result, _err := s.Impl.GetHalVersion(ctx)
+		var _result AudioHalVersionInfo
+		var _err error
+		_result, _err = s.Impl.GetHalVersion(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -23989,7 +24250,8 @@ func (s *AudioServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.SetPreferredMixerAttributes(ctx, _arg_aa, _arg_portId, _arg_mixerAttributes)
+		var _result int32
+		_result, _err = s.Impl.SetPreferredMixerAttributes(ctx, _arg_aa, _arg_portId, _arg_mixerAttributes)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -24015,7 +24277,8 @@ func (s *AudioServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ClearPreferredMixerAttributes(ctx, _arg_aa, _arg_portId)
+		var _result int32
+		_result, _err = s.Impl.ClearPreferredMixerAttributes(ctx, _arg_aa, _arg_portId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -24035,7 +24298,8 @@ func (s *AudioServiceStub) OnTransaction(
 				_arg_dispatcher = NewPreferredMixerAttributesDispatcherProxy(_dispatcherBinder)
 			}
 		}
-		_err := s.Impl.RegisterPreferredMixerAttributesDispatcher(ctx, _arg_dispatcher)
+		var _err error
+		_err = s.Impl.RegisterPreferredMixerAttributesDispatcher(ctx, _arg_dispatcher)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -24066,10 +24330,13 @@ func (s *AudioServiceStub) OnTransaction(
 				_arg_dispatcher = NewPreferredMixerAttributesDispatcherProxy(_dispatcherBinder)
 			}
 		}
-		_err := s.Impl.UnregisterPreferredMixerAttributesDispatcher(ctx, _arg_dispatcher)
+		var _err error
+		_err = s.Impl.UnregisterPreferredMixerAttributesDispatcher(ctx, _arg_dispatcher)
 		return nil, _err
 	case TransactionIAudioServiceSupportsBluetoothVariableLatency:
-		_result, _err := s.Impl.SupportsBluetoothVariableLatency(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.SupportsBluetoothVariableLatency(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -24092,7 +24359,9 @@ func (s *AudioServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioServiceIsBluetoothVariableLatencyEnabled:
-		_result, _err := s.Impl.IsBluetoothVariableLatencyEnabled(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsBluetoothVariableLatencyEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -24112,7 +24381,8 @@ func (s *AudioServiceStub) OnTransaction(
 				_arg_dispatcher = NewLoudnessCodecUpdatesDispatcherProxy(_dispatcherBinder)
 			}
 		}
-		_err := s.Impl.RegisterLoudnessCodecUpdatesDispatcher(ctx, _arg_dispatcher)
+		var _err error
+		_err = s.Impl.RegisterLoudnessCodecUpdatesDispatcher(ctx, _arg_dispatcher)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -24143,7 +24413,8 @@ func (s *AudioServiceStub) OnTransaction(
 				_arg_dispatcher = NewLoudnessCodecUpdatesDispatcherProxy(_dispatcherBinder)
 			}
 		}
-		_err := s.Impl.UnregisterLoudnessCodecUpdatesDispatcher(ctx, _arg_dispatcher)
+		var _err error
+		_err = s.Impl.UnregisterLoudnessCodecUpdatesDispatcher(ctx, _arg_dispatcher)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -24232,7 +24503,9 @@ func (s *AudioServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetLoudnessParams(ctx, _arg_codecInfo)
+		var _result os.PersistableBundle
+		var _err error
+		_result, _err = s.Impl.GetLoudnessParams(ctx, _arg_codecInfo)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -24257,7 +24530,9 @@ func (s *AudioServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.SetFadeManagerConfigurationForFocusLoss(ctx, _arg_fmcForFocusLoss)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.SetFadeManagerConfigurationForFocusLoss(ctx, _arg_fmcForFocusLoss)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -24267,7 +24542,9 @@ func (s *AudioServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAudioServiceClearFadeManagerConfigurationForFocusLoss:
-		_result, _err := s.Impl.ClearFadeManagerConfigurationForFocusLoss(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.ClearFadeManagerConfigurationForFocusLoss(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -24277,7 +24554,9 @@ func (s *AudioServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAudioServiceGetFadeManagerConfigurationForFocusLoss:
-		_result, _err := s.Impl.GetFadeManagerConfigurationForFocusLoss(ctx)
+		var _result FadeManagerConfiguration
+		var _err error
+		_result, _err = s.Impl.GetFadeManagerConfigurationForFocusLoss(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -24302,7 +24581,9 @@ func (s *AudioServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.ShouldNotificationSoundPlay(ctx, _arg_aa)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.ShouldNotificationSoundPlay(ctx, _arg_aa)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -24544,7 +24825,7 @@ type IAudioServiceServer interface {
 	SetSpatializerGlobalTransform(ctx context.Context, transform []float32) error
 	RecenterHeadTracker(ctx context.Context) error
 	SetSpatializerParameter(ctx context.Context, key int32, value []byte) error
-	GetSpatializerParameter(ctx context.Context, key int32, value *[]byte) error
+	GetSpatializerParameter(ctx context.Context, key int32, value []byte) ([]byte, error)
 	GetSpatializerOutput(ctx context.Context) (int32, error)
 	RegisterSpatializerOutputCallback(ctx context.Context, cb ISpatializerOutputCallback) error
 	UnregisterSpatializerOutputCallback(ctx context.Context, cb ISpatializerOutputCallback) error
@@ -26242,8 +26523,8 @@ func (w *audioServiceStubWrapper) SetSpatializerParameter(
 func (w *audioServiceStubWrapper) GetSpatializerParameter(
 	ctx context.Context,
 	key int32,
-	value *[]byte,
-) error {
+	value []byte,
+) ([]byte, error) {
 	return w.impl.GetSpatializerParameter(ctx, key, value)
 }
 

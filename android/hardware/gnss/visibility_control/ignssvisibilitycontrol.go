@@ -233,7 +233,8 @@ func (s *GnssVisibilityControlStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.EnableNfwLocationAccess(ctx, _arg_proxyApps)
+		var _err error
+		_err = s.Impl.EnableNfwLocationAccess(ctx, _arg_proxyApps)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -252,7 +253,8 @@ func (s *GnssVisibilityControlStub) OnTransaction(
 				_arg_callback = NewGnssVisibilityControlCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.SetCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.SetCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

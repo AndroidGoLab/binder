@@ -53,13 +53,13 @@ type ITuner interface {
 	AsBinder() binder.IBinder
 	GetFrontendIds(ctx context.Context) ([]int32, error)
 	OpenFrontendById(ctx context.Context, frontendId int32) (IFrontend, error)
-	OpenDemux(ctx context.Context, demuxId *[]int32) (IDemux, error)
+	OpenDemux(ctx context.Context, demuxIdLen int) (IDemux, []int32, error)
 	GetDemuxCaps(ctx context.Context) (DemuxCapabilities, error)
 	OpenDescrambler(ctx context.Context) (IDescrambler, error)
 	GetFrontendInfo(ctx context.Context, frontendId int32) (FrontendInfo, error)
 	GetLnbIds(ctx context.Context) ([]int32, error)
 	OpenLnbById(ctx context.Context, lnbId int32) (ILnb, error)
-	OpenLnbByName(ctx context.Context, lnbName string, lnbId *[]int32) (ILnb, error)
+	OpenLnbByName(ctx context.Context, lnbName string, lnbIdLen int) (ILnb, []int32, error)
 	SetLna(ctx context.Context, bEnable bool) error
 	SetMaxNumberOfFrontends(ctx context.Context, frontendType FrontendType, maxNumber int32) error
 	GetMaxNumberOfFrontends(ctx context.Context, frontendType FrontendType) (int32, error)
@@ -225,11 +225,8 @@ func (p *TunerProxy) OpenFrontendById(
 
 func (p *TunerProxy) OpenDemux(
 	ctx context.Context,
-	demuxId *[]int32,
-) (_result IDemux, _err error) {
-	if demuxId == nil {
-		return _result, fmt.Errorf("%s: nil demuxId destination", DescriptorITuner+"."+MethodITunerOpenDemux)
-	}
+	demuxIdLen int,
+) (_result IDemux, _outDemuxId []int32, _err error) {
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -248,24 +245,24 @@ func (p *TunerProxy) OpenDemux(
 	}
 	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteInt32(int32(len((*demuxId))))
+		_data.WriteInt32(int32(demuxIdLen))
 	} else {
 		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITuner+"."+MethodITunerOpenDemux, _di, _err)
+					return _result, _outDemuxId, fmt.Errorf("%s: device parameter %d: %w", DescriptorITuner+"."+MethodITunerOpenDemux, _di, _err)
 				}
 			case 0:
-				_data.WriteInt32(int32(len((*demuxId))))
+				_data.WriteInt32(int32(demuxIdLen))
 			}
 		}
 	}
 
 	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorITuner, MethodITunerOpenDemux, TransactionITunerOpenDemux)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITuner, MethodITunerOpenDemux, _err)
+		return _result, _outDemuxId, fmt.Errorf("resolving %s.%s: %w", DescriptorITuner, MethodITunerOpenDemux, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
@@ -278,10 +275,10 @@ func (p *TunerProxy) OpenDemux(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _result, _outDemuxId, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITuner+"."+MethodITunerOpenDemux)
+		return _result, _outDemuxId, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITuner+"."+MethodITunerOpenDemux)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -293,12 +290,12 @@ func (p *TunerProxy) OpenDemux(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _result, _outDemuxId, _err
 	}
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _result, _outDemuxId, _err
 	}
 	if _binder != nil {
 		_result = NewDemuxProxy(_binder)
@@ -306,21 +303,21 @@ func (p *TunerProxy) OpenDemux(
 	if _paramMap == nil {
 		_outCount0, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _err
+			return _result, _outDemuxId, _err
 		}
 		if _outCount0 > 1000000 {
-			return _result, fmt.Errorf("array count too large: %d", _outCount0)
+			return _result, _outDemuxId, fmt.Errorf("array count too large: %d", _outCount0)
 		}
 		if _outCount0 >= 0 {
-			(*demuxId) = make([]int32, _outCount0)
+			_outDemuxId = make([]int32, _outCount0)
 			for _i := int32(0); _i < _outCount0; _i++ {
-				(*demuxId)[_i], _err = _reply.ReadInt32()
+				_outDemuxId[_i], _err = _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _result, _outDemuxId, _err
 				}
 			}
 		} else {
-			(*demuxId) = nil
+			_outDemuxId = nil
 		}
 	} else {
 		for _, _pi := range _paramMap {
@@ -328,27 +325,27 @@ func (p *TunerProxy) OpenDemux(
 			case 0:
 				_outCount1, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _result, _outDemuxId, _err
 				}
 				if _outCount1 > 1000000 {
-					return _result, fmt.Errorf("array count too large: %d", _outCount1)
+					return _result, _outDemuxId, fmt.Errorf("array count too large: %d", _outCount1)
 				}
 				if _outCount1 >= 0 {
-					(*demuxId) = make([]int32, _outCount1)
+					_outDemuxId = make([]int32, _outCount1)
 					for _i := int32(0); _i < _outCount1; _i++ {
-						(*demuxId)[_i], _err = _reply.ReadInt32()
+						_outDemuxId[_i], _err = _reply.ReadInt32()
 						if _err != nil {
-							return _result, _err
+							return _result, _outDemuxId, _err
 						}
 					}
 				} else {
-					(*demuxId) = nil
+					_outDemuxId = nil
 				}
 			}
 		}
 	}
 
-	return _result, nil
+	return _result, _outDemuxId, nil
 }
 
 func (p *TunerProxy) GetDemuxCaps(
@@ -671,11 +668,8 @@ func (p *TunerProxy) OpenLnbById(
 func (p *TunerProxy) OpenLnbByName(
 	ctx context.Context,
 	lnbName string,
-	lnbId *[]int32,
-) (_result ILnb, _err error) {
-	if lnbId == nil {
-		return _result, fmt.Errorf("%s: nil lnbId destination", DescriptorITuner+"."+MethodITunerOpenLnbByName)
-	}
+	lnbIdLen int,
+) (_result ILnb, _outLnbId []int32, _err error) {
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -696,26 +690,26 @@ func (p *TunerProxy) OpenLnbByName(
 	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(lnbName)
-		_data.WriteInt32(int32(len((*lnbId))))
+		_data.WriteInt32(int32(lnbIdLen))
 	} else {
 		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITuner+"."+MethodITunerOpenLnbByName, _di, _err)
+					return _result, _outLnbId, fmt.Errorf("%s: device parameter %d: %w", DescriptorITuner+"."+MethodITunerOpenLnbByName, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(lnbName)
 			case 1:
-				_data.WriteInt32(int32(len((*lnbId))))
+				_data.WriteInt32(int32(lnbIdLen))
 			}
 		}
 	}
 
 	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorITuner, MethodITunerOpenLnbByName, TransactionITunerOpenLnbByName)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITuner, MethodITunerOpenLnbByName, _err)
+		return _result, _outLnbId, fmt.Errorf("resolving %s.%s: %w", DescriptorITuner, MethodITunerOpenLnbByName, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
@@ -728,10 +722,10 @@ func (p *TunerProxy) OpenLnbByName(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _result, _outLnbId, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITuner+"."+MethodITunerOpenLnbByName)
+		return _result, _outLnbId, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITuner+"."+MethodITunerOpenLnbByName)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -743,12 +737,12 @@ func (p *TunerProxy) OpenLnbByName(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _result, _outLnbId, _err
 	}
 
 	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
-		return _result, _err
+		return _result, _outLnbId, _err
 	}
 	if _binder != nil {
 		_result = NewLnbProxy(_binder)
@@ -756,21 +750,21 @@ func (p *TunerProxy) OpenLnbByName(
 	if _paramMap == nil {
 		_outCount0, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _err
+			return _result, _outLnbId, _err
 		}
 		if _outCount0 > 1000000 {
-			return _result, fmt.Errorf("array count too large: %d", _outCount0)
+			return _result, _outLnbId, fmt.Errorf("array count too large: %d", _outCount0)
 		}
 		if _outCount0 >= 0 {
-			(*lnbId) = make([]int32, _outCount0)
+			_outLnbId = make([]int32, _outCount0)
 			for _i := int32(0); _i < _outCount0; _i++ {
-				(*lnbId)[_i], _err = _reply.ReadInt32()
+				_outLnbId[_i], _err = _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _result, _outLnbId, _err
 				}
 			}
 		} else {
-			(*lnbId) = nil
+			_outLnbId = nil
 		}
 	} else {
 		for _, _pi := range _paramMap {
@@ -778,27 +772,27 @@ func (p *TunerProxy) OpenLnbByName(
 			case 1:
 				_outCount1, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _result, _outLnbId, _err
 				}
 				if _outCount1 > 1000000 {
-					return _result, fmt.Errorf("array count too large: %d", _outCount1)
+					return _result, _outLnbId, fmt.Errorf("array count too large: %d", _outCount1)
 				}
 				if _outCount1 >= 0 {
-					(*lnbId) = make([]int32, _outCount1)
+					_outLnbId = make([]int32, _outCount1)
 					for _i := int32(0); _i < _outCount1; _i++ {
-						(*lnbId)[_i], _err = _reply.ReadInt32()
+						_outLnbId[_i], _err = _reply.ReadInt32()
 						if _err != nil {
-							return _result, _err
+							return _result, _outLnbId, _err
 						}
 					}
 				} else {
-					(*lnbId) = nil
+					_outLnbId = nil
 				}
 			}
 		}
 	}
 
-	return _result, nil
+	return _result, _outLnbId, nil
 }
 
 func (p *TunerProxy) SetLna(
@@ -1267,7 +1261,9 @@ func (s *TunerStub) OnTransaction(
 
 	switch code {
 	case TransactionITunerGetFrontendIds:
-		_result, _err := s.Impl.GetFrontendIds(ctx)
+		var _result []int32
+		var _err error
+		_result, _err = s.Impl.GetFrontendIds(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1286,7 +1282,8 @@ func (s *TunerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.OpenFrontendById(ctx, _arg_frontendId)
+		var _result IFrontend
+		_result, _err = s.Impl.OpenFrontendById(ctx, _arg_frontendId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1310,7 +1307,7 @@ func (s *TunerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITunerOpenDemux:
-		var _arg_demuxId []int32
+		var _arg_demuxIdLen int
 		{
 			_outLen, _err := _data.ReadInt32()
 			if _err != nil {
@@ -1319,11 +1316,12 @@ func (s *TunerStub) OnTransaction(
 			if _outLen > 1000000 {
 				return nil, fmt.Errorf("out array length too large: %d", _outLen)
 			}
-			if _outLen >= 0 {
-				_arg_demuxId = make([]int32, _outLen)
-			}
+			_arg_demuxIdLen = int(_outLen)
 		}
-		_result, _err := s.Impl.OpenDemux(ctx, &_arg_demuxId)
+		var _result IDemux
+		var _arg_demuxId []int32
+		var _err error
+		_result, _arg_demuxId, _err = s.Impl.OpenDemux(ctx, _arg_demuxIdLen)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1353,7 +1351,9 @@ func (s *TunerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITunerGetDemuxCaps:
-		_result, _err := s.Impl.GetDemuxCaps(ctx)
+		var _result DemuxCapabilities
+		var _err error
+		_result, _err = s.Impl.GetDemuxCaps(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1366,7 +1366,9 @@ func (s *TunerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionITunerOpenDescrambler:
-		_result, _err := s.Impl.OpenDescrambler(ctx)
+		var _result IDescrambler
+		var _err error
+		_result, _err = s.Impl.OpenDescrambler(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1394,7 +1396,8 @@ func (s *TunerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetFrontendInfo(ctx, _arg_frontendId)
+		var _result FrontendInfo
+		_result, _err = s.Impl.GetFrontendInfo(ctx, _arg_frontendId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1407,7 +1410,9 @@ func (s *TunerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionITunerGetLnbIds:
-		_result, _err := s.Impl.GetLnbIds(ctx)
+		var _result []int32
+		var _err error
+		_result, _err = s.Impl.GetLnbIds(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1426,7 +1431,8 @@ func (s *TunerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.OpenLnbById(ctx, _arg_lnbId)
+		var _result ILnb
+		_result, _err = s.Impl.OpenLnbById(ctx, _arg_lnbId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1454,7 +1460,7 @@ func (s *TunerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		var _arg_lnbId []int32
+		var _arg_lnbIdLen int
 		{
 			_outLen, _err := _data.ReadInt32()
 			if _err != nil {
@@ -1463,11 +1469,11 @@ func (s *TunerStub) OnTransaction(
 			if _outLen > 1000000 {
 				return nil, fmt.Errorf("out array length too large: %d", _outLen)
 			}
-			if _outLen >= 0 {
-				_arg_lnbId = make([]int32, _outLen)
-			}
+			_arg_lnbIdLen = int(_outLen)
 		}
-		_result, _err := s.Impl.OpenLnbByName(ctx, _arg_lnbName, &_arg_lnbId)
+		var _result ILnb
+		var _arg_lnbId []int32
+		_result, _arg_lnbId, _err = s.Impl.OpenLnbByName(ctx, _arg_lnbName, _arg_lnbIdLen)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1533,7 +1539,8 @@ func (s *TunerStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_frontendType := FrontendType(_raw_frontendType)
-		_result, _err := s.Impl.GetMaxNumberOfFrontends(ctx, _arg_frontendType)
+		var _result int32
+		_result, _err = s.Impl.GetMaxNumberOfFrontends(ctx, _arg_frontendType)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1543,7 +1550,9 @@ func (s *TunerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionITunerIsLnaSupported:
-		_result, _err := s.Impl.IsLnaSupported(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsLnaSupported(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1553,7 +1562,9 @@ func (s *TunerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionITunerGetDemuxIds:
-		_result, _err := s.Impl.GetDemuxIds(ctx)
+		var _result []int32
+		var _err error
+		_result, _err = s.Impl.GetDemuxIds(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1572,7 +1583,8 @@ func (s *TunerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.OpenDemuxById(ctx, _arg_demuxId)
+		var _result IDemux
+		_result, _err = s.Impl.OpenDemuxById(ctx, _arg_demuxId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1600,7 +1612,8 @@ func (s *TunerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetDemuxInfo(ctx, _arg_demuxId)
+		var _result DemuxInfo
+		_result, _err = s.Impl.GetDemuxInfo(ctx, _arg_demuxId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1623,13 +1636,13 @@ func (s *TunerStub) OnTransaction(
 type ITunerServer interface {
 	GetFrontendIds(ctx context.Context) ([]int32, error)
 	OpenFrontendById(ctx context.Context, frontendId int32) (IFrontend, error)
-	OpenDemux(ctx context.Context, demuxId *[]int32) (IDemux, error)
+	OpenDemux(ctx context.Context, demuxIdLen int) (IDemux, []int32, error)
 	GetDemuxCaps(ctx context.Context) (DemuxCapabilities, error)
 	OpenDescrambler(ctx context.Context) (IDescrambler, error)
 	GetFrontendInfo(ctx context.Context, frontendId int32) (FrontendInfo, error)
 	GetLnbIds(ctx context.Context) ([]int32, error)
 	OpenLnbById(ctx context.Context, lnbId int32) (ILnb, error)
-	OpenLnbByName(ctx context.Context, lnbName string, lnbId *[]int32) (ILnb, error)
+	OpenLnbByName(ctx context.Context, lnbName string, lnbIdLen int) (ILnb, []int32, error)
 	SetLna(ctx context.Context, bEnable bool) error
 	SetMaxNumberOfFrontends(ctx context.Context, frontendType FrontendType, maxNumber int32) error
 	GetMaxNumberOfFrontends(ctx context.Context, frontendType FrontendType) (int32, error)
@@ -1663,9 +1676,9 @@ func (w *tunerStubWrapper) OpenFrontendById(
 
 func (w *tunerStubWrapper) OpenDemux(
 	ctx context.Context,
-	demuxId *[]int32,
-) (IDemux, error) {
-	return w.impl.OpenDemux(ctx, demuxId)
+	demuxIdLen int,
+) (IDemux, []int32, error) {
+	return w.impl.OpenDemux(ctx, demuxIdLen)
 }
 
 func (w *tunerStubWrapper) GetDemuxCaps(
@@ -1703,9 +1716,9 @@ func (w *tunerStubWrapper) OpenLnbById(
 func (w *tunerStubWrapper) OpenLnbByName(
 	ctx context.Context,
 	lnbName string,
-	lnbId *[]int32,
-) (ILnb, error) {
-	return w.impl.OpenLnbByName(ctx, lnbName, lnbId)
+	lnbIdLen int,
+) (ILnb, []int32, error) {
+	return w.impl.OpenLnbByName(ctx, lnbName, lnbIdLen)
 }
 
 func (w *tunerStubWrapper) SetLna(

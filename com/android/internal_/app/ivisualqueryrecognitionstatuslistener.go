@@ -123,10 +123,12 @@ func (s *VisualQueryRecognitionStatusListenerStub) OnTransaction(
 
 	switch code {
 	case TransactionIVisualQueryRecognitionStatusListenerOnStartPerceiving:
-		_err := s.Impl.OnStartPerceiving(ctx)
+		var _err error
+		_err = s.Impl.OnStartPerceiving(ctx)
 		return nil, _err
 	case TransactionIVisualQueryRecognitionStatusListenerOnStopPerceiving:
-		_err := s.Impl.OnStopPerceiving(ctx)
+		var _err error
+		_err = s.Impl.OnStopPerceiving(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

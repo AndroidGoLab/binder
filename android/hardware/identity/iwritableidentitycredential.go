@@ -40,7 +40,7 @@ type IWritableIdentityCredential interface {
 	AddAccessControlProfile(ctx context.Context, id int32, readerCertificate Certificate, userAuthenticationRequired bool, timeoutMillis int64, secureUserId int64) (SecureAccessControlProfile, error)
 	BeginAddEntry(ctx context.Context, accessControlProfileIds []int32, nameSpace string, name string, entrySize int32) error
 	AddEntryValue(ctx context.Context, content []byte) ([]byte, error)
-	FinishAddingEntries(ctx context.Context, credentialData *[]byte, proofOfProvisioningSignature *[]byte) error
+	FinishAddingEntries(ctx context.Context, credentialDataLen int, proofOfProvisioningSignatureLen int) ([]byte, []byte, error)
 	SetExpectedProofOfProvisioningSize(ctx context.Context, expectedProofOfProvisioningSize int32) error
 	SetRemotelyProvisionedAttestationKey(ctx context.Context, attestationKeyBlob []byte, attestationCertificate []byte) error
 }
@@ -496,15 +496,9 @@ func (p *WritableIdentityCredentialProxy) AddEntryValue(
 
 func (p *WritableIdentityCredentialProxy) FinishAddingEntries(
 	ctx context.Context,
-	credentialData *[]byte,
-	proofOfProvisioningSignature *[]byte,
-) (_err error) {
-	if credentialData == nil {
-		return fmt.Errorf("%s: nil credentialData destination", DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialFinishAddingEntries)
-	}
-	if proofOfProvisioningSignature == nil {
-		return fmt.Errorf("%s: nil proofOfProvisioningSignature destination", DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialFinishAddingEntries)
-	}
+	credentialDataLen int,
+	proofOfProvisioningSignatureLen int,
+) (_outCredentialData []byte, _outProofOfProvisioningSignature []byte, _err error) {
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -519,27 +513,27 @@ func (p *WritableIdentityCredentialProxy) FinishAddingEntries(
 	}
 	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteInt32(int32(len((*credentialData))))
-		_data.WriteInt32(int32(len((*proofOfProvisioningSignature))))
+		_data.WriteInt32(int32(credentialDataLen))
+		_data.WriteInt32(int32(proofOfProvisioningSignatureLen))
 	} else {
 		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
-					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialFinishAddingEntries, _di, _err)
+					return _outCredentialData, _outProofOfProvisioningSignature, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialFinishAddingEntries, _di, _err)
 				}
 			case 0:
-				_data.WriteInt32(int32(len((*credentialData))))
+				_data.WriteInt32(int32(credentialDataLen))
 			case 1:
-				_data.WriteInt32(int32(len((*proofOfProvisioningSignature))))
+				_data.WriteInt32(int32(proofOfProvisioningSignatureLen))
 			}
 		}
 	}
 
 	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWritableIdentityCredential, MethodIWritableIdentityCredentialFinishAddingEntries, TransactionIWritableIdentityCredentialFinishAddingEntries)
 	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWritableIdentityCredential, MethodIWritableIdentityCredentialFinishAddingEntries, _err)
+		return _outCredentialData, _outProofOfProvisioningSignature, fmt.Errorf("resolving %s.%s: %w", DescriptorIWritableIdentityCredential, MethodIWritableIdentityCredentialFinishAddingEntries, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
@@ -552,42 +546,42 @@ func (p *WritableIdentityCredentialProxy) FinishAddingEntries(
 		}()
 	}
 	if _err != nil {
-		return _err
+		return _outCredentialData, _outProofOfProvisioningSignature, _err
 	}
 	if !_replyOwned {
-		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialFinishAddingEntries)
+		return _outCredentialData, _outProofOfProvisioningSignature, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialFinishAddingEntries)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _err
+		return _outCredentialData, _outProofOfProvisioningSignature, _err
 	}
 	if _paramMap == nil {
-		(*credentialData), _err = _reply.ReadByteArray()
+		_outCredentialData, _err = _reply.ReadByteArray()
 		if _err != nil {
-			return _err
+			return _outCredentialData, _outProofOfProvisioningSignature, _err
 		}
-		(*proofOfProvisioningSignature), _err = _reply.ReadByteArray()
+		_outProofOfProvisioningSignature, _err = _reply.ReadByteArray()
 		if _err != nil {
-			return _err
+			return _outCredentialData, _outProofOfProvisioningSignature, _err
 		}
 	} else {
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				(*credentialData), _err = _reply.ReadByteArray()
+				_outCredentialData, _err = _reply.ReadByteArray()
 				if _err != nil {
-					return _err
+					return _outCredentialData, _outProofOfProvisioningSignature, _err
 				}
 			case 1:
-				(*proofOfProvisioningSignature), _err = _reply.ReadByteArray()
+				_outProofOfProvisioningSignature, _err = _reply.ReadByteArray()
 				if _err != nil {
-					return _err
+					return _outCredentialData, _outProofOfProvisioningSignature, _err
 				}
 			}
 		}
 	}
 
-	return nil
+	return _outCredentialData, _outProofOfProvisioningSignature, nil
 }
 
 func (p *WritableIdentityCredentialProxy) SetExpectedProofOfProvisioningSize(
@@ -771,7 +765,9 @@ func (s *WritableIdentityCredentialStub) OnTransaction(
 			}
 			_arg_attestationChallenge = _bytes
 		}
-		_result, _err := s.Impl.GetAttestationCertificate(ctx, _arg_attestationApplicationId, _arg_attestationChallenge)
+		var _result []Certificate
+		var _err error
+		_result, _err = s.Impl.GetAttestationCertificate(ctx, _arg_attestationApplicationId, _arg_attestationChallenge)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -849,7 +845,8 @@ func (s *WritableIdentityCredentialStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.AddAccessControlProfile(ctx, _arg_id, _arg_readerCertificate, _arg_userAuthenticationRequired, _arg_timeoutMillis, _arg_secureUserId)
+		var _result SecureAccessControlProfile
+		_result, _err = s.Impl.AddAccessControlProfile(ctx, _arg_id, _arg_readerCertificate, _arg_userAuthenticationRequired, _arg_timeoutMillis, _arg_secureUserId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -910,7 +907,9 @@ func (s *WritableIdentityCredentialStub) OnTransaction(
 			}
 			_arg_content = _bytes
 		}
-		_result, _err := s.Impl.AddEntryValue(ctx, _arg_content)
+		var _result []byte
+		var _err error
+		_result, _err = s.Impl.AddEntryValue(ctx, _arg_content)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -924,33 +923,32 @@ func (s *WritableIdentityCredentialStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWritableIdentityCredentialFinishAddingEntries:
+		var _arg_credentialDataLen int
+		{
+			_outLen, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _outLen > 1000000 {
+				return nil, fmt.Errorf("out array length too large: %d", _outLen)
+			}
+			_arg_credentialDataLen = int(_outLen)
+		}
+		var _arg_proofOfProvisioningSignatureLen int
+		{
+			_outLen, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _outLen > 1000000 {
+				return nil, fmt.Errorf("out array length too large: %d", _outLen)
+			}
+			_arg_proofOfProvisioningSignatureLen = int(_outLen)
+		}
 		var _arg_credentialData []byte
-		{
-			_outLen, _err := _data.ReadInt32()
-			if _err != nil {
-				return nil, _err
-			}
-			if _outLen > 1000000 {
-				return nil, fmt.Errorf("out array length too large: %d", _outLen)
-			}
-			if _outLen >= 0 {
-				_arg_credentialData = make([]byte, _outLen)
-			}
-		}
 		var _arg_proofOfProvisioningSignature []byte
-		{
-			_outLen, _err := _data.ReadInt32()
-			if _err != nil {
-				return nil, _err
-			}
-			if _outLen > 1000000 {
-				return nil, fmt.Errorf("out array length too large: %d", _outLen)
-			}
-			if _outLen >= 0 {
-				_arg_proofOfProvisioningSignature = make([]byte, _outLen)
-			}
-		}
-		_err := s.Impl.FinishAddingEntries(ctx, &_arg_credentialData, &_arg_proofOfProvisioningSignature)
+		var _err error
+		_arg_credentialData, _arg_proofOfProvisioningSignature, _err = s.Impl.FinishAddingEntries(ctx, _arg_credentialDataLen, _arg_proofOfProvisioningSignatureLen)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -998,7 +996,8 @@ func (s *WritableIdentityCredentialStub) OnTransaction(
 			}
 			_arg_attestationCertificate = _bytes
 		}
-		_err := s.Impl.SetRemotelyProvisionedAttestationKey(ctx, _arg_attestationKeyBlob, _arg_attestationCertificate)
+		var _err error
+		_err = s.Impl.SetRemotelyProvisionedAttestationKey(ctx, _arg_attestationKeyBlob, _arg_attestationCertificate)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1020,7 +1019,7 @@ type IWritableIdentityCredentialServer interface {
 	AddAccessControlProfile(ctx context.Context, id int32, readerCertificate Certificate, userAuthenticationRequired bool, timeoutMillis int64, secureUserId int64) (SecureAccessControlProfile, error)
 	BeginAddEntry(ctx context.Context, accessControlProfileIds []int32, nameSpace string, name string, entrySize int32) error
 	AddEntryValue(ctx context.Context, content []byte) ([]byte, error)
-	FinishAddingEntries(ctx context.Context, credentialData *[]byte, proofOfProvisioningSignature *[]byte) error
+	FinishAddingEntries(ctx context.Context, credentialDataLen int, proofOfProvisioningSignatureLen int) ([]byte, []byte, error)
 	SetExpectedProofOfProvisioningSize(ctx context.Context, expectedProofOfProvisioningSize int32) error
 	SetRemotelyProvisionedAttestationKey(ctx context.Context, attestationKeyBlob []byte, attestationCertificate []byte) error
 }
@@ -1080,10 +1079,10 @@ func (w *writableIdentityCredentialStubWrapper) AddEntryValue(
 
 func (w *writableIdentityCredentialStubWrapper) FinishAddingEntries(
 	ctx context.Context,
-	credentialData *[]byte,
-	proofOfProvisioningSignature *[]byte,
-) error {
-	return w.impl.FinishAddingEntries(ctx, credentialData, proofOfProvisioningSignature)
+	credentialDataLen int,
+	proofOfProvisioningSignatureLen int,
+) ([]byte, []byte, error) {
+	return w.impl.FinishAddingEntries(ctx, credentialDataLen, proofOfProvisioningSignatureLen)
 }
 
 func (w *writableIdentityCredentialStubWrapper) SetExpectedProofOfProvisioningSize(

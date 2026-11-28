@@ -342,7 +342,9 @@ func (s *RadioServiceStub) OnTransaction(
 
 	switch code {
 	case TransactionIRadioServiceListModules:
-		_result, _err := s.Impl.ListModules(ctx)
+		var _result []RadioManagerModuleProperties
+		var _err error
+		_result, _err = s.Impl.ListModules(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -392,7 +394,8 @@ func (s *RadioServiceStub) OnTransaction(
 				_arg_callback = NewTunerCallbackProxy(_callbackBinder)
 			}
 		}
-		_result, _err := s.Impl.OpenTuner(ctx, _arg_moduleId, _arg_bandConfig, _arg_withAudio, _arg_callback)
+		var _result ITuner
+		_result, _err = s.Impl.OpenTuner(ctx, _arg_moduleId, _arg_bandConfig, _arg_withAudio, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -445,7 +448,9 @@ func (s *RadioServiceStub) OnTransaction(
 				_arg_listener = NewAnnouncementListenerProxy(_listenerBinder)
 			}
 		}
-		_result, _err := s.Impl.AddAnnouncementListener(ctx, _arg_enabledTypes, _arg_listener)
+		var _result ICloseHandle
+		var _err error
+		_result, _err = s.Impl.AddAnnouncementListener(ctx, _arg_enabledTypes, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

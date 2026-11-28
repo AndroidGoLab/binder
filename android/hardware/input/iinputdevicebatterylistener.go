@@ -131,7 +131,8 @@ func (s *InputDeviceBatteryListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnBatteryStateChanged(ctx, _arg_batteryState)
+		var _err error
+		_err = s.Impl.OnBatteryStateChanged(ctx, _arg_batteryState)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

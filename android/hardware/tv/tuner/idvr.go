@@ -38,7 +38,7 @@ const (
 
 type IDvr interface {
 	AsBinder() binder.IBinder
-	GetQueueDesc(ctx context.Context, queue *fmq.MQDescriptor) error
+	GetQueueDesc(ctx context.Context) (fmq.MQDescriptor, error)
 	Configure(ctx context.Context, settings DvrSettings) error
 	AttachFilter(ctx context.Context, filter IFilter) error
 	DetachFilter(ctx context.Context, filter IFilter) error
@@ -67,11 +67,7 @@ var _ IDvr = (*DvrProxy)(nil)
 
 func (p *DvrProxy) GetQueueDesc(
 	ctx context.Context,
-	queue *fmq.MQDescriptor,
-) (_err error) {
-	if queue == nil {
-		return fmt.Errorf("%s: nil queue destination", DescriptorIDvr+"."+MethodIDvrGetQueueDesc)
-	}
+) (_outQueue fmq.MQDescriptor, _err error) {
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -91,7 +87,7 @@ func (p *DvrProxy) GetQueueDesc(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
-					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDvr+"."+MethodIDvrGetQueueDesc, _di, _err)
+					return _outQueue, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDvr+"."+MethodIDvrGetQueueDesc, _di, _err)
 				}
 			case 0:
 			}
@@ -100,7 +96,7 @@ func (p *DvrProxy) GetQueueDesc(
 
 	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDvr, MethodIDvrGetQueueDesc, TransactionIDvrGetQueueDesc)
 	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDvr, MethodIDvrGetQueueDesc, _err)
+		return _outQueue, fmt.Errorf("resolving %s.%s: %w", DescriptorIDvr, MethodIDvrGetQueueDesc, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
@@ -113,24 +109,24 @@ func (p *DvrProxy) GetQueueDesc(
 		}()
 	}
 	if _err != nil {
-		return _err
+		return _outQueue, _err
 	}
 	if !_replyOwned {
-		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDvr+"."+MethodIDvrGetQueueDesc)
+		return _outQueue, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDvr+"."+MethodIDvrGetQueueDesc)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _err
+		return _outQueue, _err
 	}
 	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _err
+				return _outQueue, _err
 			}
 			if _nullInd != 0 {
-				if _err = (*queue).UnmarshalParcel(_reply); _err != nil {
-					return _err
+				if _err = _outQueue.UnmarshalParcel(_reply); _err != nil {
+					return _outQueue, _err
 				}
 			}
 		}
@@ -141,11 +137,11 @@ func (p *DvrProxy) GetQueueDesc(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _err
+						return _outQueue, _err
 					}
 					if _nullInd != 0 {
-						if _err = (*queue).UnmarshalParcel(_reply); _err != nil {
-							return _err
+						if _err = _outQueue.UnmarshalParcel(_reply); _err != nil {
+							return _outQueue, _err
 						}
 					}
 				}
@@ -153,7 +149,7 @@ func (p *DvrProxy) GetQueueDesc(
 		}
 	}
 
-	return nil
+	return _outQueue, nil
 }
 
 func (p *DvrProxy) Configure(
@@ -617,7 +613,8 @@ func (s *DvrStub) OnTransaction(
 	switch code {
 	case TransactionIDvrGetQueueDesc:
 		var _arg_queue fmq.MQDescriptor
-		_err := s.Impl.GetQueueDesc(ctx, &_arg_queue)
+		var _err error
+		_arg_queue, _err = s.Impl.GetQueueDesc(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -642,7 +639,8 @@ func (s *DvrStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.Configure(ctx, _arg_settings)
+		var _err error
+		_err = s.Impl.Configure(ctx, _arg_settings)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -661,7 +659,8 @@ func (s *DvrStub) OnTransaction(
 				_arg_filter = NewFilterProxy(_filterBinder)
 			}
 		}
-		_err := s.Impl.AttachFilter(ctx, _arg_filter)
+		var _err error
+		_err = s.Impl.AttachFilter(ctx, _arg_filter)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -692,7 +691,8 @@ func (s *DvrStub) OnTransaction(
 				_arg_filter = NewFilterProxy(_filterBinder)
 			}
 		}
-		_err := s.Impl.DetachFilter(ctx, _arg_filter)
+		var _err error
+		_err = s.Impl.DetachFilter(ctx, _arg_filter)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -713,7 +713,8 @@ func (s *DvrStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIDvrStart:
-		_err := s.Impl.Start(ctx)
+		var _err error
+		_err = s.Impl.Start(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -722,7 +723,8 @@ func (s *DvrStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDvrStop:
-		_err := s.Impl.Stop(ctx)
+		var _err error
+		_err = s.Impl.Stop(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -731,7 +733,8 @@ func (s *DvrStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDvrFlush:
-		_err := s.Impl.Flush(ctx)
+		var _err error
+		_err = s.Impl.Flush(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -740,7 +743,8 @@ func (s *DvrStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDvrClose:
-		_err := s.Impl.Close(ctx)
+		var _err error
+		_err = s.Impl.Close(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -770,7 +774,7 @@ func (s *DvrStub) OnTransaction(
 // provide to NewDvrStub. It contains only the business methods,
 // without AsBinder (which is provided by the stub itself).
 type IDvrServer interface {
-	GetQueueDesc(ctx context.Context, queue *fmq.MQDescriptor) error
+	GetQueueDesc(ctx context.Context) (fmq.MQDescriptor, error)
 	Configure(ctx context.Context, settings DvrSettings) error
 	AttachFilter(ctx context.Context, filter IFilter) error
 	DetachFilter(ctx context.Context, filter IFilter) error
@@ -792,9 +796,8 @@ func (w *dvrStubWrapper) AsBinder() binder.IBinder {
 
 func (w *dvrStubWrapper) GetQueueDesc(
 	ctx context.Context,
-	queue *fmq.MQDescriptor,
-) error {
-	return w.impl.GetQueueDesc(ctx, queue)
+) (fmq.MQDescriptor, error) {
+	return w.impl.GetQueueDesc(ctx)
 }
 
 func (w *dvrStubWrapper) Configure(

@@ -581,7 +581,8 @@ func (s *CameraProviderStub) OnTransaction(
 				_arg_callback = NewCameraProviderCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.SetCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.SetCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -602,7 +603,9 @@ func (s *CameraProviderStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionICameraProviderGetVendorTags:
-		_result, _err := s.Impl.GetVendorTags(ctx)
+		var _result []common.VendorTagSection
+		var _err error
+		_result, _err = s.Impl.GetVendorTags(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -620,7 +623,9 @@ func (s *CameraProviderStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionICameraProviderGetCameraIdList:
-		_result, _err := s.Impl.GetCameraIdList(ctx)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.GetCameraIdList(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -639,7 +644,8 @@ func (s *CameraProviderStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetCameraDeviceInterface(ctx, _arg_cameraDeviceName)
+		var _result device.ICameraDevice
+		_result, _err = s.Impl.GetCameraDeviceInterface(ctx, _arg_cameraDeviceName)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -676,7 +682,9 @@ func (s *CameraProviderStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionICameraProviderGetConcurrentCameraIds:
-		_result, _err := s.Impl.GetConcurrentCameraIds(ctx)
+		var _result []ConcurrentCameraIdCombination
+		var _err error
+		_result, _err = s.Impl.GetConcurrentCameraIds(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -718,7 +726,9 @@ func (s *CameraProviderStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.IsConcurrentStreamCombinationSupported(ctx, _arg_configs)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsConcurrentStreamCombinationSupported(ctx, _arg_configs)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

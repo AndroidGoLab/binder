@@ -417,7 +417,9 @@ func (s *ClientInterfaceStub) OnTransaction(
 
 	switch code {
 	case TransactionIClientInterfaceGetPacketCounters:
-		_result, _err := s.Impl.GetPacketCounters(ctx)
+		var _result []int32
+		var _err error
+		_result, _err = s.Impl.GetPacketCounters(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -432,7 +434,9 @@ func (s *ClientInterfaceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIClientInterfaceSignalPoll:
-		_result, _err := s.Impl.SignalPoll(ctx)
+		var _result []int32
+		var _err error
+		_result, _err = s.Impl.SignalPoll(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -447,7 +451,9 @@ func (s *ClientInterfaceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIClientInterfaceGetMacAddress:
-		_result, _err := s.Impl.GetMacAddress(ctx)
+		var _result []byte
+		var _err error
+		_result, _err = s.Impl.GetMacAddress(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -461,7 +467,9 @@ func (s *ClientInterfaceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIClientInterfaceGetInterfaceName:
-		_result, _err := s.Impl.GetInterfaceName(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetInterfaceName(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -471,7 +479,9 @@ func (s *ClientInterfaceStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIClientInterfaceGetWifiScannerImpl:
-		_result, _err := s.Impl.GetWifiScannerImpl(ctx)
+		var _result IWifiScannerImpl
+		var _err error
+		_result, _err = s.Impl.GetWifiScannerImpl(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

@@ -199,7 +199,8 @@ func (s *PackageDeleteObserver2Stub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnUserActionRequired(ctx, _arg_intent)
+		var _err error
+		_err = s.Impl.OnUserActionRequired(ctx, _arg_intent)
 		return nil, _err
 	case TransactionIPackageDeleteObserver2OnPackageDeleted:
 		_arg_packageName, _err := _data.ReadString16()

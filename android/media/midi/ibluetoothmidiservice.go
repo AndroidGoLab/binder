@@ -162,7 +162,9 @@ func (s *BluetoothMidiServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.AddBluetoothDevice(ctx, _arg_bluetoothDevice)
+		var _result binder.IBinder
+		var _err error
+		_result, _err = s.Impl.AddBluetoothDevice(ctx, _arg_bluetoothDevice)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

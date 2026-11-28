@@ -347,7 +347,9 @@ func (s *OemLockStub) OnTransaction(
 
 	switch code {
 	case TransactionIOemLockGetName:
-		_result, _err := s.Impl.GetName(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetName(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -357,7 +359,9 @@ func (s *OemLockStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIOemLockIsOemUnlockAllowedByCarrier:
-		_result, _err := s.Impl.IsOemUnlockAllowedByCarrier(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsOemUnlockAllowedByCarrier(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -367,7 +371,9 @@ func (s *OemLockStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIOemLockIsOemUnlockAllowedByDevice:
-		_result, _err := s.Impl.IsOemUnlockAllowedByDevice(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsOemUnlockAllowedByDevice(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -389,7 +395,8 @@ func (s *OemLockStub) OnTransaction(
 			}
 			_arg_signature = _bytes
 		}
-		_result, _err := s.Impl.SetOemUnlockAllowedByCarrier(ctx, _arg_allowed, _arg_signature)
+		var _result OemLockSecureStatus
+		_result, _err = s.Impl.SetOemUnlockAllowedByCarrier(ctx, _arg_allowed, _arg_signature)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

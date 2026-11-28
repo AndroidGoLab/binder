@@ -549,7 +549,8 @@ func (s *StreamCommonStub) OnTransaction(
 
 	switch code {
 	case TransactionIStreamCommonClose:
-		_err := s.Impl.Close(ctx)
+		var _err error
+		_err = s.Impl.Close(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -558,7 +559,8 @@ func (s *StreamCommonStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStreamCommonPrepareToClose:
-		_err := s.Impl.PrepareToClose(ctx)
+		var _err error
+		_err = s.Impl.PrepareToClose(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -599,7 +601,9 @@ func (s *StreamCommonStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetVendorParameters(ctx, _arg_ids)
+		var _result []VendorParameter
+		var _err error
+		_result, _err = s.Impl.GetVendorParameters(ctx, _arg_ids)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -664,7 +668,8 @@ func (s *StreamCommonStub) OnTransaction(
 				_arg_effect = audioEffect.NewEffectProxy(_effectBinder)
 			}
 		}
-		_err := s.Impl.AddEffect(ctx, _arg_effect)
+		var _err error
+		_err = s.Impl.AddEffect(ctx, _arg_effect)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -695,7 +700,8 @@ func (s *StreamCommonStub) OnTransaction(
 				_arg_effect = audioEffect.NewEffectProxy(_effectBinder)
 			}
 		}
-		_err := s.Impl.RemoveEffect(ctx, _arg_effect)
+		var _err error
+		_err = s.Impl.RemoveEffect(ctx, _arg_effect)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

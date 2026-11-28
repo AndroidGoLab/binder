@@ -193,7 +193,8 @@ func (s *ImsEcbmStub) OnTransaction(
 				_arg_listener = NewImsEcbmListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.SetListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.SetListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -214,7 +215,8 @@ func (s *ImsEcbmStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsEcbmExitEmergencyCallbackMode:
-		_err := s.Impl.ExitEmergencyCallbackMode(ctx)
+		var _err error
+		_err = s.Impl.ExitEmergencyCallbackMode(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

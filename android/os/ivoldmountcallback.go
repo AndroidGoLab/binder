@@ -151,7 +151,8 @@ func (s *VoldMountCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.OnVolumeChecking(ctx, _arg_fuseFd, _arg_path, _arg_internalPath)
+		var _result bool
+		_result, _err = s.Impl.OnVolumeChecking(ctx, _arg_fuseFd, _arg_path, _arg_internalPath)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

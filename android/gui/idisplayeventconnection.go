@@ -29,7 +29,7 @@ const (
 
 type IDisplayEventConnection interface {
 	AsBinder() binder.IBinder
-	StealReceiveChannel(ctx context.Context, outChannel *BitTube) error
+	StealReceiveChannel(ctx context.Context) (BitTube, error)
 	SetVsyncRate(ctx context.Context, count int32) error
 	RequestNextVsync(ctx context.Context) error
 	GetLatestVsyncEventData(ctx context.Context) (ParcelableVsyncEventData, error)
@@ -54,11 +54,7 @@ var _ IDisplayEventConnection = (*DisplayEventConnectionProxy)(nil)
 
 func (p *DisplayEventConnectionProxy) StealReceiveChannel(
 	ctx context.Context,
-	outChannel *BitTube,
-) (_err error) {
-	if outChannel == nil {
-		return fmt.Errorf("%s: nil outChannel destination", DescriptorIDisplayEventConnection+"."+MethodIDisplayEventConnectionStealReceiveChannel)
-	}
+) (_outOutChannel BitTube, _err error) {
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -78,7 +74,7 @@ func (p *DisplayEventConnectionProxy) StealReceiveChannel(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
-					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDisplayEventConnection+"."+MethodIDisplayEventConnectionStealReceiveChannel, _di, _err)
+					return _outOutChannel, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDisplayEventConnection+"."+MethodIDisplayEventConnectionStealReceiveChannel, _di, _err)
 				}
 			case 0:
 			}
@@ -87,7 +83,7 @@ func (p *DisplayEventConnectionProxy) StealReceiveChannel(
 
 	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayEventConnection, MethodIDisplayEventConnectionStealReceiveChannel)
 	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayEventConnection, MethodIDisplayEventConnectionStealReceiveChannel, _err)
+		return _outOutChannel, fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayEventConnection, MethodIDisplayEventConnectionStealReceiveChannel, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
@@ -100,24 +96,24 @@ func (p *DisplayEventConnectionProxy) StealReceiveChannel(
 		}()
 	}
 	if _err != nil {
-		return _err
+		return _outOutChannel, _err
 	}
 	if !_replyOwned {
-		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayEventConnection+"."+MethodIDisplayEventConnectionStealReceiveChannel)
+		return _outOutChannel, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDisplayEventConnection+"."+MethodIDisplayEventConnectionStealReceiveChannel)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _err
+		return _outOutChannel, _err
 	}
 	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _err
+				return _outOutChannel, _err
 			}
 			if _nullInd != 0 {
-				if _err = (*outChannel).UnmarshalParcel(_reply); _err != nil {
-					return _err
+				if _err = _outOutChannel.UnmarshalParcel(_reply); _err != nil {
+					return _outOutChannel, _err
 				}
 			}
 		}
@@ -128,11 +124,11 @@ func (p *DisplayEventConnectionProxy) StealReceiveChannel(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _err
+						return _outOutChannel, _err
 					}
 					if _nullInd != 0 {
-						if _err = (*outChannel).UnmarshalParcel(_reply); _err != nil {
-							return _err
+						if _err = _outOutChannel.UnmarshalParcel(_reply); _err != nil {
+							return _outOutChannel, _err
 						}
 					}
 				}
@@ -140,7 +136,7 @@ func (p *DisplayEventConnectionProxy) StealReceiveChannel(
 		}
 	}
 
-	return nil
+	return _outOutChannel, nil
 }
 
 func (p *DisplayEventConnectionProxy) SetVsyncRate(
@@ -354,7 +350,8 @@ func (s *DisplayEventConnectionStub) OnTransaction(
 	switch code {
 	case TransactionIDisplayEventConnectionStealReceiveChannel:
 		var _arg_outChannel BitTube
-		_err := s.Impl.StealReceiveChannel(ctx, &_arg_outChannel)
+		var _err error
+		_arg_outChannel, _err = s.Impl.StealReceiveChannel(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -380,10 +377,13 @@ func (s *DisplayEventConnectionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDisplayEventConnectionRequestNextVsync:
-		_err := s.Impl.RequestNextVsync(ctx)
+		var _err error
+		_err = s.Impl.RequestNextVsync(ctx)
 		return nil, _err
 	case TransactionIDisplayEventConnectionGetLatestVsyncEventData:
-		_result, _err := s.Impl.GetLatestVsyncEventData(ctx)
+		var _result ParcelableVsyncEventData
+		var _err error
+		_result, _err = s.Impl.GetLatestVsyncEventData(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -396,7 +396,9 @@ func (s *DisplayEventConnectionStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDisplayEventConnectionGetSchedulingPolicy:
-		_result, _err := s.Impl.GetSchedulingPolicy(ctx)
+		var _result SchedulingPolicy
+		var _err error
+		_result, _err = s.Impl.GetSchedulingPolicy(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -417,7 +419,7 @@ func (s *DisplayEventConnectionStub) OnTransaction(
 // provide to NewDisplayEventConnectionStub. It contains only the business methods,
 // without AsBinder (which is provided by the stub itself).
 type IDisplayEventConnectionServer interface {
-	StealReceiveChannel(ctx context.Context, outChannel *BitTube) error
+	StealReceiveChannel(ctx context.Context) (BitTube, error)
 	SetVsyncRate(ctx context.Context, count int32) error
 	RequestNextVsync(ctx context.Context) error
 	GetLatestVsyncEventData(ctx context.Context) (ParcelableVsyncEventData, error)
@@ -435,9 +437,8 @@ func (w *displayEventConnectionStubWrapper) AsBinder() binder.IBinder {
 
 func (w *displayEventConnectionStubWrapper) StealReceiveChannel(
 	ctx context.Context,
-	outChannel *BitTube,
-) error {
-	return w.impl.StealReceiveChannel(ctx, outChannel)
+) (BitTube, error) {
+	return w.impl.StealReceiveChannel(ctx)
 }
 
 func (w *displayEventConnectionStubWrapper) SetVsyncRate(

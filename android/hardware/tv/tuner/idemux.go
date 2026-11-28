@@ -728,7 +728,8 @@ func (s *DemuxStub) OnTransaction(
 				_arg_cb = NewFilterCallbackProxy(_cbBinder)
 			}
 		}
-		_result, _err := s.Impl.OpenFilter(ctx, _arg_type_, _arg_bufferSize, _arg_cb)
+		var _result IFilter
+		_result, _err = s.Impl.OpenFilter(ctx, _arg_type_, _arg_bufferSize, _arg_cb)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -752,7 +753,9 @@ func (s *DemuxStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIDemuxOpenTimeFilter:
-		_result, _err := s.Impl.OpenTimeFilter(ctx)
+		var _result ITimeFilter
+		var _err error
+		_result, _err = s.Impl.OpenTimeFilter(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -786,7 +789,9 @@ func (s *DemuxStub) OnTransaction(
 				_arg_filter = NewFilterProxy(_filterBinder)
 			}
 		}
-		_result, _err := s.Impl.GetAvSyncHwId(ctx, _arg_filter)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetAvSyncHwId(ctx, _arg_filter)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -812,7 +817,8 @@ func (s *DemuxStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAvSyncTime(ctx, _arg_avSyncHwId)
+		var _result int64
+		_result, _err = s.Impl.GetAvSyncTime(ctx, _arg_avSyncHwId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -822,7 +828,8 @@ func (s *DemuxStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIDemuxClose:
-		_err := s.Impl.Close(ctx)
+		var _err error
+		_err = s.Impl.Close(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -850,7 +857,8 @@ func (s *DemuxStub) OnTransaction(
 				_arg_cb = NewDvrCallbackProxy(_cbBinder)
 			}
 		}
-		_result, _err := s.Impl.OpenDvr(ctx, _arg_type_, _arg_bufferSize, _arg_cb)
+		var _result IDvr
+		_result, _err = s.Impl.OpenDvr(ctx, _arg_type_, _arg_bufferSize, _arg_cb)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -887,7 +895,8 @@ func (s *DemuxStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDemuxDisconnectCiCam:
-		_err := s.Impl.DisconnectCiCam(ctx)
+		var _err error
+		_err = s.Impl.DisconnectCiCam(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

@@ -92,7 +92,8 @@ func (s *WakeLockStub) OnTransaction(
 
 	switch code {
 	case TransactionIWakeLockRelease:
-		_err := s.Impl.Release(ctx)
+		var _err error
+		_err = s.Impl.Release(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

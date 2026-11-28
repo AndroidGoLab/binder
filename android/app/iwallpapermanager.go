@@ -92,11 +92,11 @@ const (
 
 type IWallpaperManager interface {
 	AsBinder() binder.IBinder
-	SetWallpaper(ctx context.Context, name string, screenOrientations []int32, crops []graphics.Rect, allowBackup bool, extras *os.Bundle, which int32, completion IWallpaperManagerCallback) (int32, error)
+	SetWallpaper(ctx context.Context, name string, screenOrientations []int32, crops []graphics.Rect, allowBackup bool, which int32, completion IWallpaperManagerCallback) (int32, os.Bundle, error)
 	SetWallpaperComponentChecked(ctx context.Context, name content.ComponentName, which int32) error
 	SetWallpaperComponent(ctx context.Context, name content.ComponentName) error
-	GetWallpaper(ctx context.Context, callingPkg string, cb IWallpaperManagerCallback, which int32, outParams *os.Bundle) (int32, error)
-	GetWallpaperWithFeature(ctx context.Context, callingPkg string, cb IWallpaperManagerCallback, which int32, outParams *os.Bundle, getCropped bool) (int32, error)
+	GetWallpaper(ctx context.Context, callingPkg string, cb IWallpaperManagerCallback, which int32) (int32, os.Bundle, error)
+	GetWallpaperWithFeature(ctx context.Context, callingPkg string, cb IWallpaperManagerCallback, which int32, getCropped bool) (int32, os.Bundle, error)
 	GetBitmapCrops(ctx context.Context, displaySizes []graphics.Point, which int32, originalBitmap bool) ([]any, error)
 	GetFutureBitmapCrops(ctx context.Context, bitmapSize graphics.Point, displaySizes []graphics.Point, screenOrientations []int32, crops []graphics.Rect) ([]any, error)
 	GetBitmapCrop(ctx context.Context, bitmapSize graphics.Point, screenOrientations []int32, crops []graphics.Rect) (graphics.Rect, error)
@@ -151,13 +151,9 @@ func (p *WallpaperManagerProxy) SetWallpaper(
 	screenOrientations []int32,
 	crops []graphics.Rect,
 	allowBackup bool,
-	extras *os.Bundle,
 	which int32,
 	completion IWallpaperManagerCallback,
-) (_result int32, _err error) {
-	if extras == nil {
-		return _result, fmt.Errorf("%s: nil extras destination", DescriptorIWallpaperManager+"."+MethodIWallpaperManagerSetWallpaper)
-	}
+) (_result int32, _outExtras os.Bundle, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -202,14 +198,14 @@ func (p *WallpaperManagerProxy) SetWallpaper(
 			for _, _item := range crops {
 				_data.WriteInt32(1)
 				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _result, _outExtras, _err
 				}
 			}
 		}
 		_data.WriteBool(allowBackup)
 		_data.WriteInt32(which)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(completion), p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _result, _outExtras, _err
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
@@ -218,7 +214,7 @@ func (p *WallpaperManagerProxy) SetWallpaper(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWallpaperManager+"."+MethodIWallpaperManagerSetWallpaper, _di, _err)
+					return _result, _outExtras, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWallpaperManager+"."+MethodIWallpaperManagerSetWallpaper, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(name)
@@ -241,7 +237,7 @@ func (p *WallpaperManagerProxy) SetWallpaper(
 					for _, _item := range crops {
 						_data.WriteInt32(1)
 						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
-							return _result, _err
+							return _result, _outExtras, _err
 						}
 					}
 				}
@@ -252,7 +248,7 @@ func (p *WallpaperManagerProxy) SetWallpaper(
 				_data.WriteInt32(which)
 			case 7:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(completion), p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _result, _outExtras, _err
 				}
 			case 8:
 				_data.WriteInt32(_identity.UserID)
@@ -262,7 +258,7 @@ func (p *WallpaperManagerProxy) SetWallpaper(
 
 	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWallpaperManager, MethodIWallpaperManagerSetWallpaper)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWallpaperManager, MethodIWallpaperManagerSetWallpaper, _err)
+		return _result, _outExtras, fmt.Errorf("resolving %s.%s: %w", DescriptorIWallpaperManager, MethodIWallpaperManagerSetWallpaper, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
@@ -275,10 +271,10 @@ func (p *WallpaperManagerProxy) SetWallpaper(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _result, _outExtras, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWallpaperManager+"."+MethodIWallpaperManagerSetWallpaper)
+		return _result, _outExtras, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWallpaperManager+"."+MethodIWallpaperManagerSetWallpaper)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -290,22 +286,22 @@ func (p *WallpaperManagerProxy) SetWallpaper(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _result, _outExtras, _err
 	}
 
 	_result, _err = _reply.ReadParcelFileDescriptor()
 	if _err != nil {
-		return _result, _err
+		return _result, _outExtras, _err
 	}
 	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _result, _outExtras, _err
 			}
 			if _nullInd != 0 {
-				if _err = (*extras).UnmarshalParcel(_reply); _err != nil {
-					return _result, _err
+				if _err = _outExtras.UnmarshalParcel(_reply); _err != nil {
+					return _result, _outExtras, _err
 				}
 			}
 		}
@@ -316,11 +312,11 @@ func (p *WallpaperManagerProxy) SetWallpaper(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _result, _err
+						return _result, _outExtras, _err
 					}
 					if _nullInd != 0 {
-						if _err = (*extras).UnmarshalParcel(_reply); _err != nil {
-							return _result, _err
+						if _err = _outExtras.UnmarshalParcel(_reply); _err != nil {
+							return _result, _outExtras, _err
 						}
 					}
 				}
@@ -328,7 +324,7 @@ func (p *WallpaperManagerProxy) SetWallpaper(
 		}
 	}
 
-	return _result, nil
+	return _result, _outExtras, nil
 }
 
 func (p *WallpaperManagerProxy) SetWallpaperComponentChecked(
@@ -482,11 +478,7 @@ func (p *WallpaperManagerProxy) GetWallpaper(
 	callingPkg string,
 	cb IWallpaperManagerCallback,
 	which int32,
-	outParams *os.Bundle,
-) (_result int32, _err error) {
-	if outParams == nil {
-		return _result, fmt.Errorf("%s: nil outParams destination", DescriptorIWallpaperManager+"."+MethodIWallpaperManagerGetWallpaper)
-	}
+) (_result int32, _outOutParams os.Bundle, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -512,7 +504,7 @@ func (p *WallpaperManagerProxy) GetWallpaper(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callingPkg)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(cb), p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _result, _outOutParams, _err
 		}
 		_data.WriteInt32(which)
 		_data.WriteInt32(_identity.UserID)
@@ -522,13 +514,13 @@ func (p *WallpaperManagerProxy) GetWallpaper(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWallpaperManager+"."+MethodIWallpaperManagerGetWallpaper, _di, _err)
+					return _result, _outOutParams, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWallpaperManager+"."+MethodIWallpaperManagerGetWallpaper, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(callingPkg)
 			case 1:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(cb), p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _result, _outOutParams, _err
 				}
 			case 2:
 				_data.WriteInt32(which)
@@ -541,7 +533,7 @@ func (p *WallpaperManagerProxy) GetWallpaper(
 
 	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWallpaperManager, MethodIWallpaperManagerGetWallpaper)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWallpaperManager, MethodIWallpaperManagerGetWallpaper, _err)
+		return _result, _outOutParams, fmt.Errorf("resolving %s.%s: %w", DescriptorIWallpaperManager, MethodIWallpaperManagerGetWallpaper, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
@@ -554,10 +546,10 @@ func (p *WallpaperManagerProxy) GetWallpaper(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _result, _outOutParams, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWallpaperManager+"."+MethodIWallpaperManagerGetWallpaper)
+		return _result, _outOutParams, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWallpaperManager+"."+MethodIWallpaperManagerGetWallpaper)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -569,22 +561,22 @@ func (p *WallpaperManagerProxy) GetWallpaper(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _result, _outOutParams, _err
 	}
 
 	_result, _err = _reply.ReadParcelFileDescriptor()
 	if _err != nil {
-		return _result, _err
+		return _result, _outOutParams, _err
 	}
 	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _result, _outOutParams, _err
 			}
 			if _nullInd != 0 {
-				if _err = (*outParams).UnmarshalParcel(_reply); _err != nil {
-					return _result, _err
+				if _err = _outOutParams.UnmarshalParcel(_reply); _err != nil {
+					return _result, _outOutParams, _err
 				}
 			}
 		}
@@ -595,11 +587,11 @@ func (p *WallpaperManagerProxy) GetWallpaper(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _result, _err
+						return _result, _outOutParams, _err
 					}
 					if _nullInd != 0 {
-						if _err = (*outParams).UnmarshalParcel(_reply); _err != nil {
-							return _result, _err
+						if _err = _outOutParams.UnmarshalParcel(_reply); _err != nil {
+							return _result, _outOutParams, _err
 						}
 					}
 				}
@@ -607,7 +599,7 @@ func (p *WallpaperManagerProxy) GetWallpaper(
 		}
 	}
 
-	return _result, nil
+	return _result, _outOutParams, nil
 }
 
 func (p *WallpaperManagerProxy) GetWallpaperWithFeature(
@@ -615,12 +607,8 @@ func (p *WallpaperManagerProxy) GetWallpaperWithFeature(
 	callingPkg string,
 	cb IWallpaperManagerCallback,
 	which int32,
-	outParams *os.Bundle,
 	getCropped bool,
-) (_result int32, _err error) {
-	if outParams == nil {
-		return _result, fmt.Errorf("%s: nil outParams destination", DescriptorIWallpaperManager+"."+MethodIWallpaperManagerGetWallpaperWithFeature)
-	}
+) (_result int32, _outOutParams os.Bundle, _err error) {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -649,7 +637,7 @@ func (p *WallpaperManagerProxy) GetWallpaperWithFeature(
 		_data.WriteString16(callingPkg)
 		_data.WriteString16(_identity.AttributionTag)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(cb), p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _result, _outOutParams, _err
 		}
 		_data.WriteInt32(which)
 		_data.WriteInt32(_identity.UserID)
@@ -660,7 +648,7 @@ func (p *WallpaperManagerProxy) GetWallpaperWithFeature(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWallpaperManager+"."+MethodIWallpaperManagerGetWallpaperWithFeature, _di, _err)
+					return _result, _outOutParams, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWallpaperManager+"."+MethodIWallpaperManagerGetWallpaperWithFeature, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(callingPkg)
@@ -668,7 +656,7 @@ func (p *WallpaperManagerProxy) GetWallpaperWithFeature(
 				_data.WriteString16(_identity.AttributionTag)
 			case 2:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(cb), p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _result, _outOutParams, _err
 				}
 			case 3:
 				_data.WriteInt32(which)
@@ -683,7 +671,7 @@ func (p *WallpaperManagerProxy) GetWallpaperWithFeature(
 
 	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWallpaperManager, MethodIWallpaperManagerGetWallpaperWithFeature)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWallpaperManager, MethodIWallpaperManagerGetWallpaperWithFeature, _err)
+		return _result, _outOutParams, fmt.Errorf("resolving %s.%s: %w", DescriptorIWallpaperManager, MethodIWallpaperManagerGetWallpaperWithFeature, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
@@ -696,10 +684,10 @@ func (p *WallpaperManagerProxy) GetWallpaperWithFeature(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _result, _outOutParams, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWallpaperManager+"."+MethodIWallpaperManagerGetWallpaperWithFeature)
+		return _result, _outOutParams, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWallpaperManager+"."+MethodIWallpaperManagerGetWallpaperWithFeature)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -711,22 +699,22 @@ func (p *WallpaperManagerProxy) GetWallpaperWithFeature(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _result, _outOutParams, _err
 	}
 
 	_result, _err = _reply.ReadParcelFileDescriptor()
 	if _err != nil {
-		return _result, _err
+		return _result, _outOutParams, _err
 	}
 	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _result, _outOutParams, _err
 			}
 			if _nullInd != 0 {
-				if _err = (*outParams).UnmarshalParcel(_reply); _err != nil {
-					return _result, _err
+				if _err = _outOutParams.UnmarshalParcel(_reply); _err != nil {
+					return _result, _outOutParams, _err
 				}
 			}
 		}
@@ -737,11 +725,11 @@ func (p *WallpaperManagerProxy) GetWallpaperWithFeature(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _result, _err
+						return _result, _outOutParams, _err
 					}
 					if _nullInd != 0 {
-						if _err = (*outParams).UnmarshalParcel(_reply); _err != nil {
-							return _result, _err
+						if _err = _outOutParams.UnmarshalParcel(_reply); _err != nil {
+							return _result, _outOutParams, _err
 						}
 					}
 				}
@@ -749,7 +737,7 @@ func (p *WallpaperManagerProxy) GetWallpaperWithFeature(
 		}
 	}
 
-	return _result, nil
+	return _result, _outOutParams, nil
 }
 
 func (p *WallpaperManagerProxy) GetBitmapCrops(
@@ -3115,7 +3103,6 @@ func (s *WallpaperManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		var _arg_extras os.Bundle
 		_arg_which, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -3133,7 +3120,9 @@ func (s *WallpaperManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetWallpaper(ctx, _arg_name, _arg_screenOrientations, _arg_crops, _arg_allowBackup, &_arg_extras, _arg_which, _arg_completion)
+		var _result int32
+		var _arg_extras os.Bundle
+		_result, _arg_extras, _err = s.Impl.SetWallpaper(ctx, _arg_name, _arg_screenOrientations, _arg_crops, _arg_allowBackup, _arg_which, _arg_completion)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3202,7 +3191,8 @@ func (s *WallpaperManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetWallpaperComponent(ctx, _arg_name)
+		var _err error
+		_err = s.Impl.SetWallpaperComponent(ctx, _arg_name)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3229,11 +3219,12 @@ func (s *WallpaperManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		var _arg_outParams os.Bundle
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetWallpaper(ctx, _arg_callingPkg, _arg_cb, _arg_which, &_arg_outParams)
+		var _result int32
+		var _arg_outParams os.Bundle
+		_result, _arg_outParams, _err = s.Impl.GetWallpaper(ctx, _arg_callingPkg, _arg_cb, _arg_which)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3280,7 +3271,6 @@ func (s *WallpaperManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		var _arg_outParams os.Bundle
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
@@ -3288,7 +3278,9 @@ func (s *WallpaperManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetWallpaperWithFeature(ctx, _arg_callingPkg, _arg_cb, _arg_which, &_arg_outParams, _arg_getCropped)
+		var _result int32
+		var _arg_outParams os.Bundle
+		_result, _arg_outParams, _err = s.Impl.GetWallpaperWithFeature(ctx, _arg_callingPkg, _arg_cb, _arg_which, _arg_getCropped)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3349,7 +3341,8 @@ func (s *WallpaperManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetBitmapCrops(ctx, _arg_displaySizes, _arg_which, _arg_originalBitmap)
+		var _result []any
+		_result, _err = s.Impl.GetBitmapCrops(ctx, _arg_displaySizes, _arg_which, _arg_originalBitmap)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3442,7 +3435,9 @@ func (s *WallpaperManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetFutureBitmapCrops(ctx, _arg_bitmapSize, _arg_displaySizes, _arg_screenOrientations, _arg_crops)
+		var _result []any
+		var _err error
+		_result, _err = s.Impl.GetFutureBitmapCrops(ctx, _arg_bitmapSize, _arg_displaySizes, _arg_screenOrientations, _arg_crops)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3511,7 +3506,9 @@ func (s *WallpaperManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetBitmapCrop(ctx, _arg_bitmapSize, _arg_screenOrientations, _arg_crops)
+		var _result graphics.Rect
+		var _err error
+		_result, _err = s.Impl.GetBitmapCrop(ctx, _arg_bitmapSize, _arg_screenOrientations, _arg_crops)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3531,7 +3528,8 @@ func (s *WallpaperManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetWallpaperIdForUser(ctx, _arg_which)
+		var _result int32
+		_result, _err = s.Impl.GetWallpaperIdForUser(ctx, _arg_which)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3544,7 +3542,9 @@ func (s *WallpaperManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetWallpaperInfo(ctx)
+		var _result WallpaperInfo
+		var _err error
+		_result, _err = s.Impl.GetWallpaperInfo(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3576,7 +3576,8 @@ func (s *WallpaperManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetWallpaperInfoWithFlags(ctx, _arg_which)
+		var _result WallpaperInfo
+		_result, _err = s.Impl.GetWallpaperInfoWithFlags(ctx, _arg_which)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3604,7 +3605,9 @@ func (s *WallpaperManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetWallpaperInfoFile(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetWallpaperInfoFile(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3637,7 +3640,8 @@ func (s *WallpaperManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.HasNamedWallpaper(ctx, _arg_name)
+		var _result bool
+		_result, _err = s.Impl.HasNamedWallpaper(ctx, _arg_name)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3675,7 +3679,8 @@ func (s *WallpaperManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetWidthHint(ctx, _arg_displayId)
+		var _result int32
+		_result, _err = s.Impl.GetWidthHint(ctx, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3689,7 +3694,8 @@ func (s *WallpaperManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetHeightHint(ctx, _arg_displayId)
+		var _result int32
+		_result, _err = s.Impl.GetHeightHint(ctx, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3727,7 +3733,9 @@ func (s *WallpaperManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWallpaperManagerGetName:
-		_result, _err := s.Impl.GetName(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetName(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3737,7 +3745,8 @@ func (s *WallpaperManagerStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIWallpaperManagerSettingsRestored:
-		_err := s.Impl.SettingsRestored(ctx)
+		var _err error
+		_err = s.Impl.SettingsRestored(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3749,7 +3758,9 @@ func (s *WallpaperManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsWallpaperSupported(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsWallpaperSupported(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3762,7 +3773,9 @@ func (s *WallpaperManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsSetWallpaperAllowed(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsSetWallpaperAllowed(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3779,7 +3792,8 @@ func (s *WallpaperManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsWallpaperBackupEligible(ctx, _arg_which)
+		var _result bool
+		_result, _err = s.Impl.IsWallpaperBackupEligible(ctx, _arg_which)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3800,7 +3814,8 @@ func (s *WallpaperManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetWallpaperColors(ctx, _arg_which, _arg_displayId)
+		var _result WallpaperColors
+		_result, _err = s.Impl.GetWallpaperColors(ctx, _arg_which, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4103,7 +4118,9 @@ func (s *WallpaperManagerStub) OnTransaction(
 		_err = s.Impl.SetWallpaperDimAmount(ctx, _arg_dimAmount)
 		return nil, _err
 	case TransactionIWallpaperManagerGetWallpaperDimAmount:
-		_result, _err := s.Impl.GetWallpaperDimAmount(ctx)
+		var _result float32
+		var _err error
+		_result, _err = s.Impl.GetWallpaperDimAmount(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4113,7 +4130,9 @@ func (s *WallpaperManagerStub) OnTransaction(
 		_reply.WriteFloat32(_result)
 		return _reply, nil
 	case TransactionIWallpaperManagerLockScreenWallpaperExists:
-		_result, _err := s.Impl.LockScreenWallpaperExists(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.LockScreenWallpaperExists(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4127,7 +4146,8 @@ func (s *WallpaperManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsStaticWallpaper(ctx, _arg_which)
+		var _result bool
+		_result, _err = s.Impl.IsStaticWallpaper(ctx, _arg_which)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4145,11 +4165,11 @@ func (s *WallpaperManagerStub) OnTransaction(
 // provide to NewWallpaperManagerStub. It contains only the business methods,
 // without AsBinder (which is provided by the stub itself).
 type IWallpaperManagerServer interface {
-	SetWallpaper(ctx context.Context, name string, screenOrientations []int32, crops []graphics.Rect, allowBackup bool, extras *os.Bundle, which int32, completion IWallpaperManagerCallback) (int32, error)
+	SetWallpaper(ctx context.Context, name string, screenOrientations []int32, crops []graphics.Rect, allowBackup bool, which int32, completion IWallpaperManagerCallback) (int32, os.Bundle, error)
 	SetWallpaperComponentChecked(ctx context.Context, name content.ComponentName, which int32) error
 	SetWallpaperComponent(ctx context.Context, name content.ComponentName) error
-	GetWallpaper(ctx context.Context, callingPkg string, cb IWallpaperManagerCallback, which int32, outParams *os.Bundle) (int32, error)
-	GetWallpaperWithFeature(ctx context.Context, callingPkg string, cb IWallpaperManagerCallback, which int32, outParams *os.Bundle, getCropped bool) (int32, error)
+	GetWallpaper(ctx context.Context, callingPkg string, cb IWallpaperManagerCallback, which int32) (int32, os.Bundle, error)
+	GetWallpaperWithFeature(ctx context.Context, callingPkg string, cb IWallpaperManagerCallback, which int32, getCropped bool) (int32, os.Bundle, error)
 	GetBitmapCrops(ctx context.Context, displaySizes []graphics.Point, which int32, originalBitmap bool) ([]any, error)
 	GetFutureBitmapCrops(ctx context.Context, bitmapSize graphics.Point, displaySizes []graphics.Point, screenOrientations []int32, crops []graphics.Rect) ([]any, error)
 	GetBitmapCrop(ctx context.Context, bitmapSize graphics.Point, screenOrientations []int32, crops []graphics.Rect) (graphics.Rect, error)
@@ -4197,11 +4217,10 @@ func (w *wallpaperManagerStubWrapper) SetWallpaper(
 	screenOrientations []int32,
 	crops []graphics.Rect,
 	allowBackup bool,
-	extras *os.Bundle,
 	which int32,
 	completion IWallpaperManagerCallback,
-) (int32, error) {
-	return w.impl.SetWallpaper(ctx, name, screenOrientations, crops, allowBackup, extras, which, completion)
+) (int32, os.Bundle, error) {
+	return w.impl.SetWallpaper(ctx, name, screenOrientations, crops, allowBackup, which, completion)
 }
 
 func (w *wallpaperManagerStubWrapper) SetWallpaperComponentChecked(
@@ -4224,9 +4243,8 @@ func (w *wallpaperManagerStubWrapper) GetWallpaper(
 	callingPkg string,
 	cb IWallpaperManagerCallback,
 	which int32,
-	outParams *os.Bundle,
-) (int32, error) {
-	return w.impl.GetWallpaper(ctx, callingPkg, cb, which, outParams)
+) (int32, os.Bundle, error) {
+	return w.impl.GetWallpaper(ctx, callingPkg, cb, which)
 }
 
 func (w *wallpaperManagerStubWrapper) GetWallpaperWithFeature(
@@ -4234,10 +4252,9 @@ func (w *wallpaperManagerStubWrapper) GetWallpaperWithFeature(
 	callingPkg string,
 	cb IWallpaperManagerCallback,
 	which int32,
-	outParams *os.Bundle,
 	getCropped bool,
-) (int32, error) {
-	return w.impl.GetWallpaperWithFeature(ctx, callingPkg, cb, which, outParams, getCropped)
+) (int32, os.Bundle, error) {
+	return w.impl.GetWallpaperWithFeature(ctx, callingPkg, cb, which, getCropped)
 }
 
 func (w *wallpaperManagerStubWrapper) GetBitmapCrops(

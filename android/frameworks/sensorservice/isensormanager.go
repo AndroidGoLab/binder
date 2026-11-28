@@ -499,7 +499,8 @@ func (s *SensorManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CreateAshmemDirectChannel(ctx, _arg_mem, _arg_size)
+		var _result IDirectReportChannel
+		_result, _err = s.Impl.CreateAshmemDirectChannel(ctx, _arg_mem, _arg_size)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -533,7 +534,9 @@ func (s *SensorManagerStub) OnTransaction(
 				_arg_callback = NewEventQueueCallbackProxy(_callbackBinder)
 			}
 		}
-		_result, _err := s.Impl.CreateEventQueue(ctx, _arg_callback)
+		var _result IEventQueue
+		var _err error
+		_result, _err = s.Impl.CreateEventQueue(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -565,7 +568,8 @@ func (s *SensorManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CreateGrallocDirectChannel(ctx, _arg_buffer, _arg_size)
+		var _result IDirectReportChannel
+		_result, _err = s.Impl.CreateGrallocDirectChannel(ctx, _arg_buffer, _arg_size)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -594,7 +598,8 @@ func (s *SensorManagerStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_type_ := sensors.SensorType(_raw_type_)
-		_result, _err := s.Impl.GetDefaultSensor(ctx, _arg_type_)
+		var _result sensors.SensorInfo
+		_result, _err = s.Impl.GetDefaultSensor(ctx, _arg_type_)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -607,7 +612,9 @@ func (s *SensorManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISensorManagerGetSensorList:
-		_result, _err := s.Impl.GetSensorList(ctx)
+		var _result []sensors.SensorInfo
+		var _err error
+		_result, _err = s.Impl.GetSensorList(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

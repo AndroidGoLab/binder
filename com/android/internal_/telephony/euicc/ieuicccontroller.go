@@ -1908,7 +1908,8 @@ func (s *EuiccControllerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetEid(ctx, _arg_cardId)
+		var _result string
+		_result, _err = s.Impl.GetEid(ctx, _arg_cardId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1922,7 +1923,8 @@ func (s *EuiccControllerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetOtaStatus(ctx, _arg_cardId)
+		var _result int32
+		_result, _err = s.Impl.GetOtaStatus(ctx, _arg_cardId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1986,7 +1988,8 @@ func (s *EuiccControllerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetEuiccInfo(ctx, _arg_cardId)
+		var _result telephonyEuicc.EuiccInfo
+		_result, _err = s.Impl.GetEuiccInfo(ctx, _arg_cardId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2208,7 +2211,8 @@ func (s *EuiccControllerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetSupportedCountries(ctx, _arg_isSupported)
+		var _result []string
+		_result, _err = s.Impl.GetSupportedCountries(ctx, _arg_isSupported)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2229,7 +2233,8 @@ func (s *EuiccControllerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsSupportedCountry(ctx, _arg_countryIso)
+		var _result bool
+		_result, _err = s.Impl.IsSupportedCountry(ctx, _arg_countryIso)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2250,7 +2255,8 @@ func (s *EuiccControllerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsSimPortAvailable(ctx, _arg_cardId, _arg_portIndex)
+		var _result bool
+		_result, _err = s.Impl.IsSimPortAvailable(ctx, _arg_cardId, _arg_portIndex)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2263,7 +2269,9 @@ func (s *EuiccControllerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.HasCarrierPrivilegesForPackageOnAnyPhone(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.HasCarrierPrivilegesForPackageOnAnyPhone(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2280,7 +2288,8 @@ func (s *EuiccControllerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsCompatChangeEnabled(ctx, _arg_changeId)
+		var _result bool
+		_result, _err = s.Impl.IsCompatChangeEnabled(ctx, _arg_changeId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2309,7 +2318,8 @@ func (s *EuiccControllerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetPsimConversionSupportedCarriers(ctx, _arg_carrierIds)
+		var _err error
+		_err = s.Impl.SetPsimConversionSupportedCarriers(ctx, _arg_carrierIds)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2322,7 +2332,8 @@ func (s *EuiccControllerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsPsimConversionSupported(ctx, _arg_carrierId)
+		var _result bool
+		_result, _err = s.Impl.IsPsimConversionSupported(ctx, _arg_carrierId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2339,7 +2350,8 @@ func (s *EuiccControllerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAvailableMemoryInBytes(ctx, _arg_cardId)
+		var _result int64
+		_result, _err = s.Impl.GetAvailableMemoryInBytes(ctx, _arg_cardId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

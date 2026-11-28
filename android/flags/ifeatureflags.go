@@ -595,7 +595,9 @@ func (s *FeatureFlagsStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.SyncFlags(ctx, _arg_flagList)
+		var _result []SyncableFlag
+		var _err error
+		_result, _err = s.Impl.SyncFlags(ctx, _arg_flagList)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -625,7 +627,8 @@ func (s *FeatureFlagsStub) OnTransaction(
 				_arg_callback = NewFeatureFlagsCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.RegisterCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.RegisterCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -656,7 +659,8 @@ func (s *FeatureFlagsStub) OnTransaction(
 				_arg_callback = NewFeatureFlagsCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.UnregisterCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.UnregisterCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -701,7 +705,9 @@ func (s *FeatureFlagsStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.QueryFlags(ctx, _arg_flagList)
+		var _result []SyncableFlag
+		var _err error
+		_result, _err = s.Impl.QueryFlags(ctx, _arg_flagList)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -733,7 +739,8 @@ func (s *FeatureFlagsStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OverrideFlag(ctx, _arg_flag)
+		var _err error
+		_err = s.Impl.OverrideFlag(ctx, _arg_flag)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -754,7 +761,8 @@ func (s *FeatureFlagsStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ResetFlag(ctx, _arg_flag)
+		var _err error
+		_err = s.Impl.ResetFlag(ctx, _arg_flag)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

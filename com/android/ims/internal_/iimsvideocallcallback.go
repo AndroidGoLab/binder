@@ -477,7 +477,8 @@ func (s *ImsVideoCallCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ReceiveSessionModifyRequest(ctx, _arg_videoProfile)
+		var _err error
+		_err = s.Impl.ReceiveSessionModifyRequest(ctx, _arg_videoProfile)
 		return nil, _err
 	case TransactionIImsVideoCallCallbackReceiveSessionModifyResponse:
 		_arg_status, _err := _data.ReadInt32()
@@ -548,7 +549,8 @@ func (s *ImsVideoCallCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ChangeCameraCapabilities(ctx, _arg_cameraCapabilities)
+		var _err error
+		_err = s.Impl.ChangeCameraCapabilities(ctx, _arg_cameraCapabilities)
 		return nil, _err
 	case TransactionIImsVideoCallCallbackChangeVideoQuality:
 		_arg_videoQuality, _err := _data.ReadInt32()

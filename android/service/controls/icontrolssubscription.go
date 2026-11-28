@@ -151,7 +151,8 @@ func (s *ControlsSubscriptionStub) OnTransaction(
 		_err = s.Impl.Request(ctx, _arg_n)
 		return nil, _err
 	case TransactionIControlsSubscriptionCancel:
-		_err := s.Impl.Cancel(ctx)
+		var _err error
+		_err = s.Impl.Cancel(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

@@ -247,7 +247,8 @@ func (s *AutofillWindowPresenterStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.Hide(ctx, _arg_transitionEpicenter)
+		var _err error
+		_err = s.Impl.Hide(ctx, _arg_transitionEpicenter)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

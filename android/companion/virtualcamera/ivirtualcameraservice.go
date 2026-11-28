@@ -342,7 +342,9 @@ func (s *VirtualCameraServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.RegisterCamera(ctx, _arg_token, _arg_configuration)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.RegisterCamera(ctx, _arg_token, _arg_configuration)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -372,7 +374,8 @@ func (s *VirtualCameraServiceStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_err := s.Impl.UnregisterCamera(ctx, _arg_token)
+		var _err error
+		_err = s.Impl.UnregisterCamera(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -401,7 +404,9 @@ func (s *VirtualCameraServiceStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_result, _err := s.Impl.GetCameraId(ctx, _arg_token)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetCameraId(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

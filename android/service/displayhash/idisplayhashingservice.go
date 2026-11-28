@@ -448,7 +448,8 @@ func (s *DisplayHashingServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.VerifyDisplayHash(ctx, _arg_salt, _arg_displayHash, _arg_callback)
+		var _err error
+		_err = s.Impl.VerifyDisplayHash(ctx, _arg_salt, _arg_displayHash, _arg_callback)
 		return nil, _err
 	case TransactionIDisplayHashingServiceGetDisplayHashAlgorithms:
 		var _arg_callback os.RemoteCallback
@@ -463,7 +464,8 @@ func (s *DisplayHashingServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.GetDisplayHashAlgorithms(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.GetDisplayHashAlgorithms(ctx, _arg_callback)
 		return nil, _err
 	case TransactionIDisplayHashingServiceGetIntervalBetweenRequestsMillis:
 		var _arg_callback os.RemoteCallback
@@ -478,7 +480,8 @@ func (s *DisplayHashingServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.GetIntervalBetweenRequestsMillis(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.GetIntervalBetweenRequestsMillis(ctx, _arg_callback)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

@@ -274,7 +274,9 @@ func (s *CarPowerPolicySystemNotificationStub) OnTransaction(
 
 	switch code {
 	case TransactionICarPowerPolicySystemNotificationNotifyCarServiceReady:
-		_result, _err := s.Impl.NotifyCarServiceReady(ctx)
+		var _result PolicyState
+		var _err error
+		_result, _err = s.Impl.NotifyCarServiceReady(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

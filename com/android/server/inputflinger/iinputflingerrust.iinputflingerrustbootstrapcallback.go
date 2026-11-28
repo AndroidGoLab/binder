@@ -151,7 +151,8 @@ func (s *InputFlingerRustIInputFlingerRustBootstrapCallbackStub) OnTransaction(
 				_arg_inputFlingerRust = NewInputFlingerRustProxy(_inputFlingerRustBinder)
 			}
 		}
-		_err := s.Impl.OnProvideInputFlingerRust(ctx, _arg_inputFlingerRust)
+		var _err error
+		_err = s.Impl.OnProvideInputFlingerRust(ctx, _arg_inputFlingerRust)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

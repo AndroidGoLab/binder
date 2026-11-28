@@ -131,7 +131,8 @@ func (s *StatsBootstrapAtomServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ReportBootstrapAtom(ctx, _arg_atom)
+		var _err error
+		_err = s.Impl.ReportBootstrapAtom(ctx, _arg_atom)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

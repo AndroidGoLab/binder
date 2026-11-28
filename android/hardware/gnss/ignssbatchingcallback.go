@@ -164,7 +164,8 @@ func (s *GnssBatchingCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.GnssLocationBatchCb(ctx, _arg_locations)
+		var _err error
+		_err = s.Impl.GnssLocationBatchCb(ctx, _arg_locations)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

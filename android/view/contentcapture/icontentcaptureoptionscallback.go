@@ -132,7 +132,8 @@ func (s *ContentCaptureOptionsCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetContentCaptureOptions(ctx, _arg_options)
+		var _err error
+		_err = s.Impl.SetContentCaptureOptions(ctx, _arg_options)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

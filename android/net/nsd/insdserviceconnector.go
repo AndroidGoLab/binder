@@ -909,7 +909,8 @@ func (s *NsdServiceConnectorStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINsdServiceConnectorStartDaemon:
-		_err := s.Impl.StartDaemon(ctx)
+		var _err error
+		_err = s.Impl.StartDaemon(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1020,7 +1021,8 @@ func (s *NsdServiceConnectorStub) OnTransaction(
 				_arg_cb = NewOffloadEngineProxy(_cbBinder)
 			}
 		}
-		_err := s.Impl.UnregisterOffloadEngine(ctx, _arg_cb)
+		var _err error
+		_err = s.Impl.UnregisterOffloadEngine(ctx, _arg_cb)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

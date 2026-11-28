@@ -539,16 +539,20 @@ func (s *PowerHintSessionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ReportActualWorkDuration(ctx, _arg_durations)
+		var _err error
+		_err = s.Impl.ReportActualWorkDuration(ctx, _arg_durations)
 		return nil, _err
 	case TransactionIPowerHintSessionPause:
-		_err := s.Impl.Pause(ctx)
+		var _err error
+		_err = s.Impl.Pause(ctx)
 		return nil, _err
 	case TransactionIPowerHintSessionResume:
-		_err := s.Impl.Resume(ctx)
+		var _err error
+		_err = s.Impl.Resume(ctx)
 		return nil, _err
 	case TransactionIPowerHintSessionClose:
-		_err := s.Impl.Close(ctx)
+		var _err error
+		_err = s.Impl.Close(ctx)
 		return nil, _err
 	case TransactionIPowerHintSessionSendHint:
 		_raw_hint, _err := _data.ReadInt32()
@@ -578,7 +582,8 @@ func (s *PowerHintSessionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetThreads(ctx, _arg_threadIds)
+		var _err error
+		_err = s.Impl.SetThreads(ctx, _arg_threadIds)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -599,7 +604,9 @@ func (s *PowerHintSessionStub) OnTransaction(
 		_err = s.Impl.SetMode(ctx, _arg_type_, _arg_enabled)
 		return nil, _err
 	case TransactionIPowerHintSessionGetSessionConfig:
-		_result, _err := s.Impl.GetSessionConfig(ctx)
+		var _result SessionConfig
+		var _err error
+		_result, _err = s.Impl.GetSessionConfig(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

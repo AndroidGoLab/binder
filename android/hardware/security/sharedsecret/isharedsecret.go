@@ -202,7 +202,9 @@ func (s *SharedSecretStub) OnTransaction(
 
 	switch code {
 	case TransactionISharedSecretGetSharedSecretParameters:
-		_result, _err := s.Impl.GetSharedSecretParameters(ctx)
+		var _result SharedSecretParameters
+		var _err error
+		_result, _err = s.Impl.GetSharedSecretParameters(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -239,7 +241,9 @@ func (s *SharedSecretStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.ComputeSharedSecret(ctx, _arg_params)
+		var _result []byte
+		var _err error
+		_result, _err = s.Impl.ComputeSharedSecret(ctx, _arg_params)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

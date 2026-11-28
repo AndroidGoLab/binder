@@ -179,7 +179,9 @@ func (s *DataVerifyStub) OnTransaction(
 			}
 			_arg_pdu = _bytes
 		}
-		_result, _err := s.Impl.VerifyData(ctx, _arg_pdu)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.VerifyData(ctx, _arg_pdu)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -189,7 +191,8 @@ func (s *DataVerifyStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIDataVerifyResetData:
-		_err := s.Impl.ResetData(ctx)
+		var _err error
+		_err = s.Impl.ResetData(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

@@ -337,7 +337,8 @@ func (s *HdmiRecordListenerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetOneTouchRecordSource(ctx, _arg_recorderAddress)
+		var _result []byte
+		_result, _err = s.Impl.GetOneTouchRecordSource(ctx, _arg_recorderAddress)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

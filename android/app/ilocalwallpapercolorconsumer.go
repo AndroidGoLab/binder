@@ -155,7 +155,8 @@ func (s *LocalWallpaperColorConsumerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnColorsChanged(ctx, _arg_area, _arg_colors)
+		var _err error
+		_err = s.Impl.OnColorsChanged(ctx, _arg_area, _arg_colors)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

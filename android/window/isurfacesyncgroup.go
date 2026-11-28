@@ -253,7 +253,8 @@ func (s *SurfaceSyncGroupStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.OnAddedToSyncGroup(ctx, _arg_parentSyncGroupToken, _arg_parentSyncGroupMerge)
+		var _result bool
+		_result, _err = s.Impl.OnAddedToSyncGroup(ctx, _arg_parentSyncGroupToken, _arg_parentSyncGroupMerge)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -289,7 +290,8 @@ func (s *SurfaceSyncGroupStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.AddToSync(ctx, _arg_surfaceSyncGroup, _arg_parentSyncGroupMerge)
+		var _result bool
+		_result, _err = s.Impl.AddToSync(ctx, _arg_surfaceSyncGroup, _arg_parentSyncGroupMerge)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

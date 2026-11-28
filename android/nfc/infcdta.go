@@ -468,7 +468,8 @@ func (s *NfcDtaStub) OnTransaction(
 
 	switch code {
 	case TransactionINfcDtaEnableDta:
-		_err := s.Impl.EnableDta(ctx)
+		var _err error
+		_err = s.Impl.EnableDta(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -477,7 +478,8 @@ func (s *NfcDtaStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINfcDtaDisableDta:
-		_err := s.Impl.DisableDta(ctx)
+		var _err error
+		_err = s.Impl.DisableDta(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -506,7 +508,8 @@ func (s *NfcDtaStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.EnableServer(ctx, _arg_serviceName, _arg_serviceSap, _arg_miu, _arg_rwSize, _arg_testCaseId)
+		var _result bool
+		_result, _err = s.Impl.EnableServer(ctx, _arg_serviceName, _arg_serviceSap, _arg_miu, _arg_rwSize, _arg_testCaseId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -516,7 +519,8 @@ func (s *NfcDtaStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINfcDtaDisableServer:
-		_err := s.Impl.DisableServer(ctx)
+		var _err error
+		_err = s.Impl.DisableServer(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -541,7 +545,8 @@ func (s *NfcDtaStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.EnableClient(ctx, _arg_serviceName, _arg_miu, _arg_rwSize, _arg_testCaseId)
+		var _result bool
+		_result, _err = s.Impl.EnableClient(ctx, _arg_serviceName, _arg_miu, _arg_rwSize, _arg_testCaseId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -551,7 +556,8 @@ func (s *NfcDtaStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINfcDtaDisableClient:
-		_err := s.Impl.DisableClient(ctx)
+		var _err error
+		_err = s.Impl.DisableClient(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -564,7 +570,8 @@ func (s *NfcDtaStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.RegisterMessageService(ctx, _arg_msgServiceName)
+		var _result bool
+		_result, _err = s.Impl.RegisterMessageService(ctx, _arg_msgServiceName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

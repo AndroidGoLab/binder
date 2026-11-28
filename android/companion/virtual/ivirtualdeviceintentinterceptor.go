@@ -137,7 +137,8 @@ func (s *VirtualDeviceIntentInterceptorStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnIntentIntercepted(ctx, _arg_intent)
+		var _err error
+		_err = s.Impl.OnIntentIntercepted(ctx, _arg_intent)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

@@ -4361,7 +4361,9 @@ func (s *AccountManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetPassword(ctx, _arg_account)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetPassword(ctx, _arg_account)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4387,7 +4389,8 @@ func (s *AccountManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetUserData(ctx, _arg_account, _arg_key)
+		var _result string
+		_result, _err = s.Impl.GetUserData(ctx, _arg_account, _arg_key)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4400,7 +4403,9 @@ func (s *AccountManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAuthenticatorTypes(ctx)
+		var _result []AuthenticatorDescription
+		var _err error
+		_result, _err = s.Impl.GetAuthenticatorTypes(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4431,7 +4436,8 @@ func (s *AccountManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAccountsForPackage(ctx, _arg_packageName, _arg_uid)
+		var _result []Account
+		_result, _err = s.Impl.GetAccountsForPackage(ctx, _arg_packageName, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4462,7 +4468,8 @@ func (s *AccountManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAccountsByTypeForPackage(ctx, _arg_type_, _arg_packageName)
+		var _result []Account
+		_result, _err = s.Impl.GetAccountsByTypeForPackage(ctx, _arg_type_, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4492,7 +4499,8 @@ func (s *AccountManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAccountsAsUser(ctx, _arg_accountType)
+		var _result []Account
+		_result, _err = s.Impl.GetAccountsAsUser(ctx, _arg_accountType)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4559,7 +4567,8 @@ func (s *AccountManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.HasFeatures(ctx, _arg_response, _arg_account, _arg_features)
+		var _err error
+		_err = s.Impl.HasFeatures(ctx, _arg_response, _arg_account, _arg_features)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4725,7 +4734,8 @@ func (s *AccountManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.AddAccountExplicitly(ctx, _arg_account, _arg_password, _arg_extras)
+		var _result bool
+		_result, _err = s.Impl.AddAccountExplicitly(ctx, _arg_account, _arg_password, _arg_extras)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4809,7 +4819,9 @@ func (s *AccountManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.RemoveAccountExplicitly(ctx, _arg_account)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.RemoveAccountExplicitly(ctx, _arg_account)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4903,7 +4915,8 @@ func (s *AccountManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.PeekAuthToken(ctx, _arg_account, _arg_authTokenType)
+		var _result string
+		_result, _err = s.Impl.PeekAuthToken(ctx, _arg_account, _arg_authTokenType)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4979,7 +4992,8 @@ func (s *AccountManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ClearPassword(ctx, _arg_account)
+		var _err error
+		_err = s.Impl.ClearPassword(ctx, _arg_account)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5444,7 +5458,9 @@ func (s *AccountManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.AccountAuthenticated(ctx, _arg_account)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.AccountAuthenticated(ctx, _arg_account)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5571,7 +5587,9 @@ func (s *AccountManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetPreviousName(ctx, _arg_account)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetPreviousName(ctx, _arg_account)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5792,7 +5810,9 @@ func (s *AccountManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.SomeUserHasAccount(ctx, _arg_account)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.SomeUserHasAccount(ctx, _arg_account)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5861,7 +5881,9 @@ func (s *AccountManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetPackagesAndVisibilityForAccount(ctx, _arg_account)
+		var _result map[any]any
+		var _err error
+		_result, _err = s.Impl.GetPackagesAndVisibilityForAccount(ctx, _arg_account)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5931,7 +5953,8 @@ func (s *AccountManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.AddAccountExplicitlyWithVisibility(ctx, _arg_account, _arg_password, _arg_extras, _arg_visibility)
+		var _result bool
+		_result, _err = s.Impl.AddAccountExplicitlyWithVisibility(ctx, _arg_account, _arg_password, _arg_extras, _arg_visibility)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5973,7 +5996,8 @@ func (s *AccountManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetAccountVisibility(ctx, _arg_a, _arg_packageName, _arg_newVisibility)
+		var _result bool
+		_result, _err = s.Impl.SetAccountVisibility(ctx, _arg_a, _arg_packageName, _arg_newVisibility)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5999,7 +6023,8 @@ func (s *AccountManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAccountVisibility(ctx, _arg_a, _arg_packageName)
+		var _result int32
+		_result, _err = s.Impl.GetAccountVisibility(ctx, _arg_a, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6017,7 +6042,8 @@ func (s *AccountManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAccountsAndVisibilityForPackage(ctx, _arg_packageName, _arg_accountType)
+		var _result map[any]any
+		_result, _err = s.Impl.GetAccountsAndVisibilityForPackage(ctx, _arg_packageName, _arg_accountType)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6057,7 +6083,8 @@ func (s *AccountManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.RegisterAccountListener(ctx, _arg_accountTypes)
+		var _err error
+		_err = s.Impl.RegisterAccountListener(ctx, _arg_accountTypes)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6088,7 +6115,8 @@ func (s *AccountManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.UnregisterAccountListener(ctx, _arg_accountTypes)
+		var _err error
+		_err = s.Impl.UnregisterAccountListener(ctx, _arg_accountTypes)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6125,7 +6153,8 @@ func (s *AccountManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.HasAccountAccess(ctx, _arg_account, _arg_packageName, _arg_userHandle)
+		var _result bool
+		_result, _err = s.Impl.HasAccountAccess(ctx, _arg_account, _arg_packageName, _arg_userHandle)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6163,7 +6192,8 @@ func (s *AccountManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.CreateRequestAccountAccessIntentSenderAsUser(ctx, _arg_account, _arg_packageName, _arg_userHandle)
+		var _result types.IntentSender
+		_result, _err = s.Impl.CreateRequestAccountAccessIntentSenderAsUser(ctx, _arg_account, _arg_packageName, _arg_userHandle)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

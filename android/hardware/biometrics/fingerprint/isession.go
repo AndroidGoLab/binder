@@ -1528,7 +1528,8 @@ func (s *SessionStub) OnTransaction(
 
 	switch code {
 	case TransactionISessionGenerateChallenge:
-		_err := s.Impl.GenerateChallenge(ctx)
+		var _err error
+		_err = s.Impl.GenerateChallenge(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1562,7 +1563,9 @@ func (s *SessionStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.Enroll(ctx, _arg_hat)
+		var _result common.ICancellationSignal
+		var _err error
+		_result, _err = s.Impl.Enroll(ctx, _arg_hat)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1590,7 +1593,8 @@ func (s *SessionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.Authenticate(ctx, _arg_operationId)
+		var _result common.ICancellationSignal
+		_result, _err = s.Impl.Authenticate(ctx, _arg_operationId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1614,7 +1618,9 @@ func (s *SessionStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionDetectInteraction:
-		_result, _err := s.Impl.DetectInteraction(ctx)
+		var _result common.ICancellationSignal
+		var _err error
+		_result, _err = s.Impl.DetectInteraction(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1638,7 +1644,8 @@ func (s *SessionStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionEnumerateEnrollments:
-		_err := s.Impl.EnumerateEnrollments(ctx)
+		var _err error
+		_err = s.Impl.EnumerateEnrollments(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1666,7 +1673,8 @@ func (s *SessionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.RemoveEnrollments(ctx, _arg_enrollmentIds)
+		var _err error
+		_err = s.Impl.RemoveEnrollments(ctx, _arg_enrollmentIds)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1675,7 +1683,8 @@ func (s *SessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISessionGetAuthenticatorId:
-		_err := s.Impl.GetAuthenticatorId(ctx)
+		var _err error
+		_err = s.Impl.GetAuthenticatorId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1684,7 +1693,8 @@ func (s *SessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISessionInvalidateAuthenticatorId:
-		_err := s.Impl.InvalidateAuthenticatorId(ctx)
+		var _err error
+		_err = s.Impl.InvalidateAuthenticatorId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1705,7 +1715,8 @@ func (s *SessionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ResetLockout(ctx, _arg_hat)
+		var _err error
+		_err = s.Impl.ResetLockout(ctx, _arg_hat)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1714,7 +1725,8 @@ func (s *SessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISessionClose:
-		_err := s.Impl.Close(ctx)
+		var _err error
+		_err = s.Impl.Close(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1765,7 +1777,8 @@ func (s *SessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISessionOnUiReady:
-		_err := s.Impl.OnUiReady(ctx)
+		var _err error
+		_err = s.Impl.OnUiReady(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1790,7 +1803,8 @@ func (s *SessionStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.AuthenticateWithContext(ctx, _arg_operationId, _arg_context_)
+		var _result common.ICancellationSignal
+		_result, _err = s.Impl.AuthenticateWithContext(ctx, _arg_operationId, _arg_context_)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1838,7 +1852,9 @@ func (s *SessionStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.EnrollWithContext(ctx, _arg_hat, _arg_context_)
+		var _result common.ICancellationSignal
+		var _err error
+		_result, _err = s.Impl.EnrollWithContext(ctx, _arg_hat, _arg_context_)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1874,7 +1890,9 @@ func (s *SessionStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.DetectInteractionWithContext(ctx, _arg_context_)
+		var _result common.ICancellationSignal
+		var _err error
+		_result, _err = s.Impl.DetectInteractionWithContext(ctx, _arg_context_)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1910,7 +1928,8 @@ func (s *SessionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnPointerDownWithContext(ctx, _arg_context_)
+		var _err error
+		_err = s.Impl.OnPointerDownWithContext(ctx, _arg_context_)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1931,7 +1950,8 @@ func (s *SessionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnPointerUpWithContext(ctx, _arg_context_)
+		var _err error
+		_err = s.Impl.OnPointerUpWithContext(ctx, _arg_context_)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1952,7 +1972,8 @@ func (s *SessionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnContextChanged(ctx, _arg_context_)
+		var _err error
+		_err = s.Impl.OnContextChanged(ctx, _arg_context_)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1973,7 +1994,8 @@ func (s *SessionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnPointerCancelWithContext(ctx, _arg_context_)
+		var _err error
+		_err = s.Impl.OnPointerCancelWithContext(ctx, _arg_context_)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

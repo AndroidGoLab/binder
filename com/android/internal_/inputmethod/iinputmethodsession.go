@@ -762,7 +762,8 @@ func (s *InputMethodSessionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.UpdateCursor(ctx, _arg_newCursor)
+		var _err error
+		_err = s.Impl.UpdateCursor(ctx, _arg_newCursor)
 		return nil, _err
 	case TransactionIInputMethodSessionDisplayCompletions:
 		var _arg_completions []viewInputmethod.CompletionInfo
@@ -789,7 +790,8 @@ func (s *InputMethodSessionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.DisplayCompletions(ctx, _arg_completions)
+		var _err error
+		_err = s.Impl.DisplayCompletions(ctx, _arg_completions)
 		return nil, _err
 	case TransactionIInputMethodSessionAppPrivateCommand:
 		_arg_action, _err := _data.ReadString16()
@@ -811,7 +813,8 @@ func (s *InputMethodSessionStub) OnTransaction(
 		_err = s.Impl.AppPrivateCommand(ctx, _arg_action, _arg_data)
 		return nil, _err
 	case TransactionIInputMethodSessionFinishSession:
-		_err := s.Impl.FinishSession(ctx)
+		var _err error
+		_err = s.Impl.FinishSession(ctx)
 		return nil, _err
 	case TransactionIInputMethodSessionUpdateCursorAnchorInfo:
 		var _arg_cursorAnchorInfo viewInputmethod.CursorAnchorInfo
@@ -826,13 +829,16 @@ func (s *InputMethodSessionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.UpdateCursorAnchorInfo(ctx, _arg_cursorAnchorInfo)
+		var _err error
+		_err = s.Impl.UpdateCursorAnchorInfo(ctx, _arg_cursorAnchorInfo)
 		return nil, _err
 	case TransactionIInputMethodSessionRemoveImeSurface:
-		_err := s.Impl.RemoveImeSurface(ctx)
+		var _err error
+		_err = s.Impl.RemoveImeSurface(ctx)
 		return nil, _err
 	case TransactionIInputMethodSessionFinishInput:
-		_err := s.Impl.FinishInput(ctx)
+		var _err error
+		_err = s.Impl.FinishInput(ctx)
 		return nil, _err
 	case TransactionIInputMethodSessionInvalidateInput:
 		var _arg_editorInfo viewInputmethod.EditorInfo

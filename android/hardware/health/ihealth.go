@@ -906,7 +906,8 @@ func (s *HealthStub) OnTransaction(
 				_arg_callback = NewHealthInfoCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.RegisterCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.RegisterCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -937,7 +938,8 @@ func (s *HealthStub) OnTransaction(
 				_arg_callback = NewHealthInfoCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.UnregisterCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.UnregisterCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -958,7 +960,8 @@ func (s *HealthStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIHealthUpdate:
-		_err := s.Impl.Update(ctx)
+		var _err error
+		_err = s.Impl.Update(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -967,7 +970,9 @@ func (s *HealthStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIHealthGetChargeCounterUah:
-		_result, _err := s.Impl.GetChargeCounterUah(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetChargeCounterUah(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -977,7 +982,9 @@ func (s *HealthStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIHealthGetCurrentNowMicroamps:
-		_result, _err := s.Impl.GetCurrentNowMicroamps(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetCurrentNowMicroamps(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -987,7 +994,9 @@ func (s *HealthStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIHealthGetCurrentAverageMicroamps:
-		_result, _err := s.Impl.GetCurrentAverageMicroamps(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetCurrentAverageMicroamps(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -997,7 +1006,9 @@ func (s *HealthStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIHealthGetCapacity:
-		_result, _err := s.Impl.GetCapacity(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetCapacity(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1007,7 +1018,9 @@ func (s *HealthStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIHealthGetEnergyCounterNwh:
-		_result, _err := s.Impl.GetEnergyCounterNwh(ctx)
+		var _result int64
+		var _err error
+		_result, _err = s.Impl.GetEnergyCounterNwh(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1017,7 +1030,9 @@ func (s *HealthStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIHealthGetChargeStatus:
-		_result, _err := s.Impl.GetChargeStatus(ctx)
+		var _result BatteryStatus
+		var _err error
+		_result, _err = s.Impl.GetChargeStatus(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1027,7 +1042,9 @@ func (s *HealthStub) OnTransaction(
 		_reply.WriteInt32(int32(_result))
 		return _reply, nil
 	case TransactionIHealthGetStorageInfo:
-		_result, _err := s.Impl.GetStorageInfo(ctx)
+		var _result []StorageInfo
+		var _err error
+		_result, _err = s.Impl.GetStorageInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1045,7 +1062,9 @@ func (s *HealthStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIHealthGetDiskStats:
-		_result, _err := s.Impl.GetDiskStats(ctx)
+		var _result []DiskStats
+		var _err error
+		_result, _err = s.Impl.GetDiskStats(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1063,7 +1082,9 @@ func (s *HealthStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIHealthGetHealthInfo:
-		_result, _err := s.Impl.GetHealthInfo(ctx)
+		var _result HealthInfo
+		var _err error
+		_result, _err = s.Impl.GetHealthInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1090,7 +1111,9 @@ func (s *HealthStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIHealthGetChargingPolicy:
-		_result, _err := s.Impl.GetChargingPolicy(ctx)
+		var _result BatteryChargingPolicy
+		var _err error
+		_result, _err = s.Impl.GetChargingPolicy(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1100,7 +1123,9 @@ func (s *HealthStub) OnTransaction(
 		_reply.WriteInt32(int32(_result))
 		return _reply, nil
 	case TransactionIHealthGetBatteryHealthData:
-		_result, _err := s.Impl.GetBatteryHealthData(ctx)
+		var _result BatteryHealthData
+		var _err error
+		_result, _err = s.Impl.GetBatteryHealthData(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

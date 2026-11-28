@@ -447,7 +447,9 @@ func (s *IvnAndroidDeviceStub) OnTransaction(
 
 	switch code {
 	case TransactionIIvnAndroidDeviceGetMyDeviceId:
-		_result, _err := s.Impl.GetMyDeviceId(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetMyDeviceId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -457,7 +459,9 @@ func (s *IvnAndroidDeviceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIIvnAndroidDeviceGetOtherDeviceIds:
-		_result, _err := s.Impl.GetOtherDeviceIds(ctx)
+		var _result []int32
+		var _err error
+		_result, _err = s.Impl.GetOtherDeviceIds(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -476,7 +480,8 @@ func (s *IvnAndroidDeviceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetDeviceIdForOccupantZone(ctx, _arg_zoneId)
+		var _result int32
+		_result, _err = s.Impl.GetDeviceIdForOccupantZone(ctx, _arg_zoneId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -490,7 +495,8 @@ func (s *IvnAndroidDeviceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetOccupantZonesForDevice(ctx, _arg_androidDeviceId)
+		var _result []OccupantZoneInfo
+		_result, _err = s.Impl.GetOccupantZonesForDevice(ctx, _arg_androidDeviceId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -508,7 +514,9 @@ func (s *IvnAndroidDeviceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIIvnAndroidDeviceGetMyEndpointInfo:
-		_result, _err := s.Impl.GetMyEndpointInfo(ctx)
+		var _result EndpointInfo
+		var _err error
+		_result, _err = s.Impl.GetMyEndpointInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -525,7 +533,8 @@ func (s *IvnAndroidDeviceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetEndpointInfoForDevice(ctx, _arg_androidDeviceId)
+		var _result EndpointInfo
+		_result, _err = s.Impl.GetEndpointInfoForDevice(ctx, _arg_androidDeviceId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

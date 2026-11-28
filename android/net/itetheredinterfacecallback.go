@@ -151,7 +151,8 @@ func (s *TetheredInterfaceCallbackStub) OnTransaction(
 		_err = s.Impl.OnAvailable(ctx, _arg_iface)
 		return nil, _err
 	case TransactionITetheredInterfaceCallbackOnUnavailable:
-		_err := s.Impl.OnUnavailable(ctx)
+		var _err error
+		_err = s.Impl.OnUnavailable(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

@@ -7056,7 +7056,9 @@ func (s *ConnectivityManagerStub) OnTransaction(
 
 	switch code {
 	case TransactionIConnectivityManagerGetActiveNetwork:
-		_result, _err := s.Impl.GetActiveNetwork(ctx)
+		var _result Network
+		var _err error
+		_result, _err = s.Impl.GetActiveNetwork(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7077,7 +7079,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetActiveNetworkForUid(ctx, _arg_uid, _arg_ignoreBlocked)
+		var _result Network
+		_result, _err = s.Impl.GetActiveNetworkForUid(ctx, _arg_uid, _arg_ignoreBlocked)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7090,7 +7093,9 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIConnectivityManagerGetActiveNetworkInfo:
-		_result, _err := s.Impl.GetActiveNetworkInfo(ctx)
+		var _result *NetworkInfo
+		var _err error
+		_result, _err = s.Impl.GetActiveNetworkInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7111,7 +7116,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetActiveNetworkInfoForUid(ctx, _arg_uid, _arg_ignoreBlocked)
+		var _result *NetworkInfo
+		_result, _err = s.Impl.GetActiveNetworkInfoForUid(ctx, _arg_uid, _arg_ignoreBlocked)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7128,7 +7134,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetNetworkInfo(ctx, _arg_networkType)
+		var _result *NetworkInfo
+		_result, _err = s.Impl.GetNetworkInfo(ctx, _arg_networkType)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7161,7 +7168,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetNetworkInfoForUid(ctx, _arg_network, _arg_uid, _arg_ignoreBlocked)
+		var _result *NetworkInfo
+		_result, _err = s.Impl.GetNetworkInfoForUid(ctx, _arg_network, _arg_uid, _arg_ignoreBlocked)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7174,7 +7182,9 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_reply.WriteInt32(0)
 		return _reply, nil
 	case TransactionIConnectivityManagerGetAllNetworkInfo:
-		_result, _err := s.Impl.GetAllNetworkInfo(ctx)
+		var _result []NetworkInfo
+		var _err error
+		_result, _err = s.Impl.GetAllNetworkInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7195,7 +7205,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetNetworkForType(ctx, _arg_networkType)
+		var _result Network
+		_result, _err = s.Impl.GetNetworkForType(ctx, _arg_networkType)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7208,7 +7219,9 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIConnectivityManagerGetAllNetworks:
-		_result, _err := s.Impl.GetAllNetworks(ctx)
+		var _result []Network
+		var _err error
+		_result, _err = s.Impl.GetAllNetworks(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7239,7 +7252,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetDefaultNetworkCapabilitiesForUser(ctx, _arg_callingPackageName, _arg_callingAttributionTag)
+		var _result []NetworkCapabilities
+		_result, _err = s.Impl.GetDefaultNetworkCapabilitiesForUser(ctx, _arg_callingPackageName, _arg_callingAttributionTag)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7260,7 +7274,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsNetworkSupported(ctx, _arg_networkType)
+		var _result bool
+		_result, _err = s.Impl.IsNetworkSupported(ctx, _arg_networkType)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7270,7 +7285,9 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIConnectivityManagerGetActiveLinkProperties:
-		_result, _err := s.Impl.GetActiveLinkProperties(ctx)
+		var _result *LinkProperties
+		var _err error
+		_result, _err = s.Impl.GetActiveLinkProperties(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7287,7 +7304,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetLinkPropertiesForType(ctx, _arg_networkType)
+		var _result *LinkProperties
+		_result, _err = s.Impl.GetLinkPropertiesForType(ctx, _arg_networkType)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7312,7 +7330,9 @@ func (s *ConnectivityManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetLinkProperties(ctx, _arg_network)
+		var _result *LinkProperties
+		var _err error
+		_result, _err = s.Impl.GetLinkProperties(ctx, _arg_network)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7347,7 +7367,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetRedactedLinkPropertiesForPackage(ctx, _arg_lp, _arg_uid, _arg_packageName, _arg_callingAttributionTag)
+		var _result *LinkProperties
+		_result, _err = s.Impl.GetRedactedLinkPropertiesForPackage(ctx, _arg_lp, _arg_uid, _arg_packageName, _arg_callingAttributionTag)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7380,7 +7401,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetNetworkCapabilities(ctx, _arg_network, _arg_callingPackageName, _arg_callingAttributionTag)
+		var _result *NetworkCapabilities
+		_result, _err = s.Impl.GetNetworkCapabilities(ctx, _arg_network, _arg_callingPackageName, _arg_callingAttributionTag)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7415,7 +7437,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetRedactedNetworkCapabilitiesForPackage(ctx, _arg_nc, _arg_uid, _arg_callingPackageName, _arg_callingAttributionTag)
+		var _result *NetworkCapabilities
+		_result, _err = s.Impl.GetRedactedNetworkCapabilitiesForPackage(ctx, _arg_nc, _arg_uid, _arg_callingPackageName, _arg_callingAttributionTag)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7428,7 +7451,9 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_reply.WriteInt32(0)
 		return _reply, nil
 	case TransactionIConnectivityManagerGetAllNetworkState:
-		_result, _err := s.Impl.GetAllNetworkState(ctx)
+		var _result []NetworkState
+		var _err error
+		_result, _err = s.Impl.GetAllNetworkState(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7445,7 +7470,9 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIConnectivityManagerGetAllNetworkStateSnapshots:
-		_result, _err := s.Impl.GetAllNetworkStateSnapshots(ctx)
+		var _result []NetworkStateSnapshot
+		var _err error
+		_result, _err = s.Impl.GetAllNetworkStateSnapshots(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7462,7 +7489,9 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIConnectivityManagerIsActiveNetworkMetered:
-		_result, _err := s.Impl.IsActiveNetworkMetered(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsActiveNetworkMetered(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7492,7 +7521,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.RequestRouteToHostAddress(ctx, _arg_networkType, _arg_hostAddress, _arg_callingPackageName, _arg_callingAttributionTag)
+		var _result bool
+		_result, _err = s.Impl.RequestRouteToHostAddress(ctx, _arg_networkType, _arg_hostAddress, _arg_callingPackageName, _arg_callingAttributionTag)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7506,7 +7536,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetLastTetherError(ctx, _arg_iface)
+		var _result int32
+		_result, _err = s.Impl.GetLastTetherError(ctx, _arg_iface)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7516,7 +7547,9 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIConnectivityManagerGetTetherableIfaces:
-		_result, _err := s.Impl.GetTetherableIfaces(ctx)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.GetTetherableIfaces(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7533,7 +7566,9 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIConnectivityManagerGetTetheredIfaces:
-		_result, _err := s.Impl.GetTetheredIfaces(ctx)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.GetTetheredIfaces(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7550,7 +7585,9 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIConnectivityManagerGetTetheringErroredIfaces:
-		_result, _err := s.Impl.GetTetheringErroredIfaces(ctx)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.GetTetheringErroredIfaces(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7567,7 +7604,9 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIConnectivityManagerGetTetherableUsbRegexs:
-		_result, _err := s.Impl.GetTetherableUsbRegexs(ctx)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.GetTetherableUsbRegexs(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7584,7 +7623,9 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIConnectivityManagerGetTetherableWifiRegexs:
-		_result, _err := s.Impl.GetTetherableWifiRegexs(ctx)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.GetTetherableWifiRegexs(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7643,7 +7684,9 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIConnectivityManagerGetGlobalProxy:
-		_result, _err := s.Impl.GetGlobalProxy(ctx)
+		var _result *ProxyInfo
+		var _err error
+		_result, _err = s.Impl.GetGlobalProxy(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -7678,7 +7721,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 				return nil, fmt.Errorf("android.net.ProxyInfo _arg_p_: %w", parcel.ErrIncompleteCodec)
 			}
 		}
-		_err := s.Impl.SetGlobalProxy(ctx, _arg_p_)
+		var _err error
+		_err = s.Impl.SetGlobalProxy(ctx, _arg_p_)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -7711,7 +7755,9 @@ func (s *ConnectivityManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetProxyForNetwork(ctx, _arg_nework)
+		var _result *ProxyInfo
+		var _err error
+		_result, _err = s.Impl.GetProxyForNetwork(ctx, _arg_nework)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -7832,7 +7878,9 @@ func (s *ConnectivityManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.RequestBandwidthUpdate(ctx, _arg_network)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.RequestBandwidthUpdate(ctx, _arg_network)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7858,7 +7906,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.RegisterNetworkProvider(ctx, _arg_messenger, _arg_name)
+		var _result int32
+		_result, _err = s.Impl.RegisterNetworkProvider(ctx, _arg_messenger, _arg_name)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -7892,7 +7941,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.UnregisterNetworkProvider(ctx, _arg_messenger)
+		var _err error
+		_err = s.Impl.UnregisterNetworkProvider(ctx, _arg_messenger)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -7923,7 +7973,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 				return nil, fmt.Errorf("android.net.NetworkRequest _arg_request: %w", parcel.ErrIncompleteCodec)
 			}
 		}
-		_err := s.Impl.DeclareNetworkRequestUnfulfillable(ctx, _arg_request)
+		var _err error
+		_err = s.Impl.DeclareNetworkRequestUnfulfillable(ctx, _arg_request)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -8008,7 +8059,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.RegisterNetworkAgent(ctx, _arg_na, _arg_ni, _arg_lp, _arg_nc, _arg_score, _arg_localNetworkConfig, _arg_config, _arg_factorySerialNumber)
+		var _result Network
+		_result, _err = s.Impl.RegisterNetworkAgent(ctx, _arg_na, _arg_ni, _arg_lp, _arg_nc, _arg_score, _arg_localNetworkConfig, _arg_config, _arg_factorySerialNumber)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -8091,7 +8143,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.RequestNetwork(ctx, _arg_uid, _arg_networkCapabilities, _arg_reqType, _arg_messenger, _arg_timeoutSec, _arg_binder_, _arg_legacy, _arg_callbackFlags, _arg_callingPackageName, _arg_callingAttributionTag)
+		var _result *NetworkRequest
+		_result, _err = s.Impl.RequestNetwork(ctx, _arg_uid, _arg_networkCapabilities, _arg_reqType, _arg_messenger, _arg_timeoutSec, _arg_binder_, _arg_legacy, _arg_callbackFlags, _arg_callingPackageName, _arg_callingAttributionTag)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -8146,7 +8199,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.PendingRequestForNetwork(ctx, _arg_networkCapabilities, _arg_operation, _arg_callingPackageName, _arg_callingAttributionTag)
+		var _result *NetworkRequest
+		_result, _err = s.Impl.PendingRequestForNetwork(ctx, _arg_networkCapabilities, _arg_operation, _arg_callingPackageName, _arg_callingAttributionTag)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -8183,7 +8237,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ReleasePendingNetworkRequest(ctx, _arg_operation)
+		var _err error
+		_err = s.Impl.ReleasePendingNetworkRequest(ctx, _arg_operation)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -8246,7 +8301,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ListenForNetwork(ctx, _arg_networkCapabilities, _arg_messenger, _arg_binder_, _arg_callbackFlags, _arg_callingPackageName, _arg_callingAttributionTag)
+		var _result *NetworkRequest
+		_result, _err = s.Impl.ListenForNetwork(ctx, _arg_networkCapabilities, _arg_messenger, _arg_binder_, _arg_callbackFlags, _arg_callingPackageName, _arg_callingAttributionTag)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -8332,7 +8388,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 				return nil, fmt.Errorf("android.net.NetworkRequest _arg_networkRequest: %w", parcel.ErrIncompleteCodec)
 			}
 		}
-		_err := s.Impl.ReleaseNetworkRequest(ctx, _arg_networkRequest)
+		var _err error
+		_err = s.Impl.ReleaseNetworkRequest(ctx, _arg_networkRequest)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -8411,7 +8468,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetAvoidUnvalidated(ctx, _arg_network)
+		var _err error
+		_err = s.Impl.SetAvoidUnvalidated(ctx, _arg_network)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -8432,7 +8490,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.StartCaptivePortalApp(ctx, _arg_network)
+		var _err error
+		_err = s.Impl.StartCaptivePortalApp(ctx, _arg_network)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -8465,7 +8524,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.StartCaptivePortalAppInternal(ctx, _arg_network, _arg_appExtras)
+		var _err error
+		_err = s.Impl.StartCaptivePortalAppInternal(ctx, _arg_network, _arg_appExtras)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -8486,7 +8546,9 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIConnectivityManagerShouldAvoidBadWifi:
-		_result, _err := s.Impl.ShouldAvoidBadWifi(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.ShouldAvoidBadWifi(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -8508,7 +8570,9 @@ func (s *ConnectivityManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetMultipathPreference(ctx, _arg_Network)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetMultipathPreference(ctx, _arg_Network)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -8518,7 +8582,9 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIConnectivityManagerGetDefaultRequest:
-		_result, _err := s.Impl.GetDefaultRequest(ctx)
+		var _result *NetworkRequest
+		var _err error
+		_result, _err = s.Impl.GetDefaultRequest(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -8535,7 +8601,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetRestoreDefaultNetworkDelay(ctx, _arg_networkType)
+		var _result int32
+		_result, _err = s.Impl.GetRestoreDefaultNetworkDelay(ctx, _arg_networkType)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -8545,7 +8612,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIConnectivityManagerFactoryReset:
-		_err := s.Impl.FactoryReset(ctx)
+		var _err error
+		_err = s.Impl.FactoryReset(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -8753,7 +8821,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 				_arg_cb = NewSocketKeepaliveCallbackProxy(_cbBinder)
 			}
 		}
-		_err := s.Impl.StopKeepalive(ctx, _arg_cb)
+		var _err error
+		_err = s.Impl.StopKeepalive(ctx, _arg_cb)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -8774,7 +8843,9 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIConnectivityManagerGetSupportedKeepalives:
-		_result, _err := s.Impl.GetSupportedKeepalives(ctx)
+		var _result []int32
+		var _err error
+		_result, _err = s.Impl.GetSupportedKeepalives(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -8791,7 +8862,9 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIConnectivityManagerGetCaptivePortalServerUrl:
-		_result, _err := s.Impl.GetCaptivePortalServerUrl(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetCaptivePortalServerUrl(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -8801,7 +8874,9 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIConnectivityManagerGetNetworkWatchlistConfigHash:
-		_result, _err := s.Impl.GetNetworkWatchlistConfigHash(ctx)
+		var _result []byte
+		var _err error
+		_result, _err = s.Impl.GetNetworkWatchlistConfigHash(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -8821,7 +8896,9 @@ func (s *ConnectivityManagerStub) OnTransaction(
 				return nil, fmt.Errorf("android.net.ConnectionInfo _arg_connectionInfo: %w", parcel.ErrIncompleteCodec)
 			}
 		}
-		_result, _err := s.Impl.GetConnectionOwnerUid(ctx, _arg_connectionInfo)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetConnectionOwnerUid(ctx, _arg_connectionInfo)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -8886,7 +8963,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 				_arg_callback = NewConnectivityDiagnosticsCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.UnregisterConnectivityDiagnosticsCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.UnregisterConnectivityDiagnosticsCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -8907,7 +8985,9 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIConnectivityManagerStartOrGetTestNetworkService:
-		_result, _err := s.Impl.StartOrGetTestNetworkService(ctx)
+		var _result binder.IBinder
+		var _err error
+		_result, _err = s.Impl.StartOrGetTestNetworkService(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -8972,7 +9052,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIConnectivityManagerSystemReady:
-		_err := s.Impl.SystemReady(ctx)
+		var _err error
+		_err = s.Impl.SystemReady(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -8991,7 +9072,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 				_arg_l = NewNetworkActivityListenerProxy(_lBinder)
 			}
 		}
-		_err := s.Impl.RegisterNetworkActivityListener(ctx, _arg_l)
+		var _err error
+		_err = s.Impl.RegisterNetworkActivityListener(ctx, _arg_l)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -9022,7 +9104,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 				_arg_l = NewNetworkActivityListenerProxy(_lBinder)
 			}
 		}
-		_err := s.Impl.UnregisterNetworkActivityListener(ctx, _arg_l)
+		var _err error
+		_err = s.Impl.UnregisterNetworkActivityListener(ctx, _arg_l)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -9043,7 +9126,9 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIConnectivityManagerIsDefaultNetworkActive:
-		_result, _err := s.Impl.IsDefaultNetworkActive(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsDefaultNetworkActive(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -9075,7 +9160,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 				_arg_callback = NewQosCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.RegisterQosSocketCallback(ctx, _arg_socketInfo, _arg_callback)
+		var _err error
+		_err = s.Impl.RegisterQosSocketCallback(ctx, _arg_socketInfo, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -9106,7 +9192,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 				_arg_callback = NewQosCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.UnregisterQosCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.UnregisterQosCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -9147,7 +9234,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 				_arg_listener = NewOnCompleteListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.SetOemNetworkPreference(ctx, _arg_preference, _arg_listener)
+		var _err error
+		_err = s.Impl.SetOemNetworkPreference(ctx, _arg_preference, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -9203,7 +9291,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 				_arg_listener = NewOnCompleteListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.SetProfileNetworkPreferences(ctx, _arg_profile, _arg_preferences, _arg_listener)
+		var _err error
+		_err = s.Impl.SetProfileNetworkPreferences(ctx, _arg_profile, _arg_preferences, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -9224,7 +9313,9 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIConnectivityManagerGetRestrictBackgroundStatusByCaller:
-		_result, _err := s.Impl.GetRestrictBackgroundStatusByCaller(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetRestrictBackgroundStatusByCaller(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -9301,7 +9392,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 				_arg_callback = NewNetworkOfferCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.UnofferNetwork(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.UnofferNetwork(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -9411,7 +9503,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetUidFirewallRule(ctx, _arg_chain, _arg_uid)
+		var _result int32
+		_result, _err = s.Impl.GetUidFirewallRule(ctx, _arg_chain, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -9442,7 +9535,8 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetFirewallChainEnabled(ctx, _arg_chain)
+		var _result bool
+		_result, _err = s.Impl.GetFirewallChainEnabled(ctx, _arg_chain)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -9484,7 +9578,9 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIConnectivityManagerGetCompanionDeviceManagerProxyService:
-		_result, _err := s.Impl.GetCompanionDeviceManagerProxyService(ctx)
+		var _result binder.IBinder
+		var _err error
+		_result, _err = s.Impl.GetCompanionDeviceManagerProxyService(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -9558,7 +9654,9 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIConnectivityManagerGetRoutingCoordinatorService:
-		_result, _err := s.Impl.GetRoutingCoordinatorService(ctx)
+		var _result binder.IBinder
+		var _err error
+		_result, _err = s.Impl.GetRoutingCoordinatorService(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

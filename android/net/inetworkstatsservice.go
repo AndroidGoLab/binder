@@ -1336,7 +1336,9 @@ func (s *NetworkStatsServiceStub) OnTransaction(
 
 	switch code {
 	case TransactionINetworkStatsServiceOpenSession:
-		_result, _err := s.Impl.OpenSession(ctx)
+		var _result INetworkStatsSession
+		var _err error
+		_result, _err = s.Impl.OpenSession(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1367,7 +1369,8 @@ func (s *NetworkStatsServiceStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.OpenSessionForUsageStats(ctx, _arg_flags)
+		var _result INetworkStatsSession
+		_result, _err = s.Impl.OpenSessionForUsageStats(ctx, _arg_flags)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1395,7 +1398,8 @@ func (s *NetworkStatsServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetDataLayerSnapshotForUid(ctx, _arg_uid)
+		var _result *NetworkStats
+		_result, _err = s.Impl.GetDataLayerSnapshotForUid(ctx, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1412,7 +1416,8 @@ func (s *NetworkStatsServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetUidStatsForTransport(ctx, _arg_transport)
+		var _result *NetworkStats
+		_result, _err = s.Impl.GetUidStatsForTransport(ctx, _arg_transport)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1425,7 +1430,9 @@ func (s *NetworkStatsServiceStub) OnTransaction(
 		_reply.WriteInt32(0)
 		return _reply, nil
 	case TransactionINetworkStatsServiceGetMobileIfaces:
-		_result, _err := s.Impl.GetMobileIfaces(ctx)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.GetMobileIfaces(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1526,7 +1533,8 @@ func (s *NetworkStatsServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINetworkStatsServiceForceUpdate:
-		_err := s.Impl.ForceUpdate(ctx)
+		var _err error
+		_err = s.Impl.ForceUpdate(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1558,7 +1566,9 @@ func (s *NetworkStatsServiceStub) OnTransaction(
 				_arg_callback = netstats.NewUsageCallbackProxy(_callbackBinder)
 			}
 		}
-		_result, _err := s.Impl.RegisterUsageCallback(ctx, _arg_request, _arg_callback)
+		var _result *DataUsageRequest
+		var _err error
+		_result, _err = s.Impl.RegisterUsageCallback(ctx, _arg_request, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1593,7 +1603,8 @@ func (s *NetworkStatsServiceStub) OnTransaction(
 				return nil, fmt.Errorf("android.net.DataUsageRequest _arg_request: %w", parcel.ErrIncompleteCodec)
 			}
 		}
-		_err := s.Impl.UnregisterUsageRequest(ctx, _arg_request)
+		var _err error
+		_err = s.Impl.UnregisterUsageRequest(ctx, _arg_request)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1610,7 +1621,8 @@ func (s *NetworkStatsServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetUidStats(ctx, _arg_uid, _arg_type_)
+		var _result int64
+		_result, _err = s.Impl.GetUidStats(ctx, _arg_uid, _arg_type_)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1628,7 +1640,8 @@ func (s *NetworkStatsServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetIfaceStats(ctx, _arg_iface, _arg_type_)
+		var _result int64
+		_result, _err = s.Impl.GetIfaceStats(ctx, _arg_iface, _arg_type_)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1642,7 +1655,8 @@ func (s *NetworkStatsServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetTotalStats(ctx, _arg_type_)
+		var _result int64
+		_result, _err = s.Impl.GetTotalStats(ctx, _arg_type_)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1666,7 +1680,8 @@ func (s *NetworkStatsServiceStub) OnTransaction(
 				_arg_provider = netstatsProvider.NewNetworkStatsProviderProxy(_providerBinder)
 			}
 		}
-		_result, _err := s.Impl.RegisterNetworkStatsProvider(ctx, _arg_tag, _arg_provider)
+		var _result netstatsProvider.INetworkStatsProviderCallback
+		_result, _err = s.Impl.RegisterNetworkStatsProvider(ctx, _arg_tag, _arg_provider)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

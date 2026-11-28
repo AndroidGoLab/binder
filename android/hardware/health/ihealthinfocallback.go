@@ -131,7 +131,8 @@ func (s *HealthInfoCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.HealthInfoChanged(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.HealthInfoChanged(ctx, _arg_info)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

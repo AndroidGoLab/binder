@@ -108,7 +108,9 @@ func (s *WifiP2pIfaceStub) OnTransaction(
 
 	switch code {
 	case TransactionIWifiP2pIfaceGetName:
-		_result, _err := s.Impl.GetName(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetName(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

@@ -315,7 +315,8 @@ func (s *InterfaceEventCallbackStub) OnTransaction(
 				_arg_network_interface = NewClientInterfaceProxy(_network_interfaceBinder)
 			}
 		}
-		_err := s.Impl.OnClientInterfaceReady(ctx, _arg_network_interface)
+		var _err error
+		_err = s.Impl.OnClientInterfaceReady(ctx, _arg_network_interface)
 		return nil, _err
 	case TransactionIInterfaceEventCallbackOnApInterfaceReady:
 		var _arg_network_interface IApInterface
@@ -328,7 +329,8 @@ func (s *InterfaceEventCallbackStub) OnTransaction(
 				_arg_network_interface = NewApInterfaceProxy(_network_interfaceBinder)
 			}
 		}
-		_err := s.Impl.OnApInterfaceReady(ctx, _arg_network_interface)
+		var _err error
+		_err = s.Impl.OnApInterfaceReady(ctx, _arg_network_interface)
 		return nil, _err
 	case TransactionIInterfaceEventCallbackOnClientTorndownEvent:
 		var _arg_network_interface IClientInterface
@@ -341,7 +343,8 @@ func (s *InterfaceEventCallbackStub) OnTransaction(
 				_arg_network_interface = NewClientInterfaceProxy(_network_interfaceBinder)
 			}
 		}
-		_err := s.Impl.OnClientTorndownEvent(ctx, _arg_network_interface)
+		var _err error
+		_err = s.Impl.OnClientTorndownEvent(ctx, _arg_network_interface)
 		return nil, _err
 	case TransactionIInterfaceEventCallbackOnApTorndownEvent:
 		var _arg_network_interface IApInterface
@@ -354,7 +357,8 @@ func (s *InterfaceEventCallbackStub) OnTransaction(
 				_arg_network_interface = NewApInterfaceProxy(_network_interfaceBinder)
 			}
 		}
-		_err := s.Impl.OnApTorndownEvent(ctx, _arg_network_interface)
+		var _err error
+		_err = s.Impl.OnApTorndownEvent(ctx, _arg_network_interface)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

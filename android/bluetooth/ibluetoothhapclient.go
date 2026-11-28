@@ -2014,7 +2014,9 @@ func (s *BluetoothHapClientStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetConnectedDevices(ctx, _arg_attributionSource)
+		var _result []BluetoothDevice
+		var _err error
+		_result, _err = s.Impl.GetConnectedDevices(ctx, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2077,7 +2079,9 @@ func (s *BluetoothHapClientStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetDevicesMatchingConnectionStates(ctx, _arg_states, _arg_attributionSource)
+		var _result []BluetoothDevice
+		var _err error
+		_result, _err = s.Impl.GetDevicesMatchingConnectionStates(ctx, _arg_states, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2133,7 +2137,9 @@ func (s *BluetoothHapClientStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetConnectionState(ctx, _arg_device, _arg_attributionSource)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetConnectionState(ctx, _arg_device, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2183,7 +2189,8 @@ func (s *BluetoothHapClientStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.SetConnectionPolicy(ctx, _arg_device, _arg_connectionPolicy, _arg_attributionSource)
+		var _result bool
+		_result, _err = s.Impl.SetConnectionPolicy(ctx, _arg_device, _arg_connectionPolicy, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2229,7 +2236,9 @@ func (s *BluetoothHapClientStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetConnectionPolicy(ctx, _arg_device, _arg_attributionSource)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetConnectionPolicy(ctx, _arg_device, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2275,7 +2284,9 @@ func (s *BluetoothHapClientStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetHapGroup(ctx, _arg_device, _arg_attributionSource)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetHapGroup(ctx, _arg_device, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2321,7 +2332,9 @@ func (s *BluetoothHapClientStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetActivePresetIndex(ctx, _arg_device, _arg_attributionSource)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetActivePresetIndex(ctx, _arg_device, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2367,7 +2380,9 @@ func (s *BluetoothHapClientStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetActivePresetInfo(ctx, _arg_device, _arg_attributionSource)
+		var _result BluetoothHapPresetInfo
+		var _err error
+		_result, _err = s.Impl.GetActivePresetInfo(ctx, _arg_device, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2470,7 +2485,8 @@ func (s *BluetoothHapClientStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SwitchToNextPreset(ctx, _arg_device, _arg_attributionSource)
+		var _err error
+		_err = s.Impl.SwitchToNextPreset(ctx, _arg_device, _arg_attributionSource)
 		return nil, _err
 	case TransactionIBluetoothHapClientSwitchToNextPresetForGroup:
 		_arg_groupId, _err := _data.ReadInt32()
@@ -2516,7 +2532,8 @@ func (s *BluetoothHapClientStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SwitchToPreviousPreset(ctx, _arg_device, _arg_attributionSource)
+		var _err error
+		_err = s.Impl.SwitchToPreviousPreset(ctx, _arg_device, _arg_attributionSource)
 		return nil, _err
 	case TransactionIBluetoothHapClientSwitchToPreviousPresetForGroup:
 		_arg_groupId, _err := _data.ReadInt32()
@@ -2566,7 +2583,8 @@ func (s *BluetoothHapClientStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetPresetInfo(ctx, _arg_device, _arg_presetIndex, _arg_attributionSource)
+		var _result BluetoothHapPresetInfo
+		_result, _err = s.Impl.GetPresetInfo(ctx, _arg_device, _arg_presetIndex, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2615,7 +2633,9 @@ func (s *BluetoothHapClientStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetAllPresetInfo(ctx, _arg_device, _arg_attributionSource)
+		var _result []BluetoothHapPresetInfo
+		var _err error
+		_result, _err = s.Impl.GetAllPresetInfo(ctx, _arg_device, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2671,7 +2691,9 @@ func (s *BluetoothHapClientStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetFeatures(ctx, _arg_device, _arg_attributionSource)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetFeatures(ctx, _arg_device, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2777,7 +2799,8 @@ func (s *BluetoothHapClientStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.RegisterCallback(ctx, _arg_callback, _arg_attributionSource)
+		var _err error
+		_err = s.Impl.RegisterCallback(ctx, _arg_callback, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2820,7 +2843,8 @@ func (s *BluetoothHapClientStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.UnregisterCallback(ctx, _arg_callback, _arg_attributionSource)
+		var _err error
+		_err = s.Impl.UnregisterCallback(ctx, _arg_callback, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

@@ -263,7 +263,8 @@ func (s *InstantAppResolverStub) OnTransaction(
 				_arg_callback = os.NewRemoteCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.GetInstantAppIntentFilterList(ctx, _arg_request, _arg_callback)
+		var _err error
+		_err = s.Impl.GetInstantAppIntentFilterList(ctx, _arg_request, _arg_callback)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

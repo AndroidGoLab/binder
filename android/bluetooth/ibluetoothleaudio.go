@@ -3497,7 +3497,9 @@ func (s *BluetoothLeAudioStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.Connect(ctx, _arg_device, _arg_attributionSource)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.Connect(ctx, _arg_device, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3543,7 +3545,9 @@ func (s *BluetoothLeAudioStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.Disconnect(ctx, _arg_device, _arg_attributionSource)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.Disconnect(ctx, _arg_device, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3577,7 +3581,9 @@ func (s *BluetoothLeAudioStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetConnectedDevices(ctx, _arg_attributionSource)
+		var _result []BluetoothDevice
+		var _err error
+		_result, _err = s.Impl.GetConnectedDevices(ctx, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3640,7 +3646,9 @@ func (s *BluetoothLeAudioStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetDevicesMatchingConnectionStates(ctx, _arg_states, _arg_attributionSource)
+		var _result []BluetoothDevice
+		var _err error
+		_result, _err = s.Impl.GetDevicesMatchingConnectionStates(ctx, _arg_states, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3696,7 +3704,9 @@ func (s *BluetoothLeAudioStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetConnectionState(ctx, _arg_device, _arg_attributionSource)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetConnectionState(ctx, _arg_device, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3742,7 +3752,9 @@ func (s *BluetoothLeAudioStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.SetActiveDevice(ctx, _arg_device, _arg_attributionSource)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.SetActiveDevice(ctx, _arg_device, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3776,7 +3788,9 @@ func (s *BluetoothLeAudioStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetActiveDevices(ctx, _arg_attributionSource)
+		var _result []BluetoothDevice
+		var _err error
+		_result, _err = s.Impl.GetActiveDevices(ctx, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3836,7 +3850,8 @@ func (s *BluetoothLeAudioStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.SetConnectionPolicy(ctx, _arg_device, _arg_connectionPolicy, _arg_attributionSource)
+		var _result bool
+		_result, _err = s.Impl.SetConnectionPolicy(ctx, _arg_device, _arg_connectionPolicy, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3882,7 +3897,9 @@ func (s *BluetoothLeAudioStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetConnectionPolicy(ctx, _arg_device, _arg_attributionSource)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetConnectionPolicy(ctx, _arg_device, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3920,7 +3937,8 @@ func (s *BluetoothLeAudioStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetConnectedGroupLeadDevice(ctx, _arg_groupId, _arg_attributionSource)
+		var _result BluetoothDevice
+		_result, _err = s.Impl.GetConnectedGroupLeadDevice(ctx, _arg_groupId, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3961,7 +3979,8 @@ func (s *BluetoothLeAudioStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetCodecStatus(ctx, _arg_groupId, _arg_source)
+		var _result BluetoothLeAudioCodecStatus
+		_result, _err = s.Impl.GetCodecStatus(ctx, _arg_groupId, _arg_source)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4096,7 +4115,9 @@ func (s *BluetoothLeAudioStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetBroadcastToUnicastFallbackGroup(ctx, _arg_attributionSource)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetBroadcastToUnicastFallbackGroup(ctx, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4140,7 +4161,8 @@ func (s *BluetoothLeAudioStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.RegisterCallback(ctx, _arg_callback, _arg_attributionSource)
+		var _err error
+		_err = s.Impl.RegisterCallback(ctx, _arg_callback, _arg_attributionSource)
 		return nil, _err
 	case TransactionIBluetoothLeAudioUnregisterCallback:
 		var _arg_callback IBluetoothLeAudioCallback
@@ -4165,7 +4187,8 @@ func (s *BluetoothLeAudioStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.UnregisterCallback(ctx, _arg_callback, _arg_attributionSource)
+		var _err error
+		_err = s.Impl.UnregisterCallback(ctx, _arg_callback, _arg_attributionSource)
 		return nil, _err
 	case TransactionIBluetoothLeAudioSetCcidInformation:
 		var _arg_userUuid os.ParcelUuid
@@ -4282,7 +4305,8 @@ func (s *BluetoothLeAudioStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetInactiveForHfpHandover(ctx, _arg_device, _arg_attributionSource)
+		var _err error
+		_err = s.Impl.SetInactiveForHfpHandover(ctx, _arg_device, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4327,7 +4351,9 @@ func (s *BluetoothLeAudioStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetGroupId(ctx, _arg_device, _arg_attributionSource)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetGroupId(ctx, _arg_device, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4396,7 +4422,8 @@ func (s *BluetoothLeAudioStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GroupAddNode(ctx, _arg_group_id, _arg_device, _arg_attributionSource)
+		var _result bool
+		_result, _err = s.Impl.GroupAddNode(ctx, _arg_group_id, _arg_device, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4446,7 +4473,8 @@ func (s *BluetoothLeAudioStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GroupRemoveNode(ctx, _arg_group_id, _arg_device, _arg_attributionSource)
+		var _result bool
+		_result, _err = s.Impl.GroupRemoveNode(ctx, _arg_group_id, _arg_device, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4492,7 +4520,9 @@ func (s *BluetoothLeAudioStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetAudioLocation(ctx, _arg_device, _arg_attributionSource)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetAudioLocation(ctx, _arg_device, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4530,7 +4560,8 @@ func (s *BluetoothLeAudioStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsInbandRingtoneEnabled(ctx, _arg_attributionSource, _arg_groupId)
+		var _result bool
+		_result, _err = s.Impl.IsInbandRingtoneEnabled(ctx, _arg_attributionSource, _arg_groupId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4574,7 +4605,8 @@ func (s *BluetoothLeAudioStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.RegisterLeBroadcastCallback(ctx, _arg_callback, _arg_attributionSource)
+		var _err error
+		_err = s.Impl.RegisterLeBroadcastCallback(ctx, _arg_callback, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4617,7 +4649,8 @@ func (s *BluetoothLeAudioStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.UnregisterLeBroadcastCallback(ctx, _arg_callback, _arg_attributionSource)
+		var _err error
+		_err = s.Impl.UnregisterLeBroadcastCallback(ctx, _arg_callback, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4662,7 +4695,8 @@ func (s *BluetoothLeAudioStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.StartBroadcast(ctx, _arg_broadcastSettings, _arg_attributionSource)
+		var _err error
+		_err = s.Impl.StartBroadcast(ctx, _arg_broadcastSettings, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4785,7 +4819,8 @@ func (s *BluetoothLeAudioStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.IsPlaying(ctx, _arg_broadcastId, _arg_attributionSource)
+		var _result bool
+		_result, _err = s.Impl.IsPlaying(ctx, _arg_broadcastId, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4819,7 +4854,9 @@ func (s *BluetoothLeAudioStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetAllBroadcastMetadata(ctx, _arg_attributionSource)
+		var _result []BluetoothLeBroadcastMetadata
+		var _err error
+		_result, _err = s.Impl.GetAllBroadcastMetadata(ctx, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4863,7 +4900,9 @@ func (s *BluetoothLeAudioStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetMaximumNumberOfBroadcasts(ctx, _arg_attributionSource)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetMaximumNumberOfBroadcasts(ctx, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4897,7 +4936,9 @@ func (s *BluetoothLeAudioStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetMaximumStreamsPerBroadcast(ctx, _arg_attributionSource)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetMaximumStreamsPerBroadcast(ctx, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4931,7 +4972,9 @@ func (s *BluetoothLeAudioStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetMaximumSubgroupsPerBroadcast(ctx, _arg_attributionSource)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetMaximumSubgroupsPerBroadcast(ctx, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4965,7 +5008,9 @@ func (s *BluetoothLeAudioStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.IsBroadcastActive(ctx, _arg_attributionSource)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsBroadcastActive(ctx, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

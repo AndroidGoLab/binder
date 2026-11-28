@@ -381,7 +381,8 @@ func (s *AGnssStub) OnTransaction(
 				_arg_callback = NewAGnssCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.SetCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.SetCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -402,7 +403,8 @@ func (s *AGnssStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAGnssDataConnClosed:
-		_err := s.Impl.DataConnClosed(ctx)
+		var _err error
+		_err = s.Impl.DataConnClosed(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -411,7 +413,8 @@ func (s *AGnssStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAGnssDataConnFailed:
-		_err := s.Impl.DataConnFailed(ctx)
+		var _err error
+		_err = s.Impl.DataConnFailed(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

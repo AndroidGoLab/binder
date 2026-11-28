@@ -310,7 +310,8 @@ func (s *PacProxyManagerStub) OnTransaction(
 				_arg_listener = NewPacProxyInstalledListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.AddListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.AddListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -341,7 +342,8 @@ func (s *PacProxyManagerStub) OnTransaction(
 				_arg_listener = NewPacProxyInstalledListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.RemoveListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.RemoveListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -372,7 +374,8 @@ func (s *PacProxyManagerStub) OnTransaction(
 				return nil, fmt.Errorf("android.net.ProxyInfo _arg_proxyInfo: %w", parcel.ErrIncompleteCodec)
 			}
 		}
-		_err := s.Impl.SetCurrentProxyScriptUrl(ctx, _arg_proxyInfo)
+		var _err error
+		_err = s.Impl.SetCurrentProxyScriptUrl(ctx, _arg_proxyInfo)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

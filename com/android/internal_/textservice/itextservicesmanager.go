@@ -573,7 +573,8 @@ func (s *TextServicesManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetCurrentSpellChecker(ctx, _arg_locale)
+		var _result viewTextservice.SpellCheckerInfo
+		_result, _err = s.Impl.GetCurrentSpellChecker(ctx, _arg_locale)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -605,7 +606,8 @@ func (s *TextServicesManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetCurrentSpellCheckerSubtype(ctx, _arg_allowImplicitlySelectedSubtype)
+		var _result viewTextservice.SpellCheckerSubtype
+		_result, _err = s.Impl.GetCurrentSpellCheckerSubtype(ctx, _arg_allowImplicitlySelectedSubtype)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -681,13 +683,16 @@ func (s *TextServicesManagerStub) OnTransaction(
 				_arg_listener = NewSpellCheckerSessionListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.FinishSpellCheckerService(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.FinishSpellCheckerService(ctx, _arg_listener)
 		return nil, _err
 	case TransactionITextServicesManagerIsSpellCheckerEnabled:
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsSpellCheckerEnabled(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsSpellCheckerEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -700,7 +705,9 @@ func (s *TextServicesManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetEnabledSpellCheckers(ctx)
+		var _result []viewTextservice.SpellCheckerInfo
+		var _err error
+		_result, _err = s.Impl.GetEnabledSpellCheckers(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

@@ -3169,7 +3169,8 @@ func (s *UsageStatsManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.QueryUsageStats(ctx, _arg_bucketType, _arg_beginTime, _arg_endTime)
+		var _result pm.ParceledListSlice
+		_result, _err = s.Impl.QueryUsageStats(ctx, _arg_bucketType, _arg_beginTime, _arg_endTime)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3197,7 +3198,8 @@ func (s *UsageStatsManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.QueryConfigurationStats(ctx, _arg_bucketType, _arg_beginTime, _arg_endTime)
+		var _result pm.ParceledListSlice
+		_result, _err = s.Impl.QueryConfigurationStats(ctx, _arg_bucketType, _arg_beginTime, _arg_endTime)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3225,7 +3227,8 @@ func (s *UsageStatsManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.QueryEventStats(ctx, _arg_bucketType, _arg_beginTime, _arg_endTime)
+		var _result pm.ParceledListSlice
+		_result, _err = s.Impl.QueryEventStats(ctx, _arg_bucketType, _arg_beginTime, _arg_endTime)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3249,7 +3252,8 @@ func (s *UsageStatsManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.QueryEvents(ctx, _arg_beginTime, _arg_endTime)
+		var _result UsageEvents
+		_result, _err = s.Impl.QueryEvents(ctx, _arg_beginTime, _arg_endTime)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3273,7 +3277,8 @@ func (s *UsageStatsManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.QueryEventsForPackage(ctx, _arg_beginTime, _arg_endTime)
+		var _result UsageEvents
+		_result, _err = s.Impl.QueryEventsForPackage(ctx, _arg_beginTime, _arg_endTime)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3300,7 +3305,8 @@ func (s *UsageStatsManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.QueryEventsForUser(ctx, _arg_beginTime, _arg_endTime)
+		var _result UsageEvents
+		_result, _err = s.Impl.QueryEventsForUser(ctx, _arg_beginTime, _arg_endTime)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3331,7 +3337,8 @@ func (s *UsageStatsManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.QueryEventsForPackageForUser(ctx, _arg_beginTime, _arg_endTime, _arg_pkg)
+		var _result UsageEvents
+		_result, _err = s.Impl.QueryEventsForPackageForUser(ctx, _arg_beginTime, _arg_endTime, _arg_pkg)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3359,7 +3366,9 @@ func (s *UsageStatsManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.QueryEventsWithFilter(ctx, _arg_query)
+		var _result UsageEvents
+		var _err error
+		_result, _err = s.Impl.QueryEventsWithFilter(ctx, _arg_query)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3392,7 +3401,9 @@ func (s *UsageStatsManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIUsageStatsManagerIsAppStandbyEnabled:
-		_result, _err := s.Impl.IsAppStandbyEnabled(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsAppStandbyEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3412,7 +3423,8 @@ func (s *UsageStatsManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsAppInactive(ctx, _arg_packageName)
+		var _result bool
+		_result, _err = s.Impl.IsAppInactive(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3422,7 +3434,8 @@ func (s *UsageStatsManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIUsageStatsManagerOnCarrierPrivilegedAppsChanged:
-		_err := s.Impl.OnCarrierPrivilegedAppsChanged(ctx)
+		var _err error
+		_err = s.Impl.OnCarrierPrivilegedAppsChanged(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3484,7 +3497,8 @@ func (s *UsageStatsManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAppStandbyBucket(ctx, _arg_packageName)
+		var _result int32
+		_result, _err = s.Impl.GetAppStandbyBucket(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3520,7 +3534,9 @@ func (s *UsageStatsManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAppStandbyBuckets(ctx)
+		var _result pm.ParceledListSlice
+		var _err error
+		_result, _err = s.Impl.GetAppStandbyBuckets(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3548,7 +3564,8 @@ func (s *UsageStatsManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.SetAppStandbyBuckets(ctx, _arg_appBuckets)
+		var _err error
+		_err = s.Impl.SetAppStandbyBuckets(ctx, _arg_appBuckets)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3567,7 +3584,8 @@ func (s *UsageStatsManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAppMinStandbyBucket(ctx, _arg_packageName)
+		var _result int32
+		_result, _err = s.Impl.GetAppMinStandbyBucket(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3612,7 +3630,8 @@ func (s *UsageStatsManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.SetEstimatedLaunchTimes(ctx, _arg_appLaunchTimes)
+		var _err error
+		_err = s.Impl.SetEstimatedLaunchTimes(ctx, _arg_appLaunchTimes)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4034,7 +4053,9 @@ func (s *UsageStatsManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIUsageStatsManagerGetUsageSource:
-		_result, _err := s.Impl.GetUsageSource(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetUsageSource(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4044,7 +4065,8 @@ func (s *UsageStatsManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIUsageStatsManagerForceUsageSourceSettingRead:
-		_err := s.Impl.ForceUsageSourceSettingRead(ctx)
+		var _err error
+		_err = s.Impl.ForceUsageSourceSettingRead(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4060,7 +4082,8 @@ func (s *UsageStatsManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetLastTimeAnyComponentUsed(ctx, _arg_packageName)
+		var _result int64
+		_result, _err = s.Impl.GetLastTimeAnyComponentUsed(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4084,7 +4107,8 @@ func (s *UsageStatsManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.QueryBroadcastResponseStats(ctx, _arg_packageName, _arg_id)
+		var _result BroadcastResponseStatsList
+		_result, _err = s.Impl.QueryBroadcastResponseStats(ctx, _arg_packageName, _arg_id)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4126,7 +4150,8 @@ func (s *UsageStatsManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.ClearBroadcastEvents(ctx)
+		var _err error
+		_err = s.Impl.ClearBroadcastEvents(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4142,7 +4167,8 @@ func (s *UsageStatsManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsPackageExemptedFromBroadcastResponseStats(ctx, _arg_packageName)
+		var _result bool
+		_result, _err = s.Impl.IsPackageExemptedFromBroadcastResponseStats(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4156,7 +4182,8 @@ func (s *UsageStatsManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAppStandbyConstant(ctx, _arg_key)
+		var _result string
+		_result, _err = s.Impl.GetAppStandbyConstant(ctx, _arg_key)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

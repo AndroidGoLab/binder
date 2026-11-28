@@ -678,7 +678,8 @@ func (s *ImsMmTelListenerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.OnIncomingCall(ctx, _arg_c, _arg_callId, _arg_extras)
+		var _result IImsCallSessionListener
+		_result, _err = s.Impl.OnIncomingCall(ctx, _arg_c, _arg_callId, _arg_extras)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -726,7 +727,8 @@ func (s *ImsMmTelListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnRejectedCall(ctx, _arg_callProfile, _arg_reason)
+		var _err error
+		_err = s.Impl.OnRejectedCall(ctx, _arg_callProfile, _arg_reason)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -815,7 +817,8 @@ func (s *ImsMmTelListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnMediaQualityStatusChanged(ctx, _arg_status)
+		var _err error
+		_err = s.Impl.OnMediaQualityStatusChanged(ctx, _arg_status)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

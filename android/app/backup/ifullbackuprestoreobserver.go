@@ -320,7 +320,8 @@ func (s *FullBackupRestoreObserverStub) OnTransaction(
 
 	switch code {
 	case TransactionIFullBackupRestoreObserverOnStartBackup:
-		_err := s.Impl.OnStartBackup(ctx)
+		var _err error
+		_err = s.Impl.OnStartBackup(ctx)
 		return nil, _err
 	case TransactionIFullBackupRestoreObserverOnBackupPackage:
 		_arg_name, _err := _data.ReadString16()
@@ -330,10 +331,12 @@ func (s *FullBackupRestoreObserverStub) OnTransaction(
 		_err = s.Impl.OnBackupPackage(ctx, _arg_name)
 		return nil, _err
 	case TransactionIFullBackupRestoreObserverOnEndBackup:
-		_err := s.Impl.OnEndBackup(ctx)
+		var _err error
+		_err = s.Impl.OnEndBackup(ctx)
 		return nil, _err
 	case TransactionIFullBackupRestoreObserverOnStartRestore:
-		_err := s.Impl.OnStartRestore(ctx)
+		var _err error
+		_err = s.Impl.OnStartRestore(ctx)
 		return nil, _err
 	case TransactionIFullBackupRestoreObserverOnRestorePackage:
 		_arg_name, _err := _data.ReadString16()
@@ -343,10 +346,12 @@ func (s *FullBackupRestoreObserverStub) OnTransaction(
 		_err = s.Impl.OnRestorePackage(ctx, _arg_name)
 		return nil, _err
 	case TransactionIFullBackupRestoreObserverOnEndRestore:
-		_err := s.Impl.OnEndRestore(ctx)
+		var _err error
+		_err = s.Impl.OnEndRestore(ctx)
 		return nil, _err
 	case TransactionIFullBackupRestoreObserverOnTimeout:
-		_err := s.Impl.OnTimeout(ctx)
+		var _err error
+		_err = s.Impl.OnTimeout(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

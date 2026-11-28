@@ -142,7 +142,8 @@ func (s *SecureClockStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GenerateTimeStamp(ctx, _arg_challenge)
+		var _result TimeStampToken
+		_result, _err = s.Impl.GenerateTimeStamp(ctx, _arg_challenge)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

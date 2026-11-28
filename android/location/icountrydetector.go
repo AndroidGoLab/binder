@@ -273,7 +273,9 @@ func (s *CountryDetectorStub) OnTransaction(
 
 	switch code {
 	case TransactionICountryDetectorDetectCountry:
-		_result, _err := s.Impl.DetectCountry(ctx)
+		var _result Country
+		var _err error
+		_result, _err = s.Impl.DetectCountry(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -296,7 +298,8 @@ func (s *CountryDetectorStub) OnTransaction(
 				_arg_listener = NewCountryListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.AddCountryListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.AddCountryListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -327,7 +330,8 @@ func (s *CountryDetectorStub) OnTransaction(
 				_arg_listener = NewCountryListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.RemoveCountryListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.RemoveCountryListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

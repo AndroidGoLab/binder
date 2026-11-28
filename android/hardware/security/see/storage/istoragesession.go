@@ -482,7 +482,8 @@ func (s *StorageSessionStub) OnTransaction(
 
 	switch code {
 	case TransactionIStorageSessionCommitChanges:
-		_err := s.Impl.CommitChanges(ctx)
+		var _err error
+		_err = s.Impl.CommitChanges(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -491,7 +492,8 @@ func (s *StorageSessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStorageSessionAbandonChanges:
-		_err := s.Impl.AbandonChanges(ctx)
+		var _err error
+		_err = s.Impl.AbandonChanges(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -516,7 +518,8 @@ func (s *StorageSessionStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.OpenFile(ctx, _arg_filePath, _arg_options)
+		var _result IFile
+		_result, _err = s.Impl.OpenFile(ctx, _arg_filePath, _arg_options)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -603,7 +606,8 @@ func (s *StorageSessionStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_readIntegrity := ReadIntegrity(_raw_readIntegrity)
-		_result, _err := s.Impl.OpenDir(ctx, _arg_path, _arg_readIntegrity)
+		var _result IDir
+		_result, _err = s.Impl.OpenDir(ctx, _arg_path, _arg_readIntegrity)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

@@ -2657,7 +2657,8 @@ func (s *NetworkManagementServiceStub) OnTransaction(
 				_arg_obs = net.NewNetworkManagementEventObserverProxy(_obsBinder)
 			}
 		}
-		_err := s.Impl.RegisterObserver(ctx, _arg_obs)
+		var _err error
+		_err = s.Impl.RegisterObserver(ctx, _arg_obs)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2688,7 +2689,8 @@ func (s *NetworkManagementServiceStub) OnTransaction(
 				_arg_obs = net.NewNetworkManagementEventObserverProxy(_obsBinder)
 			}
 		}
-		_err := s.Impl.UnregisterObserver(ctx, _arg_obs)
+		var _err error
+		_err = s.Impl.UnregisterObserver(ctx, _arg_obs)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2709,7 +2711,9 @@ func (s *NetworkManagementServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINetworkManagementServiceListInterfaces:
-		_result, _err := s.Impl.ListInterfaces(ctx)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.ListInterfaces(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2730,7 +2734,8 @@ func (s *NetworkManagementServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetInterfaceConfig(ctx, _arg_iface)
+		var _result net.InterfaceConfiguration
+		_result, _err = s.Impl.GetInterfaceConfig(ctx, _arg_iface)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2867,7 +2872,8 @@ func (s *NetworkManagementServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINetworkManagementServiceShutdown:
-		_err := s.Impl.Shutdown(ctx)
+		var _err error
+		_err = s.Impl.Shutdown(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2876,7 +2882,9 @@ func (s *NetworkManagementServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINetworkManagementServiceGetIpForwardingEnabled:
-		_result, _err := s.Impl.GetIpForwardingEnabled(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.GetIpForwardingEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2918,7 +2926,8 @@ func (s *NetworkManagementServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.StartTethering(ctx, _arg_dhcpRanges)
+		var _err error
+		_err = s.Impl.StartTethering(ctx, _arg_dhcpRanges)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2927,7 +2936,8 @@ func (s *NetworkManagementServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINetworkManagementServiceStopTethering:
-		_err := s.Impl.StopTethering(ctx)
+		var _err error
+		_err = s.Impl.StopTethering(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2936,7 +2946,9 @@ func (s *NetworkManagementServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINetworkManagementServiceIsTetheringStarted:
-		_result, _err := s.Impl.IsTetheringStarted(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsTetheringStarted(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2972,7 +2984,9 @@ func (s *NetworkManagementServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINetworkManagementServiceListTetheredInterfaces:
-		_result, _err := s.Impl.ListTetheredInterfaces(ctx)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.ListTetheredInterfaces(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3121,7 +3135,8 @@ func (s *NetworkManagementServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetDataSaverModeEnabled(ctx, _arg_enable)
+		var _result bool
+		_result, _err = s.Impl.SetDataSaverModeEnabled(ctx, _arg_enable)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3148,7 +3163,9 @@ func (s *NetworkManagementServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINetworkManagementServiceIsBandwidthControlEnabled:
-		_result, _err := s.Impl.IsBandwidthControlEnabled(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsBandwidthControlEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3171,7 +3188,9 @@ func (s *NetworkManagementServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINetworkManagementServiceIsFirewallEnabled:
-		_result, _err := s.Impl.IsFirewallEnabled(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsFirewallEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3300,7 +3319,8 @@ func (s *NetworkManagementServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsNetworkRestricted(ctx, _arg_uid)
+		var _result bool
+		_result, _err = s.Impl.IsNetworkRestricted(ctx, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

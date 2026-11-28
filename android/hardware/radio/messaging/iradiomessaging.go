@@ -1538,7 +1538,8 @@ func (s *RadioMessagingStub) OnTransaction(
 		_err = s.Impl.ReportSmsMemoryStatus(ctx, _arg_serial, _arg_available)
 		return nil, _err
 	case TransactionIRadioMessagingResponseAcknowledgement:
-		_err := s.Impl.ResponseAcknowledgement(ctx)
+		var _err error
+		_err = s.Impl.ResponseAcknowledgement(ctx)
 		return nil, _err
 	case TransactionIRadioMessagingSendCdmaSms:
 		_arg_serial, _err := _data.ReadInt32()
@@ -1740,7 +1741,8 @@ func (s *RadioMessagingStub) OnTransaction(
 				_arg_radioMessagingIndication = NewRadioMessagingIndicationProxy(_radioMessagingIndicationBinder)
 			}
 		}
-		_err := s.Impl.SetResponseFunctions(ctx, _arg_radioMessagingResponse, _arg_radioMessagingIndication)
+		var _err error
+		_err = s.Impl.SetResponseFunctions(ctx, _arg_radioMessagingResponse, _arg_radioMessagingIndication)
 		return nil, _err
 	case TransactionIRadioMessagingSetSmscAddress:
 		_arg_serial, _err := _data.ReadInt32()

@@ -294,7 +294,8 @@ func (s *SatelliteTransmissionUpdateCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnSatellitePositionChanged(ctx, _arg_pointingInfo)
+		var _err error
+		_err = s.Impl.OnSatellitePositionChanged(ctx, _arg_pointingInfo)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

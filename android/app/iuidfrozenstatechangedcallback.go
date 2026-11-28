@@ -184,7 +184,8 @@ func (s *UidFrozenStateChangedCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnUidFrozenStateChanged(ctx, _arg_uids, _arg_frozenStates)
+		var _err error
+		_err = s.Impl.OnUidFrozenStateChanged(ctx, _arg_uids, _arg_frozenStates)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

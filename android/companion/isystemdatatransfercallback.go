@@ -144,7 +144,8 @@ func (s *SystemDataTransferCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionISystemDataTransferCallbackOnResult:
-		_err := s.Impl.OnResult(ctx)
+		var _err error
+		_err = s.Impl.OnResult(ctx)
 		return nil, _err
 	case TransactionISystemDataTransferCallbackOnError:
 		_arg_error_, _err := _data.ReadString16()

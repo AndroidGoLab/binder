@@ -291,7 +291,8 @@ func (s *LocationListenerStub) OnTransaction(
 				_arg_onCompleteCallback = os.NewRemoteCallbackProxy(_onCompleteCallbackBinder)
 			}
 		}
-		_err := s.Impl.OnLocationChanged(ctx, _arg_locations, _arg_onCompleteCallback)
+		var _err error
+		_err = s.Impl.OnLocationChanged(ctx, _arg_locations, _arg_onCompleteCallback)
 		return nil, _err
 	case TransactionILocationListenerOnProviderEnabledChanged:
 		_arg_provider, _err := _data.ReadString16()

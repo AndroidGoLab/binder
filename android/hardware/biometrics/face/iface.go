@@ -224,7 +224,9 @@ func (s *FaceStub) OnTransaction(
 
 	switch code {
 	case TransactionIFaceGetSensorProps:
-		_result, _err := s.Impl.GetSensorProps(ctx)
+		var _result []SensorProps
+		var _err error
+		_result, _err = s.Impl.GetSensorProps(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -259,7 +261,8 @@ func (s *FaceStub) OnTransaction(
 				_arg_cb = NewSessionCallbackProxy(_cbBinder)
 			}
 		}
-		_result, _err := s.Impl.CreateSession(ctx, _arg_sensorId, _arg_cb)
+		var _result ISession
+		_result, _err = s.Impl.CreateSession(ctx, _arg_sensorId, _arg_cb)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

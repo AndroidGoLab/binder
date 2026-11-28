@@ -713,7 +713,8 @@ func (s *RadioImsStub) OnTransaction(
 				_arg_radioImsIndication = NewRadioImsIndicationProxy(_radioImsIndicationBinder)
 			}
 		}
-		_err := s.Impl.SetResponseFunctions(ctx, _arg_radioImsResponse, _arg_radioImsIndication)
+		var _err error
+		_err = s.Impl.SetResponseFunctions(ctx, _arg_radioImsResponse, _arg_radioImsIndication)
 		return nil, _err
 	case TransactionIRadioImsSendAnbrQuery:
 		_arg_serial, _err := _data.ReadInt32()

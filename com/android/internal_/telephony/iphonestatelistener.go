@@ -2462,7 +2462,8 @@ func (s *PhoneStateListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnServiceStateChanged(ctx, _arg_serviceState)
+		var _err error
+		_err = s.Impl.OnServiceStateChanged(ctx, _arg_serviceState)
 		return nil, _err
 	case TransactionIPhoneStateListenerOnSignalStrengthChanged:
 		_arg_asu, _err := _data.ReadInt32()
@@ -2498,7 +2499,8 @@ func (s *PhoneStateListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnCellLocationChanged(ctx, _arg_location)
+		var _err error
+		_err = s.Impl.OnCellLocationChanged(ctx, _arg_location)
 		return nil, _err
 	case TransactionIPhoneStateListenerOnLegacyCallStateChanged:
 		_arg_state, _err := _data.ReadInt32()
@@ -2549,7 +2551,8 @@ func (s *PhoneStateListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnSignalStrengthsChanged(ctx, _arg_signalStrength)
+		var _err error
+		_err = s.Impl.OnSignalStrengthsChanged(ctx, _arg_signalStrength)
 		return nil, _err
 	case TransactionIPhoneStateListenerOnCellInfoChanged:
 		var _arg_cellInfo []androidTelephony.CellInfo
@@ -2576,7 +2579,8 @@ func (s *PhoneStateListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnCellInfoChanged(ctx, _arg_cellInfo)
+		var _err error
+		_err = s.Impl.OnCellInfoChanged(ctx, _arg_cellInfo)
 		return nil, _err
 	case TransactionIPhoneStateListenerOnPreciseCallStateChanged:
 		var _arg_callState androidTelephony.PreciseCallState
@@ -2591,7 +2595,8 @@ func (s *PhoneStateListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnPreciseCallStateChanged(ctx, _arg_callState)
+		var _err error
+		_err = s.Impl.OnPreciseCallStateChanged(ctx, _arg_callState)
 		return nil, _err
 	case TransactionIPhoneStateListenerOnPreciseDataConnectionStateChanged:
 		var _arg_dataConnectionState androidTelephony.PreciseDataConnectionState
@@ -2606,7 +2611,8 @@ func (s *PhoneStateListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnPreciseDataConnectionStateChanged(ctx, _arg_dataConnectionState)
+		var _err error
+		_err = s.Impl.OnPreciseDataConnectionStateChanged(ctx, _arg_dataConnectionState)
 		return nil, _err
 	case TransactionIPhoneStateListenerOnDataConnectionRealTimeInfoChanged:
 		var _arg_dcRtInfo androidTelephony.DataConnectionRealTimeInfo
@@ -2621,7 +2627,8 @@ func (s *PhoneStateListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnDataConnectionRealTimeInfoChanged(ctx, _arg_dcRtInfo)
+		var _err error
+		_err = s.Impl.OnDataConnectionRealTimeInfoChanged(ctx, _arg_dcRtInfo)
 		return nil, _err
 	case TransactionIPhoneStateListenerOnSrvccStateChanged:
 		_arg_state, _err := _data.ReadInt32()
@@ -2653,7 +2660,8 @@ func (s *PhoneStateListenerStub) OnTransaction(
 			}
 			_arg_rawData = _bytes
 		}
-		_err := s.Impl.OnOemHookRawEvent(ctx, _arg_rawData)
+		var _err error
+		_err = s.Impl.OnOemHookRawEvent(ctx, _arg_rawData)
 		return nil, _err
 	case TransactionIPhoneStateListenerOnCarrierNetworkChange:
 		_arg_active, _err := _data.ReadBool()
@@ -2682,7 +2690,8 @@ func (s *PhoneStateListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnDisplayInfoChanged(ctx, _arg_telephonyDisplayInfo)
+		var _err error
+		_err = s.Impl.OnDisplayInfoChanged(ctx, _arg_telephonyDisplayInfo)
 		return nil, _err
 	case TransactionIPhoneStateListenerOnPhoneCapabilityChanged:
 		var _arg_capability androidTelephony.PhoneCapability
@@ -2697,7 +2706,8 @@ func (s *PhoneStateListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnPhoneCapabilityChanged(ctx, _arg_capability)
+		var _err error
+		_err = s.Impl.OnPhoneCapabilityChanged(ctx, _arg_capability)
 		return nil, _err
 	case TransactionIPhoneStateListenerOnActiveDataSubIdChanged:
 		_arg_subId, _err := _data.ReadInt32()
@@ -2738,7 +2748,8 @@ func (s *PhoneStateListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnCallStatesChanged(ctx, _arg_callStateList)
+		var _err error
+		_err = s.Impl.OnCallStatesChanged(ctx, _arg_callStateList)
 		return nil, _err
 	case TransactionIPhoneStateListenerOnEmergencyNumberListChanged:
 		var _arg_emergencyNumberList map[any]any
@@ -2762,7 +2773,8 @@ func (s *PhoneStateListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnEmergencyNumberListChanged(ctx, _arg_emergencyNumberList)
+		var _err error
+		_err = s.Impl.OnEmergencyNumberListChanged(ctx, _arg_emergencyNumberList)
 		return nil, _err
 	case TransactionIPhoneStateListenerOnOutgoingEmergencyCall:
 		var _arg_placedEmergencyNumber emergency.EmergencyNumber
@@ -2826,7 +2838,8 @@ func (s *PhoneStateListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnImsCallDisconnectCauseChanged(ctx, _arg_imsReasonInfo)
+		var _err error
+		_err = s.Impl.OnImsCallDisconnectCauseChanged(ctx, _arg_imsReasonInfo)
 		return nil, _err
 	case TransactionIPhoneStateListenerOnRegistrationFailed:
 		var _arg_cellIdentity androidTelephony.CellIdentity
@@ -2872,7 +2885,8 @@ func (s *PhoneStateListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnBarringInfoChanged(ctx, _arg_barringInfo)
+		var _err error
+		_err = s.Impl.OnBarringInfoChanged(ctx, _arg_barringInfo)
 		return nil, _err
 	case TransactionIPhoneStateListenerOnPhysicalChannelConfigChanged:
 		var _arg_configs []androidTelephony.PhysicalChannelConfig
@@ -2899,7 +2913,8 @@ func (s *PhoneStateListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnPhysicalChannelConfigChanged(ctx, _arg_configs)
+		var _err error
+		_err = s.Impl.OnPhysicalChannelConfigChanged(ctx, _arg_configs)
 		return nil, _err
 	case TransactionIPhoneStateListenerOnDataEnabledChanged:
 		_arg_enabled, _err := _data.ReadBool()
@@ -2948,7 +2963,8 @@ func (s *PhoneStateListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnLinkCapacityEstimateChanged(ctx, _arg_linkCapacityEstimateList)
+		var _err error
+		_err = s.Impl.OnLinkCapacityEstimateChanged(ctx, _arg_linkCapacityEstimateList)
 		return nil, _err
 	case TransactionIPhoneStateListenerOnMediaQualityStatusChanged:
 		var _arg_mediaQualityStatus ims.MediaQualityStatus
@@ -2963,7 +2979,8 @@ func (s *PhoneStateListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnMediaQualityStatusChanged(ctx, _arg_mediaQualityStatus)
+		var _err error
+		_err = s.Impl.OnMediaQualityStatusChanged(ctx, _arg_mediaQualityStatus)
 		return nil, _err
 	case TransactionIPhoneStateListenerOnCallBackModeStarted:
 		_arg_type_, _err := _data.ReadInt32()
@@ -3003,7 +3020,8 @@ func (s *PhoneStateListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnSimultaneousCallingStateChanged(ctx, _arg_subIds)
+		var _err error
+		_err = s.Impl.OnSimultaneousCallingStateChanged(ctx, _arg_subIds)
 		return nil, _err
 	case TransactionIPhoneStateListenerOnCarrierRoamingNtnModeChanged:
 		_arg_active, _err := _data.ReadBool()

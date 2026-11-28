@@ -2035,7 +2035,8 @@ func (s *IncrementalServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.OpenStorage(ctx, _arg_path)
+		var _result int32
+		_result, _err = s.Impl.OpenStorage(ctx, _arg_path)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2065,7 +2066,8 @@ func (s *IncrementalServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CreateStorage(ctx, _arg_path, _arg_params, _arg_createMode)
+		var _result int32
+		_result, _err = s.Impl.CreateStorage(ctx, _arg_path, _arg_params, _arg_createMode)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2087,7 +2089,8 @@ func (s *IncrementalServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CreateLinkedStorage(ctx, _arg_path, _arg_otherStorageId, _arg_createMode)
+		var _result int32
+		_result, _err = s.Impl.CreateLinkedStorage(ctx, _arg_path, _arg_otherStorageId, _arg_createMode)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2169,7 +2172,8 @@ func (s *IncrementalServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.StartLoading(ctx, _arg_storageId, _arg_params, _arg_statusListener, _arg_healthCheckParams, _arg_healthListener, _arg_perUidReadTimeouts)
+		var _result bool
+		_result, _err = s.Impl.StartLoading(ctx, _arg_storageId, _arg_params, _arg_statusListener, _arg_healthCheckParams, _arg_healthListener, _arg_perUidReadTimeouts)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2220,7 +2224,8 @@ func (s *IncrementalServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.MakeBindMount(ctx, _arg_storageId, _arg_sourcePath, _arg_targetFullPath, _arg_bindType)
+		var _result int32
+		_result, _err = s.Impl.MakeBindMount(ctx, _arg_storageId, _arg_sourcePath, _arg_targetFullPath, _arg_bindType)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2238,7 +2243,8 @@ func (s *IncrementalServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.DeleteBindMount(ctx, _arg_storageId, _arg_targetFullPath)
+		var _result int32
+		_result, _err = s.Impl.DeleteBindMount(ctx, _arg_storageId, _arg_targetFullPath)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2256,7 +2262,8 @@ func (s *IncrementalServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.MakeDirectory(ctx, _arg_storageId, _arg_path)
+		var _result int32
+		_result, _err = s.Impl.MakeDirectory(ctx, _arg_storageId, _arg_path)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2274,7 +2281,8 @@ func (s *IncrementalServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.MakeDirectories(ctx, _arg_storageId, _arg_path)
+		var _result int32
+		_result, _err = s.Impl.MakeDirectories(ctx, _arg_storageId, _arg_path)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2316,7 +2324,8 @@ func (s *IncrementalServiceStub) OnTransaction(
 			}
 			_arg_content = _bytes
 		}
-		_result, _err := s.Impl.MakeFile(ctx, _arg_storageId, _arg_path, _arg_mode, _arg_params, _arg_content)
+		var _result int32
+		_result, _err = s.Impl.MakeFile(ctx, _arg_storageId, _arg_path, _arg_mode, _arg_params, _arg_content)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2346,7 +2355,8 @@ func (s *IncrementalServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.MakeFileFromRange(ctx, _arg_storageId, _arg_targetPath, _arg_sourcePath, _arg_start, _arg_end)
+		var _result int32
+		_result, _err = s.Impl.MakeFileFromRange(ctx, _arg_storageId, _arg_targetPath, _arg_sourcePath, _arg_start, _arg_end)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2372,7 +2382,8 @@ func (s *IncrementalServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.MakeLink(ctx, _arg_sourceStorageId, _arg_sourcePath, _arg_destStorageId, _arg_destPath)
+		var _result int32
+		_result, _err = s.Impl.MakeLink(ctx, _arg_sourceStorageId, _arg_sourcePath, _arg_destStorageId, _arg_destPath)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2390,7 +2401,8 @@ func (s *IncrementalServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.Unlink(ctx, _arg_storageId, _arg_path)
+		var _result int32
+		_result, _err = s.Impl.Unlink(ctx, _arg_storageId, _arg_path)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2408,7 +2420,8 @@ func (s *IncrementalServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsFileFullyLoaded(ctx, _arg_storageId, _arg_path)
+		var _result int32
+		_result, _err = s.Impl.IsFileFullyLoaded(ctx, _arg_storageId, _arg_path)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2422,7 +2435,8 @@ func (s *IncrementalServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsFullyLoaded(ctx, _arg_storageId)
+		var _result int32
+		_result, _err = s.Impl.IsFullyLoaded(ctx, _arg_storageId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2436,7 +2450,8 @@ func (s *IncrementalServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetLoadingProgress(ctx, _arg_storageId)
+		var _result float32
+		_result, _err = s.Impl.GetLoadingProgress(ctx, _arg_storageId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2454,7 +2469,8 @@ func (s *IncrementalServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetMetadataByPath(ctx, _arg_storageId, _arg_path)
+		var _result []byte
+		_result, _err = s.Impl.GetMetadataByPath(ctx, _arg_storageId, _arg_path)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2476,7 +2492,8 @@ func (s *IncrementalServiceStub) OnTransaction(
 			}
 			_arg_fileId = _bytes
 		}
-		_result, _err := s.Impl.GetMetadataById(ctx, _arg_storageId, _arg_fileId)
+		var _result []byte
+		_result, _err = s.Impl.GetMetadataById(ctx, _arg_storageId, _arg_fileId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2532,7 +2549,8 @@ func (s *IncrementalServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ConfigureNativeBinaries(ctx, _arg_storageId, _arg_apkFullPath, _arg_libDirRelativePath, _arg_abi, _arg_extractNativeLibs)
+		var _result bool
+		_result, _err = s.Impl.ConfigureNativeBinaries(ctx, _arg_storageId, _arg_apkFullPath, _arg_libDirRelativePath, _arg_abi, _arg_extractNativeLibs)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2546,7 +2564,8 @@ func (s *IncrementalServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.WaitForNativeBinariesExtraction(ctx, _arg_storageId)
+		var _result bool
+		_result, _err = s.Impl.WaitForNativeBinariesExtraction(ctx, _arg_storageId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2570,7 +2589,8 @@ func (s *IncrementalServiceStub) OnTransaction(
 				_arg_listener = NewStorageLoadingProgressListenerProxy(_listenerBinder)
 			}
 		}
-		_result, _err := s.Impl.RegisterLoadingProgressListener(ctx, _arg_storageId, _arg_listener)
+		var _result bool
+		_result, _err = s.Impl.RegisterLoadingProgressListener(ctx, _arg_storageId, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2596,7 +2616,8 @@ func (s *IncrementalServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.UnregisterLoadingProgressListener(ctx, _arg_storageId)
+		var _result bool
+		_result, _err = s.Impl.UnregisterLoadingProgressListener(ctx, _arg_storageId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2610,7 +2631,8 @@ func (s *IncrementalServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetMetrics(ctx, _arg_storageId)
+		var _result osTypes.PersistableBundle
+		_result, _err = s.Impl.GetMetrics(ctx, _arg_storageId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

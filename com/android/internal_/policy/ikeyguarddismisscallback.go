@@ -154,13 +154,16 @@ func (s *KeyguardDismissCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIKeyguardDismissCallbackOnDismissError:
-		_err := s.Impl.OnDismissError(ctx)
+		var _err error
+		_err = s.Impl.OnDismissError(ctx)
 		return nil, _err
 	case TransactionIKeyguardDismissCallbackOnDismissSucceeded:
-		_err := s.Impl.OnDismissSucceeded(ctx)
+		var _err error
+		_err = s.Impl.OnDismissSucceeded(ctx)
 		return nil, _err
 	case TransactionIKeyguardDismissCallbackOnDismissCancelled:
-		_err := s.Impl.OnDismissCancelled(ctx)
+		var _err error
+		_err = s.Impl.OnDismissCancelled(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

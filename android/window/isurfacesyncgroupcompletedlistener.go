@@ -92,7 +92,8 @@ func (s *SurfaceSyncGroupCompletedListenerStub) OnTransaction(
 
 	switch code {
 	case TransactionISurfaceSyncGroupCompletedListenerOnSurfaceSyncGroupComplete:
-		_err := s.Impl.OnSurfaceSyncGroupComplete(ctx)
+		var _err error
+		_err = s.Impl.OnSurfaceSyncGroupComplete(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

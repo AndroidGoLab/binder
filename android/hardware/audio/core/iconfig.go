@@ -166,7 +166,9 @@ func (s *ConfigStub) OnTransaction(
 
 	switch code {
 	case TransactionIConfigGetSurroundSoundConfig:
-		_result, _err := s.Impl.GetSurroundSoundConfig(ctx)
+		var _result SurroundSoundConfig
+		var _err error
+		_result, _err = s.Impl.GetSurroundSoundConfig(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -179,7 +181,9 @@ func (s *ConfigStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIConfigGetEngineConfig:
-		_result, _err := s.Impl.GetEngineConfig(ctx)
+		var _result common.AudioHalEngineConfig
+		var _err error
+		_result, _err = s.Impl.GetEngineConfig(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

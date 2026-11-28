@@ -180,7 +180,9 @@ func (s *DeviceIdentifiersPolicyServiceStub) OnTransaction(
 
 	switch code {
 	case TransactionIDeviceIdentifiersPolicyServiceGetSerial:
-		_result, _err := s.Impl.GetSerial(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetSerial(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -196,7 +198,9 @@ func (s *DeviceIdentifiersPolicyServiceStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetSerialForPackage(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetSerialForPackage(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

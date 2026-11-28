@@ -129,7 +129,8 @@ func (s *AuthSecretStub) OnTransaction(
 			}
 			_arg_secret = _bytes
 		}
-		_err := s.Impl.SetPrimaryUserCredential(ctx, _arg_secret)
+		var _err error
+		_err = s.Impl.SetPrimaryUserCredential(ctx, _arg_secret)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

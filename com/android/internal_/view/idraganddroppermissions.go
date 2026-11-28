@@ -233,7 +233,8 @@ func (s *DragAndDropPermissionsStub) OnTransaction(
 			}
 			_arg_activityToken = _activityTokenBinder
 		}
-		_err := s.Impl.Take(ctx, _arg_activityToken)
+		var _err error
+		_err = s.Impl.Take(ctx, _arg_activityToken)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -254,7 +255,8 @@ func (s *DragAndDropPermissionsStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIDragAndDropPermissionsTakeTransient:
-		_err := s.Impl.TakeTransient(ctx)
+		var _err error
+		_err = s.Impl.TakeTransient(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -263,7 +265,8 @@ func (s *DragAndDropPermissionsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDragAndDropPermissionsRelease:
-		_err := s.Impl.Release(ctx)
+		var _err error
+		_err = s.Impl.Release(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

@@ -149,7 +149,8 @@ func (s *KeyguardClientStub) OnTransaction(
 				_arg_keyguardCallback = NewKeyguardCallbackProxy(_keyguardCallbackBinder)
 			}
 		}
-		_err := s.Impl.OnCreateKeyguardSurface(ctx, _arg_hostInputToken, _arg_keyguardCallback)
+		var _err error
+		_err = s.Impl.OnCreateKeyguardSurface(ctx, _arg_hostInputToken, _arg_keyguardCallback)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

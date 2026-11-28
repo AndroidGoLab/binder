@@ -586,7 +586,9 @@ func (s *VoiceInteractionSoundTriggerSessionStub) OnTransaction(
 
 	switch code {
 	case TransactionIVoiceInteractionSoundTriggerSessionGetDspModuleProperties:
-		_result, _err := s.Impl.GetDspModuleProperties(ctx)
+		var _result soundtrigger.SoundTriggerModuleProperties
+		var _err error
+		_result, _err = s.Impl.GetDspModuleProperties(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -633,7 +635,8 @@ func (s *VoiceInteractionSoundTriggerSessionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.StartRecognition(ctx, _arg_keyphraseId, _arg_bcp47Locale, _arg_callback, _arg_recognitionConfig, _arg_runInBatterySaver)
+		var _result int32
+		_result, _err = s.Impl.StartRecognition(ctx, _arg_keyphraseId, _arg_bcp47Locale, _arg_callback, _arg_recognitionConfig, _arg_runInBatterySaver)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -669,7 +672,8 @@ func (s *VoiceInteractionSoundTriggerSessionStub) OnTransaction(
 				_arg_callback = NewHotwordRecognitionStatusCallbackProxy(_callbackBinder)
 			}
 		}
-		_result, _err := s.Impl.StopRecognition(ctx, _arg_keyphraseId, _arg_callback)
+		var _result int32
+		_result, _err = s.Impl.StopRecognition(ctx, _arg_keyphraseId, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -704,7 +708,8 @@ func (s *VoiceInteractionSoundTriggerSessionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetParameter(ctx, _arg_keyphraseId, _arg_modelParam, _arg_value)
+		var _result int32
+		_result, _err = s.Impl.SetParameter(ctx, _arg_keyphraseId, _arg_modelParam, _arg_value)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -723,7 +728,8 @@ func (s *VoiceInteractionSoundTriggerSessionStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_modelParam := soundtrigger.ModelParams(_raw_modelParam)
-		_result, _err := s.Impl.GetParameter(ctx, _arg_keyphraseId, _arg_modelParam)
+		var _result int32
+		_result, _err = s.Impl.GetParameter(ctx, _arg_keyphraseId, _arg_modelParam)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -742,7 +748,8 @@ func (s *VoiceInteractionSoundTriggerSessionStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_modelParam := soundtrigger.ModelParams(_raw_modelParam)
-		_result, _err := s.Impl.QueryParameter(ctx, _arg_keyphraseId, _arg_modelParam)
+		var _result soundtrigger.SoundTriggerModelParamRange
+		_result, _err = s.Impl.QueryParameter(ctx, _arg_keyphraseId, _arg_modelParam)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -755,7 +762,8 @@ func (s *VoiceInteractionSoundTriggerSessionStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIVoiceInteractionSoundTriggerSessionDetach:
-		_err := s.Impl.Detach(ctx)
+		var _err error
+		_err = s.Impl.Detach(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

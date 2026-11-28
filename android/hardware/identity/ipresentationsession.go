@@ -389,7 +389,9 @@ func (s *PresentationSessionStub) OnTransaction(
 
 	switch code {
 	case TransactionIPresentationSessionGetEphemeralKeyPair:
-		_result, _err := s.Impl.GetEphemeralKeyPair(ctx)
+		var _result []byte
+		var _err error
+		_result, _err = s.Impl.GetEphemeralKeyPair(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -403,7 +405,9 @@ func (s *PresentationSessionStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIPresentationSessionGetAuthChallenge:
-		_result, _err := s.Impl.GetAuthChallenge(ctx)
+		var _result int64
+		var _err error
+		_result, _err = s.Impl.GetAuthChallenge(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -421,7 +425,8 @@ func (s *PresentationSessionStub) OnTransaction(
 			}
 			_arg_publicKey = _bytes
 		}
-		_err := s.Impl.SetReaderEphemeralPublicKey(ctx, _arg_publicKey)
+		var _err error
+		_err = s.Impl.SetReaderEphemeralPublicKey(ctx, _arg_publicKey)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -438,7 +443,8 @@ func (s *PresentationSessionStub) OnTransaction(
 			}
 			_arg_sessionTranscript = _bytes
 		}
-		_err := s.Impl.SetSessionTranscript(ctx, _arg_sessionTranscript)
+		var _err error
+		_err = s.Impl.SetSessionTranscript(ctx, _arg_sessionTranscript)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -455,7 +461,9 @@ func (s *PresentationSessionStub) OnTransaction(
 			}
 			_arg_credentialData = _bytes
 		}
-		_result, _err := s.Impl.GetCredential(ctx, _arg_credentialData)
+		var _result IIdentityCredential
+		var _err error
+		_result, _err = s.Impl.GetCredential(ctx, _arg_credentialData)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

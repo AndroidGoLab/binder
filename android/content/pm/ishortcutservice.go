@@ -1992,7 +1992,8 @@ func (s *ShortcutServiceStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetDynamicShortcuts(ctx, _arg_packageName, _arg_shortcutInfoList)
+		var _result bool
+		_result, _err = s.Impl.SetDynamicShortcuts(ctx, _arg_packageName, _arg_shortcutInfoList)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2021,7 +2022,8 @@ func (s *ShortcutServiceStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.AddDynamicShortcuts(ctx, _arg_packageName, _arg_shortcutInfoList)
+		var _result bool
+		_result, _err = s.Impl.AddDynamicShortcuts(ctx, _arg_packageName, _arg_shortcutInfoList)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2101,7 +2103,8 @@ func (s *ShortcutServiceStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.UpdateShortcuts(ctx, _arg_packageName, _arg_shortcuts)
+		var _result bool
+		_result, _err = s.Impl.UpdateShortcuts(ctx, _arg_packageName, _arg_shortcuts)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2324,7 +2327,8 @@ func (s *ShortcutServiceStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetMaxShortcutCountPerActivity(ctx, _arg_packageName)
+		var _result int32
+		_result, _err = s.Impl.GetMaxShortcutCountPerActivity(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2341,7 +2345,8 @@ func (s *ShortcutServiceStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetRemainingCallCount(ctx, _arg_packageName)
+		var _result int32
+		_result, _err = s.Impl.GetRemainingCallCount(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2358,7 +2363,8 @@ func (s *ShortcutServiceStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetRateLimitResetTime(ctx, _arg_packageName)
+		var _result int64
+		_result, _err = s.Impl.GetRateLimitResetTime(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2375,7 +2381,8 @@ func (s *ShortcutServiceStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetIconMaxDimensions(ctx, _arg_packageName)
+		var _result int32
+		_result, _err = s.Impl.GetIconMaxDimensions(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2405,7 +2412,8 @@ func (s *ShortcutServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIShortcutServiceResetThrottling:
-		_err := s.Impl.ResetThrottling(ctx)
+		var _err error
+		_err = s.Impl.ResetThrottling(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2428,7 +2436,8 @@ func (s *ShortcutServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetBackupPayload(ctx, _arg_user)
+		var _result []byte
+		_result, _err = s.Impl.GetBackupPayload(ctx, _arg_user)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2467,7 +2476,8 @@ func (s *ShortcutServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsRequestPinItemSupported(ctx, _arg_user, _arg_requestType)
+		var _result bool
+		_result, _err = s.Impl.IsRequestPinItemSupported(ctx, _arg_user, _arg_requestType)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2496,7 +2506,8 @@ func (s *ShortcutServiceStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetShareTargets(ctx, _arg_packageName, _arg_filter)
+		var _result ParceledListSlice
+		_result, _err = s.Impl.GetShareTargets(ctx, _arg_packageName, _arg_filter)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2520,7 +2531,8 @@ func (s *ShortcutServiceStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.HasShareTargets(ctx, _arg_packageName, _arg_packageToCheck)
+		var _result bool
+		_result, _err = s.Impl.HasShareTargets(ctx, _arg_packageName, _arg_packageToCheck)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2576,7 +2588,8 @@ func (s *ShortcutServiceStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetShortcuts(ctx, _arg_packageName, _arg_matchFlags)
+		var _result ParceledListSlice
+		_result, _err = s.Impl.GetShortcuts(ctx, _arg_packageName, _arg_matchFlags)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

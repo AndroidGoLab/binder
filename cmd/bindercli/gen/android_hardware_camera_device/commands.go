@@ -858,11 +858,9 @@ func newCmdAndroidHardwareCameraDeviceICameraDeviceCallback_RequestStreamBuffers
 				}
 			}
 
+			flagBuffersLen, _ := cmd.Flags().GetInt32("buffers-length")
 			var flagBuffers []device.StreamBufferRet
-			if _n, _ := cmd.Flags().GetInt32("buffers-length"); _n > 0 {
-				flagBuffers = make([]device.StreamBufferRet, _n)
-			}
-			result, err := svcProxy.RequestStreamBuffers(ctx, flagBufReqs, &flagBuffers)
+			result, flagBuffers, err := svcProxy.RequestStreamBuffers(ctx, flagBufReqs, int(flagBuffersLen))
 			if err != nil {
 				return fmt.Errorf("android.hardware.camera.device.ICameraDeviceCallback.RequestStreamBuffers: %w", err)
 			}
@@ -1495,7 +1493,7 @@ func newCmdAndroidHardwareCameraDeviceICameraDeviceSession_SwitchToOffline() *co
 			}
 
 			var flagOfflineSessionInfo device.CameraOfflineSessionInfo
-			result, err := svcProxy.SwitchToOffline(ctx, flagStreamsToKeep, &flagOfflineSessionInfo)
+			result, flagOfflineSessionInfo, err := svcProxy.SwitchToOffline(ctx, flagStreamsToKeep)
 			if err != nil {
 				return fmt.Errorf("android.hardware.camera.device.ICameraDeviceSession.SwitchToOffline: %w", err)
 			}

@@ -92,7 +92,8 @@ func (s *OnPrimaryClipChangedListenerStub) OnTransaction(
 
 	switch code {
 	case TransactionIOnPrimaryClipChangedListenerDispatchPrimaryClipChanged:
-		_err := s.Impl.DispatchPrimaryClipChanged(ctx)
+		var _err error
+		_err = s.Impl.DispatchPrimaryClipChanged(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

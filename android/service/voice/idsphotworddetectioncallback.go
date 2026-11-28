@@ -189,7 +189,8 @@ func (s *DspHotwordDetectionCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnDetected(ctx, _arg_hotwordDetectedResult)
+		var _err error
+		_err = s.Impl.OnDetected(ctx, _arg_hotwordDetectedResult)
 		return nil, _err
 	case TransactionIDspHotwordDetectionCallbackOnRejected:
 		var _arg_result HotwordRejectedResult
@@ -204,7 +205,8 @@ func (s *DspHotwordDetectionCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnRejected(ctx, _arg_result)
+		var _err error
+		_err = s.Impl.OnRejected(ctx, _arg_result)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

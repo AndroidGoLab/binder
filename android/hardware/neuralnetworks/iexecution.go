@@ -244,7 +244,8 @@ func (s *ExecutionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ExecuteSynchronously(ctx, _arg_deadlineNs)
+		var _result ExecutionResult
+		_result, _err = s.Impl.ExecuteSynchronously(ctx, _arg_deadlineNs)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -284,7 +285,8 @@ func (s *ExecutionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ExecuteFenced(ctx, _arg_waitFor, _arg_deadlineNs, _arg_durationNs)
+		var _result FencedExecutionResult
+		_result, _err = s.Impl.ExecuteFenced(ctx, _arg_waitFor, _arg_deadlineNs, _arg_durationNs)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

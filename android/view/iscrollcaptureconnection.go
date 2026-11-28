@@ -368,7 +368,9 @@ func (s *ScrollCaptureConnectionStub) OnTransaction(
 				_arg_callbacks = NewScrollCaptureCallbacksProxy(_callbacksBinder)
 			}
 		}
-		_result, _err := s.Impl.StartCapture(ctx, _arg_surface, _arg_callbacks)
+		var _result types.ICancellationSignal
+		var _err error
+		_result, _err = s.Impl.StartCapture(ctx, _arg_surface, _arg_callbacks)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -404,7 +406,9 @@ func (s *ScrollCaptureConnectionStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.RequestImage(ctx, _arg_captureArea)
+		var _result types.ICancellationSignal
+		var _err error
+		_result, _err = s.Impl.RequestImage(ctx, _arg_captureArea)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -428,7 +432,9 @@ func (s *ScrollCaptureConnectionStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIScrollCaptureConnectionEndCapture:
-		_result, _err := s.Impl.EndCapture(ctx)
+		var _result types.ICancellationSignal
+		var _err error
+		_result, _err = s.Impl.EndCapture(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -452,7 +458,8 @@ func (s *ScrollCaptureConnectionStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIScrollCaptureConnectionClose:
-		_err := s.Impl.Close(ctx)
+		var _err error
+		_err = s.Impl.Close(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

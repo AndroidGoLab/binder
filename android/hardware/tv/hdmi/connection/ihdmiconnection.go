@@ -411,7 +411,9 @@ func (s *HdmiConnectionStub) OnTransaction(
 
 	switch code {
 	case TransactionIHdmiConnectionGetPortInfo:
-		_result, _err := s.Impl.GetPortInfo(ctx)
+		var _result []HdmiPortInfo
+		var _err error
+		_result, _err = s.Impl.GetPortInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -433,7 +435,8 @@ func (s *HdmiConnectionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsConnected(ctx, _arg_portId)
+		var _result bool
+		_result, _err = s.Impl.IsConnected(ctx, _arg_portId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -453,7 +456,8 @@ func (s *HdmiConnectionStub) OnTransaction(
 				_arg_callback = NewHdmiConnectionCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.SetCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.SetCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -496,7 +500,8 @@ func (s *HdmiConnectionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetHpdSignal(ctx, _arg_portId)
+		var _result HpdSignal
+		_result, _err = s.Impl.GetHpdSignal(ctx, _arg_portId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

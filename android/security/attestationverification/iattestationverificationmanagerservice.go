@@ -325,7 +325,8 @@ func (s *AttestationVerificationManagerServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.VerifyToken(ctx, _arg_token, _arg_maximumTokenAge, _arg_resultCallback)
+		var _err error
+		_err = s.Impl.VerifyToken(ctx, _arg_token, _arg_maximumTokenAge, _arg_resultCallback)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

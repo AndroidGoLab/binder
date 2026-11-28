@@ -218,7 +218,8 @@ func (s *TunerLnbCallbackStub) OnTransaction(
 			}
 			_arg_diseqcMessage = _bytes
 		}
-		_err := s.Impl.OnDiseqcMessage(ctx, _arg_diseqcMessage)
+		var _err error
+		_err = s.Impl.OnDiseqcMessage(ctx, _arg_diseqcMessage)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

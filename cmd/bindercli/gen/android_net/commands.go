@@ -385,7 +385,6 @@ func newCmdAndroidNetIConnectivityManager() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_SetAcceptPartialConnectivity())
 	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_SetAvoidUnvalidated())
 	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_StartCaptivePortalApp())
-	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_StartCaptivePortalAppInternal())
 	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_ShouldAvoidBadWifi())
 	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_GetMultipathPreference())
 	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_GetDefaultRequest())
@@ -3089,53 +3088,6 @@ func newCmdAndroidNetIConnectivityManager_StartCaptivePortalApp() *cobra.Command
 			err = svcProxy.StartCaptivePortalApp(ctx, flagNetwork)
 			if err != nil {
 				return fmt.Errorf("android.net.IConnectivityManager.StartCaptivePortalApp: %w", err)
-			}
-
-			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("status", "ok")
-			return nil
-		},
-	}
-
-	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
-
-	return cmd
-}
-
-func newCmdAndroidNetIConnectivityManager_StartCaptivePortalAppInternal() *cobra.Command {
-	cmd := &cobra.Command{
-		Use:   "start-captive-portal-app-internal",
-		Short: "Call StartCaptivePortalAppInternal(network Network, appExtras Bundle)",
-		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := cmd.Context()
-
-			conn, err := conn.Open(ctx, cmd)
-			if err != nil {
-				return err
-			}
-			defer conn.Close(ctx)
-
-			serviceName, _ := cmd.Flags().GetString("service-name")
-			var svc binder.IBinder
-			if serviceName != "" {
-				svc, err = conn.GetService(ctx, serviceName)
-			} else {
-				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
-			}
-			if err != nil {
-				return err
-			}
-
-			svcProxy := net.NewConnectivityManagerProxy(svc)
-
-			var flagNetwork net.Network
-
-			var flagAppExtras types.Bundle
-
-			err = svcProxy.StartCaptivePortalAppInternal(ctx, flagNetwork, flagAppExtras)
-			if err != nil {
-				return fmt.Errorf("android.net.IConnectivityManager.StartCaptivePortalAppInternal: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")

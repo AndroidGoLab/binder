@@ -1184,7 +1184,8 @@ func (s *PrintSpoolerStub) OnTransaction(
 
 	switch code {
 	case TransactionIPrintSpoolerRemoveObsoletePrintJobs:
-		_err := s.Impl.RemoveObsoletePrintJobs(ctx)
+		var _err error
+		_err = s.Impl.RemoveObsoletePrintJobs(ctx)
 		return nil, _err
 	case TransactionIPrintSpoolerGetPrintJobInfos:
 		var _arg_callback IPrintSpoolerCallbacks
@@ -1269,7 +1270,8 @@ func (s *PrintSpoolerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.CreatePrintJob(ctx, _arg_printJob)
+		var _err error
+		_err = s.Impl.CreatePrintJob(ctx, _arg_printJob)
 		return nil, _err
 	case TransactionIPrintSpoolerSetPrintJobState:
 		var _arg_printJobId PrintJobId
@@ -1519,7 +1521,8 @@ func (s *PrintSpoolerStub) OnTransaction(
 				_arg_client = NewPrintSpoolerClientProxy(_clientBinder)
 			}
 		}
-		_err := s.Impl.SetClient(ctx, _arg_client)
+		var _err error
+		_err = s.Impl.SetClient(ctx, _arg_client)
 		return nil, _err
 	case TransactionIPrintSpoolerSetPrintJobCancelling:
 		var _arg_printJobId PrintJobId
@@ -1565,7 +1568,8 @@ func (s *PrintSpoolerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.PruneApprovedPrintServices(ctx, _arg_servicesToKeep)
+		var _err error
+		_err = s.Impl.PruneApprovedPrintServices(ctx, _arg_servicesToKeep)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

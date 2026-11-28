@@ -292,7 +292,8 @@ func (s *RcsConfigCallbackStub) OnTransaction(
 			}
 			_arg_config = _bytes
 		}
-		_err := s.Impl.OnConfigurationChanged(ctx, _arg_config)
+		var _err error
+		_err = s.Impl.OnConfigurationChanged(ctx, _arg_config)
 		return nil, _err
 	case TransactionIRcsConfigCallbackOnAutoConfigurationErrorReceived:
 		_arg_errorCode, _err := _data.ReadInt32()
@@ -306,10 +307,12 @@ func (s *RcsConfigCallbackStub) OnTransaction(
 		_err = s.Impl.OnAutoConfigurationErrorReceived(ctx, _arg_errorCode, _arg_errorString)
 		return nil, _err
 	case TransactionIRcsConfigCallbackOnConfigurationReset:
-		_err := s.Impl.OnConfigurationReset(ctx)
+		var _err error
+		_err = s.Impl.OnConfigurationReset(ctx)
 		return nil, _err
 	case TransactionIRcsConfigCallbackOnRemoved:
-		_err := s.Impl.OnRemoved(ctx)
+		var _err error
+		_err = s.Impl.OnRemoved(ctx)
 		return nil, _err
 	case TransactionIRcsConfigCallbackOnPreProvisioningReceived:
 		var _arg_config []byte
@@ -320,7 +323,8 @@ func (s *RcsConfigCallbackStub) OnTransaction(
 			}
 			_arg_config = _bytes
 		}
-		_err := s.Impl.OnPreProvisioningReceived(ctx, _arg_config)
+		var _err error
+		_err = s.Impl.OnPreProvisioningReceived(ctx, _arg_config)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

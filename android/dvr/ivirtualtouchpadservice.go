@@ -368,7 +368,8 @@ func (s *VirtualTouchpadServiceStub) OnTransaction(
 
 	switch code {
 	case TransactionIVirtualTouchpadServiceAttach:
-		_err := s.Impl.Attach(ctx)
+		var _err error
+		_err = s.Impl.Attach(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

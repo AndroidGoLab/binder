@@ -278,7 +278,8 @@ func (s *WindowIdStub) OnTransaction(
 				_arg_observer = NewWindowFocusObserverProxy(_observerBinder)
 			}
 		}
-		_err := s.Impl.RegisterFocusObserver(ctx, _arg_observer)
+		var _err error
+		_err = s.Impl.RegisterFocusObserver(ctx, _arg_observer)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -309,7 +310,8 @@ func (s *WindowIdStub) OnTransaction(
 				_arg_observer = NewWindowFocusObserverProxy(_observerBinder)
 			}
 		}
-		_err := s.Impl.UnregisterFocusObserver(ctx, _arg_observer)
+		var _err error
+		_err = s.Impl.UnregisterFocusObserver(ctx, _arg_observer)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -330,7 +332,9 @@ func (s *WindowIdStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowIdIsFocused:
-		_result, _err := s.Impl.IsFocused(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsFocused(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

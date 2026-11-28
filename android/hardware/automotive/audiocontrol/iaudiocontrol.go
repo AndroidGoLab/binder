@@ -799,7 +799,8 @@ func (s *AudioControlStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnDevicesToDuckChange(ctx, _arg_duckingInfos)
+		var _err error
+		_err = s.Impl.OnDevicesToDuckChange(ctx, _arg_duckingInfos)
 		return nil, _err
 	case TransactionIAudioControlOnDevicesToMuteChange:
 		var _arg_mutingInfos []MutingInfo
@@ -826,7 +827,8 @@ func (s *AudioControlStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnDevicesToMuteChange(ctx, _arg_mutingInfos)
+		var _err error
+		_err = s.Impl.OnDevicesToMuteChange(ctx, _arg_mutingInfos)
 		return nil, _err
 	case TransactionIAudioControlRegisterFocusListener:
 		var _arg_listener IFocusListener
@@ -839,7 +841,8 @@ func (s *AudioControlStub) OnTransaction(
 				_arg_listener = NewFocusListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.RegisterFocusListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.RegisterFocusListener(ctx, _arg_listener)
 		return nil, _err
 	case TransactionIAudioControlSetBalanceTowardRight:
 		_arg_value, _err := _data.ReadFloat32()
@@ -924,7 +927,8 @@ func (s *AudioControlStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetAudioDeviceGainsChanged(ctx, _arg_reasons, _arg_gains)
+		var _err error
+		_err = s.Impl.SetAudioDeviceGainsChanged(ctx, _arg_reasons, _arg_gains)
 		return nil, _err
 	case TransactionIAudioControlRegisterGainCallback:
 		var _arg_callback IAudioGainCallback
@@ -937,7 +941,8 @@ func (s *AudioControlStub) OnTransaction(
 				_arg_callback = NewAudioGainCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.RegisterGainCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.RegisterGainCallback(ctx, _arg_callback)
 		return nil, _err
 	case TransactionIAudioControlSetModuleChangeCallback:
 		var _arg_callback IModuleChangeCallback
@@ -950,7 +955,8 @@ func (s *AudioControlStub) OnTransaction(
 				_arg_callback = NewModuleChangeCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.SetModuleChangeCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.SetModuleChangeCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -971,7 +977,8 @@ func (s *AudioControlStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAudioControlClearModuleChangeCallback:
-		_err := s.Impl.ClearModuleChangeCallback(ctx)
+		var _err error
+		_err = s.Impl.ClearModuleChangeCallback(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

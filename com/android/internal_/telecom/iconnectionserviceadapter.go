@@ -3464,7 +3464,8 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.QueryRemoteConnectionServices(ctx, _arg_callback, _arg_sessionInfo)
+		var _err error
+		_err = s.Impl.QueryRemoteConnectionServices(ctx, _arg_callback, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterSetVideoProvider:
 		_arg_callId, _err := _data.ReadString16()
@@ -4001,7 +4002,8 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnConnectionServiceFocusReleased(ctx, _arg_sessionInfo)
+		var _err error
+		_err = s.Impl.OnConnectionServiceFocusReleased(ctx, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterResetConnectionTime:
 		_arg_callIdi, _err := _data.ReadString16()

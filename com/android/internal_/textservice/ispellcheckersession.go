@@ -359,10 +359,12 @@ func (s *SpellCheckerSessionStub) OnTransaction(
 		_err = s.Impl.OnGetSentenceSuggestionsMultiple(ctx, _arg_textInfos, _arg_suggestionsLimit)
 		return nil, _err
 	case TransactionISpellCheckerSessionOnCancel:
-		_err := s.Impl.OnCancel(ctx)
+		var _err error
+		_err = s.Impl.OnCancel(ctx)
 		return nil, _err
 	case TransactionISpellCheckerSessionOnClose:
-		_err := s.Impl.OnClose(ctx)
+		var _err error
+		_err = s.Impl.OnClose(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

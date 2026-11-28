@@ -575,7 +575,9 @@ func (s *TunerDvrStub) OnTransaction(
 
 	switch code {
 	case TransactionITunerDvrGetQueueDesc:
-		_result, _err := s.Impl.GetQueueDesc(ctx)
+		var _result fmq.MQDescriptor
+		var _err error
+		_result, _err = s.Impl.GetQueueDesc(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -600,7 +602,8 @@ func (s *TunerDvrStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.Configure(ctx, _arg_settings)
+		var _err error
+		_err = s.Impl.Configure(ctx, _arg_settings)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -619,7 +622,8 @@ func (s *TunerDvrStub) OnTransaction(
 				_arg_filter = NewTunerFilterProxy(_filterBinder)
 			}
 		}
-		_err := s.Impl.AttachFilter(ctx, _arg_filter)
+		var _err error
+		_err = s.Impl.AttachFilter(ctx, _arg_filter)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -650,7 +654,8 @@ func (s *TunerDvrStub) OnTransaction(
 				_arg_filter = NewTunerFilterProxy(_filterBinder)
 			}
 		}
-		_err := s.Impl.DetachFilter(ctx, _arg_filter)
+		var _err error
+		_err = s.Impl.DetachFilter(ctx, _arg_filter)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -671,7 +676,8 @@ func (s *TunerDvrStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITunerDvrStart:
-		_err := s.Impl.Start(ctx)
+		var _err error
+		_err = s.Impl.Start(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -680,7 +686,8 @@ func (s *TunerDvrStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerDvrStop:
-		_err := s.Impl.Stop(ctx)
+		var _err error
+		_err = s.Impl.Stop(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -689,7 +696,8 @@ func (s *TunerDvrStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerDvrFlush:
-		_err := s.Impl.Flush(ctx)
+		var _err error
+		_err = s.Impl.Flush(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -698,7 +706,8 @@ func (s *TunerDvrStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionITunerDvrClose:
-		_err := s.Impl.Close(ctx)
+		var _err error
+		_err = s.Impl.Close(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

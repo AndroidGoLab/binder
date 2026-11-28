@@ -258,7 +258,8 @@ func (s *FillCallbackStub) OnTransaction(
 				_arg_cancellation = os.NewCancellationSignalProxy(_cancellationBinder)
 			}
 		}
-		_err := s.Impl.OnCancellable(ctx, _arg_cancellation)
+		var _err error
+		_err = s.Impl.OnCancellable(ctx, _arg_cancellation)
 		return nil, _err
 	case TransactionIFillCallbackOnSuccess:
 		var _arg_response FillResponse
@@ -273,7 +274,8 @@ func (s *FillCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnSuccess(ctx, _arg_response)
+		var _err error
+		_err = s.Impl.OnSuccess(ctx, _arg_response)
 		return nil, _err
 	case TransactionIFillCallbackOnFailure:
 		_arg_requestId, _err := _data.ReadInt32()

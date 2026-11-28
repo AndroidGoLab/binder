@@ -1436,7 +1436,8 @@ func (s *NotificationListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnListenerConnected(ctx, _arg_update)
+		var _err error
+		_err = s.Impl.OnListenerConnected(ctx, _arg_update)
 		return nil, _err
 	case TransactionINotificationListenerOnNotificationPosted:
 		var _arg_notificationHolder IStatusBarNotificationHolder
@@ -1461,7 +1462,8 @@ func (s *NotificationListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnNotificationPosted(ctx, _arg_notificationHolder, _arg_update)
+		var _err error
+		_err = s.Impl.OnNotificationPosted(ctx, _arg_notificationHolder, _arg_update)
 		return nil, _err
 	case TransactionINotificationListenerOnStatusBarIconsBehaviorChanged:
 		_arg_hideSilentStatusIcons, _err := _data.ReadBool()
@@ -1524,7 +1526,8 @@ func (s *NotificationListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnNotificationRankingUpdate(ctx, _arg_update)
+		var _err error
+		_err = s.Impl.OnNotificationRankingUpdate(ctx, _arg_update)
 		return nil, _err
 	case TransactionINotificationListenerOnListenerHintsChanged:
 		_arg_hints, _err := _data.ReadInt32()
@@ -1645,7 +1648,8 @@ func (s *NotificationListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnNotificationEnqueuedWithChannel(ctx, _arg_notificationHolder, _arg_channel, _arg_update)
+		var _err error
+		_err = s.Impl.OnNotificationEnqueuedWithChannel(ctx, _arg_notificationHolder, _arg_channel, _arg_update)
 		return nil, _err
 	case TransactionINotificationListenerOnNotificationSnoozedUntilContext:
 		var _arg_notificationHolder IStatusBarNotificationHolder
@@ -1684,7 +1688,8 @@ func (s *NotificationListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnNotificationsSeen(ctx, _arg_keys)
+		var _err error
+		_err = s.Impl.OnNotificationsSeen(ctx, _arg_keys)
 		return nil, _err
 	case TransactionINotificationListenerOnPanelRevealed:
 		_arg_items, _err := _data.ReadInt32()
@@ -1694,7 +1699,8 @@ func (s *NotificationListenerStub) OnTransaction(
 		_err = s.Impl.OnPanelRevealed(ctx, _arg_items)
 		return nil, _err
 	case TransactionINotificationListenerOnPanelHidden:
-		_err := s.Impl.OnPanelHidden(ctx)
+		var _err error
+		_err = s.Impl.OnPanelHidden(ctx)
 		return nil, _err
 	case TransactionINotificationListenerOnNotificationVisibilityChanged:
 		_arg_key, _err := _data.ReadString16()
@@ -1775,7 +1781,8 @@ func (s *NotificationListenerStub) OnTransaction(
 		_err = s.Impl.OnNotificationClicked(ctx, _arg_key)
 		return nil, _err
 	case TransactionINotificationListenerOnAllowedAdjustmentsChanged:
-		_err := s.Impl.OnAllowedAdjustmentsChanged(ctx)
+		var _err error
+		_err = s.Impl.OnAllowedAdjustmentsChanged(ctx)
 		return nil, _err
 	case TransactionINotificationListenerOnNotificationFeedbackReceived:
 		_arg_key, _err := _data.ReadString16()

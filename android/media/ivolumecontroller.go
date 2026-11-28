@@ -446,7 +446,8 @@ func (s *VolumeControllerStub) OnTransaction(
 		_err = s.Impl.SetLayoutDirection(ctx, _arg_layoutDirection)
 		return nil, _err
 	case TransactionIVolumeControllerDismiss:
-		_err := s.Impl.Dismiss(ctx)
+		var _err error
+		_err = s.Impl.Dismiss(ctx)
 		return nil, _err
 	case TransactionIVolumeControllerSetA11yMode:
 		_arg_mode, _err := _data.ReadInt32()

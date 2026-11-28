@@ -3287,7 +3287,8 @@ func (s *AccessibilityManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.Interrupt(ctx)
+		var _err error
+		_err = s.Impl.Interrupt(ctx)
 		return nil, _err
 	case TransactionIAccessibilityManagerSendAccessibilityEvent:
 		var _arg_uiEvent AccessibilityEvent
@@ -3305,7 +3306,8 @@ func (s *AccessibilityManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.SendAccessibilityEvent(ctx, _arg_uiEvent)
+		var _err error
+		_err = s.Impl.SendAccessibilityEvent(ctx, _arg_uiEvent)
 		return nil, _err
 	case TransactionIAccessibilityManagerAddClient:
 		var _arg_client IAccessibilityManagerClient
@@ -3321,7 +3323,9 @@ func (s *AccessibilityManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.AddClient(ctx, _arg_client)
+		var _result int64
+		var _err error
+		_result, _err = s.Impl.AddClient(ctx, _arg_client)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3356,7 +3360,9 @@ func (s *AccessibilityManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.RemoveClient(ctx, _arg_client)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.RemoveClient(ctx, _arg_client)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3381,7 +3387,9 @@ func (s *AccessibilityManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetInstalledAccessibilityServiceList(ctx)
+		var _result pm.ParceledListSlice
+		var _err error
+		_result, _err = s.Impl.GetInstalledAccessibilityServiceList(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3413,7 +3421,8 @@ func (s *AccessibilityManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetEnabledAccessibilityServiceList(ctx, _arg_feedbackType)
+		var _result []types.AccessibilityServiceInfo
+		_result, _err = s.Impl.GetEnabledAccessibilityServiceList(ctx, _arg_feedbackType)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3480,7 +3489,8 @@ func (s *AccessibilityManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.AddAccessibilityInteractionConnection(ctx, _arg_windowToken, _arg_leashToken, _arg_connection, _arg_packageName)
+		var _result int32
+		_result, _err = s.Impl.AddAccessibilityInteractionConnection(ctx, _arg_windowToken, _arg_leashToken, _arg_connection, _arg_packageName)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3512,7 +3522,8 @@ func (s *AccessibilityManagerStub) OnTransaction(
 				_arg_windowToken = view.NewWindowProxy(_windowTokenBinder)
 			}
 		}
-		_err := s.Impl.RemoveAccessibilityInteractionConnection(ctx, _arg_windowToken)
+		var _err error
+		_err = s.Impl.RemoveAccessibilityInteractionConnection(ctx, _arg_windowToken)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3543,7 +3554,8 @@ func (s *AccessibilityManagerStub) OnTransaction(
 				_arg_connection = NewAccessibilityInteractionConnectionProxy(_connectionBinder)
 			}
 		}
-		_err := s.Impl.SetPictureInPictureActionReplacingConnection(ctx, _arg_connection)
+		var _err error
+		_err = s.Impl.SetPictureInPictureActionReplacingConnection(ctx, _arg_connection)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3632,7 +3644,8 @@ func (s *AccessibilityManagerStub) OnTransaction(
 				_arg_client = types.NewAccessibilityServiceClientProxy(_clientBinder)
 			}
 		}
-		_err := s.Impl.UnregisterUiTestAutomationService(ctx, _arg_client)
+		var _err error
+		_err = s.Impl.UnregisterUiTestAutomationService(ctx, _arg_client)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3660,7 +3673,8 @@ func (s *AccessibilityManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetWindowToken(ctx, _arg_windowId)
+		var _result binder.IBinder
+		_result, _err = s.Impl.GetWindowToken(ctx, _arg_windowId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3731,7 +3745,8 @@ func (s *AccessibilityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAccessibilityShortcutTargets(ctx, _arg_shortcutType)
+		var _result []string
+		_result, _err = s.Impl.GetAccessibilityShortcutTargets(ctx, _arg_shortcutType)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3752,7 +3767,8 @@ func (s *AccessibilityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SendFingerprintGesture(ctx, _arg_gestureKeyCode)
+		var _result bool
+		_result, _err = s.Impl.SendFingerprintGesture(ctx, _arg_gestureKeyCode)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3770,7 +3786,9 @@ func (s *AccessibilityManagerStub) OnTransaction(
 			}
 			_arg_windowToken = _windowTokenBinder
 		}
-		_result, _err := s.Impl.GetAccessibilityWindowId(ctx, _arg_windowToken)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetAccessibilityWindowId(ctx, _arg_windowToken)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3792,7 +3810,9 @@ func (s *AccessibilityManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAccessibilityManagerGetRecommendedTimeoutMillis:
-		_result, _err := s.Impl.GetRecommendedTimeoutMillis(ctx)
+		var _result int64
+		var _err error
+		_result, _err = s.Impl.GetRecommendedTimeoutMillis(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3838,7 +3858,8 @@ func (s *AccessibilityManagerStub) OnTransaction(
 				_arg_connection = NewMagnificationConnectionProxy(_connectionBinder)
 			}
 		}
-		_err := s.Impl.SetMagnificationConnection(ctx, _arg_connection)
+		var _err error
+		_err = s.Impl.SetMagnificationConnection(ctx, _arg_connection)
 		return nil, _err
 	case TransactionIAccessibilityManagerAssociateEmbeddedHierarchy:
 		var _arg_host binder.IBinder
@@ -3857,7 +3878,8 @@ func (s *AccessibilityManagerStub) OnTransaction(
 			}
 			_arg_embedded = _embeddedBinder
 		}
-		_err := s.Impl.AssociateEmbeddedHierarchy(ctx, _arg_host, _arg_embedded)
+		var _err error
+		_err = s.Impl.AssociateEmbeddedHierarchy(ctx, _arg_host, _arg_embedded)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3886,7 +3908,8 @@ func (s *AccessibilityManagerStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_err := s.Impl.DisassociateEmbeddedHierarchy(ctx, _arg_token)
+		var _err error
+		_err = s.Impl.DisassociateEmbeddedHierarchy(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3907,7 +3930,9 @@ func (s *AccessibilityManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAccessibilityManagerGetFocusStrokeWidth:
-		_result, _err := s.Impl.GetFocusStrokeWidth(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetFocusStrokeWidth(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3917,7 +3942,9 @@ func (s *AccessibilityManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAccessibilityManagerGetFocusColor:
-		_result, _err := s.Impl.GetFocusColor(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetFocusColor(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3927,7 +3954,9 @@ func (s *AccessibilityManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAccessibilityManagerIsAudioDescriptionByDefaultEnabled:
-		_result, _err := s.Impl.IsAudioDescriptionByDefaultEnabled(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsAudioDescriptionByDefaultEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3956,7 +3985,9 @@ func (s *AccessibilityManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsSystemAudioCaptioningUiEnabled(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsSystemAudioCaptioningUiEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4022,7 +4053,8 @@ func (s *AccessibilityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.RegisterProxyForDisplay(ctx, _arg_proxy, _arg_displayId)
+		var _result bool
+		_result, _err = s.Impl.RegisterProxyForDisplay(ctx, _arg_proxy, _arg_displayId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4048,7 +4080,8 @@ func (s *AccessibilityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.UnregisterProxyForDisplay(ctx, _arg_displayId)
+		var _result bool
+		_result, _err = s.Impl.UnregisterProxyForDisplay(ctx, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4070,7 +4103,8 @@ func (s *AccessibilityManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.InjectInputEventToInputFilter(ctx, _arg_event)
+		var _err error
+		_err = s.Impl.InjectInputEventToInputFilter(ctx, _arg_event)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4095,7 +4129,8 @@ func (s *AccessibilityManagerStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_result, _err := s.Impl.StartFlashNotificationSequence(ctx, _arg_opPkg, _arg_reason, _arg_token)
+		var _result bool
+		_result, _err = s.Impl.StartFlashNotificationSequence(ctx, _arg_opPkg, _arg_reason, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4121,7 +4156,8 @@ func (s *AccessibilityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.StopFlashNotificationSequence(ctx, _arg_opPkg)
+		var _result bool
+		_result, _err = s.Impl.StopFlashNotificationSequence(ctx, _arg_opPkg)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4143,7 +4179,8 @@ func (s *AccessibilityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.StartFlashNotificationEvent(ctx, _arg_opPkg, _arg_reason, _arg_reasonPkg)
+		var _result bool
+		_result, _err = s.Impl.StartFlashNotificationEvent(ctx, _arg_opPkg, _arg_reason, _arg_reasonPkg)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4164,7 +4201,8 @@ func (s *AccessibilityManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsAccessibilityTargetAllowed(ctx, _arg_packageName, _arg_uid)
+		var _result bool
+		_result, _err = s.Impl.IsAccessibilityTargetAllowed(ctx, _arg_packageName, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4185,7 +4223,8 @@ func (s *AccessibilityManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SendRestrictedDialogIntent(ctx, _arg_packageName, _arg_uid)
+		var _result bool
+		_result, _err = s.Impl.SendRestrictedDialogIntent(ctx, _arg_packageName, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4207,7 +4246,9 @@ func (s *AccessibilityManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.IsAccessibilityServiceWarningRequired(ctx, _arg_info)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsAccessibilityServiceWarningRequired(ctx, _arg_info)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4233,7 +4274,8 @@ func (s *AccessibilityManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetWindowTransformationSpec(ctx, _arg_windowId)
+		var _result IAccessibilityManagerWindowTransformationSpec
+		_result, _err = s.Impl.GetWindowTransformationSpec(ctx, _arg_windowId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4298,7 +4340,8 @@ func (s *AccessibilityManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.NotifyQuickSettingsTilesChanged(ctx, _arg_tileComponentNames)
+		var _err error
+		_err = s.Impl.NotifyQuickSettingsTilesChanged(ctx, _arg_tileComponentNames)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

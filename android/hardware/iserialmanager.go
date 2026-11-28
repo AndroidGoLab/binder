@@ -189,7 +189,9 @@ func (s *SerialManagerStub) OnTransaction(
 
 	switch code {
 	case TransactionISerialManagerGetSerialPorts:
-		_result, _err := s.Impl.GetSerialPorts(ctx)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.GetSerialPorts(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -210,7 +212,8 @@ func (s *SerialManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.OpenSerialPort(ctx, _arg_name)
+		var _result int32
+		_result, _err = s.Impl.OpenSerialPort(ctx, _arg_name)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

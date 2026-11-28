@@ -57,14 +57,14 @@ type IIdentityCredential interface {
 	StartRetrieval(ctx context.Context, accessControlProfiles []SecureAccessControlProfile, authToken keymaster.HardwareAuthToken, itemsRequest []byte, signingKeyBlob []byte, sessionTranscript []byte, readerSignature []byte, requestCounts []int32) error
 	StartRetrieveEntryValue(ctx context.Context, nameSpace string, name string, entrySize int32, accessControlProfileIds []int32) error
 	RetrieveEntryValue(ctx context.Context, encryptedContent []byte) ([]byte, error)
-	FinishRetrieval(ctx context.Context, mac *[]byte, deviceNameSpaces *[]byte) error
-	GenerateSigningKeyPair(ctx context.Context, signingKeyBlob *[]byte) (Certificate, error)
+	FinishRetrieval(ctx context.Context, macLen int, deviceNameSpacesLen int) ([]byte, []byte, error)
+	GenerateSigningKeyPair(ctx context.Context, signingKeyBlobLen int) (Certificate, []byte, error)
 	SetRequestedNamespaces(ctx context.Context, requestNamespaces []RequestNamespace) error
 	SetVerificationToken(ctx context.Context, verificationToken keymaster.VerificationToken) error
 	DeleteCredentialWithChallenge(ctx context.Context, challenge []byte) ([]byte, error)
 	ProveOwnership(ctx context.Context, challenge []byte) ([]byte, error)
 	UpdateCredential(ctx context.Context) (IWritableIdentityCredential, error)
-	FinishRetrievalWithSignature(ctx context.Context, mac *[]byte, deviceNameSpaces *[]byte, ecdsaSignature *[]byte) error
+	FinishRetrievalWithSignature(ctx context.Context, macLen int, deviceNameSpacesLen int, ecdsaSignatureLen int) ([]byte, []byte, []byte, error)
 }
 
 type IdentityCredentialProxy struct {
@@ -597,15 +597,9 @@ func (p *IdentityCredentialProxy) RetrieveEntryValue(
 
 func (p *IdentityCredentialProxy) FinishRetrieval(
 	ctx context.Context,
-	mac *[]byte,
-	deviceNameSpaces *[]byte,
-) (_err error) {
-	if mac == nil {
-		return fmt.Errorf("%s: nil mac destination", DescriptorIIdentityCredential+"."+MethodIIdentityCredentialFinishRetrieval)
-	}
-	if deviceNameSpaces == nil {
-		return fmt.Errorf("%s: nil deviceNameSpaces destination", DescriptorIIdentityCredential+"."+MethodIIdentityCredentialFinishRetrieval)
-	}
+	macLen int,
+	deviceNameSpacesLen int,
+) (_outMac []byte, _outDeviceNameSpaces []byte, _err error) {
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -620,27 +614,27 @@ func (p *IdentityCredentialProxy) FinishRetrieval(
 	}
 	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteInt32(int32(len((*mac))))
-		_data.WriteInt32(int32(len((*deviceNameSpaces))))
+		_data.WriteInt32(int32(macLen))
+		_data.WriteInt32(int32(deviceNameSpacesLen))
 	} else {
 		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
-					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIIdentityCredential+"."+MethodIIdentityCredentialFinishRetrieval, _di, _err)
+					return _outMac, _outDeviceNameSpaces, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIdentityCredential+"."+MethodIIdentityCredentialFinishRetrieval, _di, _err)
 				}
 			case 0:
-				_data.WriteInt32(int32(len((*mac))))
+				_data.WriteInt32(int32(macLen))
 			case 1:
-				_data.WriteInt32(int32(len((*deviceNameSpaces))))
+				_data.WriteInt32(int32(deviceNameSpacesLen))
 			}
 		}
 	}
 
 	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIIdentityCredential, MethodIIdentityCredentialFinishRetrieval, TransactionIIdentityCredentialFinishRetrieval)
 	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIdentityCredential, MethodIIdentityCredentialFinishRetrieval, _err)
+		return _outMac, _outDeviceNameSpaces, fmt.Errorf("resolving %s.%s: %w", DescriptorIIdentityCredential, MethodIIdentityCredentialFinishRetrieval, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
@@ -653,51 +647,48 @@ func (p *IdentityCredentialProxy) FinishRetrieval(
 		}()
 	}
 	if _err != nil {
-		return _err
+		return _outMac, _outDeviceNameSpaces, _err
 	}
 	if !_replyOwned {
-		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIdentityCredential+"."+MethodIIdentityCredentialFinishRetrieval)
+		return _outMac, _outDeviceNameSpaces, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIdentityCredential+"."+MethodIIdentityCredentialFinishRetrieval)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _err
+		return _outMac, _outDeviceNameSpaces, _err
 	}
 	if _paramMap == nil {
-		(*mac), _err = _reply.ReadByteArray()
+		_outMac, _err = _reply.ReadByteArray()
 		if _err != nil {
-			return _err
+			return _outMac, _outDeviceNameSpaces, _err
 		}
-		(*deviceNameSpaces), _err = _reply.ReadByteArray()
+		_outDeviceNameSpaces, _err = _reply.ReadByteArray()
 		if _err != nil {
-			return _err
+			return _outMac, _outDeviceNameSpaces, _err
 		}
 	} else {
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				(*mac), _err = _reply.ReadByteArray()
+				_outMac, _err = _reply.ReadByteArray()
 				if _err != nil {
-					return _err
+					return _outMac, _outDeviceNameSpaces, _err
 				}
 			case 1:
-				(*deviceNameSpaces), _err = _reply.ReadByteArray()
+				_outDeviceNameSpaces, _err = _reply.ReadByteArray()
 				if _err != nil {
-					return _err
+					return _outMac, _outDeviceNameSpaces, _err
 				}
 			}
 		}
 	}
 
-	return nil
+	return _outMac, _outDeviceNameSpaces, nil
 }
 
 func (p *IdentityCredentialProxy) GenerateSigningKeyPair(
 	ctx context.Context,
-	signingKeyBlob *[]byte,
-) (_result Certificate, _err error) {
-	if signingKeyBlob == nil {
-		return _result, fmt.Errorf("%s: nil signingKeyBlob destination", DescriptorIIdentityCredential+"."+MethodIIdentityCredentialGenerateSigningKeyPair)
-	}
+	signingKeyBlobLen int,
+) (_result Certificate, _outSigningKeyBlob []byte, _err error) {
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -711,24 +702,24 @@ func (p *IdentityCredentialProxy) GenerateSigningKeyPair(
 	}
 	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteInt32(int32(len((*signingKeyBlob))))
+		_data.WriteInt32(int32(signingKeyBlobLen))
 	} else {
 		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIdentityCredential+"."+MethodIIdentityCredentialGenerateSigningKeyPair, _di, _err)
+					return _result, _outSigningKeyBlob, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIdentityCredential+"."+MethodIIdentityCredentialGenerateSigningKeyPair, _di, _err)
 				}
 			case 0:
-				_data.WriteInt32(int32(len((*signingKeyBlob))))
+				_data.WriteInt32(int32(signingKeyBlobLen))
 			}
 		}
 	}
 
 	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIIdentityCredential, MethodIIdentityCredentialGenerateSigningKeyPair, TransactionIIdentityCredentialGenerateSigningKeyPair)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIdentityCredential, MethodIIdentityCredentialGenerateSigningKeyPair, _err)
+		return _result, _outSigningKeyBlob, fmt.Errorf("resolving %s.%s: %w", DescriptorIIdentityCredential, MethodIIdentityCredentialGenerateSigningKeyPair, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
@@ -741,43 +732,43 @@ func (p *IdentityCredentialProxy) GenerateSigningKeyPair(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _result, _outSigningKeyBlob, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIdentityCredential+"."+MethodIIdentityCredentialGenerateSigningKeyPair)
+		return _result, _outSigningKeyBlob, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIdentityCredential+"."+MethodIIdentityCredentialGenerateSigningKeyPair)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _result, _outSigningKeyBlob, _err
 	}
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _result, _outSigningKeyBlob, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _result, _outSigningKeyBlob, _err
 		}
 	}
 	if _paramMap == nil {
-		(*signingKeyBlob), _err = _reply.ReadByteArray()
+		_outSigningKeyBlob, _err = _reply.ReadByteArray()
 		if _err != nil {
-			return _result, _err
+			return _result, _outSigningKeyBlob, _err
 		}
 	} else {
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				(*signingKeyBlob), _err = _reply.ReadByteArray()
+				_outSigningKeyBlob, _err = _reply.ReadByteArray()
 				if _err != nil {
-					return _result, _err
+					return _result, _outSigningKeyBlob, _err
 				}
 			}
 		}
 	}
 
-	return _result, nil
+	return _result, _outSigningKeyBlob, nil
 }
 
 func (p *IdentityCredentialProxy) SetRequestedNamespaces(
@@ -1130,19 +1121,10 @@ func (p *IdentityCredentialProxy) UpdateCredential(
 
 func (p *IdentityCredentialProxy) FinishRetrievalWithSignature(
 	ctx context.Context,
-	mac *[]byte,
-	deviceNameSpaces *[]byte,
-	ecdsaSignature *[]byte,
-) (_err error) {
-	if mac == nil {
-		return fmt.Errorf("%s: nil mac destination", DescriptorIIdentityCredential+"."+MethodIIdentityCredentialFinishRetrievalWithSignature)
-	}
-	if deviceNameSpaces == nil {
-		return fmt.Errorf("%s: nil deviceNameSpaces destination", DescriptorIIdentityCredential+"."+MethodIIdentityCredentialFinishRetrievalWithSignature)
-	}
-	if ecdsaSignature == nil {
-		return fmt.Errorf("%s: nil ecdsaSignature destination", DescriptorIIdentityCredential+"."+MethodIIdentityCredentialFinishRetrievalWithSignature)
-	}
+	macLen int,
+	deviceNameSpacesLen int,
+	ecdsaSignatureLen int,
+) (_outMac []byte, _outDeviceNameSpaces []byte, _outEcdsaSignature []byte, _err error) {
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1158,30 +1140,30 @@ func (p *IdentityCredentialProxy) FinishRetrievalWithSignature(
 	}
 	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteInt32(int32(len((*mac))))
-		_data.WriteInt32(int32(len((*deviceNameSpaces))))
-		_data.WriteInt32(int32(len((*ecdsaSignature))))
+		_data.WriteInt32(int32(macLen))
+		_data.WriteInt32(int32(deviceNameSpacesLen))
+		_data.WriteInt32(int32(ecdsaSignatureLen))
 	} else {
 		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
-					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIIdentityCredential+"."+MethodIIdentityCredentialFinishRetrievalWithSignature, _di, _err)
+					return _outMac, _outDeviceNameSpaces, _outEcdsaSignature, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIdentityCredential+"."+MethodIIdentityCredentialFinishRetrievalWithSignature, _di, _err)
 				}
 			case 0:
-				_data.WriteInt32(int32(len((*mac))))
+				_data.WriteInt32(int32(macLen))
 			case 1:
-				_data.WriteInt32(int32(len((*deviceNameSpaces))))
+				_data.WriteInt32(int32(deviceNameSpacesLen))
 			case 2:
-				_data.WriteInt32(int32(len((*ecdsaSignature))))
+				_data.WriteInt32(int32(ecdsaSignatureLen))
 			}
 		}
 	}
 
 	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIIdentityCredential, MethodIIdentityCredentialFinishRetrievalWithSignature, TransactionIIdentityCredentialFinishRetrievalWithSignature)
 	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIdentityCredential, MethodIIdentityCredentialFinishRetrievalWithSignature, _err)
+		return _outMac, _outDeviceNameSpaces, _outEcdsaSignature, fmt.Errorf("resolving %s.%s: %w", DescriptorIIdentityCredential, MethodIIdentityCredentialFinishRetrievalWithSignature, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
@@ -1194,51 +1176,51 @@ func (p *IdentityCredentialProxy) FinishRetrievalWithSignature(
 		}()
 	}
 	if _err != nil {
-		return _err
+		return _outMac, _outDeviceNameSpaces, _outEcdsaSignature, _err
 	}
 	if !_replyOwned {
-		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIdentityCredential+"."+MethodIIdentityCredentialFinishRetrievalWithSignature)
+		return _outMac, _outDeviceNameSpaces, _outEcdsaSignature, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIIdentityCredential+"."+MethodIIdentityCredentialFinishRetrievalWithSignature)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _err
+		return _outMac, _outDeviceNameSpaces, _outEcdsaSignature, _err
 	}
 	if _paramMap == nil {
-		(*mac), _err = _reply.ReadByteArray()
+		_outMac, _err = _reply.ReadByteArray()
 		if _err != nil {
-			return _err
+			return _outMac, _outDeviceNameSpaces, _outEcdsaSignature, _err
 		}
-		(*deviceNameSpaces), _err = _reply.ReadByteArray()
+		_outDeviceNameSpaces, _err = _reply.ReadByteArray()
 		if _err != nil {
-			return _err
+			return _outMac, _outDeviceNameSpaces, _outEcdsaSignature, _err
 		}
-		(*ecdsaSignature), _err = _reply.ReadByteArray()
+		_outEcdsaSignature, _err = _reply.ReadByteArray()
 		if _err != nil {
-			return _err
+			return _outMac, _outDeviceNameSpaces, _outEcdsaSignature, _err
 		}
 	} else {
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				(*mac), _err = _reply.ReadByteArray()
+				_outMac, _err = _reply.ReadByteArray()
 				if _err != nil {
-					return _err
+					return _outMac, _outDeviceNameSpaces, _outEcdsaSignature, _err
 				}
 			case 1:
-				(*deviceNameSpaces), _err = _reply.ReadByteArray()
+				_outDeviceNameSpaces, _err = _reply.ReadByteArray()
 				if _err != nil {
-					return _err
+					return _outMac, _outDeviceNameSpaces, _outEcdsaSignature, _err
 				}
 			case 2:
-				(*ecdsaSignature), _err = _reply.ReadByteArray()
+				_outEcdsaSignature, _err = _reply.ReadByteArray()
 				if _err != nil {
-					return _err
+					return _outMac, _outDeviceNameSpaces, _outEcdsaSignature, _err
 				}
 			}
 		}
 	}
 
-	return nil
+	return _outMac, _outDeviceNameSpaces, _outEcdsaSignature, nil
 }
 
 // IdentityCredentialStub dispatches incoming binder transactions
@@ -1265,7 +1247,9 @@ func (s *IdentityCredentialStub) OnTransaction(
 
 	switch code {
 	case TransactionIIdentityCredentialDeleteCredential:
-		_result, _err := s.Impl.DeleteCredential(ctx)
+		var _result []byte
+		var _err error
+		_result, _err = s.Impl.DeleteCredential(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1279,7 +1263,9 @@ func (s *IdentityCredentialStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIIdentityCredentialCreateEphemeralKeyPair:
-		_result, _err := s.Impl.CreateEphemeralKeyPair(ctx)
+		var _result []byte
+		var _err error
+		_result, _err = s.Impl.CreateEphemeralKeyPair(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1301,7 +1287,8 @@ func (s *IdentityCredentialStub) OnTransaction(
 			}
 			_arg_publicKey = _bytes
 		}
-		_err := s.Impl.SetReaderEphemeralPublicKey(ctx, _arg_publicKey)
+		var _err error
+		_err = s.Impl.SetReaderEphemeralPublicKey(ctx, _arg_publicKey)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1310,7 +1297,9 @@ func (s *IdentityCredentialStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIIdentityCredentialCreateAuthChallenge:
-		_result, _err := s.Impl.CreateAuthChallenge(ctx)
+		var _result int64
+		var _err error
+		_result, _err = s.Impl.CreateAuthChallenge(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1407,7 +1396,8 @@ func (s *IdentityCredentialStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.StartRetrieval(ctx, _arg_accessControlProfiles, _arg_authToken, _arg_itemsRequest, _arg_signingKeyBlob, _arg_sessionTranscript, _arg_readerSignature, _arg_requestCounts)
+		var _err error
+		_err = s.Impl.StartRetrieval(ctx, _arg_accessControlProfiles, _arg_authToken, _arg_itemsRequest, _arg_signingKeyBlob, _arg_sessionTranscript, _arg_readerSignature, _arg_requestCounts)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1464,7 +1454,9 @@ func (s *IdentityCredentialStub) OnTransaction(
 			}
 			_arg_encryptedContent = _bytes
 		}
-		_result, _err := s.Impl.RetrieveEntryValue(ctx, _arg_encryptedContent)
+		var _result []byte
+		var _err error
+		_result, _err = s.Impl.RetrieveEntryValue(ctx, _arg_encryptedContent)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1478,33 +1470,32 @@ func (s *IdentityCredentialStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIIdentityCredentialFinishRetrieval:
+		var _arg_macLen int
+		{
+			_outLen, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _outLen > 1000000 {
+				return nil, fmt.Errorf("out array length too large: %d", _outLen)
+			}
+			_arg_macLen = int(_outLen)
+		}
+		var _arg_deviceNameSpacesLen int
+		{
+			_outLen, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _outLen > 1000000 {
+				return nil, fmt.Errorf("out array length too large: %d", _outLen)
+			}
+			_arg_deviceNameSpacesLen = int(_outLen)
+		}
 		var _arg_mac []byte
-		{
-			_outLen, _err := _data.ReadInt32()
-			if _err != nil {
-				return nil, _err
-			}
-			if _outLen > 1000000 {
-				return nil, fmt.Errorf("out array length too large: %d", _outLen)
-			}
-			if _outLen >= 0 {
-				_arg_mac = make([]byte, _outLen)
-			}
-		}
 		var _arg_deviceNameSpaces []byte
-		{
-			_outLen, _err := _data.ReadInt32()
-			if _err != nil {
-				return nil, _err
-			}
-			if _outLen > 1000000 {
-				return nil, fmt.Errorf("out array length too large: %d", _outLen)
-			}
-			if _outLen >= 0 {
-				_arg_deviceNameSpaces = make([]byte, _outLen)
-			}
-		}
-		_err := s.Impl.FinishRetrieval(ctx, &_arg_mac, &_arg_deviceNameSpaces)
+		var _err error
+		_arg_mac, _arg_deviceNameSpaces, _err = s.Impl.FinishRetrieval(ctx, _arg_macLen, _arg_deviceNameSpacesLen)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1523,7 +1514,7 @@ func (s *IdentityCredentialStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIIdentityCredentialGenerateSigningKeyPair:
-		var _arg_signingKeyBlob []byte
+		var _arg_signingKeyBlobLen int
 		{
 			_outLen, _err := _data.ReadInt32()
 			if _err != nil {
@@ -1532,11 +1523,12 @@ func (s *IdentityCredentialStub) OnTransaction(
 			if _outLen > 1000000 {
 				return nil, fmt.Errorf("out array length too large: %d", _outLen)
 			}
-			if _outLen >= 0 {
-				_arg_signingKeyBlob = make([]byte, _outLen)
-			}
+			_arg_signingKeyBlobLen = int(_outLen)
 		}
-		_result, _err := s.Impl.GenerateSigningKeyPair(ctx, &_arg_signingKeyBlob)
+		var _result Certificate
+		var _arg_signingKeyBlob []byte
+		var _err error
+		_result, _arg_signingKeyBlob, _err = s.Impl.GenerateSigningKeyPair(ctx, _arg_signingKeyBlobLen)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1578,7 +1570,8 @@ func (s *IdentityCredentialStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetRequestedNamespaces(ctx, _arg_requestNamespaces)
+		var _err error
+		_err = s.Impl.SetRequestedNamespaces(ctx, _arg_requestNamespaces)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1599,7 +1592,8 @@ func (s *IdentityCredentialStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetVerificationToken(ctx, _arg_verificationToken)
+		var _err error
+		_err = s.Impl.SetVerificationToken(ctx, _arg_verificationToken)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1616,7 +1610,9 @@ func (s *IdentityCredentialStub) OnTransaction(
 			}
 			_arg_challenge = _bytes
 		}
-		_result, _err := s.Impl.DeleteCredentialWithChallenge(ctx, _arg_challenge)
+		var _result []byte
+		var _err error
+		_result, _err = s.Impl.DeleteCredentialWithChallenge(ctx, _arg_challenge)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1638,7 +1634,9 @@ func (s *IdentityCredentialStub) OnTransaction(
 			}
 			_arg_challenge = _bytes
 		}
-		_result, _err := s.Impl.ProveOwnership(ctx, _arg_challenge)
+		var _result []byte
+		var _err error
+		_result, _err = s.Impl.ProveOwnership(ctx, _arg_challenge)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1652,7 +1650,9 @@ func (s *IdentityCredentialStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIIdentityCredentialUpdateCredential:
-		_result, _err := s.Impl.UpdateCredential(ctx)
+		var _result IWritableIdentityCredential
+		var _err error
+		_result, _err = s.Impl.UpdateCredential(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1676,46 +1676,44 @@ func (s *IdentityCredentialStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIIdentityCredentialFinishRetrievalWithSignature:
+		var _arg_macLen int
+		{
+			_outLen, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _outLen > 1000000 {
+				return nil, fmt.Errorf("out array length too large: %d", _outLen)
+			}
+			_arg_macLen = int(_outLen)
+		}
+		var _arg_deviceNameSpacesLen int
+		{
+			_outLen, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _outLen > 1000000 {
+				return nil, fmt.Errorf("out array length too large: %d", _outLen)
+			}
+			_arg_deviceNameSpacesLen = int(_outLen)
+		}
+		var _arg_ecdsaSignatureLen int
+		{
+			_outLen, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _outLen > 1000000 {
+				return nil, fmt.Errorf("out array length too large: %d", _outLen)
+			}
+			_arg_ecdsaSignatureLen = int(_outLen)
+		}
 		var _arg_mac []byte
-		{
-			_outLen, _err := _data.ReadInt32()
-			if _err != nil {
-				return nil, _err
-			}
-			if _outLen > 1000000 {
-				return nil, fmt.Errorf("out array length too large: %d", _outLen)
-			}
-			if _outLen >= 0 {
-				_arg_mac = make([]byte, _outLen)
-			}
-		}
 		var _arg_deviceNameSpaces []byte
-		{
-			_outLen, _err := _data.ReadInt32()
-			if _err != nil {
-				return nil, _err
-			}
-			if _outLen > 1000000 {
-				return nil, fmt.Errorf("out array length too large: %d", _outLen)
-			}
-			if _outLen >= 0 {
-				_arg_deviceNameSpaces = make([]byte, _outLen)
-			}
-		}
 		var _arg_ecdsaSignature []byte
-		{
-			_outLen, _err := _data.ReadInt32()
-			if _err != nil {
-				return nil, _err
-			}
-			if _outLen > 1000000 {
-				return nil, fmt.Errorf("out array length too large: %d", _outLen)
-			}
-			if _outLen >= 0 {
-				_arg_ecdsaSignature = make([]byte, _outLen)
-			}
-		}
-		_err := s.Impl.FinishRetrievalWithSignature(ctx, &_arg_mac, &_arg_deviceNameSpaces, &_arg_ecdsaSignature)
+		var _err error
+		_arg_mac, _arg_deviceNameSpaces, _arg_ecdsaSignature, _err = s.Impl.FinishRetrievalWithSignature(ctx, _arg_macLen, _arg_deviceNameSpacesLen, _arg_ecdsaSignatureLen)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1754,14 +1752,14 @@ type IIdentityCredentialServer interface {
 	StartRetrieval(ctx context.Context, accessControlProfiles []SecureAccessControlProfile, authToken keymaster.HardwareAuthToken, itemsRequest []byte, signingKeyBlob []byte, sessionTranscript []byte, readerSignature []byte, requestCounts []int32) error
 	StartRetrieveEntryValue(ctx context.Context, nameSpace string, name string, entrySize int32, accessControlProfileIds []int32) error
 	RetrieveEntryValue(ctx context.Context, encryptedContent []byte) ([]byte, error)
-	FinishRetrieval(ctx context.Context, mac *[]byte, deviceNameSpaces *[]byte) error
-	GenerateSigningKeyPair(ctx context.Context, signingKeyBlob *[]byte) (Certificate, error)
+	FinishRetrieval(ctx context.Context, macLen int, deviceNameSpacesLen int) ([]byte, []byte, error)
+	GenerateSigningKeyPair(ctx context.Context, signingKeyBlobLen int) (Certificate, []byte, error)
 	SetRequestedNamespaces(ctx context.Context, requestNamespaces []RequestNamespace) error
 	SetVerificationToken(ctx context.Context, verificationToken keymaster.VerificationToken) error
 	DeleteCredentialWithChallenge(ctx context.Context, challenge []byte) ([]byte, error)
 	ProveOwnership(ctx context.Context, challenge []byte) ([]byte, error)
 	UpdateCredential(ctx context.Context) (IWritableIdentityCredential, error)
-	FinishRetrievalWithSignature(ctx context.Context, mac *[]byte, deviceNameSpaces *[]byte, ecdsaSignature *[]byte) error
+	FinishRetrievalWithSignature(ctx context.Context, macLen int, deviceNameSpacesLen int, ecdsaSignatureLen int) ([]byte, []byte, []byte, error)
 }
 
 type identityCredentialStubWrapper struct {
@@ -1830,17 +1828,17 @@ func (w *identityCredentialStubWrapper) RetrieveEntryValue(
 
 func (w *identityCredentialStubWrapper) FinishRetrieval(
 	ctx context.Context,
-	mac *[]byte,
-	deviceNameSpaces *[]byte,
-) error {
-	return w.impl.FinishRetrieval(ctx, mac, deviceNameSpaces)
+	macLen int,
+	deviceNameSpacesLen int,
+) ([]byte, []byte, error) {
+	return w.impl.FinishRetrieval(ctx, macLen, deviceNameSpacesLen)
 }
 
 func (w *identityCredentialStubWrapper) GenerateSigningKeyPair(
 	ctx context.Context,
-	signingKeyBlob *[]byte,
-) (Certificate, error) {
-	return w.impl.GenerateSigningKeyPair(ctx, signingKeyBlob)
+	signingKeyBlobLen int,
+) (Certificate, []byte, error) {
+	return w.impl.GenerateSigningKeyPair(ctx, signingKeyBlobLen)
 }
 
 func (w *identityCredentialStubWrapper) SetRequestedNamespaces(
@@ -1879,11 +1877,11 @@ func (w *identityCredentialStubWrapper) UpdateCredential(
 
 func (w *identityCredentialStubWrapper) FinishRetrievalWithSignature(
 	ctx context.Context,
-	mac *[]byte,
-	deviceNameSpaces *[]byte,
-	ecdsaSignature *[]byte,
-) error {
-	return w.impl.FinishRetrievalWithSignature(ctx, mac, deviceNameSpaces, ecdsaSignature)
+	macLen int,
+	deviceNameSpacesLen int,
+	ecdsaSignatureLen int,
+) ([]byte, []byte, []byte, error) {
+	return w.impl.FinishRetrievalWithSignature(ctx, macLen, deviceNameSpacesLen, ecdsaSignatureLen)
 }
 
 var _ IIdentityCredential = (*identityCredentialStubWrapper)(nil)

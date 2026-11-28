@@ -926,7 +926,8 @@ func (s *CasStub) OnTransaction(
 			}
 			_arg_sessionId = _bytes
 		}
-		_err := s.Impl.CloseSession(ctx, _arg_sessionId)
+		var _err error
+		_err = s.Impl.CloseSession(ctx, _arg_sessionId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -935,7 +936,9 @@ func (s *CasStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionICasOpenSessionDefault:
-		_result, _err := s.Impl.OpenSessionDefault(ctx)
+		var _result []byte
+		var _err error
+		_result, _err = s.Impl.OpenSessionDefault(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -959,7 +962,8 @@ func (s *CasStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_mode := ScramblingMode(_raw_mode)
-		_result, _err := s.Impl.OpenSession(ctx, _arg_intent, _arg_mode)
+		var _result []byte
+		_result, _err = s.Impl.OpenSession(ctx, _arg_intent, _arg_mode)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -989,7 +993,8 @@ func (s *CasStub) OnTransaction(
 			}
 			_arg_ecm = _bytes
 		}
-		_err := s.Impl.ProcessEcm(ctx, _arg_sessionId, _arg_ecm)
+		var _err error
+		_err = s.Impl.ProcessEcm(ctx, _arg_sessionId, _arg_ecm)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1006,7 +1011,8 @@ func (s *CasStub) OnTransaction(
 			}
 			_arg_emm = _bytes
 		}
-		_err := s.Impl.ProcessEmm(ctx, _arg_emm)
+		var _err error
+		_err = s.Impl.ProcessEmm(ctx, _arg_emm)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1049,7 +1055,8 @@ func (s *CasStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionICasRelease:
-		_err := s.Impl.Release(ctx)
+		var _err error
+		_err = s.Impl.Release(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1124,7 +1131,8 @@ func (s *CasStub) OnTransaction(
 			}
 			_arg_pvtData = _bytes
 		}
-		_err := s.Impl.SetPrivateData(ctx, _arg_pvtData)
+		var _err error
+		_err = s.Impl.SetPrivateData(ctx, _arg_pvtData)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1149,7 +1157,8 @@ func (s *CasStub) OnTransaction(
 			}
 			_arg_pvtData = _bytes
 		}
-		_err := s.Impl.SetSessionPrivateData(ctx, _arg_sessionId, _arg_pvtData)
+		var _err error
+		_err = s.Impl.SetSessionPrivateData(ctx, _arg_sessionId, _arg_pvtData)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

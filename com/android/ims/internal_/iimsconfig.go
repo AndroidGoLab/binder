@@ -669,7 +669,8 @@ func (s *ImsConfigStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetProvisionedValue(ctx, _arg_item)
+		var _result int32
+		_result, _err = s.Impl.GetProvisionedValue(ctx, _arg_item)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -683,7 +684,8 @@ func (s *ImsConfigStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetProvisionedStringValue(ctx, _arg_item)
+		var _result string
+		_result, _err = s.Impl.GetProvisionedStringValue(ctx, _arg_item)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -701,7 +703,8 @@ func (s *ImsConfigStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetProvisionedValue(ctx, _arg_item, _arg_value)
+		var _result int32
+		_result, _err = s.Impl.SetProvisionedValue(ctx, _arg_item, _arg_value)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -719,7 +722,8 @@ func (s *ImsConfigStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetProvisionedStringValue(ctx, _arg_item, _arg_value)
+		var _result int32
+		_result, _err = s.Impl.SetProvisionedStringValue(ctx, _arg_item, _arg_value)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -775,7 +779,9 @@ func (s *ImsConfigStub) OnTransaction(
 		_err = s.Impl.SetFeatureValue(ctx, _arg_feature, _arg_network, _arg_value, _arg_listener)
 		return nil, _err
 	case TransactionIImsConfigGetVolteProvisioned:
-		_result, _err := s.Impl.GetVolteProvisioned(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.GetVolteProvisioned(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -795,7 +801,8 @@ func (s *ImsConfigStub) OnTransaction(
 				_arg_listener = ims.NewmsConfigListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.GetVideoQuality(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.GetVideoQuality(ctx, _arg_listener)
 		return nil, _err
 	case TransactionIImsConfigSetVideoQuality:
 		_arg_quality, _err := _data.ReadInt32()

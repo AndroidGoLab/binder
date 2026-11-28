@@ -1647,7 +1647,8 @@ func (s *NfcCardEmulationStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsDefaultServiceForCategory(ctx, _arg_service, _arg_category)
+		var _result bool
+		_result, _err = s.Impl.IsDefaultServiceForCategory(ctx, _arg_service, _arg_category)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1676,7 +1677,8 @@ func (s *NfcCardEmulationStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsDefaultServiceForAid(ctx, _arg_service, _arg_aid)
+		var _result bool
+		_result, _err = s.Impl.IsDefaultServiceForAid(ctx, _arg_service, _arg_aid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1705,7 +1707,8 @@ func (s *NfcCardEmulationStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetDefaultServiceForCategory(ctx, _arg_service, _arg_category)
+		var _result bool
+		_result, _err = s.Impl.SetDefaultServiceForCategory(ctx, _arg_service, _arg_category)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1730,7 +1733,9 @@ func (s *NfcCardEmulationStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.SetDefaultForNextTap(ctx, _arg_service)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.SetDefaultForNextTap(ctx, _arg_service)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1759,7 +1764,8 @@ func (s *NfcCardEmulationStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetShouldDefaultToObserveModeForService(ctx, _arg_service, _arg_enable)
+		var _result bool
+		_result, _err = s.Impl.SetShouldDefaultToObserveModeForService(ctx, _arg_service, _arg_enable)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1796,7 +1802,9 @@ func (s *NfcCardEmulationStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.RegisterAidGroupForService(ctx, _arg_service, _arg_aidGroup)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.RegisterAidGroupForService(ctx, _arg_service, _arg_aidGroup)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1829,7 +1837,8 @@ func (s *NfcCardEmulationStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.RegisterPollingLoopFilterForService(ctx, _arg_service, _arg_pollingLoopFilter, _arg_autoTransact)
+		var _result bool
+		_result, _err = s.Impl.RegisterPollingLoopFilterForService(ctx, _arg_service, _arg_pollingLoopFilter, _arg_autoTransact)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1858,7 +1867,8 @@ func (s *NfcCardEmulationStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetOffHostForService(ctx, _arg_service, _arg_offHostSecureElement)
+		var _result bool
+		_result, _err = s.Impl.SetOffHostForService(ctx, _arg_service, _arg_offHostSecureElement)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1883,7 +1893,9 @@ func (s *NfcCardEmulationStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.UnsetOffHostForService(ctx, _arg_service)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.UnsetOffHostForService(ctx, _arg_service)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1912,7 +1924,8 @@ func (s *NfcCardEmulationStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAidGroupForService(ctx, _arg_service, _arg_category)
+		var _result cardemulation.AidGroup
+		_result, _err = s.Impl.GetAidGroupForService(ctx, _arg_service, _arg_category)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1944,7 +1957,8 @@ func (s *NfcCardEmulationStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.RemoveAidGroupForService(ctx, _arg_service, _arg_category)
+		var _result bool
+		_result, _err = s.Impl.RemoveAidGroupForService(ctx, _arg_service, _arg_category)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1961,7 +1975,8 @@ func (s *NfcCardEmulationStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetServices(ctx, _arg_category)
+		var _result []cardemulation.ApduServiceInfo
+		_result, _err = s.Impl.GetServices(ctx, _arg_category)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2005,7 +2020,9 @@ func (s *NfcCardEmulationStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.SetPreferredService(ctx, _arg_service)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.SetPreferredService(ctx, _arg_service)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2015,7 +2032,9 @@ func (s *NfcCardEmulationStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINfcCardEmulationUnsetPreferredService:
-		_result, _err := s.Impl.UnsetPreferredService(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.UnsetPreferredService(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2025,7 +2044,9 @@ func (s *NfcCardEmulationStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINfcCardEmulationSupportsAidPrefixRegistration:
-		_result, _err := s.Impl.SupportsAidPrefixRegistration(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.SupportsAidPrefixRegistration(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2038,7 +2059,9 @@ func (s *NfcCardEmulationStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetPreferredPaymentService(ctx)
+		var _result cardemulation.ApduServiceInfo
+		var _err error
+		_result, _err = s.Impl.GetPreferredPaymentService(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2082,7 +2105,8 @@ func (s *NfcCardEmulationStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetServiceEnabledForCategoryOther(ctx, _arg_app, _arg_status)
+		var _result bool
+		_result, _err = s.Impl.SetServiceEnabledForCategoryOther(ctx, _arg_app, _arg_status)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2092,7 +2116,9 @@ func (s *NfcCardEmulationStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINfcCardEmulationIsDefaultPaymentRegistered:
-		_result, _err := s.Impl.IsDefaultPaymentRegistered(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsDefaultPaymentRegistered(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2113,7 +2139,8 @@ func (s *NfcCardEmulationStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.OverrideRoutingTable(ctx, _arg_protocol, _arg_technology)
+		var _result bool
+		_result, _err = s.Impl.OverrideRoutingTable(ctx, _arg_protocol, _arg_technology)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2126,7 +2153,9 @@ func (s *NfcCardEmulationStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.RecoverRoutingTable(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.RecoverRoutingTable(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

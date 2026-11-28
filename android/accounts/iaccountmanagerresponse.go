@@ -194,7 +194,8 @@ func (s *AccountManagerResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnResult(ctx, _arg_value)
+		var _err error
+		_err = s.Impl.OnResult(ctx, _arg_value)
 		return nil, _err
 	case TransactionIAccountManagerResponseOnError:
 		_arg_errorCode, _err := _data.ReadInt32()

@@ -132,7 +132,8 @@ func (s *StartingWindowStub) OnTransaction(
 				_arg_listener = NewStartingWindowListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.SetStartingWindowListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.SetStartingWindowListener(ctx, _arg_listener)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

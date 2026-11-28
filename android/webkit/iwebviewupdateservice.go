@@ -615,7 +615,8 @@ func (s *WebViewUpdateServiceStub) OnTransaction(
 
 	switch code {
 	case TransactionIWebViewUpdateServiceNotifyRelroCreationCompleted:
-		_err := s.Impl.NotifyRelroCreationCompleted(ctx)
+		var _err error
+		_err = s.Impl.NotifyRelroCreationCompleted(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -624,7 +625,9 @@ func (s *WebViewUpdateServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWebViewUpdateServiceWaitForAndGetProvider:
-		_result, _err := s.Impl.WaitForAndGetProvider(ctx)
+		var _result WebViewProviderResponse
+		var _err error
+		_result, _err = s.Impl.WaitForAndGetProvider(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -641,7 +644,8 @@ func (s *WebViewUpdateServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ChangeProviderAndSetting(ctx, _arg_newProvider)
+		var _result string
+		_result, _err = s.Impl.ChangeProviderAndSetting(ctx, _arg_newProvider)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -651,7 +655,9 @@ func (s *WebViewUpdateServiceStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIWebViewUpdateServiceGetValidWebViewPackages:
-		_result, _err := s.Impl.GetValidWebViewPackages(ctx)
+		var _result []WebViewProviderInfo
+		var _err error
+		_result, _err = s.Impl.GetValidWebViewPackages(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -671,7 +677,9 @@ func (s *WebViewUpdateServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWebViewUpdateServiceGetAllWebViewPackages:
-		_result, _err := s.Impl.GetAllWebViewPackages(ctx)
+		var _result []WebViewProviderInfo
+		var _err error
+		_result, _err = s.Impl.GetAllWebViewPackages(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -691,7 +699,9 @@ func (s *WebViewUpdateServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWebViewUpdateServiceGetCurrentWebViewPackageName:
-		_result, _err := s.Impl.GetCurrentWebViewPackageName(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetCurrentWebViewPackageName(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -701,7 +711,9 @@ func (s *WebViewUpdateServiceStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIWebViewUpdateServiceGetCurrentWebViewPackage:
-		_result, _err := s.Impl.GetCurrentWebViewPackage(ctx)
+		var _result pm.PackageInfo
+		var _err error
+		_result, _err = s.Impl.GetCurrentWebViewPackage(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -714,7 +726,9 @@ func (s *WebViewUpdateServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWebViewUpdateServiceIsMultiProcessEnabled:
-		_result, _err := s.Impl.IsMultiProcessEnabled(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsMultiProcessEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -737,7 +751,9 @@ func (s *WebViewUpdateServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWebViewUpdateServiceGetDefaultWebViewPackage:
-		_result, _err := s.Impl.GetDefaultWebViewPackage(ctx)
+		var _result WebViewProviderInfo
+		var _err error
+		_result, _err = s.Impl.GetDefaultWebViewPackage(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

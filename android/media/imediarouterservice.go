@@ -3592,7 +3592,8 @@ func (s *MediaRouterServiceStub) OnTransaction(
 				_arg_client = NewMediaRouterClientProxy(_clientBinder)
 			}
 		}
-		_err := s.Impl.UnregisterClient(ctx, _arg_client)
+		var _err error
+		_err = s.Impl.UnregisterClient(ctx, _arg_client)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3658,7 +3659,9 @@ func (s *MediaRouterServiceStub) OnTransaction(
 				_arg_client = NewMediaRouterClientProxy(_clientBinder)
 			}
 		}
-		_result, _err := s.Impl.GetState(ctx, _arg_client)
+		var _result MediaRouterClientState
+		var _err error
+		_result, _err = s.Impl.GetState(ctx, _arg_client)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3693,7 +3696,9 @@ func (s *MediaRouterServiceStub) OnTransaction(
 				_arg_client = NewMediaRouterClientProxy(_clientBinder)
 			}
 		}
-		_result, _err := s.Impl.IsPlaybackActive(ctx, _arg_client)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsPlaybackActive(ctx, _arg_client)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3906,7 +3911,9 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaRouterServiceGetSystemRoutes:
-		_result, _err := s.Impl.GetSystemRoutes(ctx)
+		var _result []MediaRoute2Info
+		var _err error
+		_result, _err = s.Impl.GetSystemRoutes(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3938,7 +3945,9 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaRouterServiceGetSystemSessionInfo:
-		_result, _err := s.Impl.GetSystemSessionInfo(ctx)
+		var _result RoutingSessionInfo
+		var _err error
+		_result, _err = s.Impl.GetSystemSessionInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3996,7 +4005,8 @@ func (s *MediaRouterServiceStub) OnTransaction(
 				_arg_router = NewMediaRouter2Proxy(_routerBinder)
 			}
 		}
-		_err := s.Impl.UnregisterRouter2(ctx, _arg_router)
+		var _err error
+		_err = s.Impl.UnregisterRouter2(ctx, _arg_router)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4074,7 +4084,8 @@ func (s *MediaRouterServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetDiscoveryRequestWithRouter2(ctx, _arg_router, _arg_preference)
+		var _err error
+		_err = s.Impl.SetDiscoveryRequestWithRouter2(ctx, _arg_router, _arg_preference)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4118,7 +4129,8 @@ func (s *MediaRouterServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetRouteListingPreference(ctx, _arg_router, _arg_routeListingPreference)
+		var _err error
+		_err = s.Impl.SetRouteListingPreference(ctx, _arg_router, _arg_routeListingPreference)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4503,7 +4515,9 @@ func (s *MediaRouterServiceStub) OnTransaction(
 				_arg_manager = NewMediaRouter2ManagerProxy(_managerBinder)
 			}
 		}
-		_result, _err := s.Impl.GetRemoteSessions(ctx, _arg_manager)
+		var _result []RoutingSessionInfo
+		var _err error
+		_result, _err = s.Impl.GetRemoteSessions(ctx, _arg_manager)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4539,7 +4553,8 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetSystemSessionInfoForPackage(ctx, _arg_packageName)
+		var _result RoutingSessionInfo
+		_result, _err = s.Impl.GetSystemSessionInfoForPackage(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4648,7 +4663,8 @@ func (s *MediaRouterServiceStub) OnTransaction(
 				_arg_manager = NewMediaRouter2ManagerProxy(_managerBinder)
 			}
 		}
-		_err := s.Impl.UnregisterManager(ctx, _arg_manager)
+		var _err error
+		_err = s.Impl.UnregisterManager(ctx, _arg_manager)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5086,7 +5102,8 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ShowMediaOutputSwitcher(ctx, _arg_packageName)
+		var _result bool
+		_result, _err = s.Impl.ShowMediaOutputSwitcher(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

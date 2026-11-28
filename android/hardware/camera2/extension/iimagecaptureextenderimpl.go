@@ -1308,7 +1308,8 @@ func (s *ImageCaptureExtenderImplStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_err := s.Impl.OnDeInit(ctx, _arg_token)
+		var _err error
+		_err = s.Impl.OnDeInit(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1329,7 +1330,9 @@ func (s *ImageCaptureExtenderImplStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIImageCaptureExtenderImplOnPresetSession:
-		_result, _err := s.Impl.OnPresetSession(ctx)
+		var _result CaptureStageImpl
+		var _err error
+		_result, _err = s.Impl.OnPresetSession(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1342,7 +1345,9 @@ func (s *ImageCaptureExtenderImplStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIImageCaptureExtenderImplOnEnableSession:
-		_result, _err := s.Impl.OnEnableSession(ctx)
+		var _result CaptureStageImpl
+		var _err error
+		_result, _err = s.Impl.OnEnableSession(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1355,7 +1360,9 @@ func (s *ImageCaptureExtenderImplStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIImageCaptureExtenderImplOnDisableSession:
-		_result, _err := s.Impl.OnDisableSession(ctx)
+		var _result CaptureStageImpl
+		var _err error
+		_result, _err = s.Impl.OnDisableSession(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1368,7 +1375,9 @@ func (s *ImageCaptureExtenderImplStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIImageCaptureExtenderImplGetSessionType:
-		_result, _err := s.Impl.GetSessionType(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetSessionType(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1394,7 +1403,8 @@ func (s *ImageCaptureExtenderImplStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.IsExtensionAvailable(ctx, _arg_cameraId, _arg_chars)
+		var _result bool
+		_result, _err = s.Impl.IsExtensionAvailable(ctx, _arg_cameraId, _arg_chars)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1429,7 +1439,9 @@ func (s *ImageCaptureExtenderImplStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIImageCaptureExtenderImplGetCaptureProcessor:
-		_result, _err := s.Impl.GetCaptureProcessor(ctx)
+		var _result ICaptureProcessorImpl
+		var _err error
+		_result, _err = s.Impl.GetCaptureProcessor(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1453,7 +1465,9 @@ func (s *ImageCaptureExtenderImplStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIImageCaptureExtenderImplGetCaptureStages:
-		_result, _err := s.Impl.GetCaptureStages(ctx)
+		var _result []CaptureStageImpl
+		var _err error
+		_result, _err = s.Impl.GetCaptureStages(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1473,7 +1487,9 @@ func (s *ImageCaptureExtenderImplStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIImageCaptureExtenderImplGetMaxCaptureStage:
-		_result, _err := s.Impl.GetMaxCaptureStage(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetMaxCaptureStage(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1483,7 +1499,9 @@ func (s *ImageCaptureExtenderImplStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIImageCaptureExtenderImplGetSupportedResolutions:
-		_result, _err := s.Impl.GetSupportedResolutions(ctx)
+		var _result []SizeList
+		var _err error
+		_result, _err = s.Impl.GetSupportedResolutions(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1515,7 +1533,9 @@ func (s *ImageCaptureExtenderImplStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetSupportedPostviewResolutions(ctx, _arg_captureSize)
+		var _result []SizeList
+		var _err error
+		_result, _err = s.Impl.GetSupportedPostviewResolutions(ctx, _arg_captureSize)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1547,7 +1567,9 @@ func (s *ImageCaptureExtenderImplStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetEstimatedCaptureLatencyRange(ctx, _arg_outputSize)
+		var _result LatencyRange
+		var _err error
+		_result, _err = s.Impl.GetEstimatedCaptureLatencyRange(ctx, _arg_outputSize)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1560,7 +1582,9 @@ func (s *ImageCaptureExtenderImplStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIImageCaptureExtenderImplGetAvailableCaptureRequestKeys:
-		_result, _err := s.Impl.GetAvailableCaptureRequestKeys(ctx)
+		var _result impl.CameraMetadataNative
+		var _err error
+		_result, _err = s.Impl.GetAvailableCaptureRequestKeys(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1573,7 +1597,9 @@ func (s *ImageCaptureExtenderImplStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIImageCaptureExtenderImplGetAvailableCaptureResultKeys:
-		_result, _err := s.Impl.GetAvailableCaptureResultKeys(ctx)
+		var _result impl.CameraMetadataNative
+		var _err error
+		_result, _err = s.Impl.GetAvailableCaptureResultKeys(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1586,7 +1612,9 @@ func (s *ImageCaptureExtenderImplStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIImageCaptureExtenderImplIsCaptureProcessProgressAvailable:
-		_result, _err := s.Impl.IsCaptureProcessProgressAvailable(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsCaptureProcessProgressAvailable(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1596,7 +1624,9 @@ func (s *ImageCaptureExtenderImplStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIImageCaptureExtenderImplGetRealtimeCaptureLatency:
-		_result, _err := s.Impl.GetRealtimeCaptureLatency(ctx)
+		var _result LatencyPair
+		var _err error
+		_result, _err = s.Impl.GetRealtimeCaptureLatency(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1609,7 +1639,9 @@ func (s *ImageCaptureExtenderImplStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIImageCaptureExtenderImplIsPostviewAvailable:
-		_result, _err := s.Impl.IsPostviewAvailable(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsPostviewAvailable(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

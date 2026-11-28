@@ -130,7 +130,8 @@ func (s *ProxyCallbackStub) OnTransaction(
 			}
 			_arg_callback = _callbackBinder
 		}
-		_err := s.Impl.GetProxyPort(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.GetProxyPort(ctx, _arg_callback)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

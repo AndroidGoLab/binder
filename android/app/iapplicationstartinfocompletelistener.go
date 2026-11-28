@@ -142,7 +142,8 @@ func (s *ApplicationStartInfoCompleteListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnApplicationStartInfoComplete(ctx, _arg_applicationStartInfo)
+		var _err error
+		_err = s.Impl.OnApplicationStartInfoComplete(ctx, _arg_applicationStartInfo)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

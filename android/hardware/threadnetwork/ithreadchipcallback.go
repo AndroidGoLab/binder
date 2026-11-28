@@ -129,7 +129,8 @@ func (s *ThreadChipCallbackStub) OnTransaction(
 			}
 			_arg_frame = _bytes
 		}
-		_err := s.Impl.OnReceiveSpinelFrame(ctx, _arg_frame)
+		var _err error
+		_err = s.Impl.OnReceiveSpinelFrame(ctx, _arg_frame)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

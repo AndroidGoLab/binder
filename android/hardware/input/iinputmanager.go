@@ -173,7 +173,7 @@ type IInputManager interface {
 	IsInputDeviceEnabled(ctx context.Context, deviceId int32) (bool, error)
 	EnableInputDevice(ctx context.Context, deviceId int32) error
 	DisableInputDevice(ctx context.Context, deviceId int32) error
-	HasKeys(ctx context.Context, deviceId int32, sourceMask int32, keyCodes []int32, keyExists *[]bool) (bool, error)
+	HasKeys(ctx context.Context, deviceId int32, sourceMask int32, keyCodes []int32, keyExistsLen int) (bool, []bool, error)
 	GetKeyCodeForKeyLocation(ctx context.Context, deviceId int32, locationKeyCode int32) (int32, error)
 	GetKeyCharacterMap(ctx context.Context, layoutDescriptor string) (view.KeyCharacterMap, error)
 	GetMousePointerSpeed(ctx context.Context) (int32, error)
@@ -631,11 +631,8 @@ func (p *InputManagerProxy) HasKeys(
 	deviceId int32,
 	sourceMask int32,
 	keyCodes []int32,
-	keyExists *[]bool,
-) (_result bool, _err error) {
-	if keyExists == nil {
-		return _result, fmt.Errorf("%s: nil keyExists destination", DescriptorIInputManager+"."+MethodIInputManagerHasKeys)
-	}
+	keyExistsLen int,
+) (_result bool, _outKeyExists []bool, _err error) {
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -662,14 +659,14 @@ func (p *InputManagerProxy) HasKeys(
 				_data.WriteInt32(_item)
 			}
 		}
-		_data.WriteInt32(int32(len((*keyExists))))
+		_data.WriteInt32(int32(keyExistsLen))
 	} else {
 		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerHasKeys, _di, _err)
+					return _result, _outKeyExists, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerHasKeys, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(deviceId)
@@ -685,14 +682,14 @@ func (p *InputManagerProxy) HasKeys(
 					}
 				}
 			case 3:
-				_data.WriteInt32(int32(len((*keyExists))))
+				_data.WriteInt32(int32(keyExistsLen))
 			}
 		}
 	}
 
 	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerHasKeys)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerHasKeys, _err)
+		return _result, _outKeyExists, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerHasKeys, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
@@ -705,38 +702,38 @@ func (p *InputManagerProxy) HasKeys(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _result, _outKeyExists, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputManager+"."+MethodIInputManagerHasKeys)
+		return _result, _outKeyExists, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIInputManager+"."+MethodIInputManagerHasKeys)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _result, _outKeyExists, _err
 	}
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
-		return _result, _err
+		return _result, _outKeyExists, _err
 	}
 	if _paramMap == nil {
 		_outCount0, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _err
+			return _result, _outKeyExists, _err
 		}
 		if _outCount0 > 1000000 {
-			return _result, fmt.Errorf("array count too large: %d", _outCount0)
+			return _result, _outKeyExists, fmt.Errorf("array count too large: %d", _outCount0)
 		}
 		if _outCount0 >= 0 {
-			(*keyExists) = make([]bool, _outCount0)
+			_outKeyExists = make([]bool, _outCount0)
 			for _i := int32(0); _i < _outCount0; _i++ {
-				(*keyExists)[_i], _err = _reply.ReadBool()
+				_outKeyExists[_i], _err = _reply.ReadBool()
 				if _err != nil {
-					return _result, _err
+					return _result, _outKeyExists, _err
 				}
 			}
 		} else {
-			(*keyExists) = nil
+			_outKeyExists = nil
 		}
 	} else {
 		for _, _pi := range _paramMap {
@@ -744,27 +741,27 @@ func (p *InputManagerProxy) HasKeys(
 			case 3:
 				_outCount1, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _result, _outKeyExists, _err
 				}
 				if _outCount1 > 1000000 {
-					return _result, fmt.Errorf("array count too large: %d", _outCount1)
+					return _result, _outKeyExists, fmt.Errorf("array count too large: %d", _outCount1)
 				}
 				if _outCount1 >= 0 {
-					(*keyExists) = make([]bool, _outCount1)
+					_outKeyExists = make([]bool, _outCount1)
 					for _i := int32(0); _i < _outCount1; _i++ {
-						(*keyExists)[_i], _err = _reply.ReadBool()
+						_outKeyExists[_i], _err = _reply.ReadBool()
 						if _err != nil {
-							return _result, _err
+							return _result, _outKeyExists, _err
 						}
 					}
 				} else {
-					(*keyExists) = nil
+					_outKeyExists = nil
 				}
 			}
 		}
 	}
 
-	return _result, nil
+	return _result, _outKeyExists, nil
 }
 
 func (p *InputManagerProxy) GetKeyCodeForKeyLocation(
@@ -5715,7 +5712,9 @@ func (s *InputManagerStub) OnTransaction(
 
 	switch code {
 	case TransactionIInputManagerGetVelocityTrackerStrategy:
-		_result, _err := s.Impl.GetVelocityTrackerStrategy(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetVelocityTrackerStrategy(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5729,7 +5728,8 @@ func (s *InputManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetInputDevice(ctx, _arg_deviceId)
+		var _result view.InputDevice
+		_result, _err = s.Impl.GetInputDevice(ctx, _arg_deviceId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5754,7 +5754,9 @@ func (s *InputManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputManagerGetInputDeviceIds:
-		_result, _err := s.Impl.GetInputDeviceIds(ctx)
+		var _result []int32
+		var _err error
+		_result, _err = s.Impl.GetInputDeviceIds(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5775,7 +5777,8 @@ func (s *InputManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsInputDeviceEnabled(ctx, _arg_deviceId)
+		var _result bool
+		_result, _err = s.Impl.IsInputDeviceEnabled(ctx, _arg_deviceId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5838,7 +5841,7 @@ func (s *InputManagerStub) OnTransaction(
 				}
 			}
 		}
-		var _arg_keyExists []bool
+		var _arg_keyExistsLen int
 		{
 			_outLen, _err := _data.ReadInt32()
 			if _err != nil {
@@ -5847,11 +5850,11 @@ func (s *InputManagerStub) OnTransaction(
 			if _outLen > 1000000 {
 				return nil, fmt.Errorf("out array length too large: %d", _outLen)
 			}
-			if _outLen >= 0 {
-				_arg_keyExists = make([]bool, _outLen)
-			}
+			_arg_keyExistsLen = int(_outLen)
 		}
-		_result, _err := s.Impl.HasKeys(ctx, _arg_deviceId, _arg_sourceMask, _arg_keyCodes, &_arg_keyExists)
+		var _result bool
+		var _arg_keyExists []bool
+		_result, _arg_keyExists, _err = s.Impl.HasKeys(ctx, _arg_deviceId, _arg_sourceMask, _arg_keyCodes, _arg_keyExistsLen)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5877,7 +5880,8 @@ func (s *InputManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetKeyCodeForKeyLocation(ctx, _arg_deviceId, _arg_locationKeyCode)
+		var _result int32
+		_result, _err = s.Impl.GetKeyCodeForKeyLocation(ctx, _arg_deviceId, _arg_locationKeyCode)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5891,7 +5895,8 @@ func (s *InputManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetKeyCharacterMap(ctx, _arg_layoutDescriptor)
+		var _result view.KeyCharacterMap
+		_result, _err = s.Impl.GetKeyCharacterMap(ctx, _arg_layoutDescriptor)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5916,7 +5921,9 @@ func (s *InputManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputManagerGetMousePointerSpeed:
-		_result, _err := s.Impl.GetMousePointerSpeed(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetMousePointerSpeed(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5955,7 +5962,8 @@ func (s *InputManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.InjectInputEvent(ctx, _arg_ev, _arg_mode)
+		var _result bool
+		_result, _err = s.Impl.InjectInputEvent(ctx, _arg_ev, _arg_mode)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5985,7 +5993,8 @@ func (s *InputManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.InjectInputEventToTarget(ctx, _arg_ev, _arg_mode, _arg_targetUid)
+		var _result bool
+		_result, _err = s.Impl.InjectInputEventToTarget(ctx, _arg_ev, _arg_mode, _arg_targetUid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6007,7 +6016,9 @@ func (s *InputManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.VerifyInputEvent(ctx, _arg_ev)
+		var _result view.VerifiedInputEvent
+		var _err error
+		_result, _err = s.Impl.VerifyInputEvent(ctx, _arg_ev)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6028,7 +6039,8 @@ func (s *InputManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetTouchCalibrationForInputDevice(ctx, _arg_inputDeviceDescriptor, _arg_rotation)
+		var _result TouchCalibration
+		_result, _err = s.Impl.GetTouchCalibrationForInputDevice(ctx, _arg_inputDeviceDescriptor, _arg_rotation)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6070,7 +6082,9 @@ func (s *InputManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIInputManagerGetKeyboardLayouts:
-		_result, _err := s.Impl.GetKeyboardLayouts(ctx)
+		var _result []KeyboardLayout
+		var _err error
+		_result, _err = s.Impl.GetKeyboardLayouts(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6102,7 +6116,9 @@ func (s *InputManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetKeyboardLayoutsForInputDevice(ctx, _arg_identifier)
+		var _result []KeyboardLayout
+		var _err error
+		_result, _err = s.Impl.GetKeyboardLayoutsForInputDevice(ctx, _arg_identifier)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6126,7 +6142,8 @@ func (s *InputManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetKeyboardLayout(ctx, _arg_keyboardLayoutDescriptor)
+		var _result KeyboardLayout
+		_result, _err = s.Impl.GetKeyboardLayout(ctx, _arg_keyboardLayoutDescriptor)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6151,7 +6168,9 @@ func (s *InputManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetCurrentKeyboardLayoutForInputDevice(ctx, _arg_identifier)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetCurrentKeyboardLayoutForInputDevice(ctx, _arg_identifier)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6198,7 +6217,9 @@ func (s *InputManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetEnabledKeyboardLayoutsForInputDevice(ctx, _arg_identifier)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.GetEnabledKeyboardLayoutsForInputDevice(ctx, _arg_identifier)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6304,7 +6325,9 @@ func (s *InputManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetKeyboardLayoutForInputDevice(ctx, _arg_identifier, _arg_imeInfo, _arg_imeSubtype)
+		var _result KeyboardLayoutSelectionResult
+		var _err error
+		_result, _err = s.Impl.GetKeyboardLayoutForInputDevice(ctx, _arg_identifier, _arg_imeInfo, _arg_imeSubtype)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6432,7 +6455,9 @@ func (s *InputManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetKeyboardLayoutListForInputDevice(ctx, _arg_identifier, _arg_imeInfo, _arg_imeSubtype)
+		var _result []KeyboardLayout
+		var _err error
+		_result, _err = s.Impl.GetKeyboardLayoutListForInputDevice(ctx, _arg_identifier, _arg_imeInfo, _arg_imeSubtype)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6481,7 +6506,8 @@ func (s *InputManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIInputManagerClearAllModifierKeyRemappings:
-		_err := s.Impl.ClearAllModifierKeyRemappings(ctx)
+		var _err error
+		_err = s.Impl.ClearAllModifierKeyRemappings(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6490,7 +6516,9 @@ func (s *InputManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIInputManagerGetModifierKeyRemapping:
-		_result, _err := s.Impl.GetModifierKeyRemapping(ctx)
+		var _result map[any]any
+		var _err error
+		_result, _err = s.Impl.GetModifierKeyRemapping(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6518,7 +6546,8 @@ func (s *InputManagerStub) OnTransaction(
 				_arg_listener = NewInputDevicesChangedListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.RegisterInputDevicesChangedListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.RegisterInputDevicesChangedListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6539,7 +6568,9 @@ func (s *InputManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputManagerIsInTabletMode:
-		_result, _err := s.Impl.IsInTabletMode(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.IsInTabletMode(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6559,7 +6590,8 @@ func (s *InputManagerStub) OnTransaction(
 				_arg_listener = NewTabletModeChangedListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.RegisterTabletModeChangedListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.RegisterTabletModeChangedListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6580,7 +6612,9 @@ func (s *InputManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputManagerIsMicMuted:
-		_result, _err := s.Impl.IsMicMuted(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.IsMicMuted(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6717,7 +6751,8 @@ func (s *InputManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetVibratorIds(ctx, _arg_deviceId)
+		var _result []int32
+		_result, _err = s.Impl.GetVibratorIds(ctx, _arg_deviceId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6738,7 +6773,8 @@ func (s *InputManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsVibrating(ctx, _arg_deviceId)
+		var _result bool
+		_result, _err = s.Impl.IsVibrating(ctx, _arg_deviceId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6762,7 +6798,8 @@ func (s *InputManagerStub) OnTransaction(
 				_arg_listener = os.NewVibratorStateListenerProxy(_listenerBinder)
 			}
 		}
-		_result, _err := s.Impl.RegisterVibratorStateListener(ctx, _arg_deviceId, _arg_listener)
+		var _result bool
+		_result, _err = s.Impl.RegisterVibratorStateListener(ctx, _arg_deviceId, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6798,7 +6835,8 @@ func (s *InputManagerStub) OnTransaction(
 				_arg_listener = os.NewVibratorStateListenerProxy(_listenerBinder)
 			}
 		}
-		_result, _err := s.Impl.UnregisterVibratorStateListener(ctx, _arg_deviceId, _arg_listener)
+		var _result bool
+		_result, _err = s.Impl.UnregisterVibratorStateListener(ctx, _arg_deviceId, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6824,7 +6862,8 @@ func (s *InputManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetBatteryState(ctx, _arg_deviceId)
+		var _result IInputDeviceBatteryState
+		_result, _err = s.Impl.GetBatteryState(ctx, _arg_deviceId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6862,7 +6901,8 @@ func (s *InputManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetCustomPointerIcon(ctx, _arg_icon)
+		var _err error
+		_err = s.Impl.SetCustomPointerIcon(ctx, _arg_icon)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6903,7 +6943,8 @@ func (s *InputManagerStub) OnTransaction(
 			}
 			_arg_inputToken = _inputTokenBinder
 		}
-		_result, _err := s.Impl.SetPointerIcon(ctx, _arg_icon, _arg_displayId, _arg_deviceId, _arg_pointerId, _arg_inputToken)
+		var _result bool
+		_result, _err = s.Impl.SetPointerIcon(ctx, _arg_icon, _arg_displayId, _arg_deviceId, _arg_pointerId, _arg_inputToken)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -6956,7 +6997,8 @@ func (s *InputManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.MonitorGestureInput(ctx, _arg_token, _arg_name, _arg_displayId)
+		var _result view.InputMonitor
+		_result, _err = s.Impl.MonitorGestureInput(ctx, _arg_token, _arg_name, _arg_displayId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -7045,7 +7087,8 @@ func (s *InputManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetSensorList(ctx, _arg_deviceId)
+		var _result []InputSensorInfo
+		_result, _err = s.Impl.GetSensorList(ctx, _arg_deviceId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7075,7 +7118,9 @@ func (s *InputManagerStub) OnTransaction(
 				_arg_listener = NewInputSensorEventListenerProxy(_listenerBinder)
 			}
 		}
-		_result, _err := s.Impl.RegisterSensorListener(ctx, _arg_listener)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.RegisterSensorListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -7107,7 +7152,8 @@ func (s *InputManagerStub) OnTransaction(
 				_arg_listener = NewInputSensorEventListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.UnregisterSensorListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.UnregisterSensorListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -7144,7 +7190,8 @@ func (s *InputManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.EnableSensor(ctx, _arg_deviceId, _arg_sensorType, _arg_samplingPeriodUs, _arg_maxBatchReportLatencyUs)
+		var _result bool
+		_result, _err = s.Impl.EnableSensor(ctx, _arg_deviceId, _arg_sensorType, _arg_samplingPeriodUs, _arg_maxBatchReportLatencyUs)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7179,7 +7226,8 @@ func (s *InputManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.FlushSensor(ctx, _arg_deviceId, _arg_sensorType)
+		var _result bool
+		_result, _err = s.Impl.FlushSensor(ctx, _arg_deviceId, _arg_sensorType)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7193,7 +7241,8 @@ func (s *InputManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetLights(ctx, _arg_deviceId)
+		var _result []lights.Light
+		_result, _err = s.Impl.GetLights(ctx, _arg_deviceId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7221,7 +7270,8 @@ func (s *InputManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetLightState(ctx, _arg_deviceId, _arg_lightId)
+		var _result lights.LightState
+		_result, _err = s.Impl.GetLightState(ctx, _arg_deviceId, _arg_lightId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7380,7 +7430,8 @@ func (s *InputManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputManagerCancelCurrentTouch:
-		_err := s.Impl.CancelCurrentTouch(ctx)
+		var _err error
+		_err = s.Impl.CancelCurrentTouch(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7463,7 +7514,8 @@ func (s *InputManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetInputDeviceBluetoothAddress(ctx, _arg_deviceId)
+		var _result string
+		_result, _err = s.Impl.GetInputDeviceBluetoothAddress(ctx, _arg_deviceId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7481,7 +7533,8 @@ func (s *InputManagerStub) OnTransaction(
 			}
 			_arg_inputChannelToken = _inputChannelTokenBinder
 		}
-		_err := s.Impl.PilferPointers(ctx, _arg_inputChannelToken)
+		var _err error
+		_err = s.Impl.PilferPointers(ctx, _arg_inputChannelToken)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -7512,7 +7565,8 @@ func (s *InputManagerStub) OnTransaction(
 				_arg_listener = NewKeyboardBacklightListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.RegisterKeyboardBacklightListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.RegisterKeyboardBacklightListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -7543,7 +7597,8 @@ func (s *InputManagerStub) OnTransaction(
 				_arg_listener = NewKeyboardBacklightListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.UnregisterKeyboardBacklightListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.UnregisterKeyboardBacklightListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -7568,7 +7623,8 @@ func (s *InputManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetHostUsiVersionFromDisplayConfig(ctx, _arg_displayId)
+		var _result HostUsiVersion
+		_result, _err = s.Impl.GetHostUsiVersionFromDisplayConfig(ctx, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -7591,7 +7647,8 @@ func (s *InputManagerStub) OnTransaction(
 				_arg_listener = NewStickyModifierStateListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.RegisterStickyModifierStateListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.RegisterStickyModifierStateListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -7622,7 +7679,8 @@ func (s *InputManagerStub) OnTransaction(
 				_arg_listener = NewStickyModifierStateListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.UnregisterStickyModifierStateListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.UnregisterStickyModifierStateListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -7657,7 +7715,7 @@ type IInputManagerServer interface {
 	IsInputDeviceEnabled(ctx context.Context, deviceId int32) (bool, error)
 	EnableInputDevice(ctx context.Context, deviceId int32) error
 	DisableInputDevice(ctx context.Context, deviceId int32) error
-	HasKeys(ctx context.Context, deviceId int32, sourceMask int32, keyCodes []int32, keyExists *[]bool) (bool, error)
+	HasKeys(ctx context.Context, deviceId int32, sourceMask int32, keyCodes []int32, keyExistsLen int) (bool, []bool, error)
 	GetKeyCodeForKeyLocation(ctx context.Context, deviceId int32, locationKeyCode int32) (int32, error)
 	GetKeyCharacterMap(ctx context.Context, layoutDescriptor string) (view.KeyCharacterMap, error)
 	GetMousePointerSpeed(ctx context.Context) (int32, error)
@@ -7779,9 +7837,9 @@ func (w *inputManagerStubWrapper) HasKeys(
 	deviceId int32,
 	sourceMask int32,
 	keyCodes []int32,
-	keyExists *[]bool,
-) (bool, error) {
-	return w.impl.HasKeys(ctx, deviceId, sourceMask, keyCodes, keyExists)
+	keyExistsLen int,
+) (bool, []bool, error) {
+	return w.impl.HasKeys(ctx, deviceId, sourceMask, keyCodes, keyExistsLen)
 }
 
 func (w *inputManagerStubWrapper) GetKeyCodeForKeyLocation(

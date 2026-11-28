@@ -348,7 +348,8 @@ func (s *ControlsSubscriberStub) OnTransaction(
 				_arg_cs = NewControlsSubscriptionProxy(_csBinder)
 			}
 		}
-		_err := s.Impl.OnSubscribe(ctx, _arg_token, _arg_cs)
+		var _err error
+		_err = s.Impl.OnSubscribe(ctx, _arg_token, _arg_cs)
 		return nil, _err
 	case TransactionIControlsSubscriberOnNext:
 		var _arg_token binder.IBinder
@@ -371,7 +372,8 @@ func (s *ControlsSubscriberStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnNext(ctx, _arg_token, _arg_c)
+		var _err error
+		_err = s.Impl.OnNext(ctx, _arg_token, _arg_c)
 		return nil, _err
 	case TransactionIControlsSubscriberOnError:
 		var _arg_token binder.IBinder
@@ -397,7 +399,8 @@ func (s *ControlsSubscriberStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_err := s.Impl.OnComplete(ctx, _arg_token)
+		var _err error
+		_err = s.Impl.OnComplete(ctx, _arg_token)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

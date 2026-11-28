@@ -719,7 +719,8 @@ func (s *BlobStoreSessionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.OpenWrite(ctx, _arg_offsetBytes, _arg_lengthBytes)
+		var _result int32
+		_result, _err = s.Impl.OpenWrite(ctx, _arg_offsetBytes, _arg_lengthBytes)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -729,7 +730,9 @@ func (s *BlobStoreSessionStub) OnTransaction(
 		_reply.WriteParcelFileDescriptor(_result)
 		return _reply, nil
 	case TransactionIBlobStoreSessionOpenRead:
-		_result, _err := s.Impl.OpenRead(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.OpenRead(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -760,7 +763,8 @@ func (s *BlobStoreSessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBlobStoreSessionAllowSameSignatureAccess:
-		_err := s.Impl.AllowSameSignatureAccess(ctx)
+		var _err error
+		_err = s.Impl.AllowSameSignatureAccess(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -769,7 +773,8 @@ func (s *BlobStoreSessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBlobStoreSessionAllowPublicAccess:
-		_err := s.Impl.AllowPublicAccess(ctx)
+		var _err error
+		_err = s.Impl.AllowPublicAccess(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -790,7 +795,8 @@ func (s *BlobStoreSessionStub) OnTransaction(
 			}
 			_arg_certificate = _bytes
 		}
-		_result, _err := s.Impl.IsPackageAccessAllowed(ctx, _arg_packageName, _arg_certificate)
+		var _result bool
+		_result, _err = s.Impl.IsPackageAccessAllowed(ctx, _arg_packageName, _arg_certificate)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -800,7 +806,9 @@ func (s *BlobStoreSessionStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIBlobStoreSessionIsSameSignatureAccessAllowed:
-		_result, _err := s.Impl.IsSameSignatureAccessAllowed(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsSameSignatureAccessAllowed(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -810,7 +818,9 @@ func (s *BlobStoreSessionStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIBlobStoreSessionIsPublicAccessAllowed:
-		_result, _err := s.Impl.IsPublicAccessAllowed(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsPublicAccessAllowed(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -820,7 +830,9 @@ func (s *BlobStoreSessionStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIBlobStoreSessionGetSize:
-		_result, _err := s.Impl.GetSize(ctx)
+		var _result int64
+		var _err error
+		_result, _err = s.Impl.GetSize(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -830,7 +842,8 @@ func (s *BlobStoreSessionStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIBlobStoreSessionClose:
-		_err := s.Impl.Close(ctx)
+		var _err error
+		_err = s.Impl.Close(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -839,7 +852,8 @@ func (s *BlobStoreSessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIBlobStoreSessionAbandon:
-		_err := s.Impl.Abandon(ctx)
+		var _err error
+		_err = s.Impl.Abandon(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -858,7 +872,8 @@ func (s *BlobStoreSessionStub) OnTransaction(
 				_arg_callback = NewBlobCommitCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.Commit(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.Commit(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

@@ -131,7 +131,8 @@ func (s *MessengerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.Send(ctx, _arg_msg)
+		var _err error
+		_err = s.Impl.Send(ctx, _arg_msg)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

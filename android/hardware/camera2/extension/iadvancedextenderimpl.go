@@ -1004,7 +1004,8 @@ func (s *AdvancedExtenderImplStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.IsExtensionAvailable(ctx, _arg_cameraId, _arg_charsMap)
+		var _result bool
+		_result, _err = s.Impl.IsExtensionAvailable(ctx, _arg_cameraId, _arg_charsMap)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1071,7 +1072,8 @@ func (s *AdvancedExtenderImplStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetEstimatedCaptureLatencyRange(ctx, _arg_cameraId, _arg_outputSize, _arg_format)
+		var _result LatencyRange
+		_result, _err = s.Impl.GetEstimatedCaptureLatencyRange(ctx, _arg_cameraId, _arg_outputSize, _arg_format)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1088,7 +1090,8 @@ func (s *AdvancedExtenderImplStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetSupportedPreviewOutputResolutions(ctx, _arg_cameraId)
+		var _result []SizeList
+		_result, _err = s.Impl.GetSupportedPreviewOutputResolutions(ctx, _arg_cameraId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1112,7 +1115,8 @@ func (s *AdvancedExtenderImplStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetSupportedCaptureOutputResolutions(ctx, _arg_cameraId)
+		var _result []SizeList
+		_result, _err = s.Impl.GetSupportedCaptureOutputResolutions(ctx, _arg_cameraId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1144,7 +1148,9 @@ func (s *AdvancedExtenderImplStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetSupportedPostviewResolutions(ctx, _arg_captureSize)
+		var _result []SizeList
+		var _err error
+		_result, _err = s.Impl.GetSupportedPostviewResolutions(ctx, _arg_captureSize)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1164,7 +1170,9 @@ func (s *AdvancedExtenderImplStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAdvancedExtenderImplGetSessionProcessor:
-		_result, _err := s.Impl.GetSessionProcessor(ctx)
+		var _result ISessionProcessorImpl
+		var _err error
+		_result, _err = s.Impl.GetSessionProcessor(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1192,7 +1200,8 @@ func (s *AdvancedExtenderImplStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAvailableCaptureRequestKeys(ctx, _arg_cameraId)
+		var _result impl.CameraMetadataNative
+		_result, _err = s.Impl.GetAvailableCaptureRequestKeys(ctx, _arg_cameraId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1209,7 +1218,8 @@ func (s *AdvancedExtenderImplStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAvailableCaptureResultKeys(ctx, _arg_cameraId)
+		var _result impl.CameraMetadataNative
+		_result, _err = s.Impl.GetAvailableCaptureResultKeys(ctx, _arg_cameraId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1222,7 +1232,9 @@ func (s *AdvancedExtenderImplStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAdvancedExtenderImplIsCaptureProcessProgressAvailable:
-		_result, _err := s.Impl.IsCaptureProcessProgressAvailable(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsCaptureProcessProgressAvailable(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1232,7 +1244,9 @@ func (s *AdvancedExtenderImplStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIAdvancedExtenderImplIsPostviewAvailable:
-		_result, _err := s.Impl.IsPostviewAvailable(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsPostviewAvailable(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1246,7 +1260,8 @@ func (s *AdvancedExtenderImplStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAvailableCharacteristicsKeyValues(ctx, _arg_cameraId)
+		var _result impl.CameraMetadataNative
+		_result, _err = s.Impl.GetAvailableCharacteristicsKeyValues(ctx, _arg_cameraId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

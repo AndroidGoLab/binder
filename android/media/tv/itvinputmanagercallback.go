@@ -453,7 +453,8 @@ func (s *TvInputManagerCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnTvInputInfoUpdated(ctx, _arg_TvInputInfo)
+		var _err error
+		_err = s.Impl.OnTvInputInfoUpdated(ctx, _arg_TvInputInfo)
 		return nil, _err
 	case TransactionITvInputManagerCallbackOnCurrentTunedInfosUpdated:
 		var _arg_currentTunedInfos []TunedInfo
@@ -480,7 +481,8 @@ func (s *TvInputManagerCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnCurrentTunedInfosUpdated(ctx, _arg_currentTunedInfos)
+		var _err error
+		_err = s.Impl.OnCurrentTunedInfosUpdated(ctx, _arg_currentTunedInfos)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

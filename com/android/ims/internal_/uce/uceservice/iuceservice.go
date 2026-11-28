@@ -53,11 +53,11 @@ type IUceService interface {
 	StartService(ctx context.Context, uceListener IUceListener) (bool, error)
 	StopService(ctx context.Context) (bool, error)
 	IsServiceStarted(ctx context.Context) (bool, error)
-	CreateOptionsService(ctx context.Context, optionsListener options.IOptionsListener, optionsServiceListenerHdl *common.UceLong) (int32, error)
-	CreateOptionsServiceForSubscription(ctx context.Context, optionsListener options.IOptionsListener, optionsServiceListenerHdl *common.UceLong, iccId string) (int32, error)
+	CreateOptionsService(ctx context.Context, optionsListener options.IOptionsListener, optionsServiceListenerHdl common.UceLong) (int32, common.UceLong, error)
+	CreateOptionsServiceForSubscription(ctx context.Context, optionsListener options.IOptionsListener, optionsServiceListenerHdl common.UceLong, iccId string) (int32, common.UceLong, error)
 	DestroyOptionsService(ctx context.Context, optionsServiceHandle int32) error
-	CreatePresenceService(ctx context.Context, presenceServiceListener presence.IPresenceListener, presenceServiceListenerHdl *common.UceLong) (int32, error)
-	CreatePresenceServiceForSubscription(ctx context.Context, presenceServiceListener presence.IPresenceListener, presenceServiceListenerHdl *common.UceLong, iccId string) (int32, error)
+	CreatePresenceService(ctx context.Context, presenceServiceListener presence.IPresenceListener, presenceServiceListenerHdl common.UceLong) (int32, common.UceLong, error)
+	CreatePresenceServiceForSubscription(ctx context.Context, presenceServiceListener presence.IPresenceListener, presenceServiceListenerHdl common.UceLong, iccId string) (int32, common.UceLong, error)
 	DestroyPresenceService(ctx context.Context, presenceServiceHdl int32) error
 	GetServiceStatus(ctx context.Context) (bool, error)
 	GetPresenceService(ctx context.Context) (presence.IPresenceService, error)
@@ -255,11 +255,9 @@ func (p *UceServiceProxy) IsServiceStarted(
 func (p *UceServiceProxy) CreateOptionsService(
 	ctx context.Context,
 	optionsListener options.IOptionsListener,
-	optionsServiceListenerHdl *common.UceLong,
-) (_result int32, _err error) {
-	if optionsServiceListenerHdl == nil {
-		return _result, fmt.Errorf("%s: nil optionsServiceListenerHdl destination", DescriptorIUceService+"."+MethodIUceServiceCreateOptionsService)
-	}
+	optionsServiceListenerHdl common.UceLong,
+) (_result int32, _outOptionsServiceListenerHdl common.UceLong, _err error) {
+	_outOptionsServiceListenerHdl = optionsServiceListenerHdl
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -280,11 +278,11 @@ func (p *UceServiceProxy) CreateOptionsService(
 	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(optionsListener), p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _result, _outOptionsServiceListenerHdl, _err
 		}
 		_data.WriteInt32(1)
-		if _err := (*optionsServiceListenerHdl).MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+		if _err := _outOptionsServiceListenerHdl.MarshalParcel(ctx, _data); _err != nil {
+			return _result, _outOptionsServiceListenerHdl, _err
 		}
 	} else {
 		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
@@ -292,16 +290,16 @@ func (p *UceServiceProxy) CreateOptionsService(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUceService+"."+MethodIUceServiceCreateOptionsService, _di, _err)
+					return _result, _outOptionsServiceListenerHdl, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUceService+"."+MethodIUceServiceCreateOptionsService, _di, _err)
 				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(optionsListener), p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _result, _outOptionsServiceListenerHdl, _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := (*optionsServiceListenerHdl).MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+				if _err := _outOptionsServiceListenerHdl.MarshalParcel(ctx, _data); _err != nil {
+					return _result, _outOptionsServiceListenerHdl, _err
 				}
 			}
 		}
@@ -309,7 +307,7 @@ func (p *UceServiceProxy) CreateOptionsService(
 
 	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUceService, MethodIUceServiceCreateOptionsService)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUceService, MethodIUceServiceCreateOptionsService, _err)
+		return _result, _outOptionsServiceListenerHdl, fmt.Errorf("resolving %s.%s: %w", DescriptorIUceService, MethodIUceServiceCreateOptionsService, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
@@ -322,10 +320,10 @@ func (p *UceServiceProxy) CreateOptionsService(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _result, _outOptionsServiceListenerHdl, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUceService+"."+MethodIUceServiceCreateOptionsService)
+		return _result, _outOptionsServiceListenerHdl, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUceService+"."+MethodIUceServiceCreateOptionsService)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -337,22 +335,22 @@ func (p *UceServiceProxy) CreateOptionsService(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _result, _outOptionsServiceListenerHdl, _err
 	}
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _result, _outOptionsServiceListenerHdl, _err
 	}
 	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _result, _outOptionsServiceListenerHdl, _err
 			}
 			if _nullInd != 0 {
-				if _err = (*optionsServiceListenerHdl).UnmarshalParcel(_reply); _err != nil {
-					return _result, _err
+				if _err = _outOptionsServiceListenerHdl.UnmarshalParcel(_reply); _err != nil {
+					return _result, _outOptionsServiceListenerHdl, _err
 				}
 			}
 		}
@@ -363,11 +361,11 @@ func (p *UceServiceProxy) CreateOptionsService(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _result, _err
+						return _result, _outOptionsServiceListenerHdl, _err
 					}
 					if _nullInd != 0 {
-						if _err = (*optionsServiceListenerHdl).UnmarshalParcel(_reply); _err != nil {
-							return _result, _err
+						if _err = _outOptionsServiceListenerHdl.UnmarshalParcel(_reply); _err != nil {
+							return _result, _outOptionsServiceListenerHdl, _err
 						}
 					}
 				}
@@ -375,18 +373,16 @@ func (p *UceServiceProxy) CreateOptionsService(
 		}
 	}
 
-	return _result, nil
+	return _result, _outOptionsServiceListenerHdl, nil
 }
 
 func (p *UceServiceProxy) CreateOptionsServiceForSubscription(
 	ctx context.Context,
 	optionsListener options.IOptionsListener,
-	optionsServiceListenerHdl *common.UceLong,
+	optionsServiceListenerHdl common.UceLong,
 	iccId string,
-) (_result int32, _err error) {
-	if optionsServiceListenerHdl == nil {
-		return _result, fmt.Errorf("%s: nil optionsServiceListenerHdl destination", DescriptorIUceService+"."+MethodIUceServiceCreateOptionsServiceForSubscription)
-	}
+) (_result int32, _outOptionsServiceListenerHdl common.UceLong, _err error) {
+	_outOptionsServiceListenerHdl = optionsServiceListenerHdl
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -408,11 +404,11 @@ func (p *UceServiceProxy) CreateOptionsServiceForSubscription(
 	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(optionsListener), p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _result, _outOptionsServiceListenerHdl, _err
 		}
 		_data.WriteInt32(1)
-		if _err := (*optionsServiceListenerHdl).MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+		if _err := _outOptionsServiceListenerHdl.MarshalParcel(ctx, _data); _err != nil {
+			return _result, _outOptionsServiceListenerHdl, _err
 		}
 		_data.WriteString16(iccId)
 	} else {
@@ -421,16 +417,16 @@ func (p *UceServiceProxy) CreateOptionsServiceForSubscription(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUceService+"."+MethodIUceServiceCreateOptionsServiceForSubscription, _di, _err)
+					return _result, _outOptionsServiceListenerHdl, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUceService+"."+MethodIUceServiceCreateOptionsServiceForSubscription, _di, _err)
 				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(optionsListener), p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _result, _outOptionsServiceListenerHdl, _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := (*optionsServiceListenerHdl).MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+				if _err := _outOptionsServiceListenerHdl.MarshalParcel(ctx, _data); _err != nil {
+					return _result, _outOptionsServiceListenerHdl, _err
 				}
 			case 2:
 				_data.WriteString16(iccId)
@@ -440,7 +436,7 @@ func (p *UceServiceProxy) CreateOptionsServiceForSubscription(
 
 	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUceService, MethodIUceServiceCreateOptionsServiceForSubscription)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUceService, MethodIUceServiceCreateOptionsServiceForSubscription, _err)
+		return _result, _outOptionsServiceListenerHdl, fmt.Errorf("resolving %s.%s: %w", DescriptorIUceService, MethodIUceServiceCreateOptionsServiceForSubscription, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
@@ -453,10 +449,10 @@ func (p *UceServiceProxy) CreateOptionsServiceForSubscription(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _result, _outOptionsServiceListenerHdl, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUceService+"."+MethodIUceServiceCreateOptionsServiceForSubscription)
+		return _result, _outOptionsServiceListenerHdl, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUceService+"."+MethodIUceServiceCreateOptionsServiceForSubscription)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -468,22 +464,22 @@ func (p *UceServiceProxy) CreateOptionsServiceForSubscription(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _result, _outOptionsServiceListenerHdl, _err
 	}
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _result, _outOptionsServiceListenerHdl, _err
 	}
 	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _result, _outOptionsServiceListenerHdl, _err
 			}
 			if _nullInd != 0 {
-				if _err = (*optionsServiceListenerHdl).UnmarshalParcel(_reply); _err != nil {
-					return _result, _err
+				if _err = _outOptionsServiceListenerHdl.UnmarshalParcel(_reply); _err != nil {
+					return _result, _outOptionsServiceListenerHdl, _err
 				}
 			}
 		}
@@ -494,11 +490,11 @@ func (p *UceServiceProxy) CreateOptionsServiceForSubscription(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _result, _err
+						return _result, _outOptionsServiceListenerHdl, _err
 					}
 					if _nullInd != 0 {
-						if _err = (*optionsServiceListenerHdl).UnmarshalParcel(_reply); _err != nil {
-							return _result, _err
+						if _err = _outOptionsServiceListenerHdl.UnmarshalParcel(_reply); _err != nil {
+							return _result, _outOptionsServiceListenerHdl, _err
 						}
 					}
 				}
@@ -506,7 +502,7 @@ func (p *UceServiceProxy) CreateOptionsServiceForSubscription(
 		}
 	}
 
-	return _result, nil
+	return _result, _outOptionsServiceListenerHdl, nil
 }
 
 func (p *UceServiceProxy) DestroyOptionsService(
@@ -572,11 +568,9 @@ func (p *UceServiceProxy) DestroyOptionsService(
 func (p *UceServiceProxy) CreatePresenceService(
 	ctx context.Context,
 	presenceServiceListener presence.IPresenceListener,
-	presenceServiceListenerHdl *common.UceLong,
-) (_result int32, _err error) {
-	if presenceServiceListenerHdl == nil {
-		return _result, fmt.Errorf("%s: nil presenceServiceListenerHdl destination", DescriptorIUceService+"."+MethodIUceServiceCreatePresenceService)
-	}
+	presenceServiceListenerHdl common.UceLong,
+) (_result int32, _outPresenceServiceListenerHdl common.UceLong, _err error) {
+	_outPresenceServiceListenerHdl = presenceServiceListenerHdl
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -597,11 +591,11 @@ func (p *UceServiceProxy) CreatePresenceService(
 	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(presenceServiceListener), p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _result, _outPresenceServiceListenerHdl, _err
 		}
 		_data.WriteInt32(1)
-		if _err := (*presenceServiceListenerHdl).MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+		if _err := _outPresenceServiceListenerHdl.MarshalParcel(ctx, _data); _err != nil {
+			return _result, _outPresenceServiceListenerHdl, _err
 		}
 	} else {
 		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
@@ -609,16 +603,16 @@ func (p *UceServiceProxy) CreatePresenceService(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUceService+"."+MethodIUceServiceCreatePresenceService, _di, _err)
+					return _result, _outPresenceServiceListenerHdl, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUceService+"."+MethodIUceServiceCreatePresenceService, _di, _err)
 				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(presenceServiceListener), p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _result, _outPresenceServiceListenerHdl, _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := (*presenceServiceListenerHdl).MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+				if _err := _outPresenceServiceListenerHdl.MarshalParcel(ctx, _data); _err != nil {
+					return _result, _outPresenceServiceListenerHdl, _err
 				}
 			}
 		}
@@ -626,7 +620,7 @@ func (p *UceServiceProxy) CreatePresenceService(
 
 	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUceService, MethodIUceServiceCreatePresenceService)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUceService, MethodIUceServiceCreatePresenceService, _err)
+		return _result, _outPresenceServiceListenerHdl, fmt.Errorf("resolving %s.%s: %w", DescriptorIUceService, MethodIUceServiceCreatePresenceService, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
@@ -639,10 +633,10 @@ func (p *UceServiceProxy) CreatePresenceService(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _result, _outPresenceServiceListenerHdl, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUceService+"."+MethodIUceServiceCreatePresenceService)
+		return _result, _outPresenceServiceListenerHdl, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUceService+"."+MethodIUceServiceCreatePresenceService)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -654,22 +648,22 @@ func (p *UceServiceProxy) CreatePresenceService(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _result, _outPresenceServiceListenerHdl, _err
 	}
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _result, _outPresenceServiceListenerHdl, _err
 	}
 	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _result, _outPresenceServiceListenerHdl, _err
 			}
 			if _nullInd != 0 {
-				if _err = (*presenceServiceListenerHdl).UnmarshalParcel(_reply); _err != nil {
-					return _result, _err
+				if _err = _outPresenceServiceListenerHdl.UnmarshalParcel(_reply); _err != nil {
+					return _result, _outPresenceServiceListenerHdl, _err
 				}
 			}
 		}
@@ -680,11 +674,11 @@ func (p *UceServiceProxy) CreatePresenceService(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _result, _err
+						return _result, _outPresenceServiceListenerHdl, _err
 					}
 					if _nullInd != 0 {
-						if _err = (*presenceServiceListenerHdl).UnmarshalParcel(_reply); _err != nil {
-							return _result, _err
+						if _err = _outPresenceServiceListenerHdl.UnmarshalParcel(_reply); _err != nil {
+							return _result, _outPresenceServiceListenerHdl, _err
 						}
 					}
 				}
@@ -692,18 +686,16 @@ func (p *UceServiceProxy) CreatePresenceService(
 		}
 	}
 
-	return _result, nil
+	return _result, _outPresenceServiceListenerHdl, nil
 }
 
 func (p *UceServiceProxy) CreatePresenceServiceForSubscription(
 	ctx context.Context,
 	presenceServiceListener presence.IPresenceListener,
-	presenceServiceListenerHdl *common.UceLong,
+	presenceServiceListenerHdl common.UceLong,
 	iccId string,
-) (_result int32, _err error) {
-	if presenceServiceListenerHdl == nil {
-		return _result, fmt.Errorf("%s: nil presenceServiceListenerHdl destination", DescriptorIUceService+"."+MethodIUceServiceCreatePresenceServiceForSubscription)
-	}
+) (_result int32, _outPresenceServiceListenerHdl common.UceLong, _err error) {
+	_outPresenceServiceListenerHdl = presenceServiceListenerHdl
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -725,11 +717,11 @@ func (p *UceServiceProxy) CreatePresenceServiceForSubscription(
 	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(presenceServiceListener), p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _result, _outPresenceServiceListenerHdl, _err
 		}
 		_data.WriteInt32(1)
-		if _err := (*presenceServiceListenerHdl).MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+		if _err := _outPresenceServiceListenerHdl.MarshalParcel(ctx, _data); _err != nil {
+			return _result, _outPresenceServiceListenerHdl, _err
 		}
 		_data.WriteString16(iccId)
 	} else {
@@ -738,16 +730,16 @@ func (p *UceServiceProxy) CreatePresenceServiceForSubscription(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUceService+"."+MethodIUceServiceCreatePresenceServiceForSubscription, _di, _err)
+					return _result, _outPresenceServiceListenerHdl, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUceService+"."+MethodIUceServiceCreatePresenceServiceForSubscription, _di, _err)
 				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(presenceServiceListener), p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _result, _outPresenceServiceListenerHdl, _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := (*presenceServiceListenerHdl).MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+				if _err := _outPresenceServiceListenerHdl.MarshalParcel(ctx, _data); _err != nil {
+					return _result, _outPresenceServiceListenerHdl, _err
 				}
 			case 2:
 				_data.WriteString16(iccId)
@@ -757,7 +749,7 @@ func (p *UceServiceProxy) CreatePresenceServiceForSubscription(
 
 	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUceService, MethodIUceServiceCreatePresenceServiceForSubscription)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUceService, MethodIUceServiceCreatePresenceServiceForSubscription, _err)
+		return _result, _outPresenceServiceListenerHdl, fmt.Errorf("resolving %s.%s: %w", DescriptorIUceService, MethodIUceServiceCreatePresenceServiceForSubscription, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
@@ -770,10 +762,10 @@ func (p *UceServiceProxy) CreatePresenceServiceForSubscription(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _result, _outPresenceServiceListenerHdl, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUceService+"."+MethodIUceServiceCreatePresenceServiceForSubscription)
+		return _result, _outPresenceServiceListenerHdl, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIUceService+"."+MethodIUceServiceCreatePresenceServiceForSubscription)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -785,22 +777,22 @@ func (p *UceServiceProxy) CreatePresenceServiceForSubscription(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _result, _outPresenceServiceListenerHdl, _err
 	}
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _result, _outPresenceServiceListenerHdl, _err
 	}
 	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _result, _outPresenceServiceListenerHdl, _err
 			}
 			if _nullInd != 0 {
-				if _err = (*presenceServiceListenerHdl).UnmarshalParcel(_reply); _err != nil {
-					return _result, _err
+				if _err = _outPresenceServiceListenerHdl.UnmarshalParcel(_reply); _err != nil {
+					return _result, _outPresenceServiceListenerHdl, _err
 				}
 			}
 		}
@@ -811,11 +803,11 @@ func (p *UceServiceProxy) CreatePresenceServiceForSubscription(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _result, _err
+						return _result, _outPresenceServiceListenerHdl, _err
 					}
 					if _nullInd != 0 {
-						if _err = (*presenceServiceListenerHdl).UnmarshalParcel(_reply); _err != nil {
-							return _result, _err
+						if _err = _outPresenceServiceListenerHdl.UnmarshalParcel(_reply); _err != nil {
+							return _result, _outPresenceServiceListenerHdl, _err
 						}
 					}
 				}
@@ -823,7 +815,7 @@ func (p *UceServiceProxy) CreatePresenceServiceForSubscription(
 		}
 	}
 
-	return _result, nil
+	return _result, _outPresenceServiceListenerHdl, nil
 }
 
 func (p *UceServiceProxy) DestroyPresenceService(
@@ -1246,7 +1238,9 @@ func (s *UceServiceStub) OnTransaction(
 				_arg_uceListener = NewUceListenerProxy(_uceListenerBinder)
 			}
 		}
-		_result, _err := s.Impl.StartService(ctx, _arg_uceListener)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.StartService(ctx, _arg_uceListener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1268,7 +1262,9 @@ func (s *UceServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIUceServiceStopService:
-		_result, _err := s.Impl.StopService(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.StopService(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1278,7 +1274,9 @@ func (s *UceServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIUceServiceIsServiceStarted:
-		_result, _err := s.Impl.IsServiceStarted(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsServiceStarted(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1310,7 +1308,9 @@ func (s *UceServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.CreateOptionsService(ctx, _arg_optionsListener, &_arg_optionsServiceListenerHdl)
+		var _result int32
+		var _err error
+		_result, _arg_optionsServiceListenerHdl, _err = s.Impl.CreateOptionsService(ctx, _arg_optionsListener, _arg_optionsServiceListenerHdl)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1362,7 +1362,8 @@ func (s *UceServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CreateOptionsServiceForSubscription(ctx, _arg_optionsListener, &_arg_optionsServiceListenerHdl, _arg_iccId)
+		var _result int32
+		_result, _arg_optionsServiceListenerHdl, _err = s.Impl.CreateOptionsServiceForSubscription(ctx, _arg_optionsListener, _arg_optionsServiceListenerHdl, _arg_iccId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1423,7 +1424,9 @@ func (s *UceServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.CreatePresenceService(ctx, _arg_presenceServiceListener, &_arg_presenceServiceListenerHdl)
+		var _result int32
+		var _err error
+		_result, _arg_presenceServiceListenerHdl, _err = s.Impl.CreatePresenceService(ctx, _arg_presenceServiceListener, _arg_presenceServiceListenerHdl)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1475,7 +1478,8 @@ func (s *UceServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CreatePresenceServiceForSubscription(ctx, _arg_presenceServiceListener, &_arg_presenceServiceListenerHdl, _arg_iccId)
+		var _result int32
+		_result, _arg_presenceServiceListenerHdl, _err = s.Impl.CreatePresenceServiceForSubscription(ctx, _arg_presenceServiceListener, _arg_presenceServiceListenerHdl, _arg_iccId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1514,7 +1518,9 @@ func (s *UceServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIUceServiceGetServiceStatus:
-		_result, _err := s.Impl.GetServiceStatus(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.GetServiceStatus(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1524,7 +1530,9 @@ func (s *UceServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIUceServiceGetPresenceService:
-		_result, _err := s.Impl.GetPresenceService(ctx)
+		var _result presence.IPresenceService
+		var _err error
+		_result, _err = s.Impl.GetPresenceService(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1552,7 +1560,8 @@ func (s *UceServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetPresenceServiceForSubscription(ctx, _arg_iccId)
+		var _result presence.IPresenceService
+		_result, _err = s.Impl.GetPresenceServiceForSubscription(ctx, _arg_iccId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1576,7 +1585,9 @@ func (s *UceServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIUceServiceGetOptionsService:
-		_result, _err := s.Impl.GetOptionsService(ctx)
+		var _result options.IOptionsService
+		var _err error
+		_result, _err = s.Impl.GetOptionsService(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1604,7 +1615,8 @@ func (s *UceServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetOptionsServiceForSubscription(ctx, _arg_iccId)
+		var _result options.IOptionsService
+		_result, _err = s.Impl.GetOptionsServiceForSubscription(ctx, _arg_iccId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1639,11 +1651,11 @@ type IUceServiceServer interface {
 	StartService(ctx context.Context, uceListener IUceListener) (bool, error)
 	StopService(ctx context.Context) (bool, error)
 	IsServiceStarted(ctx context.Context) (bool, error)
-	CreateOptionsService(ctx context.Context, optionsListener options.IOptionsListener, optionsServiceListenerHdl *common.UceLong) (int32, error)
-	CreateOptionsServiceForSubscription(ctx context.Context, optionsListener options.IOptionsListener, optionsServiceListenerHdl *common.UceLong, iccId string) (int32, error)
+	CreateOptionsService(ctx context.Context, optionsListener options.IOptionsListener, optionsServiceListenerHdl common.UceLong) (int32, common.UceLong, error)
+	CreateOptionsServiceForSubscription(ctx context.Context, optionsListener options.IOptionsListener, optionsServiceListenerHdl common.UceLong, iccId string) (int32, common.UceLong, error)
 	DestroyOptionsService(ctx context.Context, optionsServiceHandle int32) error
-	CreatePresenceService(ctx context.Context, presenceServiceListener presence.IPresenceListener, presenceServiceListenerHdl *common.UceLong) (int32, error)
-	CreatePresenceServiceForSubscription(ctx context.Context, presenceServiceListener presence.IPresenceListener, presenceServiceListenerHdl *common.UceLong, iccId string) (int32, error)
+	CreatePresenceService(ctx context.Context, presenceServiceListener presence.IPresenceListener, presenceServiceListenerHdl common.UceLong) (int32, common.UceLong, error)
+	CreatePresenceServiceForSubscription(ctx context.Context, presenceServiceListener presence.IPresenceListener, presenceServiceListenerHdl common.UceLong, iccId string) (int32, common.UceLong, error)
 	DestroyPresenceService(ctx context.Context, presenceServiceHdl int32) error
 	GetServiceStatus(ctx context.Context) (bool, error)
 	GetPresenceService(ctx context.Context) (presence.IPresenceService, error)
@@ -1683,17 +1695,17 @@ func (w *uceServiceStubWrapper) IsServiceStarted(
 func (w *uceServiceStubWrapper) CreateOptionsService(
 	ctx context.Context,
 	optionsListener options.IOptionsListener,
-	optionsServiceListenerHdl *common.UceLong,
-) (int32, error) {
+	optionsServiceListenerHdl common.UceLong,
+) (int32, common.UceLong, error) {
 	return w.impl.CreateOptionsService(ctx, optionsListener, optionsServiceListenerHdl)
 }
 
 func (w *uceServiceStubWrapper) CreateOptionsServiceForSubscription(
 	ctx context.Context,
 	optionsListener options.IOptionsListener,
-	optionsServiceListenerHdl *common.UceLong,
+	optionsServiceListenerHdl common.UceLong,
 	iccId string,
-) (int32, error) {
+) (int32, common.UceLong, error) {
 	return w.impl.CreateOptionsServiceForSubscription(ctx, optionsListener, optionsServiceListenerHdl, iccId)
 }
 
@@ -1707,17 +1719,17 @@ func (w *uceServiceStubWrapper) DestroyOptionsService(
 func (w *uceServiceStubWrapper) CreatePresenceService(
 	ctx context.Context,
 	presenceServiceListener presence.IPresenceListener,
-	presenceServiceListenerHdl *common.UceLong,
-) (int32, error) {
+	presenceServiceListenerHdl common.UceLong,
+) (int32, common.UceLong, error) {
 	return w.impl.CreatePresenceService(ctx, presenceServiceListener, presenceServiceListenerHdl)
 }
 
 func (w *uceServiceStubWrapper) CreatePresenceServiceForSubscription(
 	ctx context.Context,
 	presenceServiceListener presence.IPresenceListener,
-	presenceServiceListenerHdl *common.UceLong,
+	presenceServiceListenerHdl common.UceLong,
 	iccId string,
-) (int32, error) {
+) (int32, common.UceLong, error) {
 	return w.impl.CreatePresenceServiceForSubscription(ctx, presenceServiceListener, presenceServiceListenerHdl, iccId)
 }
 

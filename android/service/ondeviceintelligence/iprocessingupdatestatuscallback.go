@@ -211,7 +211,8 @@ func (s *ProcessingUpdateStatusCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnSuccess(ctx, _arg_statusParams)
+		var _err error
+		_err = s.Impl.OnSuccess(ctx, _arg_statusParams)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

@@ -314,10 +314,12 @@ func (s *TranslationServiceStub) OnTransaction(
 			}
 			_arg_callback = _callbackBinder
 		}
-		_err := s.Impl.OnConnected(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.OnConnected(ctx, _arg_callback)
 		return nil, _err
 	case TransactionITranslationServiceOnDisconnected:
-		_err := s.Impl.OnDisconnected(ctx)
+		var _err error
+		_err = s.Impl.OnDisconnected(ctx)
 		return nil, _err
 	case TransactionITranslationServiceOnCreateTranslationSession:
 		var _arg_translationContext types.TranslationContext

@@ -318,7 +318,8 @@ func (s *RestoreObserverStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.RestoreSetsAvailable(ctx, _arg_result)
+		var _err error
+		_err = s.Impl.RestoreSetsAvailable(ctx, _arg_result)
 		return nil, _err
 	case TransactionIRestoreObserverRestoreStarting:
 		_arg_numPackages, _err := _data.ReadInt32()

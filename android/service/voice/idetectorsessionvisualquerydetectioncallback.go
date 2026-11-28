@@ -355,7 +355,8 @@ func (s *DetectorSessionVisualQueryDetectionCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnAttentionGained(ctx, _arg_attentionResult)
+		var _err error
+		_err = s.Impl.OnAttentionGained(ctx, _arg_attentionResult)
 		return nil, _err
 	case TransactionIDetectorSessionVisualQueryDetectionCallbackOnAttentionLost:
 		_arg_interactionIntention, _err := _data.ReadInt32()
@@ -384,13 +385,16 @@ func (s *DetectorSessionVisualQueryDetectionCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnResultDetected(ctx, _arg_partialResult)
+		var _err error
+		_err = s.Impl.OnResultDetected(ctx, _arg_partialResult)
 		return nil, _err
 	case TransactionIDetectorSessionVisualQueryDetectionCallbackOnQueryFinished:
-		_err := s.Impl.OnQueryFinished(ctx)
+		var _err error
+		_err = s.Impl.OnQueryFinished(ctx)
 		return nil, _err
 	case TransactionIDetectorSessionVisualQueryDetectionCallbackOnQueryRejected:
-		_err := s.Impl.OnQueryRejected(ctx)
+		var _err error
+		_err = s.Impl.OnQueryRejected(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

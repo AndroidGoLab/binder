@@ -145,7 +145,8 @@ func (s *InputContentUriTokenStub) OnTransaction(
 
 	switch code {
 	case TransactionIInputContentUriTokenTake:
-		_err := s.Impl.Take(ctx)
+		var _err error
+		_err = s.Impl.Take(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -154,7 +155,8 @@ func (s *InputContentUriTokenStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIInputContentUriTokenRelease:
-		_err := s.Impl.Release(ctx)
+		var _err error
+		_err = s.Impl.Release(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

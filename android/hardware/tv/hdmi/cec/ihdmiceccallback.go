@@ -131,7 +131,8 @@ func (s *HdmiCecCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnCecMessage(ctx, _arg_message)
+		var _err error
+		_err = s.Impl.OnCecMessage(ctx, _arg_message)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

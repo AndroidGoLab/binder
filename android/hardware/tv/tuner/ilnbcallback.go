@@ -181,7 +181,8 @@ func (s *LnbCallbackStub) OnTransaction(
 			}
 			_arg_diseqcMessage = _bytes
 		}
-		_err := s.Impl.OnDiseqcMessage(ctx, _arg_diseqcMessage)
+		var _err error
+		_err = s.Impl.OnDiseqcMessage(ctx, _arg_diseqcMessage)
 		return nil, _err
 	case TransactionILnbCallbackOnEvent:
 		_raw_lnbEventType, _err := _data.ReadInt32()

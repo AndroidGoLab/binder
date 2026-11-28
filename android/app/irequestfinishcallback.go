@@ -92,7 +92,8 @@ func (s *RequestFinishCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIRequestFinishCallbackRequestFinish:
-		_err := s.Impl.RequestFinish(ctx)
+		var _err error
+		_err = s.Impl.RequestFinish(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

@@ -237,7 +237,8 @@ func (s *SoundDoseIHalSoundDoseCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnNewMelValues(ctx, _arg_melRecord, _arg_audioDevice)
+		var _err error
+		_err = s.Impl.OnNewMelValues(ctx, _arg_melRecord, _arg_audioDevice)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

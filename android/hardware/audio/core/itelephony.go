@@ -265,7 +265,9 @@ func (s *TelephonyStub) OnTransaction(
 
 	switch code {
 	case TransactionITelephonyGetSupportedAudioModes:
-		_result, _err := s.Impl.GetSupportedAudioModes(ctx)
+		var _result []common.AudioMode
+		var _err error
+		_result, _err = s.Impl.GetSupportedAudioModes(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -306,7 +308,9 @@ func (s *TelephonyStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.SetTelecomConfig(ctx, _arg_config)
+		var _result ITelephonyTelecomConfig
+		var _err error
+		_result, _err = s.Impl.SetTelecomConfig(ctx, _arg_config)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

@@ -142,7 +142,8 @@ func (s *GnssNavigationMessageCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.GnssNavigationMessageCb(ctx, _arg_message)
+		var _err error
+		_err = s.Impl.GnssNavigationMessageCb(ctx, _arg_message)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

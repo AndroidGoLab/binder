@@ -693,7 +693,8 @@ func (s *InputMethodClientStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnBindMethod(ctx, _arg_res)
+		var _err error
+		_err = s.Impl.OnBindMethod(ctx, _arg_res)
 		return nil, _err
 	case TransactionIInputMethodClientOnStartInputResult:
 		var _arg_res InputBindResult

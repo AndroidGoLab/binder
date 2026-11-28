@@ -259,7 +259,8 @@ func (s *PinnedTaskListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnActivityHidden(ctx, _arg_componentName)
+		var _err error
+		_err = s.Impl.OnActivityHidden(ctx, _arg_componentName)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

@@ -1217,7 +1217,8 @@ func (s *WindowStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.InsetsControlChanged(ctx, _arg_insetsState, _arg_activeControls)
+		var _err error
+		_err = s.Impl.InsetsControlChanged(ctx, _arg_insetsState, _arg_activeControls)
 		return nil, _err
 	case TransactionIWindowShowInsets:
 		_arg_types, _err := _data.ReadInt32()
@@ -1286,7 +1287,8 @@ func (s *WindowStub) OnTransaction(
 		_err = s.Impl.DispatchAppVisibility(ctx, _arg_visible)
 		return nil, _err
 	case TransactionIWindowDispatchGetNewSurface:
-		_err := s.Impl.DispatchGetNewSurface(ctx)
+		var _err error
+		_err = s.Impl.DispatchGetNewSurface(ctx)
 		return nil, _err
 	case TransactionIWindowCloseSystemDialogs:
 		_arg_reason, _err := _data.ReadString16()
@@ -1370,7 +1372,8 @@ func (s *WindowStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.DispatchDragEvent(ctx, _arg_event)
+		var _err error
+		_err = s.Impl.DispatchDragEvent(ctx, _arg_event)
 		return nil, _err
 	case TransactionIWindowUpdatePointerIcon:
 		_arg_x, _err := _data.ReadFloat32()
@@ -1384,7 +1387,8 @@ func (s *WindowStub) OnTransaction(
 		_err = s.Impl.UpdatePointerIcon(ctx, _arg_x, _arg_y)
 		return nil, _err
 	case TransactionIWindowDispatchWindowShown:
-		_err := s.Impl.DispatchWindowShown(ctx)
+		var _err error
+		_err = s.Impl.DispatchWindowShown(ctx)
 		return nil, _err
 	case TransactionIWindowRequestAppKeyboardShortcuts:
 		var _arg_receiver os.IResultReceiver
@@ -1414,7 +1418,8 @@ func (s *WindowStub) OnTransaction(
 				_arg_callbacks = NewScrollCaptureResponseListenerProxy(_callbacksBinder)
 			}
 		}
-		_err := s.Impl.RequestScrollCapture(ctx, _arg_callbacks)
+		var _err error
+		_err = s.Impl.RequestScrollCapture(ctx, _arg_callbacks)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

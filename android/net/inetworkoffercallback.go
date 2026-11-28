@@ -181,7 +181,8 @@ func (s *NetworkOfferCallbackStub) OnTransaction(
 				return nil, fmt.Errorf("android.net.NetworkRequest _arg_networkRequest: %w", parcel.ErrIncompleteCodec)
 			}
 		}
-		_err := s.Impl.OnNetworkNeeded(ctx, _arg_networkRequest)
+		var _err error
+		_err = s.Impl.OnNetworkNeeded(ctx, _arg_networkRequest)
 		return nil, _err
 	case TransactionINetworkOfferCallbackOnNetworkUnneeded:
 		var _arg_networkRequest *NetworkRequest
@@ -194,7 +195,8 @@ func (s *NetworkOfferCallbackStub) OnTransaction(
 				return nil, fmt.Errorf("android.net.NetworkRequest _arg_networkRequest: %w", parcel.ErrIncompleteCodec)
 			}
 		}
-		_err := s.Impl.OnNetworkUnneeded(ctx, _arg_networkRequest)
+		var _err error
+		_err = s.Impl.OnNetworkUnneeded(ctx, _arg_networkRequest)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

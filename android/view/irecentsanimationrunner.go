@@ -414,7 +414,8 @@ func (s *RecentsAnimationRunnerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnAnimationCanceled(ctx, _arg_taskIds, _arg_taskSnapshots)
+		var _err error
+		_err = s.Impl.OnAnimationCanceled(ctx, _arg_taskIds, _arg_taskSnapshots)
 		return nil, _err
 	case TransactionIRecentsAnimationRunnerOnAnimationStart:
 		var _arg_controller IRecentsAnimationController
@@ -511,7 +512,8 @@ func (s *RecentsAnimationRunnerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnAnimationStart(ctx, _arg_controller, _arg_apps, _arg_wallpapers, _arg_homeContentInsets, _arg_minimizedHomeBounds, _arg_extras)
+		var _err error
+		_err = s.Impl.OnAnimationStart(ctx, _arg_controller, _arg_apps, _arg_wallpapers, _arg_homeContentInsets, _arg_minimizedHomeBounds, _arg_extras)
 		return nil, _err
 	case TransactionIRecentsAnimationRunnerOnTasksAppeared:
 		var _arg_app []RemoteAnimationTarget
@@ -538,7 +540,8 @@ func (s *RecentsAnimationRunnerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnTasksAppeared(ctx, _arg_app)
+		var _err error
+		_err = s.Impl.OnTasksAppeared(ctx, _arg_app)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

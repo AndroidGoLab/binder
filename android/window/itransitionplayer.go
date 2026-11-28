@@ -272,7 +272,8 @@ func (s *TransitionPlayerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnTransitionReady(ctx, _arg_transitionToken, _arg_info, _arg_t, _arg_finishT)
+		var _err error
+		_err = s.Impl.OnTransitionReady(ctx, _arg_transitionToken, _arg_info, _arg_t, _arg_finishT)
 		return nil, _err
 	case TransactionITransitionPlayerRequestStartTransition:
 		var _arg_transitionToken binder.IBinder
@@ -295,7 +296,8 @@ func (s *TransitionPlayerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.RequestStartTransition(ctx, _arg_transitionToken, _arg_request)
+		var _err error
+		_err = s.Impl.RequestStartTransition(ctx, _arg_transitionToken, _arg_request)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

@@ -153,7 +153,8 @@ func (s *EvsEnumeratorStatusCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.DeviceStatusChanged(ctx, _arg_status)
+		var _err error
+		_err = s.Impl.DeviceStatusChanged(ctx, _arg_status)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

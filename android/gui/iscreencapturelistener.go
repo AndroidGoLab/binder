@@ -136,7 +136,8 @@ func (s *ScreenCaptureListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnScreenCaptureCompleted(ctx, _arg_captureResults)
+		var _err error
+		_err = s.Impl.OnScreenCaptureCompleted(ctx, _arg_captureResults)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

@@ -4633,7 +4633,8 @@ func (s *SupplicantP2pIfaceStub) OnTransaction(
 			}
 			_arg_response = _bytes
 		}
-		_err := s.Impl.AddBonjourService(ctx, _arg_query, _arg_response)
+		var _err error
+		_err = s.Impl.AddBonjourService(ctx, _arg_query, _arg_response)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4700,7 +4701,9 @@ func (s *SupplicantP2pIfaceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISupplicantP2pIfaceAddNetwork:
-		_result, _err := s.Impl.AddNetwork(ctx)
+		var _result ISupplicantP2pNetwork
+		var _err error
+		_result, _err = s.Impl.AddNetwork(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4741,7 +4744,8 @@ func (s *SupplicantP2pIfaceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISupplicantP2pIfaceCancelConnect:
-		_err := s.Impl.CancelConnect(ctx)
+		var _err error
+		_err = s.Impl.CancelConnect(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4822,7 +4826,8 @@ func (s *SupplicantP2pIfaceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.Connect(ctx, _arg_peerAddress, _arg_provisionMethod, _arg_preSelectedPin, _arg_joinExistingGroup, _arg_persistent, _arg_goIntent)
+		var _result string
+		_result, _err = s.Impl.Connect(ctx, _arg_peerAddress, _arg_provisionMethod, _arg_preSelectedPin, _arg_joinExistingGroup, _arg_persistent, _arg_goIntent)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4832,7 +4837,9 @@ func (s *SupplicantP2pIfaceStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionISupplicantP2pIfaceCreateNfcHandoverRequestMessage:
-		_result, _err := s.Impl.CreateNfcHandoverRequestMessage(ctx)
+		var _result []byte
+		var _err error
+		_result, _err = s.Impl.CreateNfcHandoverRequestMessage(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4846,7 +4853,9 @@ func (s *SupplicantP2pIfaceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISupplicantP2pIfaceCreateNfcHandoverSelectMessage:
-		_result, _err := s.Impl.CreateNfcHandoverSelectMessage(ctx)
+		var _result []byte
+		var _err error
+		_result, _err = s.Impl.CreateNfcHandoverSelectMessage(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4886,7 +4895,8 @@ func (s *SupplicantP2pIfaceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISupplicantP2pIfaceFlush:
-		_err := s.Impl.Flush(ctx)
+		var _err error
+		_err = s.Impl.Flush(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4895,7 +4905,8 @@ func (s *SupplicantP2pIfaceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISupplicantP2pIfaceFlushServices:
-		_err := s.Impl.FlushServices(ctx)
+		var _err error
+		_err = s.Impl.FlushServices(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4904,7 +4915,9 @@ func (s *SupplicantP2pIfaceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISupplicantP2pIfaceGetDeviceAddress:
-		_result, _err := s.Impl.GetDeviceAddress(ctx)
+		var _result []byte
+		var _err error
+		_result, _err = s.Impl.GetDeviceAddress(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4918,7 +4931,9 @@ func (s *SupplicantP2pIfaceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISupplicantP2pIfaceGetEdmg:
-		_result, _err := s.Impl.GetEdmg(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.GetEdmg(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4936,7 +4951,9 @@ func (s *SupplicantP2pIfaceStub) OnTransaction(
 			}
 			_arg_peerAddress = _bytes
 		}
-		_result, _err := s.Impl.GetGroupCapability(ctx, _arg_peerAddress)
+		var _result P2pGroupCapabilityMask
+		var _err error
+		_result, _err = s.Impl.GetGroupCapability(ctx, _arg_peerAddress)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4946,7 +4963,9 @@ func (s *SupplicantP2pIfaceStub) OnTransaction(
 		_reply.WriteInt32(int32(_result))
 		return _reply, nil
 	case TransactionISupplicantP2pIfaceGetName:
-		_result, _err := s.Impl.GetName(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetName(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4960,7 +4979,8 @@ func (s *SupplicantP2pIfaceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetNetwork(ctx, _arg_id)
+		var _result ISupplicantP2pNetwork
+		_result, _err = s.Impl.GetNetwork(ctx, _arg_id)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4992,7 +5012,9 @@ func (s *SupplicantP2pIfaceStub) OnTransaction(
 			}
 			_arg_peerAddress = _bytes
 		}
-		_result, _err := s.Impl.GetSsid(ctx, _arg_peerAddress)
+		var _result []byte
+		var _err error
+		_result, _err = s.Impl.GetSsid(ctx, _arg_peerAddress)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5006,7 +5028,9 @@ func (s *SupplicantP2pIfaceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISupplicantP2pIfaceGetType:
-		_result, _err := s.Impl.GetType(ctx)
+		var _result IfaceType
+		var _err error
+		_result, _err = s.Impl.GetType(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5045,7 +5069,9 @@ func (s *SupplicantP2pIfaceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISupplicantP2pIfaceListNetworks:
-		_result, _err := s.Impl.ListNetworks(ctx)
+		var _result []int32
+		var _err error
+		_result, _err = s.Impl.ListNetworks(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5092,7 +5118,8 @@ func (s *SupplicantP2pIfaceStub) OnTransaction(
 				_arg_callback = NewSupplicantP2pIfaceCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.RegisterCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.RegisterCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5142,7 +5169,8 @@ func (s *SupplicantP2pIfaceStub) OnTransaction(
 			}
 			_arg_peerAddress = _bytes
 		}
-		_err := s.Impl.Reject(ctx, _arg_peerAddress)
+		var _err error
+		_err = s.Impl.Reject(ctx, _arg_peerAddress)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5159,7 +5187,8 @@ func (s *SupplicantP2pIfaceStub) OnTransaction(
 			}
 			_arg_query = _bytes
 		}
-		_err := s.Impl.RemoveBonjourService(ctx, _arg_query)
+		var _err error
+		_err = s.Impl.RemoveBonjourService(ctx, _arg_query)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5219,7 +5248,8 @@ func (s *SupplicantP2pIfaceStub) OnTransaction(
 			}
 			_arg_select_ = _bytes
 		}
-		_err := s.Impl.ReportNfcHandoverInitiation(ctx, _arg_select_)
+		var _err error
+		_err = s.Impl.ReportNfcHandoverInitiation(ctx, _arg_select_)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5236,7 +5266,8 @@ func (s *SupplicantP2pIfaceStub) OnTransaction(
 			}
 			_arg_request = _bytes
 		}
-		_err := s.Impl.ReportNfcHandoverResponse(ctx, _arg_request)
+		var _err error
+		_err = s.Impl.ReportNfcHandoverResponse(ctx, _arg_request)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5261,7 +5292,9 @@ func (s *SupplicantP2pIfaceStub) OnTransaction(
 			}
 			_arg_query = _bytes
 		}
-		_result, _err := s.Impl.RequestServiceDiscovery(ctx, _arg_peerAddress, _arg_query)
+		var _result int64
+		var _err error
+		_result, _err = s.Impl.RequestServiceDiscovery(ctx, _arg_peerAddress, _arg_query)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5271,7 +5304,8 @@ func (s *SupplicantP2pIfaceStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionISupplicantP2pIfaceSaveConfig:
-		_err := s.Impl.SaveConfig(ctx)
+		var _err error
+		_err = s.Impl.SaveConfig(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5304,7 +5338,8 @@ func (s *SupplicantP2pIfaceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetDisallowedFrequencies(ctx, _arg_ranges)
+		var _err error
+		_err = s.Impl.SetDisallowedFrequencies(ctx, _arg_ranges)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5412,7 +5447,8 @@ func (s *SupplicantP2pIfaceStub) OnTransaction(
 			}
 			_arg_postfix = _bytes
 		}
-		_err := s.Impl.SetSsidPostfix(ctx, _arg_postfix)
+		var _err error
+		_err = s.Impl.SetSsidPostfix(ctx, _arg_postfix)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5429,7 +5465,8 @@ func (s *SupplicantP2pIfaceStub) OnTransaction(
 			}
 			_arg_info = _bytes
 		}
-		_err := s.Impl.SetWfdDeviceInfo(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.SetWfdDeviceInfo(ctx, _arg_info)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5446,7 +5483,8 @@ func (s *SupplicantP2pIfaceStub) OnTransaction(
 			}
 			_arg_info = _bytes
 		}
-		_err := s.Impl.SetWfdR2DeviceInfo(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.SetWfdR2DeviceInfo(ctx, _arg_info)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5511,7 +5549,8 @@ func (s *SupplicantP2pIfaceStub) OnTransaction(
 			}
 			_arg_type_ = _bytes
 		}
-		_err := s.Impl.SetWpsDeviceType(ctx, _arg_type_)
+		var _err error
+		_err = s.Impl.SetWpsDeviceType(ctx, _arg_type_)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5605,7 +5644,8 @@ func (s *SupplicantP2pIfaceStub) OnTransaction(
 			}
 			_arg_bssid = _bytes
 		}
-		_result, _err := s.Impl.StartWpsPinDisplay(ctx, _arg_groupIfName, _arg_bssid)
+		var _result string
+		_result, _err = s.Impl.StartWpsPinDisplay(ctx, _arg_groupIfName, _arg_bssid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5632,7 +5672,8 @@ func (s *SupplicantP2pIfaceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISupplicantP2pIfaceStopFind:
-		_err := s.Impl.StopFind(ctx)
+		var _err error
+		_err = s.Impl.StopFind(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5730,7 +5771,9 @@ func (s *SupplicantP2pIfaceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.ConnectWithParams(ctx, _arg_connectInfo)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.ConnectWithParams(ctx, _arg_connectInfo)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5752,7 +5795,8 @@ func (s *SupplicantP2pIfaceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.FindWithParams(ctx, _arg_discoveryInfo)
+		var _err error
+		_err = s.Impl.FindWithParams(ctx, _arg_discoveryInfo)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5773,7 +5817,8 @@ func (s *SupplicantP2pIfaceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ConfigureExtListenWithParams(ctx, _arg_extListenInfo)
+		var _err error
+		_err = s.Impl.ConfigureExtListenWithParams(ctx, _arg_extListenInfo)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5794,7 +5839,8 @@ func (s *SupplicantP2pIfaceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.AddGroupWithConfigurationParams(ctx, _arg_groupConfigurationParams)
+		var _err error
+		_err = s.Impl.AddGroupWithConfigurationParams(ctx, _arg_groupConfigurationParams)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5815,7 +5861,8 @@ func (s *SupplicantP2pIfaceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.CreateGroupOwner(ctx, _arg_groupOwnerInfo)
+		var _err error
+		_err = s.Impl.CreateGroupOwner(ctx, _arg_groupOwnerInfo)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

@@ -132,7 +132,8 @@ func (s *TranslationCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnTranslationResponse(ctx, _arg_translationResponse)
+		var _err error
+		_err = s.Impl.OnTranslationResponse(ctx, _arg_translationResponse)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

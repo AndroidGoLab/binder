@@ -933,7 +933,9 @@ func (s *QSServiceStub) OnTransaction(
 			}
 			_arg_tile = _tileBinder
 		}
-		_result, _err := s.Impl.GetTile(ctx, _arg_tile)
+		var _result Tile
+		var _err error
+		_result, _err = s.Impl.GetTile(ctx, _arg_tile)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -978,7 +980,8 @@ func (s *QSServiceStub) OnTransaction(
 			}
 			_arg_service = _serviceBinder
 		}
-		_err := s.Impl.UpdateQsTile(ctx, _arg_tile, _arg_service)
+		var _err error
+		_err = s.Impl.UpdateQsTile(ctx, _arg_tile, _arg_service)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1052,7 +1055,8 @@ func (s *QSServiceStub) OnTransaction(
 			}
 			_arg_tile = _tileBinder
 		}
-		_err := s.Impl.OnShowDialog(ctx, _arg_tile)
+		var _err error
+		_err = s.Impl.OnShowDialog(ctx, _arg_tile)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1081,7 +1085,8 @@ func (s *QSServiceStub) OnTransaction(
 			}
 			_arg_tile = _tileBinder
 		}
-		_err := s.Impl.OnStartActivity(ctx, _arg_tile)
+		var _err error
+		_err = s.Impl.OnStartActivity(ctx, _arg_tile)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1122,7 +1127,8 @@ func (s *QSServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.StartActivity(ctx, _arg_tile, _arg_pendingIntent)
+		var _err error
+		_err = s.Impl.StartActivity(ctx, _arg_tile, _arg_pendingIntent)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1143,7 +1149,9 @@ func (s *QSServiceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIQSServiceIsLocked:
-		_result, _err := s.Impl.IsLocked(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsLocked(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1153,7 +1161,9 @@ func (s *QSServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIQSServiceIsSecure:
-		_result, _err := s.Impl.IsSecure(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsSecure(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1171,7 +1181,8 @@ func (s *QSServiceStub) OnTransaction(
 			}
 			_arg_tile = _tileBinder
 		}
-		_err := s.Impl.StartUnlockAndRun(ctx, _arg_tile)
+		var _err error
+		_err = s.Impl.StartUnlockAndRun(ctx, _arg_tile)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1200,7 +1211,8 @@ func (s *QSServiceStub) OnTransaction(
 			}
 			_arg_tile = _tileBinder
 		}
-		_err := s.Impl.OnDialogHidden(ctx, _arg_tile)
+		var _err error
+		_err = s.Impl.OnDialogHidden(ctx, _arg_tile)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1229,7 +1241,8 @@ func (s *QSServiceStub) OnTransaction(
 			}
 			_arg_tile = _tileBinder
 		}
-		_err := s.Impl.OnStartSuccessful(ctx, _arg_tile)
+		var _err error
+		_err = s.Impl.OnStartSuccessful(ctx, _arg_tile)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

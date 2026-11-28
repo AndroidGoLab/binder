@@ -252,7 +252,8 @@ func (s *GetCredentialCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnPendingIntent(ctx, _arg_pendingIntent)
+		var _err error
+		_err = s.Impl.OnPendingIntent(ctx, _arg_pendingIntent)
 		return nil, _err
 	case TransactionIGetCredentialCallbackOnResponse:
 		var _arg_response GetCredentialResponse
@@ -267,7 +268,8 @@ func (s *GetCredentialCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnResponse(ctx, _arg_response)
+		var _err error
+		_err = s.Impl.OnResponse(ctx, _arg_response)
 		return nil, _err
 	case TransactionIGetCredentialCallbackOnError:
 		_arg_errorType, _err := _data.ReadString16()

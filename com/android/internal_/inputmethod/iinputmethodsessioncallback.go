@@ -132,7 +132,8 @@ func (s *InputMethodSessionCallbackStub) OnTransaction(
 				_arg_session = NewInputMethodSessionProxy(_sessionBinder)
 			}
 		}
-		_err := s.Impl.SessionCreated(ctx, _arg_session)
+		var _err error
+		_err = s.Impl.SessionCreated(ctx, _arg_session)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

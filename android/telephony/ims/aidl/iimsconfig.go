@@ -1101,7 +1101,8 @@ func (s *ImsConfigStub) OnTransaction(
 				_arg_c = NewImsConfigCallbackProxy(_cBinder)
 			}
 		}
-		_err := s.Impl.AddImsConfigCallback(ctx, _arg_c)
+		var _err error
+		_err = s.Impl.AddImsConfigCallback(ctx, _arg_c)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1132,7 +1133,8 @@ func (s *ImsConfigStub) OnTransaction(
 				_arg_c = NewImsConfigCallbackProxy(_cBinder)
 			}
 		}
-		_err := s.Impl.RemoveImsConfigCallback(ctx, _arg_c)
+		var _err error
+		_err = s.Impl.RemoveImsConfigCallback(ctx, _arg_c)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1157,7 +1159,8 @@ func (s *ImsConfigStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetConfigInt(ctx, _arg_item)
+		var _result int32
+		_result, _err = s.Impl.GetConfigInt(ctx, _arg_item)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1171,7 +1174,8 @@ func (s *ImsConfigStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetConfigString(ctx, _arg_item)
+		var _result string
+		_result, _err = s.Impl.GetConfigString(ctx, _arg_item)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1189,7 +1193,8 @@ func (s *ImsConfigStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetConfigInt(ctx, _arg_item, _arg_value)
+		var _result int32
+		_result, _err = s.Impl.SetConfigInt(ctx, _arg_item, _arg_value)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1207,7 +1212,8 @@ func (s *ImsConfigStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetConfigString(ctx, _arg_item, _arg_value)
+		var _result int32
+		_result, _err = s.Impl.SetConfigString(ctx, _arg_item, _arg_value)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1229,7 +1235,8 @@ func (s *ImsConfigStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.UpdateImsCarrierConfigs(ctx, _arg_bundle)
+		var _err error
+		_err = s.Impl.UpdateImsCarrierConfigs(ctx, _arg_bundle)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1259,7 +1266,8 @@ func (s *ImsConfigStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIImsConfigNotifyRcsAutoConfigurationRemoved:
-		_err := s.Impl.NotifyRcsAutoConfigurationRemoved(ctx)
+		var _err error
+		_err = s.Impl.NotifyRcsAutoConfigurationRemoved(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1278,7 +1286,8 @@ func (s *ImsConfigStub) OnTransaction(
 				_arg_c = NewRcsConfigCallbackProxy(_cBinder)
 			}
 		}
-		_err := s.Impl.AddRcsConfigCallback(ctx, _arg_c)
+		var _err error
+		_err = s.Impl.AddRcsConfigCallback(ctx, _arg_c)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1309,7 +1318,8 @@ func (s *ImsConfigStub) OnTransaction(
 				_arg_c = NewRcsConfigCallbackProxy(_cBinder)
 			}
 		}
-		_err := s.Impl.RemoveRcsConfigCallback(ctx, _arg_c)
+		var _err error
+		_err = s.Impl.RemoveRcsConfigCallback(ctx, _arg_c)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1330,7 +1340,8 @@ func (s *ImsConfigStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsConfigTriggerRcsReconfiguration:
-		_err := s.Impl.TriggerRcsReconfiguration(ctx)
+		var _err error
+		_err = s.Impl.TriggerRcsReconfiguration(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1351,7 +1362,8 @@ func (s *ImsConfigStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetRcsClientConfiguration(ctx, _arg_rcc)
+		var _err error
+		_err = s.Impl.SetRcsClientConfiguration(ctx, _arg_rcc)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

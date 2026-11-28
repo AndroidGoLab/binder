@@ -477,7 +477,8 @@ func (s *KeyMintOperationStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.UpdateAad(ctx, _arg_input, _arg_authToken, _arg_timeStampToken)
+		var _err error
+		_err = s.Impl.UpdateAad(ctx, _arg_input, _arg_authToken, _arg_timeStampToken)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -520,7 +521,9 @@ func (s *KeyMintOperationStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.Update(ctx, _arg_input, _arg_authToken, _arg_timeStampToken)
+		var _result []byte
+		var _err error
+		_result, _err = s.Impl.Update(ctx, _arg_input, _arg_authToken, _arg_timeStampToken)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -584,7 +587,9 @@ func (s *KeyMintOperationStub) OnTransaction(
 			}
 			_arg_confirmationToken = _bytes
 		}
-		_result, _err := s.Impl.Finish(ctx, _arg_input, _arg_signature, _arg_authToken, _arg_timestampToken, _arg_confirmationToken)
+		var _result []byte
+		var _err error
+		_result, _err = s.Impl.Finish(ctx, _arg_input, _arg_signature, _arg_authToken, _arg_timestampToken, _arg_confirmationToken)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -598,7 +603,8 @@ func (s *KeyMintOperationStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIKeyMintOperationAbort:
-		_err := s.Impl.Abort(ctx)
+		var _err error
+		_err = s.Impl.Abort(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

@@ -4512,7 +4512,8 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetServiceInfo(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.SetServiceInfo(ctx, _arg_info)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4536,7 +4537,8 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.SetAttributionTag(ctx)
+		var _err error
+		_err = s.Impl.SetAttributionTag(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4587,7 +4589,8 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.FindAccessibilityNodeInfoByAccessibilityId(ctx, _arg_accessibilityWindowId, _arg_accessibilityNodeId, _arg_interactionId, _arg_callback, _arg_flags, _arg_threadId, _arg_arguments)
+		var _result []string
+		_result, _err = s.Impl.FindAccessibilityNodeInfoByAccessibilityId(ctx, _arg_accessibilityWindowId, _arg_accessibilityNodeId, _arg_interactionId, _arg_callback, _arg_flags, _arg_threadId, _arg_arguments)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4646,7 +4649,8 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.FindAccessibilityNodeInfosByText(ctx, _arg_accessibilityWindowId, _arg_accessibilityNodeId, _arg_text, _arg_interactionId, _arg_callback, _arg_threadId)
+		var _result []string
+		_result, _err = s.Impl.FindAccessibilityNodeInfosByText(ctx, _arg_accessibilityWindowId, _arg_accessibilityNodeId, _arg_text, _arg_interactionId, _arg_callback, _arg_threadId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4705,7 +4709,8 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.FindAccessibilityNodeInfosByViewId(ctx, _arg_accessibilityWindowId, _arg_accessibilityNodeId, _arg_viewId, _arg_interactionId, _arg_callback, _arg_threadId)
+		var _result []string
+		_result, _err = s.Impl.FindAccessibilityNodeInfosByViewId(ctx, _arg_accessibilityWindowId, _arg_accessibilityNodeId, _arg_viewId, _arg_interactionId, _arg_callback, _arg_threadId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4764,7 +4769,8 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.FindFocus(ctx, _arg_accessibilityWindowId, _arg_accessibilityNodeId, _arg_focusType, _arg_interactionId, _arg_callback, _arg_threadId)
+		var _result []string
+		_result, _err = s.Impl.FindFocus(ctx, _arg_accessibilityWindowId, _arg_accessibilityNodeId, _arg_focusType, _arg_interactionId, _arg_callback, _arg_threadId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4823,7 +4829,8 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.FocusSearch(ctx, _arg_accessibilityWindowId, _arg_accessibilityNodeId, _arg_direction, _arg_interactionId, _arg_callback, _arg_threadId)
+		var _result []string
+		_result, _err = s.Impl.FocusSearch(ctx, _arg_accessibilityWindowId, _arg_accessibilityNodeId, _arg_direction, _arg_interactionId, _arg_callback, _arg_threadId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4894,7 +4901,8 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.PerformAccessibilityAction(ctx, _arg_accessibilityWindowId, _arg_accessibilityNodeId, _arg_action, _arg_arguments, _arg_interactionId, _arg_callback, _arg_threadId)
+		var _result bool
+		_result, _err = s.Impl.PerformAccessibilityAction(ctx, _arg_accessibilityWindowId, _arg_accessibilityNodeId, _arg_action, _arg_arguments, _arg_interactionId, _arg_callback, _arg_threadId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4920,7 +4928,8 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetWindow(ctx, _arg_windowId)
+		var _result accessibility.AccessibilityWindowInfo
+		_result, _err = s.Impl.GetWindow(ctx, _arg_windowId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4933,7 +4942,9 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAccessibilityServiceConnectionGetWindows:
-		_result, _err := s.Impl.GetWindows(ctx)
+		var _result accessibility.AccessibilityWindowInfoWindowListSparseArray
+		var _err error
+		_result, _err = s.Impl.GetWindows(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4946,7 +4957,9 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAccessibilityServiceConnectionGetServiceInfo:
-		_result, _err := s.Impl.GetServiceInfo(ctx)
+		var _result AccessibilityServiceInfo
+		var _err error
+		_result, _err = s.Impl.GetServiceInfo(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4975,7 +4988,8 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.PerformGlobalAction(ctx, _arg_action)
+		var _result bool
+		_result, _err = s.Impl.PerformGlobalAction(ctx, _arg_action)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4985,7 +4999,9 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIAccessibilityServiceConnectionGetSystemActions:
-		_result, _err := s.Impl.GetSystemActions(ctx)
+		var _result []accessibility.AccessibilityNodeInfoAccessibilityAction
+		var _err error
+		_result, _err = s.Impl.GetSystemActions(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5005,7 +5021,8 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAccessibilityServiceConnectionDisableSelf:
-		_err := s.Impl.DisableSelf(ctx)
+		var _err error
+		_err = s.Impl.DisableSelf(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5029,7 +5046,8 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetMagnificationConfig(ctx, _arg_displayId)
+		var _result MagnificationConfig
+		_result, _err = s.Impl.GetMagnificationConfig(ctx, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5046,7 +5064,8 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetMagnificationScale(ctx, _arg_displayId)
+		var _result float32
+		_result, _err = s.Impl.GetMagnificationScale(ctx, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5060,7 +5079,8 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetMagnificationCenterX(ctx, _arg_displayId)
+		var _result float32
+		_result, _err = s.Impl.GetMagnificationCenterX(ctx, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5074,7 +5094,8 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetMagnificationCenterY(ctx, _arg_displayId)
+		var _result float32
+		_result, _err = s.Impl.GetMagnificationCenterY(ctx, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5088,7 +5109,8 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetMagnificationRegion(ctx, _arg_displayId)
+		var _result graphics.Region
+		_result, _err = s.Impl.GetMagnificationRegion(ctx, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5105,7 +5127,8 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetCurrentMagnificationRegion(ctx, _arg_displayId)
+		var _result graphics.Region
+		_result, _err = s.Impl.GetCurrentMagnificationRegion(ctx, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5126,7 +5149,8 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ResetMagnification(ctx, _arg_displayId, _arg_animate)
+		var _result bool
+		_result, _err = s.Impl.ResetMagnification(ctx, _arg_displayId, _arg_animate)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5144,7 +5168,8 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ResetCurrentMagnification(ctx, _arg_displayId, _arg_animate)
+		var _result bool
+		_result, _err = s.Impl.ResetCurrentMagnification(ctx, _arg_displayId, _arg_animate)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5174,7 +5199,8 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetMagnificationConfig(ctx, _arg_displayId, _arg_config, _arg_animate)
+		var _result bool
+		_result, _err = s.Impl.SetMagnificationConfig(ctx, _arg_displayId, _arg_config, _arg_animate)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5205,7 +5231,8 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetSoftKeyboardShowMode(ctx, _arg_showMode)
+		var _result bool
+		_result, _err = s.Impl.SetSoftKeyboardShowMode(ctx, _arg_showMode)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5215,7 +5242,9 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIAccessibilityServiceConnectionGetSoftKeyboardShowMode:
-		_result, _err := s.Impl.GetSoftKeyboardShowMode(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetSoftKeyboardShowMode(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5242,7 +5271,8 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SwitchToInputMethod(ctx, _arg_imeId)
+		var _result bool
+		_result, _err = s.Impl.SwitchToInputMethod(ctx, _arg_imeId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5260,7 +5290,8 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetInputMethodEnabled(ctx, _arg_imeId, _arg_enabled)
+		var _result int32
+		_result, _err = s.Impl.SetInputMethodEnabled(ctx, _arg_imeId, _arg_enabled)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5270,7 +5301,9 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAccessibilityServiceConnectionIsAccessibilityButtonAvailable:
-		_result, _err := s.Impl.IsAccessibilityButtonAvailable(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsAccessibilityButtonAvailable(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5334,7 +5367,9 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAccessibilityServiceConnectionIsFingerprintGestureDetectionAvailable:
-		_result, _err := s.Impl.IsFingerprintGestureDetectionAvailable(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsFingerprintGestureDetectionAvailable(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5348,7 +5383,8 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetOverlayWindowToken(ctx, _arg_displayid)
+		var _result binder.IBinder
+		_result, _err = s.Impl.GetOverlayWindowToken(ctx, _arg_displayid)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5380,7 +5416,9 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_result, _err := s.Impl.GetWindowIdForLeashToken(ctx, _arg_token)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetWindowIdForLeashToken(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5735,7 +5773,8 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetInstalledAndEnabledServices(ctx, _arg_infos)
+		var _err error
+		_err = s.Impl.SetInstalledAndEnabledServices(ctx, _arg_infos)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5756,7 +5795,9 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAccessibilityServiceConnectionGetInstalledAndEnabledServices:
-		_result, _err := s.Impl.GetInstalledAndEnabledServices(ctx)
+		var _result []AccessibilityServiceInfo
+		var _err error
+		_result, _err = s.Impl.GetInstalledAndEnabledServices(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5947,7 +5988,8 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 				_arg_controller = NewBrailleDisplayControllerProxy(_controllerBinder)
 			}
 		}
-		_err := s.Impl.ConnectUsbBrailleDisplay(ctx, _arg_usbDevice, _arg_controller)
+		var _err error
+		_err = s.Impl.ConnectUsbBrailleDisplay(ctx, _arg_usbDevice, _arg_controller)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5992,7 +6034,8 @@ func (s *AccessibilityServiceConnectionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetTestBrailleDisplayData(ctx, _arg_brailleDisplays)
+		var _err error
+		_err = s.Impl.SetTestBrailleDisplayData(ctx, _arg_brailleDisplays)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

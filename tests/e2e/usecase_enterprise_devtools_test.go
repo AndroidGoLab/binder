@@ -189,8 +189,7 @@ func TestUseCase86_RemoteDiagnostics(t *testing.T) {
 		battery, err := genOs.GetBatteryPropertiesRegistrar(ctx, sm)
 		requireOrSkip(t, err)
 
-		var prop genOs.BatteryProperty
-		status, err := battery.GetProperty(ctx, 4, &prop)
+		status, prop, err := battery.GetProperty(ctx, 4)
 		requireOrSkip(t, err)
 		assert.Zero(t, status)
 		capacity := prop.ValueLong

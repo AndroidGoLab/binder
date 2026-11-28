@@ -200,8 +200,7 @@ func TestUsecase_MemoryPressure(t *testing.T) {
 	am := genApp.NewActivityManagerProxy(svc)
 
 	// Memory info (struct fields not exposed, but call must succeed).
-	var memInfo genApp.ActivityManagerMemoryInfo
-	err := am.GetMemoryInfo(ctx, &memInfo)
+	_, err := am.GetMemoryInfo(ctx)
 	requireOrSkip(t, err)
 	t.Log("GetMemoryInfo: succeeded")
 
@@ -211,8 +210,7 @@ func TestUsecase_MemoryPressure(t *testing.T) {
 	t.Logf("Memory trim level: %d", trimLevel)
 
 	// Own memory state.
-	var myState genApp.ActivityManagerRunningAppProcessInfo
-	err = am.GetMyMemoryState(ctx, &myState)
+	_, err = am.GetMyMemoryState(ctx)
 	requireOrSkip(t, err)
 	t.Log("GetMyMemoryState: succeeded")
 

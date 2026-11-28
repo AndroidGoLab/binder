@@ -620,7 +620,8 @@ func (s *ContextHubCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.HandleNanoappInfo(ctx, _arg_appInfo)
+		var _err error
+		_err = s.Impl.HandleNanoappInfo(ctx, _arg_appInfo)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -660,7 +661,8 @@ func (s *ContextHubCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.HandleContextHubMessage(ctx, _arg_msg, _arg_msgContentPerms)
+		var _err error
+		_err = s.Impl.HandleContextHubMessage(ctx, _arg_msg, _arg_msgContentPerms)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -712,7 +714,8 @@ func (s *ContextHubCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.HandleNanSessionRequest(ctx, _arg_request)
+		var _err error
+		_err = s.Impl.HandleNanSessionRequest(ctx, _arg_request)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -747,7 +750,9 @@ func (s *ContextHubCallbackStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIContextHubCallbackGetUuid:
-		_result, _err := s.Impl.GetUuid(ctx)
+		var _result []byte
+		var _err error
+		_result, _err = s.Impl.GetUuid(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -761,7 +766,9 @@ func (s *ContextHubCallbackStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIContextHubCallbackGetName:
-		_result, _err := s.Impl.GetName(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetName(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

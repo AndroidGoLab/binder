@@ -5097,7 +5097,8 @@ func (s *VoldStub) OnTransaction(
 				_arg_listener = NewVoldListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.SetListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.SetListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5118,7 +5119,8 @@ func (s *VoldStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVoldAbortFuse:
-		_err := s.Impl.AbortFuse(ctx)
+		var _err error
+		_err = s.Impl.AbortFuse(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5127,7 +5129,8 @@ func (s *VoldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVoldMonitor:
-		_err := s.Impl.Monitor(ctx)
+		var _err error
+		_err = s.Impl.Monitor(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5136,7 +5139,8 @@ func (s *VoldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVoldReset:
-		_err := s.Impl.Reset(ctx)
+		var _err error
+		_err = s.Impl.Reset(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5145,7 +5149,8 @@ func (s *VoldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVoldShutdown:
-		_err := s.Impl.Shutdown(ctx)
+		var _err error
+		_err = s.Impl.Shutdown(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5177,7 +5182,8 @@ func (s *VoldStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.OnUserRemoved(ctx)
+		var _err error
+		_err = s.Impl.OnUserRemoved(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5189,7 +5195,8 @@ func (s *VoldStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.OnUserStarted(ctx)
+		var _err error
+		_err = s.Impl.OnUserStarted(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5201,7 +5208,8 @@ func (s *VoldStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.OnUserStopped(ctx)
+		var _err error
+		_err = s.Impl.OnUserStopped(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5248,7 +5256,8 @@ func (s *VoldStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.AddAppIds(ctx, _arg_packageNames, _arg_appIds)
+		var _err error
+		_err = s.Impl.AddAppIds(ctx, _arg_packageNames, _arg_appIds)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5295,7 +5304,8 @@ func (s *VoldStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.AddSandboxIds(ctx, _arg_appIds, _arg_sandboxIds)
+		var _err error
+		_err = s.Impl.AddSandboxIds(ctx, _arg_appIds, _arg_sandboxIds)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5645,7 +5655,8 @@ func (s *VoldStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.EnsureAppDirsCreated(ctx, _arg_paths)
+		var _err error
+		_err = s.Impl.EnsureAppDirsCreated(ctx, _arg_paths)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5662,7 +5673,8 @@ func (s *VoldStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CreateObb(ctx, _arg_sourcePath, _arg_ownerGid)
+		var _result string
+		_result, _err = s.Impl.CreateObb(ctx, _arg_sourcePath, _arg_ownerGid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5765,7 +5777,8 @@ func (s *VoldStub) OnTransaction(
 				_arg_listener = NewVoldTaskListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.AbortIdleMaint(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.AbortIdleMaint(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5786,7 +5799,9 @@ func (s *VoldStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIVoldGetStorageLifeTime:
-		_result, _err := s.Impl.GetStorageLifeTime(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetStorageLifeTime(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5833,7 +5848,8 @@ func (s *VoldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVoldRefreshLatestWrite:
-		_err := s.Impl.RefreshLatestWrite(ctx)
+		var _err error
+		_err = s.Impl.RefreshLatestWrite(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5842,7 +5858,9 @@ func (s *VoldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVoldGetWriteAmount:
-		_result, _err := s.Impl.GetWriteAmount(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetWriteAmount(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5860,7 +5878,8 @@ func (s *VoldStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.MountAppFuse(ctx, _arg_uid, _arg_mountId)
+		var _result int32
+		_result, _err = s.Impl.MountAppFuse(ctx, _arg_uid, _arg_mountId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5887,7 +5906,8 @@ func (s *VoldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVoldFbeEnable:
-		_err := s.Impl.FbeEnable(ctx)
+		var _err error
+		_err = s.Impl.FbeEnable(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5896,7 +5916,8 @@ func (s *VoldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVoldInitUser0:
-		_err := s.Impl.InitUser0(ctx)
+		var _err error
+		_err = s.Impl.InitUser0(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5963,7 +5984,8 @@ func (s *VoldStub) OnTransaction(
 			}
 			_arg_seed = _bytes
 		}
-		_err := s.Impl.SetStorageBindingSeed(ctx, _arg_seed)
+		var _err error
+		_err = s.Impl.SetStorageBindingSeed(ctx, _arg_seed)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5991,7 +6013,8 @@ func (s *VoldStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.DestroyUserStorageKeys(ctx)
+		var _err error
+		_err = s.Impl.DestroyUserStorageKeys(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6016,7 +6039,9 @@ func (s *VoldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVoldGetUnlockedUsers:
-		_result, _err := s.Impl.GetUnlockedUsers(ctx)
+		var _result []int32
+		var _err error
+		_result, _err = s.Impl.GetUnlockedUsers(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6050,7 +6075,8 @@ func (s *VoldStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.LockCeStorage(ctx)
+		var _err error
+		_err = s.Impl.LockCeStorage(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6156,7 +6182,9 @@ func (s *VoldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVoldNeedsCheckpoint:
-		_result, _err := s.Impl.NeedsCheckpoint(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.NeedsCheckpoint(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6166,7 +6194,9 @@ func (s *VoldStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIVoldNeedsRollback:
-		_result, _err := s.Impl.NeedsRollback(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.NeedsRollback(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6176,7 +6206,9 @@ func (s *VoldStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIVoldIsCheckpointing:
-		_result, _err := s.Impl.IsCheckpointing(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsCheckpointing(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6203,7 +6235,8 @@ func (s *VoldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVoldCommitChanges:
-		_err := s.Impl.CommitChanges(ctx)
+		var _err error
+		_err = s.Impl.CommitChanges(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6212,7 +6245,8 @@ func (s *VoldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVoldPrepareCheckpoint:
-		_err := s.Impl.PrepareCheckpoint(ctx)
+		var _err error
+		_err = s.Impl.PrepareCheckpoint(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6251,7 +6285,8 @@ func (s *VoldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVoldMarkBootAttempt:
-		_err := s.Impl.MarkBootAttempt(ctx)
+		var _err error
+		_err = s.Impl.MarkBootAttempt(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6260,7 +6295,9 @@ func (s *VoldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVoldSupportsCheckpoint:
-		_result, _err := s.Impl.SupportsCheckpoint(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.SupportsCheckpoint(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6270,7 +6307,9 @@ func (s *VoldStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIVoldSupportsBlockCheckpoint:
-		_result, _err := s.Impl.SupportsBlockCheckpoint(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.SupportsBlockCheckpoint(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6280,7 +6319,9 @@ func (s *VoldStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIVoldSupportsFileCheckpoint:
-		_result, _err := s.Impl.SupportsFileCheckpoint(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.SupportsFileCheckpoint(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6290,7 +6331,8 @@ func (s *VoldStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIVoldResetCheckpoint:
-		_err := s.Impl.ResetCheckpoint(ctx)
+		var _err error
+		_err = s.Impl.ResetCheckpoint(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6299,7 +6341,8 @@ func (s *VoldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVoldEarlyBootEnded:
-		_err := s.Impl.EarlyBootEnded(ctx)
+		var _err error
+		_err = s.Impl.EarlyBootEnded(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6332,7 +6375,8 @@ func (s *VoldStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CreateStubVolume(ctx, _arg_sourcePath, _arg_mountPath, _arg_fsType, _arg_fsUuid, _arg_fsLabel, _arg_flags)
+		var _result string
+		_result, _err = s.Impl.CreateStubVolume(ctx, _arg_sourcePath, _arg_mountPath, _arg_fsType, _arg_fsUuid, _arg_fsLabel, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6371,7 +6415,8 @@ func (s *VoldStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.OpenAppFuseFile(ctx, _arg_uid, _arg_mountId, _arg_fileId, _arg_flags)
+		var _result int32
+		_result, _err = s.Impl.OpenAppFuseFile(ctx, _arg_uid, _arg_mountId, _arg_fileId, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6381,7 +6426,9 @@ func (s *VoldStub) OnTransaction(
 		_reply.WriteFileDescriptor(_result)
 		return _reply, nil
 	case TransactionIVoldIncFsEnabled:
-		_result, _err := s.Impl.IncFsEnabled(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IncFsEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6407,7 +6454,8 @@ func (s *VoldStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.MountIncFs(ctx, _arg_backingPath, _arg_targetDir, _arg_flags, _arg_sysfsName)
+		var _result incremental.IncrementalFileSystemControlParcel
+		_result, _err = s.Impl.MountIncFs(ctx, _arg_backingPath, _arg_targetDir, _arg_flags, _arg_sysfsName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6496,7 +6544,9 @@ func (s *VoldStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIVoldGetStorageSize:
-		_result, _err := s.Impl.GetStorageSize(ctx)
+		var _result int64
+		var _err error
+		_result, _err = s.Impl.GetStorageSize(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -6506,7 +6556,9 @@ func (s *VoldStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIVoldGetStorageRemainingLifetime:
-		_result, _err := s.Impl.GetStorageRemainingLifetime(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetStorageRemainingLifetime(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

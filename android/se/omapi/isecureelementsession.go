@@ -451,7 +451,9 @@ func (s *SecureElementSessionStub) OnTransaction(
 
 	switch code {
 	case TransactionISecureElementSessionGetAtr:
-		_result, _err := s.Impl.GetAtr(ctx)
+		var _result []byte
+		var _err error
+		_result, _err = s.Impl.GetAtr(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -465,7 +467,8 @@ func (s *SecureElementSessionStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISecureElementSessionClose:
-		_err := s.Impl.Close(ctx)
+		var _err error
+		_err = s.Impl.Close(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -474,7 +477,8 @@ func (s *SecureElementSessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISecureElementSessionCloseChannels:
-		_err := s.Impl.CloseChannels(ctx)
+		var _err error
+		_err = s.Impl.CloseChannels(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -483,7 +487,9 @@ func (s *SecureElementSessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISecureElementSessionIsClosed:
-		_result, _err := s.Impl.IsClosed(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsClosed(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -515,7 +521,8 @@ func (s *SecureElementSessionStub) OnTransaction(
 				_arg_listener = NewSecureElementListenerProxy(_listenerBinder)
 			}
 		}
-		_result, _err := s.Impl.OpenBasicChannel(ctx, _arg_aid, _arg_p2, _arg_listener)
+		var _result ISecureElementChannel
+		_result, _err = s.Impl.OpenBasicChannel(ctx, _arg_aid, _arg_p2, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -561,7 +568,8 @@ func (s *SecureElementSessionStub) OnTransaction(
 				_arg_listener = NewSecureElementListenerProxy(_listenerBinder)
 			}
 		}
-		_result, _err := s.Impl.OpenLogicalChannel(ctx, _arg_aid, _arg_p2, _arg_listener)
+		var _result ISecureElementChannel
+		_result, _err = s.Impl.OpenLogicalChannel(ctx, _arg_aid, _arg_p2, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

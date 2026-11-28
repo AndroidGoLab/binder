@@ -182,7 +182,8 @@ func (s *GnssPowerIndicationStub) OnTransaction(
 				_arg_callback = NewGnssPowerIndicationCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.SetCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.SetCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -203,7 +204,8 @@ func (s *GnssPowerIndicationStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIGnssPowerIndicationRequestGnssPowerStats:
-		_err := s.Impl.RequestGnssPowerStats(ctx)
+		var _err error
+		_err = s.Impl.RequestGnssPowerStats(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

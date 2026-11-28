@@ -302,7 +302,8 @@ func (s *CapabilityExchangeEventListenerStub) OnTransaction(
 		_err = s.Impl.OnRequestPublishCapabilities(ctx, _arg_publishTriggerType)
 		return nil, _err
 	case TransactionICapabilityExchangeEventListenerOnUnpublish:
-		_err := s.Impl.OnUnpublish(ctx)
+		var _err error
+		_err = s.Impl.OnUnpublish(ctx)
 		return nil, _err
 	case TransactionICapabilityExchangeEventListenerOnPublishUpdated:
 		var _arg_details ims.SipDetails
@@ -317,7 +318,8 @@ func (s *CapabilityExchangeEventListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnPublishUpdated(ctx, _arg_details)
+		var _err error
+		_err = s.Impl.OnPublishUpdated(ctx, _arg_details)
 		return nil, _err
 	case TransactionICapabilityExchangeEventListenerOnRemoteCapabilityRequest:
 		var _arg_contactUri types.Uri
@@ -361,7 +363,8 @@ func (s *CapabilityExchangeEventListenerStub) OnTransaction(
 				_arg_cb = NewOptionsRequestCallbackProxy(_cbBinder)
 			}
 		}
-		_err := s.Impl.OnRemoteCapabilityRequest(ctx, _arg_contactUri, _arg_remoteCapabilities, _arg_cb)
+		var _err error
+		_err = s.Impl.OnRemoteCapabilityRequest(ctx, _arg_contactUri, _arg_remoteCapabilities, _arg_cb)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

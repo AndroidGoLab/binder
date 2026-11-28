@@ -113,7 +113,9 @@ func (s *GnssDebugStub) OnTransaction(
 
 	switch code {
 	case TransactionIGnssDebugGetDebugData:
-		_result, _err := s.Impl.GetDebugData(ctx)
+		var _result IGnssDebugDebugData
+		var _err error
+		_result, _err = s.Impl.GetDebugData(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

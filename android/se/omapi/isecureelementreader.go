@@ -260,7 +260,9 @@ func (s *SecureElementReaderStub) OnTransaction(
 
 	switch code {
 	case TransactionISecureElementReaderIsSecureElementPresent:
-		_result, _err := s.Impl.IsSecureElementPresent(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsSecureElementPresent(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -270,7 +272,9 @@ func (s *SecureElementReaderStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionISecureElementReaderOpenSession:
-		_result, _err := s.Impl.OpenSession(ctx)
+		var _result ISecureElementSession
+		var _err error
+		_result, _err = s.Impl.OpenSession(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -294,7 +298,8 @@ func (s *SecureElementReaderStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISecureElementReaderCloseSessions:
-		_err := s.Impl.CloseSessions(ctx)
+		var _err error
+		_err = s.Impl.CloseSessions(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -303,7 +308,9 @@ func (s *SecureElementReaderStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISecureElementReaderReset:
-		_result, _err := s.Impl.Reset(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.Reset(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

@@ -3242,7 +3242,9 @@ func (s *NfcAdapterStub) OnTransaction(
 
 	switch code {
 	case TransactionINfcAdapterGetNfcTagInterface:
-		_result, _err := s.Impl.GetNfcTagInterface(ctx)
+		var _result INfcTag
+		var _err error
+		_result, _err = s.Impl.GetNfcTagInterface(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3266,7 +3268,9 @@ func (s *NfcAdapterStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINfcAdapterGetNfcCardEmulationInterface:
-		_result, _err := s.Impl.GetNfcCardEmulationInterface(ctx)
+		var _result INfcCardEmulation
+		var _err error
+		_result, _err = s.Impl.GetNfcCardEmulationInterface(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3290,7 +3294,9 @@ func (s *NfcAdapterStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINfcAdapterGetNfcFCardEmulationInterface:
-		_result, _err := s.Impl.GetNfcFCardEmulationInterface(ctx)
+		var _result INfcFCardEmulation
+		var _err error
+		_result, _err = s.Impl.GetNfcFCardEmulationInterface(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3318,7 +3324,8 @@ func (s *NfcAdapterStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetNfcAdapterExtrasInterface(ctx, _arg_pkg)
+		var _result INfcAdapterExtras
+		_result, _err = s.Impl.GetNfcAdapterExtrasInterface(ctx, _arg_pkg)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3346,7 +3353,8 @@ func (s *NfcAdapterStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetNfcDtaInterface(ctx, _arg_pkg)
+		var _result INfcDta
+		_result, _err = s.Impl.GetNfcDtaInterface(ctx, _arg_pkg)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3370,7 +3378,9 @@ func (s *NfcAdapterStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINfcAdapterGetState:
-		_result, _err := s.Impl.GetState(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetState(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3384,7 +3394,8 @@ func (s *NfcAdapterStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.Disable(ctx, _arg_saveState)
+		var _result bool
+		_result, _err = s.Impl.Disable(ctx, _arg_saveState)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3394,7 +3405,9 @@ func (s *NfcAdapterStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINfcAdapterEnable:
-		_result, _err := s.Impl.Enable(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.Enable(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3417,7 +3430,8 @@ func (s *NfcAdapterStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINfcAdapterResumePolling:
-		_err := s.Impl.ResumePolling(ctx)
+		var _err error
+		_err = s.Impl.ResumePolling(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3474,7 +3488,8 @@ func (s *NfcAdapterStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetForegroundDispatch(ctx, _arg_intent, _arg_filters, _arg_techLists)
+		var _err error
+		_err = s.Impl.SetForegroundDispatch(ctx, _arg_intent, _arg_filters, _arg_techLists)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3505,7 +3520,8 @@ func (s *NfcAdapterStub) OnTransaction(
 				_arg_callback = NewAppCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.SetAppCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.SetAppCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3544,7 +3560,8 @@ func (s *NfcAdapterStub) OnTransaction(
 				_arg_callback = NewTagRemovedCallbackProxy(_callbackBinder)
 			}
 		}
-		_result, _err := s.Impl.Ignore(ctx, _arg_nativeHandle, _arg_debounceMs, _arg_callback)
+		var _result bool
+		_result, _err = s.Impl.Ignore(ctx, _arg_nativeHandle, _arg_debounceMs, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3578,7 +3595,8 @@ func (s *NfcAdapterStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.Dispatch(ctx, _arg_tag)
+		var _err error
+		_err = s.Impl.Dispatch(ctx, _arg_tag)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3683,7 +3701,8 @@ func (s *NfcAdapterStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.AddNfcUnlockHandler(ctx, _arg_unlockHandler, _arg_techList)
+		var _err error
+		_err = s.Impl.AddNfcUnlockHandler(ctx, _arg_unlockHandler, _arg_techList)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3714,7 +3733,8 @@ func (s *NfcAdapterStub) OnTransaction(
 				_arg_unlockHandler = NewNfcUnlockHandlerProxy(_unlockHandlerBinder)
 			}
 		}
-		_err := s.Impl.RemoveNfcUnlockHandler(ctx, _arg_unlockHandler)
+		var _err error
+		_err = s.Impl.RemoveNfcUnlockHandler(ctx, _arg_unlockHandler)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3735,7 +3755,8 @@ func (s *NfcAdapterStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINfcAdapterVerifyNfcPermission:
-		_err := s.Impl.VerifyNfcPermission(ctx)
+		var _err error
+		_err = s.Impl.VerifyNfcPermission(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3744,7 +3765,9 @@ func (s *NfcAdapterStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINfcAdapterIsNfcSecureEnabled:
-		_result, _err := s.Impl.IsNfcSecureEnabled(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsNfcSecureEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3754,7 +3777,9 @@ func (s *NfcAdapterStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINfcAdapterDeviceSupportsNfcSecure:
-		_result, _err := s.Impl.DeviceSupportsNfcSecure(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.DeviceSupportsNfcSecure(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3768,7 +3793,8 @@ func (s *NfcAdapterStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetNfcSecure(ctx, _arg_enable)
+		var _result bool
+		_result, _err = s.Impl.SetNfcSecure(ctx, _arg_enable)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3778,7 +3804,9 @@ func (s *NfcAdapterStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINfcAdapterGetNfcAntennaInfo:
-		_result, _err := s.Impl.GetNfcAntennaInfo(ctx)
+		var _result NfcAntennaInfo
+		var _err error
+		_result, _err = s.Impl.GetNfcAntennaInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3795,7 +3823,8 @@ func (s *NfcAdapterStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetControllerAlwaysOn(ctx, _arg_value)
+		var _result bool
+		_result, _err = s.Impl.SetControllerAlwaysOn(ctx, _arg_value)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3805,7 +3834,9 @@ func (s *NfcAdapterStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINfcAdapterIsControllerAlwaysOn:
-		_result, _err := s.Impl.IsControllerAlwaysOn(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsControllerAlwaysOn(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3815,7 +3846,9 @@ func (s *NfcAdapterStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINfcAdapterIsControllerAlwaysOnSupported:
-		_result, _err := s.Impl.IsControllerAlwaysOnSupported(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsControllerAlwaysOnSupported(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3835,7 +3868,8 @@ func (s *NfcAdapterStub) OnTransaction(
 				_arg_listener = NewNfcControllerAlwaysOnListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.RegisterControllerAlwaysOnListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.RegisterControllerAlwaysOnListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3866,7 +3900,8 @@ func (s *NfcAdapterStub) OnTransaction(
 				_arg_listener = NewNfcControllerAlwaysOnListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.UnregisterControllerAlwaysOnListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.UnregisterControllerAlwaysOnListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3887,7 +3922,9 @@ func (s *NfcAdapterStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINfcAdapterIsTagIntentAppPreferenceSupported:
-		_result, _err := s.Impl.IsTagIntentAppPreferenceSupported(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsTagIntentAppPreferenceSupported(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3900,7 +3937,9 @@ func (s *NfcAdapterStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetTagIntentAppPreferenceForUser(ctx)
+		var _result map[any]any
+		var _err error
+		_result, _err = s.Impl.GetTagIntentAppPreferenceForUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3929,7 +3968,8 @@ func (s *NfcAdapterStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetTagIntentAppPreferenceForUser(ctx, _arg_pkg, _arg_allow)
+		var _result int32
+		_result, _err = s.Impl.SetTagIntentAppPreferenceForUser(ctx, _arg_pkg, _arg_allow)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3939,7 +3979,9 @@ func (s *NfcAdapterStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionINfcAdapterIsReaderOptionEnabled:
-		_result, _err := s.Impl.IsReaderOptionEnabled(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsReaderOptionEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3949,7 +3991,9 @@ func (s *NfcAdapterStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINfcAdapterIsReaderOptionSupported:
-		_result, _err := s.Impl.IsReaderOptionSupported(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsReaderOptionSupported(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3963,7 +4007,8 @@ func (s *NfcAdapterStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.EnableReaderOption(ctx, _arg_enable)
+		var _result bool
+		_result, _err = s.Impl.EnableReaderOption(ctx, _arg_enable)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3973,7 +4018,9 @@ func (s *NfcAdapterStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINfcAdapterIsObserveModeSupported:
-		_result, _err := s.Impl.IsObserveModeSupported(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsObserveModeSupported(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3983,7 +4030,9 @@ func (s *NfcAdapterStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINfcAdapterIsObserveModeEnabled:
-		_result, _err := s.Impl.IsObserveModeEnabled(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsObserveModeEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3997,7 +4046,8 @@ func (s *NfcAdapterStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetObserveMode(ctx, _arg_enabled)
+		var _result bool
+		_result, _err = s.Impl.SetObserveMode(ctx, _arg_enabled)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4011,7 +4061,8 @@ func (s *NfcAdapterStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetWlcEnabled(ctx, _arg_enable)
+		var _result bool
+		_result, _err = s.Impl.SetWlcEnabled(ctx, _arg_enable)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4021,7 +4072,9 @@ func (s *NfcAdapterStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINfcAdapterIsWlcEnabled:
-		_result, _err := s.Impl.IsWlcEnabled(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsWlcEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4041,7 +4094,8 @@ func (s *NfcAdapterStub) OnTransaction(
 				_arg_listener = NewNfcWlcStateListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.RegisterWlcStateListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.RegisterWlcStateListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4072,7 +4126,8 @@ func (s *NfcAdapterStub) OnTransaction(
 				_arg_listener = NewNfcWlcStateListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.UnregisterWlcStateListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.UnregisterWlcStateListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4093,7 +4148,9 @@ func (s *NfcAdapterStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINfcAdapterGetWlcListenerDeviceInfo:
-		_result, _err := s.Impl.GetWlcListenerDeviceInfo(ctx)
+		var _result WlcListenerDeviceInfo
+		var _err error
+		_result, _err = s.Impl.GetWlcListenerDeviceInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4155,7 +4212,8 @@ func (s *NfcAdapterStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.NotifyPollingLoop(ctx, _arg_frame)
+		var _err error
+		_err = s.Impl.NotifyPollingLoop(ctx, _arg_frame)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4176,7 +4234,8 @@ func (s *NfcAdapterStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINfcAdapterNotifyHceDeactivated:
-		_err := s.Impl.NotifyHceDeactivated(ctx)
+		var _err error
+		_err = s.Impl.NotifyHceDeactivated(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4205,7 +4264,8 @@ func (s *NfcAdapterStub) OnTransaction(
 			}
 			_arg_payload = _bytes
 		}
-		_result, _err := s.Impl.SendVendorNciMessage(ctx, _arg_mt, _arg_gid, _arg_oid, _arg_payload)
+		var _result int32
+		_result, _err = s.Impl.SendVendorNciMessage(ctx, _arg_mt, _arg_gid, _arg_oid, _arg_payload)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4225,7 +4285,8 @@ func (s *NfcAdapterStub) OnTransaction(
 				_arg_callbacks = NewNfcVendorNciCallbackProxy(_callbacksBinder)
 			}
 		}
-		_err := s.Impl.RegisterVendorExtensionCallback(ctx, _arg_callbacks)
+		var _err error
+		_err = s.Impl.RegisterVendorExtensionCallback(ctx, _arg_callbacks)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4256,7 +4317,8 @@ func (s *NfcAdapterStub) OnTransaction(
 				_arg_callbacks = NewNfcVendorNciCallbackProxy(_callbacksBinder)
 			}
 		}
-		_err := s.Impl.UnregisterVendorExtensionCallback(ctx, _arg_callbacks)
+		var _err error
+		_err = s.Impl.UnregisterVendorExtensionCallback(ctx, _arg_callbacks)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

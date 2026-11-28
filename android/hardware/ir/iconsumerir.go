@@ -204,7 +204,9 @@ func (s *ConsumerIrStub) OnTransaction(
 
 	switch code {
 	case TransactionIConsumerIrGetCarrierFreqs:
-		_result, _err := s.Impl.GetCarrierFreqs(ctx)
+		var _result []ConsumerIrFreqRange
+		var _err error
+		_result, _err = s.Impl.GetCarrierFreqs(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

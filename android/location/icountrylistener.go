@@ -131,7 +131,8 @@ func (s *CountryListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnCountryDetected(ctx, _arg_country)
+		var _err error
+		_err = s.Impl.OnCountryDetected(ctx, _arg_country)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

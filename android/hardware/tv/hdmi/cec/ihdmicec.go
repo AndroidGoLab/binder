@@ -793,7 +793,8 @@ func (s *HdmiCecStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_addr := CecLogicalAddress(_raw_addr)
-		_result, _err := s.Impl.AddLogicalAddress(ctx, _arg_addr)
+		var _result Result
+		_result, _err = s.Impl.AddLogicalAddress(ctx, _arg_addr)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -803,7 +804,8 @@ func (s *HdmiCecStub) OnTransaction(
 		_reply.WritePaddedByte(byte(_result))
 		return _reply, nil
 	case TransactionIHdmiCecClearLogicalAddress:
-		_err := s.Impl.ClearLogicalAddress(ctx)
+		var _err error
+		_err = s.Impl.ClearLogicalAddress(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -829,7 +831,9 @@ func (s *HdmiCecStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIHdmiCecGetCecVersion:
-		_result, _err := s.Impl.GetCecVersion(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetCecVersion(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -839,7 +843,9 @@ func (s *HdmiCecStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIHdmiCecGetPhysicalAddress:
-		_result, _err := s.Impl.GetPhysicalAddress(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetPhysicalAddress(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -849,7 +855,9 @@ func (s *HdmiCecStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIHdmiCecGetVendorId:
-		_result, _err := s.Impl.GetVendorId(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetVendorId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -871,7 +879,9 @@ func (s *HdmiCecStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.SendMessage(ctx, _arg_message)
+		var _result SendMessageResult
+		var _err error
+		_result, _err = s.Impl.SendMessage(ctx, _arg_message)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -891,7 +901,8 @@ func (s *HdmiCecStub) OnTransaction(
 				_arg_callback = NewHdmiCecCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.SetCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.SetCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

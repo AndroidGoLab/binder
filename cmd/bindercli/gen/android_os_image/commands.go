@@ -697,7 +697,7 @@ func newCmdAndroidOsImageIDynamicSystemService_GetAvbPublicKey() *cobra.Command 
 			svcProxy := image.NewDynamicSystemServiceProxy(svc)
 
 			var flagDst gsi.AvbPublicKey
-			result, err := svcProxy.GetAvbPublicKey(ctx, &flagDst)
+			result, flagDst, err := svcProxy.GetAvbPublicKey(ctx)
 			if err != nil {
 				return fmt.Errorf("android.os.image.IDynamicSystemService.GetAvbPublicKey: %w", err)
 			}

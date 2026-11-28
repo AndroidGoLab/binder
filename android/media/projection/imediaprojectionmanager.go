@@ -1363,7 +1363,8 @@ func (s *MediaProjectionManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.HasProjectionPermission(ctx, _arg_processUid, _arg_packageName)
+		var _result bool
+		_result, _err = s.Impl.HasProjectionPermission(ctx, _arg_processUid, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1389,7 +1390,8 @@ func (s *MediaProjectionManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CreateProjection(ctx, _arg_processUid, _arg_packageName, _arg_type_, _arg_permanentGrant)
+		var _result IMediaProjection
+		_result, _err = s.Impl.CreateProjection(ctx, _arg_processUid, _arg_packageName, _arg_type_, _arg_permanentGrant)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1421,7 +1423,8 @@ func (s *MediaProjectionManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetProjection(ctx, _arg_processUid, _arg_packageName)
+		var _result IMediaProjection
+		_result, _err = s.Impl.GetProjection(ctx, _arg_processUid, _arg_packageName)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1455,7 +1458,9 @@ func (s *MediaProjectionManagerStub) OnTransaction(
 				_arg_projection = NewMediaProjectionProxy(_projectionBinder)
 			}
 		}
-		_result, _err := s.Impl.IsCurrentProjection(ctx, _arg_projection)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsCurrentProjection(ctx, _arg_projection)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1487,7 +1492,8 @@ func (s *MediaProjectionManagerStub) OnTransaction(
 				_arg_projection = NewMediaProjectionProxy(_projectionBinder)
 			}
 		}
-		_err := s.Impl.RequestConsentForInvalidProjection(ctx, _arg_projection)
+		var _err error
+		_err = s.Impl.RequestConsentForInvalidProjection(ctx, _arg_projection)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1508,7 +1514,9 @@ func (s *MediaProjectionManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaProjectionManagerGetActiveProjectionInfo:
-		_result, _err := s.Impl.GetActiveProjectionInfo(ctx)
+		var _result MediaProjectionInfo
+		var _err error
+		_result, _err = s.Impl.GetActiveProjectionInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1521,7 +1529,8 @@ func (s *MediaProjectionManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIMediaProjectionManagerStopActiveProjection:
-		_err := s.Impl.StopActiveProjection(ctx)
+		var _err error
+		_err = s.Impl.StopActiveProjection(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1570,7 +1579,9 @@ func (s *MediaProjectionManagerStub) OnTransaction(
 				_arg_callback = NewMediaProjectionWatcherCallbackProxy(_callbackBinder)
 			}
 		}
-		_result, _err := s.Impl.AddCallback(ctx, _arg_callback)
+		var _result MediaProjectionInfo
+		var _err error
+		_result, _err = s.Impl.AddCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1605,7 +1616,8 @@ func (s *MediaProjectionManagerStub) OnTransaction(
 				_arg_callback = NewMediaProjectionWatcherCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.RemoveCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.RemoveCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1648,7 +1660,9 @@ func (s *MediaProjectionManagerStub) OnTransaction(
 				_arg_projection = NewMediaProjectionProxy(_projectionBinder)
 			}
 		}
-		_result, _err := s.Impl.SetContentRecordingSession(ctx, _arg_incomingSession, _arg_projection)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.SetContentRecordingSession(ctx, _arg_incomingSession, _arg_projection)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

@@ -337,8 +337,8 @@ type IWindowManager interface {
 	StopViewServer(ctx context.Context) (bool, error)
 	IsViewServerRunning(ctx context.Context) (bool, error)
 	OpenSession(ctx context.Context, callback IWindowSessionCallback) (IWindowSession, error)
-	GetInitialDisplaySize(ctx context.Context, displayId int32, size *graphics.Point) error
-	GetBaseDisplaySize(ctx context.Context, displayId int32, size *graphics.Point) error
+	GetInitialDisplaySize(ctx context.Context, displayId int32) (graphics.Point, error)
+	GetBaseDisplaySize(ctx context.Context, displayId int32) (graphics.Point, error)
 	SetForcedDisplaySize(ctx context.Context, displayId int32, width int32, height int32) error
 	ClearForcedDisplaySize(ctx context.Context, displayId int32) error
 	GetInitialDisplayDensity(ctx context.Context, displayId int32) (int32, error)
@@ -413,9 +413,9 @@ type IWindowManager interface {
 	RegisterPinnedTaskListener(ctx context.Context, displayId int32, listener IPinnedTaskListener) error
 	RequestAppKeyboardShortcuts(ctx context.Context, receiver os.IResultReceiver, deviceId int32) error
 	RequestImeKeyboardShortcuts(ctx context.Context, receiver os.IResultReceiver, deviceId int32) error
-	GetStableInsets(ctx context.Context, displayId int32, outInsets *graphics.Rect) error
+	GetStableInsets(ctx context.Context, displayId int32) (graphics.Rect, error)
 	RegisterShortcutKey(ctx context.Context, shortcutCode int64, keySubscriber policy.IShortcutService) error
-	CreateInputConsumer(ctx context.Context, token binder.IBinder, name string, displayId int32, inputChannel *InputChannel) error
+	CreateInputConsumer(ctx context.Context, token binder.IBinder, name string, displayId int32) (InputChannel, error)
 	DestroyInputConsumer(ctx context.Context, token binder.IBinder, displayId int32) (bool, error)
 	GetCurrentImeTouchRegion(ctx context.Context) (graphics.Region, error)
 	RegisterDisplayFoldListener(ctx context.Context, listener IDisplayFoldListener) error
@@ -442,10 +442,10 @@ type IWindowManager interface {
 	SyncInputTransactions(ctx context.Context, waitForAnimations bool) error
 	IsLayerTracing(ctx context.Context) (bool, error)
 	SetLayerTracing(ctx context.Context, enabled bool) error
-	MirrorDisplay(ctx context.Context, displayId int32, outSurfaceControl *SurfaceControl) (bool, error)
+	MirrorDisplay(ctx context.Context, displayId int32) (bool, SurfaceControl, error)
 	SetDisplayWindowInsetsController(ctx context.Context, displayId int32, displayWindowInsetsController IDisplayWindowInsetsController) error
 	UpdateDisplayWindowRequestedVisibleTypes(ctx context.Context, displayId int32, requestedVisibleTypes int32) error
-	GetWindowInsets(ctx context.Context, displayId int32, token binder.IBinder, outInsetsState *InsetsState) (bool, error)
+	GetWindowInsets(ctx context.Context, displayId int32, token binder.IBinder) (bool, InsetsState, error)
 	GetPossibleDisplayInfo(ctx context.Context, displayId int32) ([]DisplayInfo, error)
 	ShowGlobalActions(ctx context.Context) error
 	SetLayerTracingFlags(ctx context.Context, flags int32) error
@@ -474,7 +474,7 @@ type IWindowManager interface {
 	IsLetterboxBackgroundMultiColored(ctx context.Context) (bool, error)
 	CaptureDisplay(ctx context.Context, displayId int32, captureArgs *androidWindow.ScreenCaptureCaptureArgs, listener androidWindow.ScreenCaptureScreenCaptureListener) error
 	IsGlobalKey(ctx context.Context, keyCode int32) (bool, error)
-	AddToSurfaceSyncGroup(ctx context.Context, syncGroupToken binder.IBinder, parentSyncGroupMerge bool, completedListener androidWindow.ISurfaceSyncGroupCompletedListener, addToSurfaceSyncGroupResult *androidWindow.AddToSurfaceSyncGroupResult) (bool, error)
+	AddToSurfaceSyncGroup(ctx context.Context, syncGroupToken binder.IBinder, parentSyncGroupMerge bool, completedListener androidWindow.ISurfaceSyncGroupCompletedListener) (bool, androidWindow.AddToSurfaceSyncGroupResult, error)
 	MarkSurfaceSyncGroupReady(ctx context.Context, syncGroupToken binder.IBinder) error
 	NotifyScreenshotListeners(ctx context.Context, displayId int32) ([]contentTypes.ComponentName, error)
 	ReplaceContentOnDisplay(ctx context.Context, displayId int32, sc SurfaceControl) (bool, error)
@@ -752,11 +752,7 @@ func (p *WindowManagerProxy) OpenSession(
 func (p *WindowManagerProxy) GetInitialDisplaySize(
 	ctx context.Context,
 	displayId int32,
-	size *graphics.Point,
-) (_err error) {
-	if size == nil {
-		return fmt.Errorf("%s: nil size destination", DescriptorIWindowManager+"."+MethodIWindowManagerGetInitialDisplaySize)
-	}
+) (_outSize graphics.Point, _err error) {
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -778,7 +774,7 @@ func (p *WindowManagerProxy) GetInitialDisplaySize(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
-					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowManager+"."+MethodIWindowManagerGetInitialDisplaySize, _di, _err)
+					return _outSize, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowManager+"."+MethodIWindowManagerGetInitialDisplaySize, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(displayId)
@@ -789,7 +785,7 @@ func (p *WindowManagerProxy) GetInitialDisplaySize(
 
 	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerGetInitialDisplaySize)
 	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerGetInitialDisplaySize, _err)
+		return _outSize, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerGetInitialDisplaySize, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
@@ -802,24 +798,24 @@ func (p *WindowManagerProxy) GetInitialDisplaySize(
 		}()
 	}
 	if _err != nil {
-		return _err
+		return _outSize, _err
 	}
 	if !_replyOwned {
-		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWindowManager+"."+MethodIWindowManagerGetInitialDisplaySize)
+		return _outSize, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWindowManager+"."+MethodIWindowManagerGetInitialDisplaySize)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _err
+		return _outSize, _err
 	}
 	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _err
+				return _outSize, _err
 			}
 			if _nullInd != 0 {
-				if _err = (*size).UnmarshalParcel(_reply); _err != nil {
-					return _err
+				if _err = _outSize.UnmarshalParcel(_reply); _err != nil {
+					return _outSize, _err
 				}
 			}
 		}
@@ -830,11 +826,11 @@ func (p *WindowManagerProxy) GetInitialDisplaySize(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _err
+						return _outSize, _err
 					}
 					if _nullInd != 0 {
-						if _err = (*size).UnmarshalParcel(_reply); _err != nil {
-							return _err
+						if _err = _outSize.UnmarshalParcel(_reply); _err != nil {
+							return _outSize, _err
 						}
 					}
 				}
@@ -842,17 +838,13 @@ func (p *WindowManagerProxy) GetInitialDisplaySize(
 		}
 	}
 
-	return nil
+	return _outSize, nil
 }
 
 func (p *WindowManagerProxy) GetBaseDisplaySize(
 	ctx context.Context,
 	displayId int32,
-	size *graphics.Point,
-) (_err error) {
-	if size == nil {
-		return fmt.Errorf("%s: nil size destination", DescriptorIWindowManager+"."+MethodIWindowManagerGetBaseDisplaySize)
-	}
+) (_outSize graphics.Point, _err error) {
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -874,7 +866,7 @@ func (p *WindowManagerProxy) GetBaseDisplaySize(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
-					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowManager+"."+MethodIWindowManagerGetBaseDisplaySize, _di, _err)
+					return _outSize, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowManager+"."+MethodIWindowManagerGetBaseDisplaySize, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(displayId)
@@ -885,7 +877,7 @@ func (p *WindowManagerProxy) GetBaseDisplaySize(
 
 	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerGetBaseDisplaySize)
 	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerGetBaseDisplaySize, _err)
+		return _outSize, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerGetBaseDisplaySize, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
@@ -898,24 +890,24 @@ func (p *WindowManagerProxy) GetBaseDisplaySize(
 		}()
 	}
 	if _err != nil {
-		return _err
+		return _outSize, _err
 	}
 	if !_replyOwned {
-		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWindowManager+"."+MethodIWindowManagerGetBaseDisplaySize)
+		return _outSize, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWindowManager+"."+MethodIWindowManagerGetBaseDisplaySize)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _err
+		return _outSize, _err
 	}
 	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _err
+				return _outSize, _err
 			}
 			if _nullInd != 0 {
-				if _err = (*size).UnmarshalParcel(_reply); _err != nil {
-					return _err
+				if _err = _outSize.UnmarshalParcel(_reply); _err != nil {
+					return _outSize, _err
 				}
 			}
 		}
@@ -926,11 +918,11 @@ func (p *WindowManagerProxy) GetBaseDisplaySize(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _err
+						return _outSize, _err
 					}
 					if _nullInd != 0 {
-						if _err = (*size).UnmarshalParcel(_reply); _err != nil {
-							return _err
+						if _err = _outSize.UnmarshalParcel(_reply); _err != nil {
+							return _outSize, _err
 						}
 					}
 				}
@@ -938,7 +930,7 @@ func (p *WindowManagerProxy) GetBaseDisplaySize(
 		}
 	}
 
-	return nil
+	return _outSize, nil
 }
 
 func (p *WindowManagerProxy) SetForcedDisplaySize(
@@ -6003,11 +5995,7 @@ func (p *WindowManagerProxy) RequestImeKeyboardShortcuts(
 func (p *WindowManagerProxy) GetStableInsets(
 	ctx context.Context,
 	displayId int32,
-	outInsets *graphics.Rect,
-) (_err error) {
-	if outInsets == nil {
-		return fmt.Errorf("%s: nil outInsets destination", DescriptorIWindowManager+"."+MethodIWindowManagerGetStableInsets)
-	}
+) (_outOutInsets graphics.Rect, _err error) {
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -6029,7 +6017,7 @@ func (p *WindowManagerProxy) GetStableInsets(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
-					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowManager+"."+MethodIWindowManagerGetStableInsets, _di, _err)
+					return _outOutInsets, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowManager+"."+MethodIWindowManagerGetStableInsets, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(displayId)
@@ -6040,7 +6028,7 @@ func (p *WindowManagerProxy) GetStableInsets(
 
 	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerGetStableInsets)
 	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerGetStableInsets, _err)
+		return _outOutInsets, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerGetStableInsets, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
@@ -6053,24 +6041,24 @@ func (p *WindowManagerProxy) GetStableInsets(
 		}()
 	}
 	if _err != nil {
-		return _err
+		return _outOutInsets, _err
 	}
 	if !_replyOwned {
-		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWindowManager+"."+MethodIWindowManagerGetStableInsets)
+		return _outOutInsets, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWindowManager+"."+MethodIWindowManagerGetStableInsets)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _err
+		return _outOutInsets, _err
 	}
 	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _err
+				return _outOutInsets, _err
 			}
 			if _nullInd != 0 {
-				if _err = (*outInsets).UnmarshalParcel(_reply); _err != nil {
-					return _err
+				if _err = _outOutInsets.UnmarshalParcel(_reply); _err != nil {
+					return _outOutInsets, _err
 				}
 			}
 		}
@@ -6081,11 +6069,11 @@ func (p *WindowManagerProxy) GetStableInsets(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _err
+						return _outOutInsets, _err
 					}
 					if _nullInd != 0 {
-						if _err = (*outInsets).UnmarshalParcel(_reply); _err != nil {
-							return _err
+						if _err = _outOutInsets.UnmarshalParcel(_reply); _err != nil {
+							return _outOutInsets, _err
 						}
 					}
 				}
@@ -6093,7 +6081,7 @@ func (p *WindowManagerProxy) GetStableInsets(
 		}
 	}
 
-	return nil
+	return _outOutInsets, nil
 }
 
 func (p *WindowManagerProxy) RegisterShortcutKey(
@@ -6183,11 +6171,7 @@ func (p *WindowManagerProxy) CreateInputConsumer(
 	token binder.IBinder,
 	name string,
 	displayId int32,
-	inputChannel *InputChannel,
-) (_err error) {
-	if inputChannel == nil {
-		return fmt.Errorf("%s: nil inputChannel destination", DescriptorIWindowManager+"."+MethodIWindowManagerCreateInputConsumer)
-	}
+) (_outInputChannel InputChannel, _err error) {
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -6210,7 +6194,7 @@ func (p *WindowManagerProxy) CreateInputConsumer(
 	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
-			return _err
+			return _outInputChannel, _err
 		}
 		_data.WriteString16(name)
 		_data.WriteInt32(displayId)
@@ -6220,11 +6204,11 @@ func (p *WindowManagerProxy) CreateInputConsumer(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
-					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowManager+"."+MethodIWindowManagerCreateInputConsumer, _di, _err)
+					return _outInputChannel, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowManager+"."+MethodIWindowManagerCreateInputConsumer, _di, _err)
 				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
-					return _err
+					return _outInputChannel, _err
 				}
 			case 1:
 				_data.WriteString16(name)
@@ -6237,7 +6221,7 @@ func (p *WindowManagerProxy) CreateInputConsumer(
 
 	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerCreateInputConsumer)
 	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerCreateInputConsumer, _err)
+		return _outInputChannel, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerCreateInputConsumer, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
@@ -6250,10 +6234,10 @@ func (p *WindowManagerProxy) CreateInputConsumer(
 		}()
 	}
 	if _err != nil {
-		return _err
+		return _outInputChannel, _err
 	}
 	if !_replyOwned {
-		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWindowManager+"."+MethodIWindowManagerCreateInputConsumer)
+		return _outInputChannel, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWindowManager+"."+MethodIWindowManagerCreateInputConsumer)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -6265,17 +6249,17 @@ func (p *WindowManagerProxy) CreateInputConsumer(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _err
+		return _outInputChannel, _err
 	}
 	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _err
+				return _outInputChannel, _err
 			}
 			if _nullInd != 0 {
-				if _err = (*inputChannel).UnmarshalParcel(_reply); _err != nil {
-					return _err
+				if _err = _outInputChannel.UnmarshalParcel(_reply); _err != nil {
+					return _outInputChannel, _err
 				}
 			}
 		}
@@ -6286,11 +6270,11 @@ func (p *WindowManagerProxy) CreateInputConsumer(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _err
+						return _outInputChannel, _err
 					}
 					if _nullInd != 0 {
-						if _err = (*inputChannel).UnmarshalParcel(_reply); _err != nil {
-							return _err
+						if _err = _outInputChannel.UnmarshalParcel(_reply); _err != nil {
+							return _outInputChannel, _err
 						}
 					}
 				}
@@ -6298,7 +6282,7 @@ func (p *WindowManagerProxy) CreateInputConsumer(
 		}
 	}
 
-	return nil
+	return _outInputChannel, nil
 }
 
 func (p *WindowManagerProxy) DestroyInputConsumer(
@@ -7863,11 +7847,7 @@ func (p *WindowManagerProxy) SetLayerTracing(
 func (p *WindowManagerProxy) MirrorDisplay(
 	ctx context.Context,
 	displayId int32,
-	outSurfaceControl *SurfaceControl,
-) (_result bool, _err error) {
-	if outSurfaceControl == nil {
-		return _result, fmt.Errorf("%s: nil outSurfaceControl destination", DescriptorIWindowManager+"."+MethodIWindowManagerMirrorDisplay)
-	}
+) (_result bool, _outOutSurfaceControl SurfaceControl, _err error) {
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -7889,7 +7869,7 @@ func (p *WindowManagerProxy) MirrorDisplay(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowManager+"."+MethodIWindowManagerMirrorDisplay, _di, _err)
+					return _result, _outOutSurfaceControl, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowManager+"."+MethodIWindowManagerMirrorDisplay, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(displayId)
@@ -7900,7 +7880,7 @@ func (p *WindowManagerProxy) MirrorDisplay(
 
 	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerMirrorDisplay)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerMirrorDisplay, _err)
+		return _result, _outOutSurfaceControl, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerMirrorDisplay, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
@@ -7913,29 +7893,29 @@ func (p *WindowManagerProxy) MirrorDisplay(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _result, _outOutSurfaceControl, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWindowManager+"."+MethodIWindowManagerMirrorDisplay)
+		return _result, _outOutSurfaceControl, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWindowManager+"."+MethodIWindowManagerMirrorDisplay)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _result, _outOutSurfaceControl, _err
 	}
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
-		return _result, _err
+		return _result, _outOutSurfaceControl, _err
 	}
 	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _result, _outOutSurfaceControl, _err
 			}
 			if _nullInd != 0 {
-				if _err = (*outSurfaceControl).UnmarshalParcel(_reply); _err != nil {
-					return _result, _err
+				if _err = _outOutSurfaceControl.UnmarshalParcel(_reply); _err != nil {
+					return _result, _outOutSurfaceControl, _err
 				}
 			}
 		}
@@ -7946,11 +7926,11 @@ func (p *WindowManagerProxy) MirrorDisplay(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _result, _err
+						return _result, _outOutSurfaceControl, _err
 					}
 					if _nullInd != 0 {
-						if _err = (*outSurfaceControl).UnmarshalParcel(_reply); _err != nil {
-							return _result, _err
+						if _err = _outOutSurfaceControl.UnmarshalParcel(_reply); _err != nil {
+							return _result, _outOutSurfaceControl, _err
 						}
 					}
 				}
@@ -7958,7 +7938,7 @@ func (p *WindowManagerProxy) MirrorDisplay(
 		}
 	}
 
-	return _result, nil
+	return _result, _outOutSurfaceControl, nil
 }
 
 func (p *WindowManagerProxy) SetDisplayWindowInsetsController(
@@ -8112,11 +8092,7 @@ func (p *WindowManagerProxy) GetWindowInsets(
 	ctx context.Context,
 	displayId int32,
 	token binder.IBinder,
-	outInsetsState *InsetsState,
-) (_result bool, _err error) {
-	if outInsetsState == nil {
-		return _result, fmt.Errorf("%s: nil outInsetsState destination", DescriptorIWindowManager+"."+MethodIWindowManagerGetWindowInsets)
-	}
+) (_result bool, _outOutInsetsState InsetsState, _err error) {
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -8139,7 +8115,7 @@ func (p *WindowManagerProxy) GetWindowInsets(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(displayId)
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _result, _outOutInsetsState, _err
 		}
 	} else {
 		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
@@ -8147,13 +8123,13 @@ func (p *WindowManagerProxy) GetWindowInsets(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowManager+"."+MethodIWindowManagerGetWindowInsets, _di, _err)
+					return _result, _outOutInsetsState, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowManager+"."+MethodIWindowManagerGetWindowInsets, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(displayId)
 			case 1:
 				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _result, _outOutInsetsState, _err
 				}
 			case 2:
 			}
@@ -8162,7 +8138,7 @@ func (p *WindowManagerProxy) GetWindowInsets(
 
 	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerGetWindowInsets)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerGetWindowInsets, _err)
+		return _result, _outOutInsetsState, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerGetWindowInsets, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
@@ -8175,10 +8151,10 @@ func (p *WindowManagerProxy) GetWindowInsets(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _result, _outOutInsetsState, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWindowManager+"."+MethodIWindowManagerGetWindowInsets)
+		return _result, _outOutInsetsState, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWindowManager+"."+MethodIWindowManagerGetWindowInsets)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -8190,22 +8166,22 @@ func (p *WindowManagerProxy) GetWindowInsets(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _result, _outOutInsetsState, _err
 	}
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
-		return _result, _err
+		return _result, _outOutInsetsState, _err
 	}
 	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _result, _outOutInsetsState, _err
 			}
 			if _nullInd != 0 {
-				if _err = (*outInsetsState).UnmarshalParcel(_reply); _err != nil {
-					return _result, _err
+				if _err = _outOutInsetsState.UnmarshalParcel(_reply); _err != nil {
+					return _result, _outOutInsetsState, _err
 				}
 			}
 		}
@@ -8216,11 +8192,11 @@ func (p *WindowManagerProxy) GetWindowInsets(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _result, _err
+						return _result, _outOutInsetsState, _err
 					}
 					if _nullInd != 0 {
-						if _err = (*outInsetsState).UnmarshalParcel(_reply); _err != nil {
-							return _result, _err
+						if _err = _outOutInsetsState.UnmarshalParcel(_reply); _err != nil {
+							return _result, _outOutInsetsState, _err
 						}
 					}
 				}
@@ -8228,7 +8204,7 @@ func (p *WindowManagerProxy) GetWindowInsets(
 		}
 	}
 
-	return _result, nil
+	return _result, _outOutInsetsState, nil
 }
 
 func (p *WindowManagerProxy) GetPossibleDisplayInfo(
@@ -10190,11 +10166,7 @@ func (p *WindowManagerProxy) AddToSurfaceSyncGroup(
 	syncGroupToken binder.IBinder,
 	parentSyncGroupMerge bool,
 	completedListener androidWindow.ISurfaceSyncGroupCompletedListener,
-	addToSurfaceSyncGroupResult *androidWindow.AddToSurfaceSyncGroupResult,
-) (_result bool, _err error) {
-	if addToSurfaceSyncGroupResult == nil {
-		return _result, fmt.Errorf("%s: nil addToSurfaceSyncGroupResult destination", DescriptorIWindowManager+"."+MethodIWindowManagerAddToSurfaceSyncGroup)
-	}
+) (_result bool, _outAddToSurfaceSyncGroupResult androidWindow.AddToSurfaceSyncGroupResult, _err error) {
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -10217,11 +10189,11 @@ func (p *WindowManagerProxy) AddToSurfaceSyncGroup(
 	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, syncGroupToken, p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _result, _outAddToSurfaceSyncGroupResult, _err
 		}
 		_data.WriteBool(parentSyncGroupMerge)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(completedListener), p.Remote.Transport()); _err != nil {
-			return _result, _err
+			return _result, _outAddToSurfaceSyncGroupResult, _err
 		}
 	} else {
 		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
@@ -10229,17 +10201,17 @@ func (p *WindowManagerProxy) AddToSurfaceSyncGroup(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowManager+"."+MethodIWindowManagerAddToSurfaceSyncGroup, _di, _err)
+					return _result, _outAddToSurfaceSyncGroupResult, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowManager+"."+MethodIWindowManagerAddToSurfaceSyncGroup, _di, _err)
 				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, syncGroupToken, p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _result, _outAddToSurfaceSyncGroupResult, _err
 				}
 			case 1:
 				_data.WriteBool(parentSyncGroupMerge)
 			case 2:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(completedListener), p.Remote.Transport()); _err != nil {
-					return _result, _err
+					return _result, _outAddToSurfaceSyncGroupResult, _err
 				}
 			case 3:
 			}
@@ -10248,7 +10220,7 @@ func (p *WindowManagerProxy) AddToSurfaceSyncGroup(
 
 	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerAddToSurfaceSyncGroup)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerAddToSurfaceSyncGroup, _err)
+		return _result, _outAddToSurfaceSyncGroupResult, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerAddToSurfaceSyncGroup, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
@@ -10261,10 +10233,10 @@ func (p *WindowManagerProxy) AddToSurfaceSyncGroup(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _result, _outAddToSurfaceSyncGroupResult, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWindowManager+"."+MethodIWindowManagerAddToSurfaceSyncGroup)
+		return _result, _outAddToSurfaceSyncGroupResult, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIWindowManager+"."+MethodIWindowManagerAddToSurfaceSyncGroup)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -10276,22 +10248,22 @@ func (p *WindowManagerProxy) AddToSurfaceSyncGroup(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _result, _outAddToSurfaceSyncGroupResult, _err
 	}
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
-		return _result, _err
+		return _result, _outAddToSurfaceSyncGroupResult, _err
 	}
 	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _result, _outAddToSurfaceSyncGroupResult, _err
 			}
 			if _nullInd != 0 {
-				if _err = (*addToSurfaceSyncGroupResult).UnmarshalParcel(_reply); _err != nil {
-					return _result, _err
+				if _err = _outAddToSurfaceSyncGroupResult.UnmarshalParcel(_reply); _err != nil {
+					return _result, _outAddToSurfaceSyncGroupResult, _err
 				}
 			}
 		}
@@ -10302,11 +10274,11 @@ func (p *WindowManagerProxy) AddToSurfaceSyncGroup(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _result, _err
+						return _result, _outAddToSurfaceSyncGroupResult, _err
 					}
 					if _nullInd != 0 {
-						if _err = (*addToSurfaceSyncGroupResult).UnmarshalParcel(_reply); _err != nil {
-							return _result, _err
+						if _err = _outAddToSurfaceSyncGroupResult.UnmarshalParcel(_reply); _err != nil {
+							return _result, _outAddToSurfaceSyncGroupResult, _err
 						}
 					}
 				}
@@ -10314,7 +10286,7 @@ func (p *WindowManagerProxy) AddToSurfaceSyncGroup(
 		}
 	}
 
-	return _result, nil
+	return _result, _outAddToSurfaceSyncGroupResult, nil
 }
 
 func (p *WindowManagerProxy) MarkSurfaceSyncGroupReady(
@@ -11241,7 +11213,8 @@ func (s *WindowManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.StartViewServer(ctx, _arg_port)
+		var _result bool
+		_result, _err = s.Impl.StartViewServer(ctx, _arg_port)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -11251,7 +11224,9 @@ func (s *WindowManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIWindowManagerStopViewServer:
-		_result, _err := s.Impl.StopViewServer(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.StopViewServer(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -11261,7 +11236,9 @@ func (s *WindowManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIWindowManagerIsViewServerRunning:
-		_result, _err := s.Impl.IsViewServerRunning(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsViewServerRunning(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -11281,7 +11258,9 @@ func (s *WindowManagerStub) OnTransaction(
 				_arg_callback = NewWindowSessionCallbackProxy(_callbackBinder)
 			}
 		}
-		_result, _err := s.Impl.OpenSession(ctx, _arg_callback)
+		var _result IWindowSession
+		var _err error
+		_result, _err = s.Impl.OpenSession(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -11310,7 +11289,7 @@ func (s *WindowManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _arg_size graphics.Point
-		_err = s.Impl.GetInitialDisplaySize(ctx, _arg_displayId, &_arg_size)
+		_arg_size, _err = s.Impl.GetInitialDisplaySize(ctx, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -11328,7 +11307,7 @@ func (s *WindowManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _arg_size graphics.Point
-		_err = s.Impl.GetBaseDisplaySize(ctx, _arg_displayId, &_arg_size)
+		_arg_size, _err = s.Impl.GetBaseDisplaySize(ctx, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -11379,7 +11358,8 @@ func (s *WindowManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetInitialDisplayDensity(ctx, _arg_displayId)
+		var _result int32
+		_result, _err = s.Impl.GetInitialDisplayDensity(ctx, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -11393,7 +11373,8 @@ func (s *WindowManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetBaseDisplayDensity(ctx, _arg_displayId)
+		var _result int32
+		_result, _err = s.Impl.GetBaseDisplayDensity(ctx, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -11407,7 +11388,8 @@ func (s *WindowManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetDisplayIdByUniqueId(ctx, _arg_uniqueId)
+		var _result int32
+		_result, _err = s.Impl.GetDisplayIdByUniqueId(ctx, _arg_uniqueId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -11491,7 +11473,9 @@ func (s *WindowManagerStub) OnTransaction(
 			}
 			_arg_binder_ = _binderBinder
 		}
-		_result, _err := s.Impl.IsWindowToken(ctx, _arg_binder_)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsWindowToken(ctx, _arg_binder_)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -11605,7 +11589,8 @@ func (s *WindowManagerStub) OnTransaction(
 				_arg_controller = NewDisplayChangeWindowControllerProxy(_controllerBinder)
 			}
 		}
-		_err := s.Impl.SetDisplayChangeWindowController(ctx, _arg_controller)
+		var _err error
+		_err = s.Impl.SetDisplayChangeWindowController(ctx, _arg_controller)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -11644,7 +11629,8 @@ func (s *WindowManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.AddShellRoot(ctx, _arg_displayId, _arg_client, _arg_shellRootLayer)
+		var _result SurfaceControl
+		_result, _err = s.Impl.AddShellRoot(ctx, _arg_displayId, _arg_client, _arg_shellRootLayer)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -11782,7 +11768,8 @@ func (s *WindowManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWindowManagerEndProlongedAnimations:
-		_err := s.Impl.EndProlongedAnimations(ctx)
+		var _err error
+		_err = s.Impl.EndProlongedAnimations(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -11808,7 +11795,8 @@ func (s *WindowManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWindowManagerStopFreezingScreen:
-		_err := s.Impl.StopFreezingScreen(ctx)
+		var _err error
+		_err = s.Impl.StopFreezingScreen(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -11864,7 +11852,8 @@ func (s *WindowManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.ReenableKeyguard(ctx, _arg_token)
+		var _err error
+		_err = s.Impl.ReenableKeyguard(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -11895,7 +11884,8 @@ func (s *WindowManagerStub) OnTransaction(
 				_arg_callback = NewOnKeyguardExitResultProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.ExitKeyguardSecurely(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.ExitKeyguardSecurely(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -11916,7 +11906,9 @@ func (s *WindowManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowManagerIsKeyguardLocked:
-		_result, _err := s.Impl.IsKeyguardLocked(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsKeyguardLocked(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -11929,7 +11921,9 @@ func (s *WindowManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsKeyguardSecure(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsKeyguardSecure(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -11984,7 +11978,8 @@ func (s *WindowManagerStub) OnTransaction(
 				_arg_listener = policy.NewKeyguardLockedStateListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.AddKeyguardLockedStateListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.AddKeyguardLockedStateListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -12015,7 +12010,8 @@ func (s *WindowManagerStub) OnTransaction(
 				_arg_listener = policy.NewKeyguardLockedStateListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.RemoveKeyguardLockedStateListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.RemoveKeyguardLockedStateListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -12066,7 +12062,8 @@ func (s *WindowManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAnimationScale(ctx, _arg_which)
+		var _result float32
+		_result, _err = s.Impl.GetAnimationScale(ctx, _arg_which)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -12076,7 +12073,9 @@ func (s *WindowManagerStub) OnTransaction(
 		_reply.WriteFloat32(_result)
 		return _reply, nil
 	case TransactionIWindowManagerGetAnimationScales:
-		_result, _err := s.Impl.GetAnimationScales(ctx)
+		var _result []float32
+		var _err error
+		_result, _err = s.Impl.GetAnimationScales(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -12129,7 +12128,8 @@ func (s *WindowManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetAnimationScales(ctx, _arg_scales)
+		var _err error
+		_err = s.Impl.SetAnimationScales(ctx, _arg_scales)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -12138,7 +12138,9 @@ func (s *WindowManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWindowManagerGetCurrentAnimatorScale:
-		_result, _err := s.Impl.GetCurrentAnimatorScale(ctx)
+		var _result float32
+		var _err error
+		_result, _err = s.Impl.GetCurrentAnimatorScale(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -12182,7 +12184,8 @@ func (s *WindowManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsInTouchMode(ctx, _arg_displayId)
+		var _result bool
+		_result, _err = s.Impl.IsInTouchMode(ctx, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -12218,7 +12221,8 @@ func (s *WindowManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWindowManagerRefreshScreenCaptureDisabled:
-		_err := s.Impl.RefreshScreenCaptureDisabled(ctx)
+		var _err error
+		_err = s.Impl.RefreshScreenCaptureDisabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -12227,7 +12231,9 @@ func (s *WindowManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWindowManagerGetDefaultDisplayRotation:
-		_result, _err := s.Impl.GetDefaultDisplayRotation(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetDefaultDisplayRotation(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -12251,7 +12257,8 @@ func (s *WindowManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.WatchRotation(ctx, _arg_watcher, _arg_displayId)
+		var _result int32
+		_result, _err = s.Impl.WatchRotation(ctx, _arg_watcher, _arg_displayId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -12283,7 +12290,8 @@ func (s *WindowManagerStub) OnTransaction(
 				_arg_watcher = NewRotationWatcherProxy(_watcherBinder)
 			}
 		}
-		_err := s.Impl.RemoveRotationWatcher(ctx, _arg_watcher)
+		var _err error
+		_err = s.Impl.RemoveRotationWatcher(ctx, _arg_watcher)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -12322,7 +12330,9 @@ func (s *WindowManagerStub) OnTransaction(
 				_arg_listener = NewRotationWatcherProxy(_listenerBinder)
 			}
 		}
-		_result, _err := s.Impl.RegisterProposedRotationListener(ctx, _arg_contextToken, _arg_listener)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.RegisterProposedRotationListener(ctx, _arg_contextToken, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -12348,7 +12358,8 @@ func (s *WindowManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetPreferredOptionsPanelGravity(ctx, _arg_displayId)
+		var _result int32
+		_result, _err = s.Impl.GetPreferredOptionsPanelGravity(ctx, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -12388,7 +12399,9 @@ func (s *WindowManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWindowManagerIsRotationFrozen:
-		_result, _err := s.Impl.IsRotationFrozen(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsRotationFrozen(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -12440,7 +12453,8 @@ func (s *WindowManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsDisplayRotationFrozen(ctx, _arg_displayId)
+		var _result bool
+		_result, _err = s.Impl.IsDisplayRotationFrozen(ctx, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -12484,7 +12498,9 @@ func (s *WindowManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWindowManagerScreenshotWallpaper:
-		_result, _err := s.Impl.ScreenshotWallpaper(ctx)
+		var _result graphics.Bitmap
+		var _err error
+		_result, _err = s.Impl.ScreenshotWallpaper(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -12501,7 +12517,8 @@ func (s *WindowManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.MirrorWallpaperSurface(ctx, _arg_displayId)
+		var _result SurfaceControl
+		_result, _err = s.Impl.MirrorWallpaperSurface(ctx, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -12528,7 +12545,8 @@ func (s *WindowManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.RegisterWallpaperVisibilityListener(ctx, _arg_listener, _arg_displayId)
+		var _result bool
+		_result, _err = s.Impl.RegisterWallpaperVisibilityListener(ctx, _arg_listener, _arg_displayId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -12665,7 +12683,9 @@ func (s *WindowManagerStub) OnTransaction(
 				_arg_receiver = appTypes.NewAssistDataReceiverProxy(_receiverBinder)
 			}
 		}
-		_result, _err := s.Impl.RequestAssistScreenshot(ctx, _arg_receiver)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.RequestAssistScreenshot(ctx, _arg_receiver)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -12749,7 +12769,8 @@ func (s *WindowManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.HasNavigationBar(ctx, _arg_displayId)
+		var _result bool
+		_result, _err = s.Impl.HasNavigationBar(ctx, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -12771,7 +12792,8 @@ func (s *WindowManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.LockNow(ctx, _arg_options)
+		var _err error
+		_err = s.Impl.LockNow(ctx, _arg_options)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -12792,7 +12814,9 @@ func (s *WindowManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowManagerIsSafeModeEnabled:
-		_result, _err := s.Impl.IsSafeModeEnabled(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsSafeModeEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -12810,7 +12834,9 @@ func (s *WindowManagerStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_result, _err := s.Impl.ClearWindowContentFrameStats(ctx, _arg_token)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.ClearWindowContentFrameStats(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -12840,7 +12866,9 @@ func (s *WindowManagerStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_result, _err := s.Impl.GetWindowContentFrameStats(ctx, _arg_token)
+		var _result WindowContentFrameStats
+		var _err error
+		_result, _err = s.Impl.GetWindowContentFrameStats(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -12865,7 +12893,9 @@ func (s *WindowManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowManagerGetDockedStackSide:
-		_result, _err := s.Impl.GetDockedStackSide(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetDockedStackSide(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -12985,7 +13015,7 @@ func (s *WindowManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _arg_outInsets graphics.Rect
-		_err = s.Impl.GetStableInsets(ctx, _arg_displayId, &_arg_outInsets)
+		_arg_outInsets, _err = s.Impl.GetStableInsets(ctx, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -13050,7 +13080,7 @@ func (s *WindowManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _arg_inputChannel InputChannel
-		_err = s.Impl.CreateInputConsumer(ctx, _arg_token, _arg_name, _arg_displayId, &_arg_inputChannel)
+		_arg_inputChannel, _err = s.Impl.CreateInputConsumer(ctx, _arg_token, _arg_name, _arg_displayId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -13087,7 +13117,8 @@ func (s *WindowManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.DestroyInputConsumer(ctx, _arg_token, _arg_displayId)
+		var _result bool
+		_result, _err = s.Impl.DestroyInputConsumer(ctx, _arg_token, _arg_displayId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -13109,7 +13140,9 @@ func (s *WindowManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowManagerGetCurrentImeTouchRegion:
-		_result, _err := s.Impl.GetCurrentImeTouchRegion(ctx)
+		var _result graphics.Region
+		var _err error
+		_result, _err = s.Impl.GetCurrentImeTouchRegion(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -13132,7 +13165,8 @@ func (s *WindowManagerStub) OnTransaction(
 				_arg_listener = NewDisplayFoldListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.RegisterDisplayFoldListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.RegisterDisplayFoldListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -13163,7 +13197,8 @@ func (s *WindowManagerStub) OnTransaction(
 				_arg_listener = NewDisplayFoldListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.UnregisterDisplayFoldListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.UnregisterDisplayFoldListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -13194,7 +13229,9 @@ func (s *WindowManagerStub) OnTransaction(
 				_arg_listener = NewDisplayWindowListenerProxy(_listenerBinder)
 			}
 		}
-		_result, _err := s.Impl.RegisterDisplayWindowListener(ctx, _arg_listener)
+		var _result []int32
+		var _err error
+		_result, _err = s.Impl.RegisterDisplayWindowListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -13233,7 +13270,8 @@ func (s *WindowManagerStub) OnTransaction(
 				_arg_listener = NewDisplayWindowListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.UnregisterDisplayWindowListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.UnregisterDisplayWindowListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -13254,7 +13292,8 @@ func (s *WindowManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowManagerStartWindowTrace:
-		_err := s.Impl.StartWindowTrace(ctx)
+		var _err error
+		_err = s.Impl.StartWindowTrace(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -13263,7 +13302,8 @@ func (s *WindowManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWindowManagerStopWindowTrace:
-		_err := s.Impl.StopWindowTrace(ctx)
+		var _err error
+		_err = s.Impl.StopWindowTrace(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -13272,7 +13312,8 @@ func (s *WindowManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWindowManagerSaveWindowTraceToFile:
-		_err := s.Impl.SaveWindowTraceToFile(ctx)
+		var _err error
+		_err = s.Impl.SaveWindowTraceToFile(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -13281,7 +13322,9 @@ func (s *WindowManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWindowManagerIsWindowTraceEnabled:
-		_result, _err := s.Impl.IsWindowTraceEnabled(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsWindowTraceEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -13291,7 +13334,8 @@ func (s *WindowManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIWindowManagerStartTransitionTrace:
-		_err := s.Impl.StartTransitionTrace(ctx)
+		var _err error
+		_err = s.Impl.StartTransitionTrace(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -13300,7 +13344,8 @@ func (s *WindowManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWindowManagerStopTransitionTrace:
-		_err := s.Impl.StopTransitionTrace(ctx)
+		var _err error
+		_err = s.Impl.StopTransitionTrace(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -13309,7 +13354,9 @@ func (s *WindowManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWindowManagerIsTransitionTraceEnabled:
-		_result, _err := s.Impl.IsTransitionTraceEnabled(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsTransitionTraceEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -13323,7 +13370,8 @@ func (s *WindowManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetWindowingMode(ctx, _arg_displayId)
+		var _result int32
+		_result, _err = s.Impl.GetWindowingMode(ctx, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -13354,7 +13402,8 @@ func (s *WindowManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetRemoveContentMode(ctx, _arg_displayId)
+		var _result int32
+		_result, _err = s.Impl.GetRemoveContentMode(ctx, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -13385,7 +13434,8 @@ func (s *WindowManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ShouldShowWithInsecureKeyguard(ctx, _arg_displayId)
+		var _result bool
+		_result, _err = s.Impl.ShouldShowWithInsecureKeyguard(ctx, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -13416,7 +13466,8 @@ func (s *WindowManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ShouldShowSystemDecors(ctx, _arg_displayId)
+		var _result bool
+		_result, _err = s.Impl.ShouldShowSystemDecors(ctx, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -13447,7 +13498,8 @@ func (s *WindowManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetDisplayImePolicy(ctx, _arg_displayId)
+		var _result int32
+		_result, _err = s.Impl.GetDisplayImePolicy(ctx, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -13487,7 +13539,9 @@ func (s *WindowManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWindowManagerIsLayerTracing:
-		_result, _err := s.Impl.IsLayerTracing(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsLayerTracing(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -13514,8 +13568,9 @@ func (s *WindowManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		var _result bool
 		var _arg_outSurfaceControl SurfaceControl
-		_result, _err := s.Impl.MirrorDisplay(ctx, _arg_displayId, &_arg_outSurfaceControl)
+		_result, _arg_outSurfaceControl, _err = s.Impl.MirrorDisplay(ctx, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -13593,8 +13648,9 @@ func (s *WindowManagerStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
+		var _result bool
 		var _arg_outInsetsState InsetsState
-		_result, _err := s.Impl.GetWindowInsets(ctx, _arg_displayId, _arg_token, &_arg_outInsetsState)
+		_result, _arg_outInsetsState, _err = s.Impl.GetWindowInsets(ctx, _arg_displayId, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -13624,7 +13680,8 @@ func (s *WindowManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetPossibleDisplayInfo(ctx, _arg_displayId)
+		var _result []DisplayInfo
+		_result, _err = s.Impl.GetPossibleDisplayInfo(ctx, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -13644,7 +13701,8 @@ func (s *WindowManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWindowManagerShowGlobalActions:
-		_err := s.Impl.ShowGlobalActions(ctx)
+		var _err error
+		_err = s.Impl.ShowGlobalActions(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -13759,7 +13817,9 @@ func (s *WindowManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowManagerGetSupportedDisplayHashAlgorithms:
-		_result, _err := s.Impl.GetSupportedDisplayHashAlgorithms(ctx)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.GetSupportedDisplayHashAlgorithms(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -13788,7 +13848,9 @@ func (s *WindowManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.VerifyDisplayHash(ctx, _arg_displayHash)
+		var _result displayhash.VerifiedDisplayHash
+		var _err error
+		_result, _err = s.Impl.VerifyDisplayHash(ctx, _arg_displayHash)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -13853,7 +13915,8 @@ func (s *WindowManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.AttachWindowContextToDisplayArea(ctx, _arg_appThread, _arg_clientToken, _arg_type_, _arg_displayId, _arg_options)
+		var _result androidWindow.WindowContextInfo
+		_result, _err = s.Impl.AttachWindowContextToDisplayArea(ctx, _arg_appThread, _arg_clientToken, _arg_type_, _arg_displayId, _arg_options)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -13904,7 +13967,9 @@ func (s *WindowManagerStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_result, _err := s.Impl.AttachWindowContextToWindowToken(ctx, _arg_appThread, _arg_clientToken, _arg_token)
+		var _result androidWindow.WindowContextInfo
+		var _err error
+		_result, _err = s.Impl.AttachWindowContextToWindowToken(ctx, _arg_appThread, _arg_clientToken, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -13951,7 +14016,8 @@ func (s *WindowManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.AttachWindowContextToDisplayContent(ctx, _arg_appThread, _arg_clientToken, _arg_displayId)
+		var _result androidWindow.WindowContextInfo
+		_result, _err = s.Impl.AttachWindowContextToDisplayContent(ctx, _arg_appThread, _arg_clientToken, _arg_displayId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -13984,7 +14050,8 @@ func (s *WindowManagerStub) OnTransaction(
 			}
 			_arg_clientToken = _clientTokenBinder
 		}
-		_err := s.Impl.DetachWindowContext(ctx, _arg_clientToken)
+		var _err error
+		_err = s.Impl.DetachWindowContext(ctx, _arg_clientToken)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -14015,7 +14082,9 @@ func (s *WindowManagerStub) OnTransaction(
 				_arg_listener = NewCrossWindowBlurEnabledListenerProxy(_listenerBinder)
 			}
 		}
-		_result, _err := s.Impl.RegisterCrossWindowBlurEnabledListener(ctx, _arg_listener)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.RegisterCrossWindowBlurEnabledListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -14047,7 +14116,8 @@ func (s *WindowManagerStub) OnTransaction(
 				_arg_listener = NewCrossWindowBlurEnabledListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.UnregisterCrossWindowBlurEnabledListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.UnregisterCrossWindowBlurEnabledListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -14068,7 +14138,9 @@ func (s *WindowManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowManagerIsTaskSnapshotSupported:
-		_result, _err := s.Impl.IsTaskSnapshotSupported(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsTaskSnapshotSupported(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -14078,7 +14150,9 @@ func (s *WindowManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIWindowManagerGetImeDisplayId:
-		_result, _err := s.Impl.GetImeDisplayId(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetImeDisplayId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -14113,7 +14187,8 @@ func (s *WindowManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetTaskTransitionSpec(ctx, _arg_spec)
+		var _err error
+		_err = s.Impl.SetTaskTransitionSpec(ctx, _arg_spec)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -14122,7 +14197,8 @@ func (s *WindowManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWindowManagerClearTaskTransitionSpec:
-		_err := s.Impl.ClearTaskTransitionSpec(ctx)
+		var _err error
+		_err = s.Impl.ClearTaskTransitionSpec(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -14176,7 +14252,8 @@ func (s *WindowManagerStub) OnTransaction(
 				_arg_listener = androidWindow.NewTaskFpsCallbackProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.UnregisterTaskFpsCallback(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.UnregisterTaskFpsCallback(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -14201,7 +14278,8 @@ func (s *WindowManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SnapshotTaskForRecents(ctx, _arg_taskId)
+		var _result graphics.Bitmap
+		_result, _err = s.Impl.SnapshotTaskForRecents(ctx, _arg_taskId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -14227,7 +14305,9 @@ func (s *WindowManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWindowManagerGetLetterboxBackgroundColorInArgb:
-		_result, _err := s.Impl.GetLetterboxBackgroundColorInArgb(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetLetterboxBackgroundColorInArgb(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -14237,7 +14317,9 @@ func (s *WindowManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIWindowManagerIsLetterboxBackgroundMultiColored:
-		_result, _err := s.Impl.IsLetterboxBackgroundMultiColored(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsLetterboxBackgroundMultiColored(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -14283,7 +14365,8 @@ func (s *WindowManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsGlobalKey(ctx, _arg_keyCode)
+		var _result bool
+		_result, _err = s.Impl.IsGlobalKey(ctx, _arg_keyCode)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -14315,8 +14398,9 @@ func (s *WindowManagerStub) OnTransaction(
 				_arg_completedListener = androidWindow.NewSurfaceSyncGroupCompletedListenerProxy(_completedListenerBinder)
 			}
 		}
+		var _result bool
 		var _arg_addToSurfaceSyncGroupResult androidWindow.AddToSurfaceSyncGroupResult
-		_result, _err := s.Impl.AddToSurfaceSyncGroup(ctx, _arg_syncGroupToken, _arg_parentSyncGroupMerge, _arg_completedListener, &_arg_addToSurfaceSyncGroupResult)
+		_result, _arg_addToSurfaceSyncGroupResult, _err = s.Impl.AddToSurfaceSyncGroup(ctx, _arg_syncGroupToken, _arg_parentSyncGroupMerge, _arg_completedListener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -14350,14 +14434,16 @@ func (s *WindowManagerStub) OnTransaction(
 			}
 			_arg_syncGroupToken = _syncGroupTokenBinder
 		}
-		_err := s.Impl.MarkSurfaceSyncGroupReady(ctx, _arg_syncGroupToken)
+		var _err error
+		_err = s.Impl.MarkSurfaceSyncGroupReady(ctx, _arg_syncGroupToken)
 		return nil, _err
 	case TransactionIWindowManagerNotifyScreenshotListeners:
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.NotifyScreenshotListeners(ctx, _arg_displayId)
+		var _result []contentTypes.ComponentName
+		_result, _err = s.Impl.NotifyScreenshotListeners(ctx, _arg_displayId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -14393,7 +14479,8 @@ func (s *WindowManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.ReplaceContentOnDisplay(ctx, _arg_displayId, _arg_sc)
+		var _result bool
+		_result, _err = s.Impl.ReplaceContentOnDisplay(ctx, _arg_displayId, _arg_sc)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -14573,7 +14660,9 @@ func (s *WindowManagerStub) OnTransaction(
 				_arg_callback = androidWindow.NewScreenRecordingCallbackProxy(_callbackBinder)
 			}
 		}
-		_result, _err := s.Impl.RegisterScreenRecordingCallback(ctx, _arg_callback)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.RegisterScreenRecordingCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -14605,7 +14694,8 @@ func (s *WindowManagerStub) OnTransaction(
 				_arg_callback = androidWindow.NewScreenRecordingCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.UnregisterScreenRecordingCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.UnregisterScreenRecordingCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -14636,7 +14726,8 @@ func (s *WindowManagerStub) OnTransaction(
 				_arg_listener = androidWindow.NewGlobalDragListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.SetGlobalDragListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.SetGlobalDragListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -14681,7 +14772,9 @@ func (s *WindowManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.TransferTouchGesture(ctx, _arg_transferFromToken, _arg_transferToToken)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.TransferTouchGesture(ctx, _arg_transferFromToken, _arg_transferToToken)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -14715,8 +14808,8 @@ type IWindowManagerServer interface {
 	StopViewServer(ctx context.Context) (bool, error)
 	IsViewServerRunning(ctx context.Context) (bool, error)
 	OpenSession(ctx context.Context, callback IWindowSessionCallback) (IWindowSession, error)
-	GetInitialDisplaySize(ctx context.Context, displayId int32, size *graphics.Point) error
-	GetBaseDisplaySize(ctx context.Context, displayId int32, size *graphics.Point) error
+	GetInitialDisplaySize(ctx context.Context, displayId int32) (graphics.Point, error)
+	GetBaseDisplaySize(ctx context.Context, displayId int32) (graphics.Point, error)
 	SetForcedDisplaySize(ctx context.Context, displayId int32, width int32, height int32) error
 	ClearForcedDisplaySize(ctx context.Context, displayId int32) error
 	GetInitialDisplayDensity(ctx context.Context, displayId int32) (int32, error)
@@ -14791,9 +14884,9 @@ type IWindowManagerServer interface {
 	RegisterPinnedTaskListener(ctx context.Context, displayId int32, listener IPinnedTaskListener) error
 	RequestAppKeyboardShortcuts(ctx context.Context, receiver os.IResultReceiver, deviceId int32) error
 	RequestImeKeyboardShortcuts(ctx context.Context, receiver os.IResultReceiver, deviceId int32) error
-	GetStableInsets(ctx context.Context, displayId int32, outInsets *graphics.Rect) error
+	GetStableInsets(ctx context.Context, displayId int32) (graphics.Rect, error)
 	RegisterShortcutKey(ctx context.Context, shortcutCode int64, keySubscriber policy.IShortcutService) error
-	CreateInputConsumer(ctx context.Context, token binder.IBinder, name string, displayId int32, inputChannel *InputChannel) error
+	CreateInputConsumer(ctx context.Context, token binder.IBinder, name string, displayId int32) (InputChannel, error)
 	DestroyInputConsumer(ctx context.Context, token binder.IBinder, displayId int32) (bool, error)
 	GetCurrentImeTouchRegion(ctx context.Context) (graphics.Region, error)
 	RegisterDisplayFoldListener(ctx context.Context, listener IDisplayFoldListener) error
@@ -14820,10 +14913,10 @@ type IWindowManagerServer interface {
 	SyncInputTransactions(ctx context.Context, waitForAnimations bool) error
 	IsLayerTracing(ctx context.Context) (bool, error)
 	SetLayerTracing(ctx context.Context, enabled bool) error
-	MirrorDisplay(ctx context.Context, displayId int32, outSurfaceControl *SurfaceControl) (bool, error)
+	MirrorDisplay(ctx context.Context, displayId int32) (bool, SurfaceControl, error)
 	SetDisplayWindowInsetsController(ctx context.Context, displayId int32, displayWindowInsetsController IDisplayWindowInsetsController) error
 	UpdateDisplayWindowRequestedVisibleTypes(ctx context.Context, displayId int32, requestedVisibleTypes int32) error
-	GetWindowInsets(ctx context.Context, displayId int32, token binder.IBinder, outInsetsState *InsetsState) (bool, error)
+	GetWindowInsets(ctx context.Context, displayId int32, token binder.IBinder) (bool, InsetsState, error)
 	GetPossibleDisplayInfo(ctx context.Context, displayId int32) ([]DisplayInfo, error)
 	ShowGlobalActions(ctx context.Context) error
 	SetLayerTracingFlags(ctx context.Context, flags int32) error
@@ -14852,7 +14945,7 @@ type IWindowManagerServer interface {
 	IsLetterboxBackgroundMultiColored(ctx context.Context) (bool, error)
 	CaptureDisplay(ctx context.Context, displayId int32, captureArgs *androidWindow.ScreenCaptureCaptureArgs, listener androidWindow.ScreenCaptureScreenCaptureListener) error
 	IsGlobalKey(ctx context.Context, keyCode int32) (bool, error)
-	AddToSurfaceSyncGroup(ctx context.Context, syncGroupToken binder.IBinder, parentSyncGroupMerge bool, completedListener androidWindow.ISurfaceSyncGroupCompletedListener, addToSurfaceSyncGroupResult *androidWindow.AddToSurfaceSyncGroupResult) (bool, error)
+	AddToSurfaceSyncGroup(ctx context.Context, syncGroupToken binder.IBinder, parentSyncGroupMerge bool, completedListener androidWindow.ISurfaceSyncGroupCompletedListener) (bool, androidWindow.AddToSurfaceSyncGroupResult, error)
 	MarkSurfaceSyncGroupReady(ctx context.Context, syncGroupToken binder.IBinder) error
 	NotifyScreenshotListeners(ctx context.Context, displayId int32) ([]contentTypes.ComponentName, error)
 	ReplaceContentOnDisplay(ctx context.Context, displayId int32, sc SurfaceControl) (bool, error)
@@ -14904,17 +14997,15 @@ func (w *windowManagerStubWrapper) OpenSession(
 func (w *windowManagerStubWrapper) GetInitialDisplaySize(
 	ctx context.Context,
 	displayId int32,
-	size *graphics.Point,
-) error {
-	return w.impl.GetInitialDisplaySize(ctx, displayId, size)
+) (graphics.Point, error) {
+	return w.impl.GetInitialDisplaySize(ctx, displayId)
 }
 
 func (w *windowManagerStubWrapper) GetBaseDisplaySize(
 	ctx context.Context,
 	displayId int32,
-	size *graphics.Point,
-) error {
-	return w.impl.GetBaseDisplaySize(ctx, displayId, size)
+) (graphics.Point, error) {
+	return w.impl.GetBaseDisplaySize(ctx, displayId)
 }
 
 func (w *windowManagerStubWrapper) SetForcedDisplaySize(
@@ -15463,9 +15554,8 @@ func (w *windowManagerStubWrapper) RequestImeKeyboardShortcuts(
 func (w *windowManagerStubWrapper) GetStableInsets(
 	ctx context.Context,
 	displayId int32,
-	outInsets *graphics.Rect,
-) error {
-	return w.impl.GetStableInsets(ctx, displayId, outInsets)
+) (graphics.Rect, error) {
+	return w.impl.GetStableInsets(ctx, displayId)
 }
 
 func (w *windowManagerStubWrapper) RegisterShortcutKey(
@@ -15481,9 +15571,8 @@ func (w *windowManagerStubWrapper) CreateInputConsumer(
 	token binder.IBinder,
 	name string,
 	displayId int32,
-	inputChannel *InputChannel,
-) error {
-	return w.impl.CreateInputConsumer(ctx, token, name, displayId, inputChannel)
+) (InputChannel, error) {
+	return w.impl.CreateInputConsumer(ctx, token, name, displayId)
 }
 
 func (w *windowManagerStubWrapper) DestroyInputConsumer(
@@ -15668,9 +15757,8 @@ func (w *windowManagerStubWrapper) SetLayerTracing(
 func (w *windowManagerStubWrapper) MirrorDisplay(
 	ctx context.Context,
 	displayId int32,
-	outSurfaceControl *SurfaceControl,
-) (bool, error) {
-	return w.impl.MirrorDisplay(ctx, displayId, outSurfaceControl)
+) (bool, SurfaceControl, error) {
+	return w.impl.MirrorDisplay(ctx, displayId)
 }
 
 func (w *windowManagerStubWrapper) SetDisplayWindowInsetsController(
@@ -15693,9 +15781,8 @@ func (w *windowManagerStubWrapper) GetWindowInsets(
 	ctx context.Context,
 	displayId int32,
 	token binder.IBinder,
-	outInsetsState *InsetsState,
-) (bool, error) {
-	return w.impl.GetWindowInsets(ctx, displayId, token, outInsetsState)
+) (bool, InsetsState, error) {
+	return w.impl.GetWindowInsets(ctx, displayId, token)
 }
 
 func (w *windowManagerStubWrapper) GetPossibleDisplayInfo(
@@ -15907,9 +15994,8 @@ func (w *windowManagerStubWrapper) AddToSurfaceSyncGroup(
 	syncGroupToken binder.IBinder,
 	parentSyncGroupMerge bool,
 	completedListener androidWindow.ISurfaceSyncGroupCompletedListener,
-	addToSurfaceSyncGroupResult *androidWindow.AddToSurfaceSyncGroupResult,
-) (bool, error) {
-	return w.impl.AddToSurfaceSyncGroup(ctx, syncGroupToken, parentSyncGroupMerge, completedListener, addToSurfaceSyncGroupResult)
+) (bool, androidWindow.AddToSurfaceSyncGroupResult, error) {
+	return w.impl.AddToSurfaceSyncGroup(ctx, syncGroupToken, parentSyncGroupMerge, completedListener)
 }
 
 func (w *windowManagerStubWrapper) MarkSurfaceSyncGroupReady(

@@ -330,10 +330,12 @@ func (s *BiometricSysuiReceiverStub) OnTransaction(
 		_err = s.Impl.OnDialogDismissed(ctx, _arg_reason, _arg_credentialAttestation)
 		return nil, _err
 	case TransactionIBiometricSysuiReceiverOnTryAgainPressed:
-		_err := s.Impl.OnTryAgainPressed(ctx)
+		var _err error
+		_err = s.Impl.OnTryAgainPressed(ctx)
 		return nil, _err
 	case TransactionIBiometricSysuiReceiverOnDeviceCredentialPressed:
-		_err := s.Impl.OnDeviceCredentialPressed(ctx)
+		var _err error
+		_err = s.Impl.OnDeviceCredentialPressed(ctx)
 		return nil, _err
 	case TransactionIBiometricSysuiReceiverOnSystemEvent:
 		_arg_event, _err := _data.ReadInt32()
@@ -350,7 +352,8 @@ func (s *BiometricSysuiReceiverStub) OnTransaction(
 		_err = s.Impl.OnDialogAnimatedIn(ctx, _arg_startFingerprintNow)
 		return nil, _err
 	case TransactionIBiometricSysuiReceiverOnStartFingerprintNow:
-		_err := s.Impl.OnStartFingerprintNow(ctx)
+		var _err error
+		_err = s.Impl.OnStartFingerprintNow(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

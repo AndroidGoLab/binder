@@ -573,7 +573,9 @@ func (s *SoundTriggerMiddlewareServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.ListModulesAsOriginator(ctx, _arg_identity)
+		var _result []SoundTriggerModuleDescriptor
+		var _err error
+		_result, _err = s.Impl.ListModulesAsOriginator(ctx, _arg_identity)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -617,7 +619,9 @@ func (s *SoundTriggerMiddlewareServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.ListModulesAsMiddleman(ctx, _arg_middlemanIdentity, _arg_originatorIdentity)
+		var _result []SoundTriggerModuleDescriptor
+		var _err error
+		_result, _err = s.Impl.ListModulesAsMiddleman(ctx, _arg_middlemanIdentity, _arg_originatorIdentity)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -663,7 +667,8 @@ func (s *SoundTriggerMiddlewareServiceStub) OnTransaction(
 				_arg_callback = NewSoundTriggerCallbackProxy(_callbackBinder)
 			}
 		}
-		_result, _err := s.Impl.AttachAsOriginator(ctx, _arg_handle, _arg_identity, _arg_callback)
+		var _result ISoundTriggerModule
+		_result, _err = s.Impl.AttachAsOriginator(ctx, _arg_handle, _arg_identity, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -729,7 +734,8 @@ func (s *SoundTriggerMiddlewareServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.AttachAsMiddleman(ctx, _arg_handle, _arg_middlemanIdentity, _arg_originatorIdentity, _arg_callback, _arg_isTrusted)
+		var _result ISoundTriggerModule
+		_result, _err = s.Impl.AttachAsMiddleman(ctx, _arg_handle, _arg_middlemanIdentity, _arg_originatorIdentity, _arg_callback, _arg_isTrusted)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -763,7 +769,8 @@ func (s *SoundTriggerMiddlewareServiceStub) OnTransaction(
 				_arg_injection = NewSoundTriggerInjectionProxy(_injectionBinder)
 			}
 		}
-		_err := s.Impl.AttachFakeHalInjection(ctx, _arg_injection)
+		var _err error
+		_err = s.Impl.AttachFakeHalInjection(ctx, _arg_injection)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

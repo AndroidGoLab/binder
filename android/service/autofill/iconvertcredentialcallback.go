@@ -193,7 +193,8 @@ func (s *ConvertCredentialCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnSuccess(ctx, _arg_convertCredentialResponse)
+		var _err error
+		_err = s.Impl.OnSuccess(ctx, _arg_convertCredentialResponse)
 		return nil, _err
 	case TransactionIConvertCredentialCallbackOnFailure:
 		_arg_message, _err := _data.ReadString16()

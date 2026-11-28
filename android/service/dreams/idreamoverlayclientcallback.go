@@ -151,7 +151,8 @@ func (s *DreamOverlayClientCallbackStub) OnTransaction(
 				_arg_client = NewDreamOverlayClientProxy(_clientBinder)
 			}
 		}
-		_err := s.Impl.OnDreamOverlayClient(ctx, _arg_client)
+		var _err error
+		_err = s.Impl.OnDreamOverlayClient(ctx, _arg_client)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

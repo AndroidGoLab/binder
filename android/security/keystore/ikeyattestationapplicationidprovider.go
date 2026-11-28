@@ -142,7 +142,8 @@ func (s *KeyAttestationApplicationIdProviderStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetKeyAttestationApplicationId(ctx, _arg_uid)
+		var _result KeyAttestationApplicationId
+		_result, _err = s.Impl.GetKeyAttestationApplicationId(ctx, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

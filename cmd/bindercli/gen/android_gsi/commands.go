@@ -1248,7 +1248,7 @@ func newCmdAndroidGsiIGsiService_GetAvbPublicKey() *cobra.Command {
 			svcProxy := gsi.NewGsiServiceProxy(svc)
 
 			var flagDst gsi.AvbPublicKey
-			result, err := svcProxy.GetAvbPublicKey(ctx, &flagDst)
+			result, flagDst, err := svcProxy.GetAvbPublicKey(ctx)
 			if err != nil {
 				return fmt.Errorf("android.gsi.IGsiService.GetAvbPublicKey: %w", err)
 			}
@@ -1559,7 +1559,7 @@ func newCmdAndroidGsiIImageService_MapImageDevice() *cobra.Command {
 			}
 
 			var flagMapping gsi.MappedImage
-			err = svcProxy.MapImageDevice(ctx, flagName, flagTimeout_ms, &flagMapping)
+			flagMapping, err = svcProxy.MapImageDevice(ctx, flagName, flagTimeout_ms)
 			if err != nil {
 				return fmt.Errorf("android.gsi.IImageService.MapImageDevice: %w", err)
 			}
@@ -1765,7 +1765,7 @@ func newCmdAndroidGsiIImageService_GetAvbPublicKey() *cobra.Command {
 			}
 
 			var flagDst gsi.AvbPublicKey
-			result, err := svcProxy.GetAvbPublicKey(ctx, flagName, &flagDst)
+			result, flagDst, err := svcProxy.GetAvbPublicKey(ctx, flagName)
 			if err != nil {
 				return fmt.Errorf("android.gsi.IImageService.GetAvbPublicKey: %w", err)
 			}

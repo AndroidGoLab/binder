@@ -121,7 +121,7 @@ type IModule interface {
 	OpenOutputStream(ctx context.Context, args IModuleOpenOutputStreamArguments) (IModuleOpenOutputStreamReturn, error)
 	GetSupportedPlaybackRateFactors(ctx context.Context) (IModuleSupportedPlaybackRateFactors, error)
 	SetAudioPatch(ctx context.Context, requested AudioPatch) (AudioPatch, error)
-	SetAudioPortConfig(ctx context.Context, requested common.AudioPortConfig, suggested *common.AudioPortConfig) (bool, error)
+	SetAudioPortConfig(ctx context.Context, requested common.AudioPortConfig) (bool, common.AudioPortConfig, error)
 	ResetAudioPatch(ctx context.Context, patchId int32) error
 	ResetAudioPortConfig(ctx context.Context, portConfigId int32) error
 	GetMasterMute(ctx context.Context) (bool, error)
@@ -1317,11 +1317,7 @@ func (p *ModuleProxy) SetAudioPatch(
 func (p *ModuleProxy) SetAudioPortConfig(
 	ctx context.Context,
 	requested common.AudioPortConfig,
-	suggested *common.AudioPortConfig,
-) (_result bool, _err error) {
-	if suggested == nil {
-		return _result, fmt.Errorf("%s: nil suggested destination", DescriptorIModule+"."+MethodIModuleSetAudioPortConfig)
-	}
+) (_result bool, _outSuggested common.AudioPortConfig, _err error) {
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1338,7 +1334,7 @@ func (p *ModuleProxy) SetAudioPortConfig(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := requested.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _result, _outSuggested, _err
 		}
 	} else {
 		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
@@ -1346,12 +1342,12 @@ func (p *ModuleProxy) SetAudioPortConfig(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIModule+"."+MethodIModuleSetAudioPortConfig, _di, _err)
+					return _result, _outSuggested, fmt.Errorf("%s: device parameter %d: %w", DescriptorIModule+"."+MethodIModuleSetAudioPortConfig, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := requested.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _result, _outSuggested, _err
 				}
 			case 1:
 			}
@@ -1360,7 +1356,7 @@ func (p *ModuleProxy) SetAudioPortConfig(
 
 	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIModule, MethodIModuleSetAudioPortConfig, TransactionIModuleSetAudioPortConfig)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIModule, MethodIModuleSetAudioPortConfig, _err)
+		return _result, _outSuggested, fmt.Errorf("resolving %s.%s: %w", DescriptorIModule, MethodIModuleSetAudioPortConfig, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
@@ -1373,29 +1369,29 @@ func (p *ModuleProxy) SetAudioPortConfig(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _result, _outSuggested, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIModule+"."+MethodIModuleSetAudioPortConfig)
+		return _result, _outSuggested, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIModule+"."+MethodIModuleSetAudioPortConfig)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _result, _outSuggested, _err
 	}
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
-		return _result, _err
+		return _result, _outSuggested, _err
 	}
 	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _result, _outSuggested, _err
 			}
 			if _nullInd != 0 {
-				if _err = (*suggested).UnmarshalParcel(_reply); _err != nil {
-					return _result, _err
+				if _err = _outSuggested.UnmarshalParcel(_reply); _err != nil {
+					return _result, _outSuggested, _err
 				}
 			}
 		}
@@ -1406,11 +1402,11 @@ func (p *ModuleProxy) SetAudioPortConfig(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _result, _err
+						return _result, _outSuggested, _err
 					}
 					if _nullInd != 0 {
-						if _err = (*suggested).UnmarshalParcel(_reply); _err != nil {
-							return _result, _err
+						if _err = _outSuggested.UnmarshalParcel(_reply); _err != nil {
+							return _result, _outSuggested, _err
 						}
 					}
 				}
@@ -1418,7 +1414,7 @@ func (p *ModuleProxy) SetAudioPortConfig(
 		}
 	}
 
-	return _result, nil
+	return _result, _outSuggested, nil
 }
 
 func (p *ModuleProxy) ResetAudioPatch(
@@ -2848,7 +2844,8 @@ func (s *ModuleStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetModuleDebug(ctx, _arg_debug)
+		var _err error
+		_err = s.Impl.SetModuleDebug(ctx, _arg_debug)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2857,7 +2854,9 @@ func (s *ModuleStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIModuleGetTelephony:
-		_result, _err := s.Impl.GetTelephony(ctx)
+		var _result ITelephony
+		var _err error
+		_result, _err = s.Impl.GetTelephony(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2881,7 +2880,9 @@ func (s *ModuleStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIModuleGetBluetooth:
-		_result, _err := s.Impl.GetBluetooth(ctx)
+		var _result IBluetooth
+		var _err error
+		_result, _err = s.Impl.GetBluetooth(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2905,7 +2906,9 @@ func (s *ModuleStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIModuleGetBluetoothA2dp:
-		_result, _err := s.Impl.GetBluetoothA2dp(ctx)
+		var _result IBluetoothA2dp
+		var _err error
+		_result, _err = s.Impl.GetBluetoothA2dp(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2929,7 +2932,9 @@ func (s *ModuleStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIModuleGetBluetoothLe:
-		_result, _err := s.Impl.GetBluetoothLe(ctx)
+		var _result IBluetoothLe
+		var _err error
+		_result, _err = s.Impl.GetBluetoothLe(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2965,7 +2970,9 @@ func (s *ModuleStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.ConnectExternalDevice(ctx, _arg_templateIdAndAdditionalData)
+		var _result common.AudioPort
+		var _err error
+		_result, _err = s.Impl.ConnectExternalDevice(ctx, _arg_templateIdAndAdditionalData)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2991,7 +2998,9 @@ func (s *ModuleStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIModuleGetAudioPatches:
-		_result, _err := s.Impl.GetAudioPatches(ctx)
+		var _result []AudioPatch
+		var _err error
+		_result, _err = s.Impl.GetAudioPatches(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3013,7 +3022,8 @@ func (s *ModuleStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAudioPort(ctx, _arg_portId)
+		var _result common.AudioPort
+		_result, _err = s.Impl.GetAudioPort(ctx, _arg_portId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3026,7 +3036,9 @@ func (s *ModuleStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIModuleGetAudioPortConfigs:
-		_result, _err := s.Impl.GetAudioPortConfigs(ctx)
+		var _result []common.AudioPortConfig
+		var _err error
+		_result, _err = s.Impl.GetAudioPortConfigs(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3044,7 +3056,9 @@ func (s *ModuleStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIModuleGetAudioPorts:
-		_result, _err := s.Impl.GetAudioPorts(ctx)
+		var _result []common.AudioPort
+		var _err error
+		_result, _err = s.Impl.GetAudioPorts(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3062,7 +3076,9 @@ func (s *ModuleStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIModuleGetAudioRoutes:
-		_result, _err := s.Impl.GetAudioRoutes(ctx)
+		var _result []AudioRoute
+		var _err error
+		_result, _err = s.Impl.GetAudioRoutes(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3084,7 +3100,8 @@ func (s *ModuleStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAudioRoutesForAudioPort(ctx, _arg_portId)
+		var _result []AudioRoute
+		_result, _err = s.Impl.GetAudioRoutesForAudioPort(ctx, _arg_portId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3114,7 +3131,9 @@ func (s *ModuleStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.OpenInputStream(ctx, _arg_args)
+		var _result IModuleOpenInputStreamReturn
+		var _err error
+		_result, _err = s.Impl.OpenInputStream(ctx, _arg_args)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3151,7 +3170,9 @@ func (s *ModuleStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.OpenOutputStream(ctx, _arg_args)
+		var _result IModuleOpenOutputStreamReturn
+		var _err error
+		_result, _err = s.Impl.OpenOutputStream(ctx, _arg_args)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3176,7 +3197,9 @@ func (s *ModuleStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIModuleGetSupportedPlaybackRateFactors:
-		_result, _err := s.Impl.GetSupportedPlaybackRateFactors(ctx)
+		var _result IModuleSupportedPlaybackRateFactors
+		var _err error
+		_result, _err = s.Impl.GetSupportedPlaybackRateFactors(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3201,7 +3224,9 @@ func (s *ModuleStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.SetAudioPatch(ctx, _arg_requested)
+		var _result AudioPatch
+		var _err error
+		_result, _err = s.Impl.SetAudioPatch(ctx, _arg_requested)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3226,8 +3251,10 @@ func (s *ModuleStub) OnTransaction(
 				}
 			}
 		}
+		var _result bool
 		var _arg_suggested common.AudioPortConfig
-		_result, _err := s.Impl.SetAudioPortConfig(ctx, _arg_requested, &_arg_suggested)
+		var _err error
+		_result, _arg_suggested, _err = s.Impl.SetAudioPortConfig(ctx, _arg_requested)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3267,7 +3294,9 @@ func (s *ModuleStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIModuleGetMasterMute:
-		_result, _err := s.Impl.GetMasterMute(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.GetMasterMute(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3290,7 +3319,9 @@ func (s *ModuleStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIModuleGetMasterVolume:
-		_result, _err := s.Impl.GetMasterVolume(ctx)
+		var _result float32
+		var _err error
+		_result, _err = s.Impl.GetMasterVolume(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3313,7 +3344,9 @@ func (s *ModuleStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIModuleGetMicMute:
-		_result, _err := s.Impl.GetMicMute(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.GetMicMute(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3336,7 +3369,9 @@ func (s *ModuleStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIModuleGetMicrophones:
-		_result, _err := s.Impl.GetMicrophones(ctx)
+		var _result []common.MicrophoneInfo
+		var _err error
+		_result, _err = s.Impl.GetMicrophones(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3395,7 +3430,9 @@ func (s *ModuleStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIModuleGetSoundDose:
-		_result, _err := s.Impl.GetSoundDose(ctx)
+		var _result sounddose.ISoundDose
+		var _err error
+		_result, _err = s.Impl.GetSoundDose(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3419,7 +3456,9 @@ func (s *ModuleStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIModuleGenerateHwAvSyncId:
-		_result, _err := s.Impl.GenerateHwAvSyncId(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GenerateHwAvSyncId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3448,7 +3487,9 @@ func (s *ModuleStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetVendorParameters(ctx, _arg_ids)
+		var _result []VendorParameter
+		var _err error
+		_result, _err = s.Impl.GetVendorParameters(ctx, _arg_ids)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3578,7 +3619,8 @@ func (s *ModuleStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_mmapPolicyType := common.AudioMMapPolicyType(_raw_mmapPolicyType)
-		_result, _err := s.Impl.GetMmapPolicyInfos(ctx, _arg_mmapPolicyType)
+		var _result []common.AudioMMapPolicyInfo
+		_result, _err = s.Impl.GetMmapPolicyInfos(ctx, _arg_mmapPolicyType)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3596,7 +3638,9 @@ func (s *ModuleStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIModuleSupportsVariableLatency:
-		_result, _err := s.Impl.SupportsVariableLatency(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.SupportsVariableLatency(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3606,7 +3650,9 @@ func (s *ModuleStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIModuleGetAAudioMixerBurstCount:
-		_result, _err := s.Impl.GetAAudioMixerBurstCount(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetAAudioMixerBurstCount(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3616,7 +3662,9 @@ func (s *ModuleStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIModuleGetAAudioHardwareBurstMinUsec:
-		_result, _err := s.Impl.GetAAudioHardwareBurstMinUsec(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetAAudioHardwareBurstMinUsec(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3664,7 +3712,7 @@ type IModuleServer interface {
 	OpenOutputStream(ctx context.Context, args IModuleOpenOutputStreamArguments) (IModuleOpenOutputStreamReturn, error)
 	GetSupportedPlaybackRateFactors(ctx context.Context) (IModuleSupportedPlaybackRateFactors, error)
 	SetAudioPatch(ctx context.Context, requested AudioPatch) (AudioPatch, error)
-	SetAudioPortConfig(ctx context.Context, requested common.AudioPortConfig, suggested *common.AudioPortConfig) (bool, error)
+	SetAudioPortConfig(ctx context.Context, requested common.AudioPortConfig) (bool, common.AudioPortConfig, error)
 	ResetAudioPatch(ctx context.Context, patchId int32) error
 	ResetAudioPortConfig(ctx context.Context, portConfigId int32) error
 	GetMasterMute(ctx context.Context) (bool, error)
@@ -3812,9 +3860,8 @@ func (w *moduleStubWrapper) SetAudioPatch(
 func (w *moduleStubWrapper) SetAudioPortConfig(
 	ctx context.Context,
 	requested common.AudioPortConfig,
-	suggested *common.AudioPortConfig,
-) (bool, error) {
-	return w.impl.SetAudioPortConfig(ctx, requested, suggested)
+) (bool, common.AudioPortConfig, error) {
+	return w.impl.SetAudioPortConfig(ctx, requested)
 }
 
 func (w *moduleStubWrapper) ResetAudioPatch(

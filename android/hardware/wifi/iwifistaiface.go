@@ -2254,7 +2254,9 @@ func (s *WifiStaIfaceStub) OnTransaction(
 
 	switch code {
 	case TransactionIWifiStaIfaceGetName:
-		_result, _err := s.Impl.GetName(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetName(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2276,7 +2278,8 @@ func (s *WifiStaIfaceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ConfigureRoaming(ctx, _arg_config)
+		var _err error
+		_err = s.Impl.ConfigureRoaming(ctx, _arg_config)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2285,7 +2288,8 @@ func (s *WifiStaIfaceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWifiStaIfaceDisableLinkLayerStatsCollection:
-		_err := s.Impl.DisableLinkLayerStatsCollection(ctx)
+		var _err error
+		_err = s.Impl.DisableLinkLayerStatsCollection(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2320,7 +2324,9 @@ func (s *WifiStaIfaceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWifiStaIfaceGetApfPacketFilterCapabilities:
-		_result, _err := s.Impl.GetApfPacketFilterCapabilities(ctx)
+		var _result StaApfPacketFilterCapabilities
+		var _err error
+		_result, _err = s.Impl.GetApfPacketFilterCapabilities(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2333,7 +2339,9 @@ func (s *WifiStaIfaceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWifiStaIfaceGetBackgroundScanCapabilities:
-		_result, _err := s.Impl.GetBackgroundScanCapabilities(ctx)
+		var _result StaBackgroundScanCapabilities
+		var _err error
+		_result, _err = s.Impl.GetBackgroundScanCapabilities(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2346,7 +2354,9 @@ func (s *WifiStaIfaceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWifiStaIfaceGetFeatureSet:
-		_result, _err := s.Impl.GetFeatureSet(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetFeatureSet(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2356,7 +2366,9 @@ func (s *WifiStaIfaceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIWifiStaIfaceGetDebugRxPacketFates:
-		_result, _err := s.Impl.GetDebugRxPacketFates(ctx)
+		var _result []WifiDebugRxPacketFateReport
+		var _err error
+		_result, _err = s.Impl.GetDebugRxPacketFates(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2374,7 +2386,9 @@ func (s *WifiStaIfaceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWifiStaIfaceGetDebugTxPacketFates:
-		_result, _err := s.Impl.GetDebugTxPacketFates(ctx)
+		var _result []WifiDebugTxPacketFateReport
+		var _err error
+		_result, _err = s.Impl.GetDebugTxPacketFates(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2392,7 +2406,9 @@ func (s *WifiStaIfaceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWifiStaIfaceGetFactoryMacAddress:
-		_result, _err := s.Impl.GetFactoryMacAddress(ctx)
+		var _result []byte
+		var _err error
+		_result, _err = s.Impl.GetFactoryMacAddress(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2406,7 +2422,9 @@ func (s *WifiStaIfaceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWifiStaIfaceGetLinkLayerStats:
-		_result, _err := s.Impl.GetLinkLayerStats(ctx)
+		var _result StaLinkLayerStats
+		var _err error
+		_result, _err = s.Impl.GetLinkLayerStats(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2419,7 +2437,9 @@ func (s *WifiStaIfaceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWifiStaIfaceGetRoamingCapabilities:
-		_result, _err := s.Impl.GetRoamingCapabilities(ctx)
+		var _result StaRoamingCapabilities
+		var _err error
+		_result, _err = s.Impl.GetRoamingCapabilities(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2440,7 +2460,8 @@ func (s *WifiStaIfaceStub) OnTransaction(
 			}
 			_arg_program = _bytes
 		}
-		_err := s.Impl.InstallApfPacketFilter(ctx, _arg_program)
+		var _err error
+		_err = s.Impl.InstallApfPacketFilter(ctx, _arg_program)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2449,7 +2470,9 @@ func (s *WifiStaIfaceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWifiStaIfaceReadApfPacketFilterData:
-		_result, _err := s.Impl.ReadApfPacketFilterData(ctx)
+		var _result []byte
+		var _err error
+		_result, _err = s.Impl.ReadApfPacketFilterData(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2473,7 +2496,8 @@ func (s *WifiStaIfaceStub) OnTransaction(
 				_arg_callback = NewWifiStaIfaceEventCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.RegisterEventCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.RegisterEventCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2502,7 +2526,8 @@ func (s *WifiStaIfaceStub) OnTransaction(
 			}
 			_arg_mac = _bytes
 		}
-		_err := s.Impl.SetMacAddress(ctx, _arg_mac)
+		var _err error
+		_err = s.Impl.SetMacAddress(ctx, _arg_mac)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2563,7 +2588,8 @@ func (s *WifiStaIfaceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWifiStaIfaceStartDebugPacketFateMonitoring:
-		_err := s.Impl.StartDebugPacketFateMonitoring(ctx)
+		var _err error
+		_err = s.Impl.StartDebugPacketFateMonitoring(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2691,7 +2717,9 @@ func (s *WifiStaIfaceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWifiStaIfaceGetCachedScanData:
-		_result, _err := s.Impl.GetCachedScanData(ctx)
+		var _result CachedScanData
+		var _err error
+		_result, _err = s.Impl.GetCachedScanData(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2704,7 +2732,9 @@ func (s *WifiStaIfaceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWifiStaIfaceTwtGetCapabilities:
-		_result, _err := s.Impl.TwtGetCapabilities(ctx)
+		var _result TwtCapabilities
+		var _err error
+		_result, _err = s.Impl.TwtGetCapabilities(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

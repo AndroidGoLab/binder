@@ -143,7 +143,8 @@ func (s *AttachEmbeddedWindowCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnEmbeddedWindowAttached(ctx, _arg_surfacePackage)
+		var _err error
+		_err = s.Impl.OnEmbeddedWindowAttached(ctx, _arg_surfacePackage)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

@@ -157,7 +157,8 @@ func (s *ConditionListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnConditionsReceived(ctx, _arg_conditions)
+		var _err error
+		_err = s.Impl.OnConditionsReceived(ctx, _arg_conditions)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

@@ -74,8 +74,7 @@ func main() {
 	}
 
 	for _, q := range queries {
-		var prop genOs.BatteryProperty
-		status, err := proxy.GetProperty(ctx, q.id, &prop)
+		status, prop, err := proxy.GetProperty(ctx, q.id)
 		if err != nil {
 			fmt.Fprintf(os.Stderr, "GetProperty(%s): %v\n", q.name, err)
 			continue

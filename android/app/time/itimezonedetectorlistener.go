@@ -92,7 +92,8 @@ func (s *TimeZoneDetectorListenerStub) OnTransaction(
 
 	switch code {
 	case TransactionITimeZoneDetectorListenerOnChange:
-		_err := s.Impl.OnChange(ctx)
+		var _err error
+		_err = s.Impl.OnChange(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

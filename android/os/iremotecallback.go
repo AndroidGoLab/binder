@@ -136,7 +136,8 @@ func (s *RemoteCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SendResult(ctx, _arg_data)
+		var _err error
+		_err = s.Impl.SendResult(ctx, _arg_data)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

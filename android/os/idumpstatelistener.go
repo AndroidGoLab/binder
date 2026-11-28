@@ -337,7 +337,8 @@ func (s *DumpstateListenerStub) OnTransaction(
 		_err = s.Impl.OnScreenshotTaken(ctx, _arg_success)
 		return nil, _err
 	case TransactionIDumpstateListenerOnUiIntensiveBugreportDumpsFinished:
-		_err := s.Impl.OnUiIntensiveBugreportDumpsFinished(ctx)
+		var _err error
+		_err = s.Impl.OnUiIntensiveBugreportDumpsFinished(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

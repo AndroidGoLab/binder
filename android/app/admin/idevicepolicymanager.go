@@ -932,7 +932,7 @@ type IDevicePolicyManager interface {
 	InstallKeyPair(ctx context.Context, who content.ComponentName, callerPackage string, privKeyBuffer []byte, certBuffer []byte, certChainBuffer []byte, alias string, requestAccess bool, isUserSelectable bool) (bool, error)
 	RemoveKeyPair(ctx context.Context, who content.ComponentName, callerPackage string, alias string) (bool, error)
 	HasKeyPair(ctx context.Context, callerPackage string, alias string) (bool, error)
-	GenerateKeyPair(ctx context.Context, who content.ComponentName, callerPackage string, algorithm string, keySpec keystore.ParcelableKeyGenParameterSpec, idAttestationFlags int32, attestationChain *keymaster.KeymasterCertificateChain) (bool, error)
+	GenerateKeyPair(ctx context.Context, who content.ComponentName, callerPackage string, algorithm string, keySpec keystore.ParcelableKeyGenParameterSpec, idAttestationFlags int32) (bool, keymaster.KeymasterCertificateChain, error)
 	SetKeyPairCertificate(ctx context.Context, who content.ComponentName, callerPackage string, alias string, certBuffer []byte, certChainBuffer []byte, isUserSelectable bool) (bool, error)
 	ChoosePrivateKeyAlias(ctx context.Context, uid int32, uri net.Uri, alias string, aliasCallback binder.IBinder) error
 	SetDelegatedScopes(ctx context.Context, who content.ComponentName, delegatePackage string, scopes []string) error
@@ -9140,11 +9140,7 @@ func (p *DevicePolicyManagerProxy) GenerateKeyPair(
 	algorithm string,
 	keySpec keystore.ParcelableKeyGenParameterSpec,
 	idAttestationFlags int32,
-	attestationChain *keymaster.KeymasterCertificateChain,
-) (_result bool, _err error) {
-	if attestationChain == nil {
-		return _result, fmt.Errorf("%s: nil attestationChain destination", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGenerateKeyPair)
-	}
+) (_result bool, _outAttestationChain keymaster.KeymasterCertificateChain, _err error) {
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -9165,13 +9161,13 @@ func (p *DevicePolicyManagerProxy) GenerateKeyPair(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _result, _outAttestationChain, _err
 		}
 		_data.WriteString16(callerPackage)
 		_data.WriteString16(algorithm)
 		_data.WriteInt32(1)
 		if _err := keySpec.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _result, _outAttestationChain, _err
 		}
 		_data.WriteInt32(idAttestationFlags)
 	} else {
@@ -9180,12 +9176,12 @@ func (p *DevicePolicyManagerProxy) GenerateKeyPair(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGenerateKeyPair, _di, _err)
+					return _result, _outAttestationChain, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGenerateKeyPair, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _result, _outAttestationChain, _err
 				}
 			case 1:
 				_data.WriteString16(callerPackage)
@@ -9194,7 +9190,7 @@ func (p *DevicePolicyManagerProxy) GenerateKeyPair(
 			case 3:
 				_data.WriteInt32(1)
 				if _err := keySpec.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _result, _outAttestationChain, _err
 				}
 			case 4:
 				_data.WriteInt32(idAttestationFlags)
@@ -9205,7 +9201,7 @@ func (p *DevicePolicyManagerProxy) GenerateKeyPair(
 
 	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGenerateKeyPair)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGenerateKeyPair, _err)
+		return _result, _outAttestationChain, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGenerateKeyPair, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
@@ -9218,29 +9214,29 @@ func (p *DevicePolicyManagerProxy) GenerateKeyPair(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _result, _outAttestationChain, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGenerateKeyPair)
+		return _result, _outAttestationChain, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGenerateKeyPair)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _result, _outAttestationChain, _err
 	}
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
-		return _result, _err
+		return _result, _outAttestationChain, _err
 	}
 	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _result, _outAttestationChain, _err
 			}
 			if _nullInd != 0 {
-				if _err = (*attestationChain).UnmarshalParcel(_reply); _err != nil {
-					return _result, _err
+				if _err = _outAttestationChain.UnmarshalParcel(_reply); _err != nil {
+					return _result, _outAttestationChain, _err
 				}
 			}
 		}
@@ -9251,11 +9247,11 @@ func (p *DevicePolicyManagerProxy) GenerateKeyPair(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _result, _err
+						return _result, _outAttestationChain, _err
 					}
 					if _nullInd != 0 {
-						if _err = (*attestationChain).UnmarshalParcel(_reply); _err != nil {
-							return _result, _err
+						if _err = _outAttestationChain.UnmarshalParcel(_reply); _err != nil {
+							return _result, _outAttestationChain, _err
 						}
 					}
 				}
@@ -9263,7 +9259,7 @@ func (p *DevicePolicyManagerProxy) GenerateKeyPair(
 		}
 	}
 
-	return _result, nil
+	return _result, _outAttestationChain, nil
 }
 
 func (p *DevicePolicyManagerProxy) SetKeyPairCertificate(
@@ -30572,7 +30568,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetPasswordQuality(ctx, _arg_who, _arg_parent)
+		var _result int32
+		_result, _err = s.Impl.GetPasswordQuality(ctx, _arg_who, _arg_parent)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -30630,7 +30627,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetPasswordMinimumLength(ctx, _arg_who, _arg_parent)
+		var _result int32
+		_result, _err = s.Impl.GetPasswordMinimumLength(ctx, _arg_who, _arg_parent)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -30688,7 +30686,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetPasswordMinimumUpperCase(ctx, _arg_who, _arg_parent)
+		var _result int32
+		_result, _err = s.Impl.GetPasswordMinimumUpperCase(ctx, _arg_who, _arg_parent)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -30746,7 +30745,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetPasswordMinimumLowerCase(ctx, _arg_who, _arg_parent)
+		var _result int32
+		_result, _err = s.Impl.GetPasswordMinimumLowerCase(ctx, _arg_who, _arg_parent)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -30804,7 +30804,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetPasswordMinimumLetters(ctx, _arg_who, _arg_parent)
+		var _result int32
+		_result, _err = s.Impl.GetPasswordMinimumLetters(ctx, _arg_who, _arg_parent)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -30862,7 +30863,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetPasswordMinimumNumeric(ctx, _arg_who, _arg_parent)
+		var _result int32
+		_result, _err = s.Impl.GetPasswordMinimumNumeric(ctx, _arg_who, _arg_parent)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -30920,7 +30922,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetPasswordMinimumSymbols(ctx, _arg_who, _arg_parent)
+		var _result int32
+		_result, _err = s.Impl.GetPasswordMinimumSymbols(ctx, _arg_who, _arg_parent)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -30978,7 +30981,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetPasswordMinimumNonLetter(ctx, _arg_who, _arg_parent)
+		var _result int32
+		_result, _err = s.Impl.GetPasswordMinimumNonLetter(ctx, _arg_who, _arg_parent)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -30995,7 +30999,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetPasswordMinimumMetrics(ctx, _arg_deviceWideOnly)
+		var _result PasswordMetrics
+		_result, _err = s.Impl.GetPasswordMinimumMetrics(ctx, _arg_deviceWideOnly)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -31056,7 +31061,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetPasswordHistoryLength(ctx, _arg_who, _arg_parent)
+		var _result int32
+		_result, _err = s.Impl.GetPasswordHistoryLength(ctx, _arg_who, _arg_parent)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -31118,7 +31124,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetPasswordExpirationTimeout(ctx, _arg_who, _arg_parent)
+		var _result int64
+		_result, _err = s.Impl.GetPasswordExpirationTimeout(ctx, _arg_who, _arg_parent)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -31147,7 +31154,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetPasswordExpiration(ctx, _arg_who, _arg_parent)
+		var _result int64
+		_result, _err = s.Impl.GetPasswordExpiration(ctx, _arg_who, _arg_parent)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -31168,7 +31176,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsActivePasswordSufficient(ctx, _arg_callerPackageName, _arg_parent)
+		var _result bool
+		_result, _err = s.Impl.IsActivePasswordSufficient(ctx, _arg_callerPackageName, _arg_parent)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -31178,7 +31187,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerIsActivePasswordSufficientForDeviceRequirement:
-		_result, _err := s.Impl.IsActivePasswordSufficientForDeviceRequirement(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsActivePasswordSufficientForDeviceRequirement(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -31195,7 +31206,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsPasswordSufficientAfterProfileUnification(ctx, _arg_profileUser)
+		var _result bool
+		_result, _err = s.Impl.IsPasswordSufficientAfterProfileUnification(ctx, _arg_profileUser)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -31209,7 +31221,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetPasswordComplexity(ctx, _arg_parent)
+		var _result int32
+		_result, _err = s.Impl.GetPasswordComplexity(ctx, _arg_parent)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -31248,7 +31261,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetRequiredPasswordComplexity(ctx, _arg_callerPackageName, _arg_parent)
+		var _result int32
+		_result, _err = s.Impl.GetRequiredPasswordComplexity(ctx, _arg_callerPackageName, _arg_parent)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -31265,7 +31279,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAggregatedPasswordComplexityForUser(ctx, _arg_deviceWideOnly)
+		var _result int32
+		_result, _err = s.Impl.GetAggregatedPasswordComplexityForUser(ctx, _arg_deviceWideOnly)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -31287,7 +31302,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.IsUsingUnifiedPassword(ctx, _arg_admin)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsUsingUnifiedPassword(ctx, _arg_admin)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -31308,7 +31325,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetCurrentFailedPasswordAttempts(ctx, _arg_callerPackageName, _arg_parent)
+		var _result int32
+		_result, _err = s.Impl.GetCurrentFailedPasswordAttempts(ctx, _arg_callerPackageName, _arg_parent)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -31325,7 +31343,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetProfileWithMinimumFailedPasswordsForWipe(ctx, _arg_parent)
+		var _result int32
+		_result, _err = s.Impl.GetProfileWithMinimumFailedPasswordsForWipe(ctx, _arg_parent)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -31387,7 +31406,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetMaximumFailedPasswordsForWipe(ctx, _arg_admin, _arg_parent)
+		var _result int32
+		_result, _err = s.Impl.GetMaximumFailedPasswordsForWipe(ctx, _arg_admin, _arg_parent)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -31405,7 +31425,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ResetPassword(ctx, _arg_password, _arg_flags)
+		var _result bool
+		_result, _err = s.Impl.ResetPassword(ctx, _arg_password, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -31467,7 +31488,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetMaximumTimeToLock(ctx, _arg_who, _arg_parent)
+		var _result int64
+		_result, _err = s.Impl.GetMaximumTimeToLock(ctx, _arg_who, _arg_parent)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -31529,7 +31551,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetRequiredStrongAuthTimeout(ctx, _arg_who, _arg_parent)
+		var _result int64
+		_result, _err = s.Impl.GetRequiredStrongAuthTimeout(ctx, _arg_who, _arg_parent)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -31638,7 +31661,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetFactoryResetProtectionPolicy(ctx, _arg_who)
+		var _result FactoryResetProtectionPolicy
+		var _err error
+		_result, _err = s.Impl.GetFactoryResetProtectionPolicy(ctx, _arg_who)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -31651,7 +31676,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDevicePolicyManagerIsFactoryResetProtectionPolicySupported:
-		_result, _err := s.Impl.IsFactoryResetProtectionPolicySupported(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsFactoryResetProtectionPolicySupported(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -31673,7 +31700,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SendLostModeLocationUpdate(ctx, _arg_future)
+		var _err error
+		_err = s.Impl.SendLostModeLocationUpdate(ctx, _arg_future)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -31702,7 +31730,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetGlobalProxy(ctx, _arg_admin, _arg_proxySpec, _arg_exclusionList)
+		var _result content.ComponentName
+		_result, _err = s.Impl.SetGlobalProxy(ctx, _arg_admin, _arg_proxySpec, _arg_exclusionList)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -31718,7 +31747,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetGlobalProxyAdmin(ctx)
+		var _result content.ComponentName
+		var _err error
+		_result, _err = s.Impl.GetGlobalProxyAdmin(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -31753,7 +31784,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 				return nil, fmt.Errorf("android.net.ProxyInfo _arg_proxyInfo: %w", parcel.ErrIncompleteCodec)
 			}
 		}
-		_err := s.Impl.SetRecommendedGlobalProxy(ctx, _arg_admin, _arg_proxyInfo)
+		var _err error
+		_err = s.Impl.SetRecommendedGlobalProxy(ctx, _arg_admin, _arg_proxyInfo)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -31790,7 +31822,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetStorageEncryption(ctx, _arg_who, _arg_encrypt)
+		var _result int32
+		_result, _err = s.Impl.SetStorageEncryption(ctx, _arg_who, _arg_encrypt)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -31815,7 +31848,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetStorageEncryption(ctx, _arg_who)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.GetStorageEncryption(ctx, _arg_who)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -31832,7 +31867,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetStorageEncryptionStatus(ctx, _arg_callerPackage)
+		var _result int32
+		_result, _err = s.Impl.GetStorageEncryptionStatus(ctx, _arg_callerPackage)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -31854,7 +31890,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.RequestBugreport(ctx, _arg_who)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.RequestBugreport(ctx, _arg_who)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -31920,7 +31958,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetCameraDisabled(ctx, _arg_who, _arg_callerPackageName, _arg_parent)
+		var _result bool
+		_result, _err = s.Impl.GetCameraDisabled(ctx, _arg_who, _arg_callerPackageName, _arg_parent)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -31982,7 +32021,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetScreenCaptureDisabled(ctx, _arg_who, _arg_parent)
+		var _result bool
+		_result, _err = s.Impl.GetScreenCaptureDisabled(ctx, _arg_who, _arg_parent)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -32008,7 +32048,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetNearbyNotificationStreamingPolicy(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetNearbyNotificationStreamingPolicy(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -32034,7 +32076,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetNearbyAppStreamingPolicy(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetNearbyAppStreamingPolicy(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -32096,7 +32140,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetKeyguardDisabledFeatures(ctx, _arg_who, _arg_parent)
+		var _result int32
+		_result, _err = s.Impl.GetKeyguardDisabledFeatures(ctx, _arg_who, _arg_parent)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -32149,7 +32194,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsAdminActive(ctx, _arg_policyReceiver)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsAdminActive(ctx, _arg_policyReceiver)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -32162,7 +32209,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetActiveAdmins(ctx)
+		var _result []content.ComponentName
+		var _err error
+		_result, _err = s.Impl.GetActiveAdmins(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -32189,7 +32238,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.PackageHasActiveAdmins(ctx, _arg_packageName)
+		var _result bool
+		_result, _err = s.Impl.PackageHasActiveAdmins(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -32226,7 +32276,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.GetRemoveWarning(ctx, _arg_policyReceiver, _arg_result)
+		var _err error
+		_err = s.Impl.GetRemoveWarning(ctx, _arg_policyReceiver, _arg_result)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -32262,7 +32313,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.RemoveActiveAdmin(ctx, _arg_policyReceiver)
+		var _err error
+		_err = s.Impl.RemoveActiveAdmin(ctx, _arg_policyReceiver)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -32286,7 +32338,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.ForceRemoveActiveAdmin(ctx, _arg_policyReceiver)
+		var _err error
+		_err = s.Impl.ForceRemoveActiveAdmin(ctx, _arg_policyReceiver)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -32314,7 +32367,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.HasGrantedPolicy(ctx, _arg_policyReceiver, _arg_usesPolicy)
+		var _result bool
+		_result, _err = s.Impl.HasGrantedPolicy(ctx, _arg_policyReceiver, _arg_usesPolicy)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -32339,7 +32393,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.ReportPasswordChanged(ctx, _arg_metrics)
+		var _err error
+		_err = s.Impl.ReportPasswordChanged(ctx, _arg_metrics)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -32367,7 +32422,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.ReportSuccessfulPasswordAttempt(ctx)
+		var _err error
+		_err = s.Impl.ReportSuccessfulPasswordAttempt(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -32379,7 +32435,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.ReportFailedBiometricAttempt(ctx)
+		var _err error
+		_err = s.Impl.ReportFailedBiometricAttempt(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -32391,7 +32448,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.ReportSuccessfulBiometricAttempt(ctx)
+		var _err error
+		_err = s.Impl.ReportSuccessfulBiometricAttempt(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -32403,7 +32461,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.ReportKeyguardDismissed(ctx)
+		var _err error
+		_err = s.Impl.ReportKeyguardDismissed(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -32415,7 +32474,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.ReportKeyguardSecured(ctx)
+		var _err error
+		_err = s.Impl.ReportKeyguardSecured(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -32443,7 +32503,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetDeviceOwner(ctx, _arg_who, _arg_setProfileOwnerOnCurrentUserIfNecessary)
+		var _result bool
+		_result, _err = s.Impl.SetDeviceOwner(ctx, _arg_who, _arg_setProfileOwnerOnCurrentUserIfNecessary)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -32457,7 +32518,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetDeviceOwnerComponent(ctx, _arg_callingUserOnly)
+		var _result content.ComponentName
+		_result, _err = s.Impl.GetDeviceOwnerComponent(ctx, _arg_callingUserOnly)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -32473,7 +32535,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetDeviceOwnerComponentOnUser(ctx)
+		var _result content.ComponentName
+		var _err error
+		_result, _err = s.Impl.GetDeviceOwnerComponentOnUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -32486,7 +32550,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDevicePolicyManagerHasDeviceOwner:
-		_result, _err := s.Impl.HasDeviceOwner(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.HasDeviceOwner(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -32496,7 +32562,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetDeviceOwnerName:
-		_result, _err := s.Impl.GetDeviceOwnerName(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetDeviceOwnerName(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -32519,7 +32587,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetDeviceOwnerUserId:
-		_result, _err := s.Impl.GetDeviceOwnerUserId(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetDeviceOwnerUserId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -32544,7 +32614,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetProfileOwner(ctx, _arg_who)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.SetProfileOwner(ctx, _arg_who)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -32557,7 +32629,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetProfileOwnerAsUser(ctx)
+		var _result content.ComponentName
+		var _err error
+		_result, _err = s.Impl.GetProfileOwnerAsUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -32582,7 +32656,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetProfileOwnerOrDeviceOwnerSupervisionComponent(ctx, _arg_userHandle)
+		var _result content.ComponentName
+		var _err error
+		_result, _err = s.Impl.GetProfileOwnerOrDeviceOwnerSupervisionComponent(ctx, _arg_userHandle)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -32607,7 +32683,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.IsSupervisionComponent(ctx, _arg_who)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsSupervisionComponent(ctx, _arg_who)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -32620,7 +32698,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetProfileOwnerName(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetProfileOwnerName(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -32642,7 +32722,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetProfileEnabled(ctx, _arg_who)
+		var _err error
+		_err = s.Impl.SetProfileEnabled(ctx, _arg_who)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -32688,7 +32769,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ClearProfileOwner(ctx, _arg_who)
+		var _err error
+		_err = s.Impl.ClearProfileOwner(ctx, _arg_who)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -32697,7 +32779,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerHasUserSetupCompleted:
-		_result, _err := s.Impl.HasUserSetupCompleted(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.HasUserSetupCompleted(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -32707,7 +32791,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerIsOrganizationOwnedDeviceWithManagedProfile:
-		_result, _err := s.Impl.IsOrganizationOwnedDeviceWithManagedProfile(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsOrganizationOwnedDeviceWithManagedProfile(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -32729,7 +32815,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CheckDeviceIdentifierAccess(ctx, _arg_packageName, _arg_pid, _arg_uid)
+		var _result bool
+		_result, _err = s.Impl.CheckDeviceIdentifierAccess(ctx, _arg_packageName, _arg_pid, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -32776,7 +32863,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetDeviceOwnerLockScreenInfo:
-		_result, _err := s.Impl.GetDeviceOwnerLockScreenInfo(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetDeviceOwnerLockScreenInfo(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -32837,7 +32926,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetPackagesSuspended(ctx, _arg_admin, _arg_callerPackage, _arg_packageNames, _arg_suspended)
+		var _result []string
+		_result, _err = s.Impl.SetPackagesSuspended(ctx, _arg_admin, _arg_callerPackage, _arg_packageNames, _arg_suspended)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -32874,7 +32964,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsPackageSuspended(ctx, _arg_admin, _arg_callerPackage, _arg_packageName)
+		var _result bool
+		_result, _err = s.Impl.IsPackageSuspended(ctx, _arg_admin, _arg_callerPackage, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -32884,7 +32975,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerListPolicyExemptApps:
-		_result, _err := s.Impl.ListPolicyExemptApps(ctx)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.ListPolicyExemptApps(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -32925,7 +33018,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 			}
 			_arg_certBuffer = _bytes
 		}
-		_result, _err := s.Impl.InstallCaCert(ctx, _arg_admin, _arg_callerPackage, _arg_certBuffer)
+		var _result bool
+		_result, _err = s.Impl.InstallCaCert(ctx, _arg_admin, _arg_callerPackage, _arg_certBuffer)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -33015,7 +33109,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ApproveCaCert(ctx, _arg_alias, _arg_approval)
+		var _result bool
+		_result, _err = s.Impl.ApproveCaCert(ctx, _arg_alias, _arg_approval)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -33032,7 +33127,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsCaCertApproved(ctx, _arg_alias)
+		var _result bool
+		_result, _err = s.Impl.IsCaCertApproved(ctx, _arg_alias)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -33094,7 +33190,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.InstallKeyPair(ctx, _arg_who, _arg_callerPackage, _arg_privKeyBuffer, _arg_certBuffer, _arg_certChainBuffer, _arg_alias, _arg_requestAccess, _arg_isUserSelectable)
+		var _result bool
+		_result, _err = s.Impl.InstallKeyPair(ctx, _arg_who, _arg_callerPackage, _arg_privKeyBuffer, _arg_certBuffer, _arg_certChainBuffer, _arg_alias, _arg_requestAccess, _arg_isUserSelectable)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -33124,7 +33221,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.RemoveKeyPair(ctx, _arg_who, _arg_callerPackage, _arg_alias)
+		var _result bool
+		_result, _err = s.Impl.RemoveKeyPair(ctx, _arg_who, _arg_callerPackage, _arg_alias)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -33142,7 +33240,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.HasKeyPair(ctx, _arg_callerPackage, _arg_alias)
+		var _result bool
+		_result, _err = s.Impl.HasKeyPair(ctx, _arg_callerPackage, _arg_alias)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -33188,8 +33287,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		var _result bool
 		var _arg_attestationChain keymaster.KeymasterCertificateChain
-		_result, _err := s.Impl.GenerateKeyPair(ctx, _arg_who, _arg_callerPackage, _arg_algorithm, _arg_keySpec, _arg_idAttestationFlags, &_arg_attestationChain)
+		_result, _arg_attestationChain, _err = s.Impl.GenerateKeyPair(ctx, _arg_who, _arg_callerPackage, _arg_algorithm, _arg_keySpec, _arg_idAttestationFlags)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -33243,7 +33343,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetKeyPairCertificate(ctx, _arg_who, _arg_callerPackage, _arg_alias, _arg_certBuffer, _arg_certChainBuffer, _arg_isUserSelectable)
+		var _result bool
+		_result, _err = s.Impl.SetKeyPairCertificate(ctx, _arg_who, _arg_callerPackage, _arg_alias, _arg_certBuffer, _arg_certChainBuffer, _arg_isUserSelectable)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -33362,7 +33463,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetDelegatedScopes(ctx, _arg_who, _arg_delegatePackage)
+		var _result []string
+		_result, _err = s.Impl.GetDelegatedScopes(ctx, _arg_who, _arg_delegatePackage)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -33395,7 +33497,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetDelegatePackages(ctx, _arg_who, _arg_scope)
+		var _result []string
+		_result, _err = s.Impl.GetDelegatePackages(ctx, _arg_who, _arg_scope)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -33449,7 +33552,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetCertInstallerPackage(ctx, _arg_who)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetCertInstallerPackage(ctx, _arg_who)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -33498,7 +33603,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.SetAlwaysOnVpnPackage(ctx, _arg_who, _arg_vpnPackage, _arg_lockdown, _arg_lockdownAllowlist)
+		var _result bool
+		_result, _err = s.Impl.SetAlwaysOnVpnPackage(ctx, _arg_who, _arg_vpnPackage, _arg_lockdown, _arg_lockdownAllowlist)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -33520,7 +33626,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetAlwaysOnVpnPackage(ctx, _arg_who)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetAlwaysOnVpnPackage(ctx, _arg_who)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -33533,7 +33641,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAlwaysOnVpnPackageForUser(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetAlwaysOnVpnPackageForUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -33555,7 +33665,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.IsAlwaysOnVpnLockdownEnabled(ctx, _arg_who)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsAlwaysOnVpnLockdownEnabled(ctx, _arg_who)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -33568,7 +33680,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsAlwaysOnVpnLockdownEnabledForUser(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsAlwaysOnVpnLockdownEnabledForUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -33590,7 +33704,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetAlwaysOnVpnLockdownAllowlist(ctx, _arg_who)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.GetAlwaysOnVpnLockdownAllowlist(ctx, _arg_who)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -33804,7 +33920,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetApplicationRestrictions(ctx, _arg_who, _arg_callerPackage, _arg_packageName)
+		var _result os.Bundle
+		_result, _err = s.Impl.GetApplicationRestrictions(ctx, _arg_who, _arg_callerPackage, _arg_packageName)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -33845,7 +33962,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetApplicationRestrictionsManagingPackage(ctx, _arg_admin, _arg_packageName)
+		var _result bool
+		_result, _err = s.Impl.SetApplicationRestrictionsManagingPackage(ctx, _arg_admin, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -33867,7 +33985,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetApplicationRestrictionsManagingPackage(ctx, _arg_admin)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetApplicationRestrictionsManagingPackage(ctx, _arg_admin)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -33881,7 +34001,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsCallerApplicationRestrictionsManagingPackage(ctx, _arg_callerPackage)
+		var _result bool
+		_result, _err = s.Impl.IsCallerApplicationRestrictionsManagingPackage(ctx, _arg_callerPackage)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -33915,7 +34036,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetRestrictionsProvider(ctx, _arg_who, _arg_provider)
+		var _err error
+		_err = s.Impl.SetRestrictionsProvider(ctx, _arg_who, _arg_provider)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -33927,7 +34049,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetRestrictionsProvider(ctx)
+		var _result content.ComponentName
+		var _err error
+		_result, _err = s.Impl.GetRestrictionsProvider(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -34014,7 +34138,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetUserRestrictions(ctx, _arg_who, _arg_callerPackage, _arg_parent)
+		var _result os.Bundle
+		_result, _err = s.Impl.GetUserRestrictions(ctx, _arg_who, _arg_callerPackage, _arg_parent)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -34043,7 +34168,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetUserRestrictionsGlobally(ctx, _arg_callerPackage)
+		var _result os.Bundle
+		_result, _err = s.Impl.GetUserRestrictionsGlobally(ctx, _arg_callerPackage)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -34165,7 +34291,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.SetPermittedAccessibilityServices(ctx, _arg_admin, _arg_packageList)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.SetPermittedAccessibilityServices(ctx, _arg_admin, _arg_packageList)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -34187,7 +34315,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetPermittedAccessibilityServices(ctx, _arg_admin)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.GetPermittedAccessibilityServices(ctx, _arg_admin)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -34207,7 +34337,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetPermittedAccessibilityServicesForUser(ctx)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.GetPermittedAccessibilityServicesForUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -34243,7 +34375,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsAccessibilityServicePermittedByAdmin(ctx, _arg_admin, _arg_packageName)
+		var _result bool
+		_result, _err = s.Impl.IsAccessibilityServicePermittedByAdmin(ctx, _arg_admin, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -34292,7 +34425,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetPermittedInputMethods(ctx, _arg_admin, _arg_callerPackageName, _arg_packageList, _arg_parent)
+		var _result bool
+		_result, _err = s.Impl.SetPermittedInputMethods(ctx, _arg_admin, _arg_callerPackageName, _arg_packageList, _arg_parent)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -34322,7 +34456,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetPermittedInputMethods(ctx, _arg_admin, _arg_callerPackageName, _arg_parent)
+		var _result []string
+		_result, _err = s.Impl.GetPermittedInputMethods(ctx, _arg_admin, _arg_callerPackageName, _arg_parent)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -34342,7 +34477,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetPermittedInputMethodsAsUser(ctx)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.GetPermittedInputMethodsAsUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -34382,7 +34519,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsInputMethodPermittedByAdmin(ctx, _arg_admin, _arg_packageName, _arg_parent)
+		var _result bool
+		_result, _err = s.Impl.IsInputMethodPermittedByAdmin(ctx, _arg_admin, _arg_packageName, _arg_parent)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -34423,7 +34561,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.SetPermittedCrossProfileNotificationListeners(ctx, _arg_admin, _arg_packageList)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.SetPermittedCrossProfileNotificationListeners(ctx, _arg_admin, _arg_packageList)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -34445,7 +34585,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetPermittedCrossProfileNotificationListeners(ctx, _arg_admin)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.GetPermittedCrossProfileNotificationListeners(ctx, _arg_admin)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -34469,7 +34611,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsNotificationListenerServicePermitted(ctx, _arg_packageName)
+		var _result bool
+		_result, _err = s.Impl.IsNotificationListenerServicePermitted(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -34483,7 +34626,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CreateAdminSupportIntent(ctx, _arg_restriction)
+		var _result content.Intent
+		_result, _err = s.Impl.CreateAdminSupportIntent(ctx, _arg_restriction)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -34515,7 +34659,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetEnforcingAdminAndUserDetails(ctx, _arg_restriction)
+		var _result os.Bundle
+		_result, _err = s.Impl.GetEnforcingAdminAndUserDetails(ctx, _arg_restriction)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -34547,7 +34692,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetEnforcingAdminsForRestriction(ctx, _arg_restriction)
+		var _result []EnforcingAdmin
+		_result, _err = s.Impl.GetEnforcingAdminsForRestriction(ctx, _arg_restriction)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -34595,7 +34741,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetApplicationHidden(ctx, _arg_admin, _arg_callerPackage, _arg_packageName, _arg_hidden, _arg_parent)
+		var _result bool
+		_result, _err = s.Impl.SetApplicationHidden(ctx, _arg_admin, _arg_callerPackage, _arg_packageName, _arg_hidden, _arg_parent)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -34629,7 +34776,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsApplicationHidden(ctx, _arg_admin, _arg_callerPackage, _arg_packageName, _arg_parent)
+		var _result bool
+		_result, _err = s.Impl.IsApplicationHidden(ctx, _arg_admin, _arg_callerPackage, _arg_packageName, _arg_parent)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -34683,7 +34831,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CreateAndManageUser(ctx, _arg_who, _arg_name, _arg_profileOwner, _arg_adminExtras, _arg_flags)
+		var _result os.UserHandle
+		_result, _err = s.Impl.CreateAndManageUser(ctx, _arg_who, _arg_name, _arg_profileOwner, _arg_adminExtras, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -34720,7 +34869,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.RemoveUser(ctx, _arg_who, _arg_userHandle)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.RemoveUser(ctx, _arg_who, _arg_userHandle)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -34754,7 +34905,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.SwitchUser(ctx, _arg_who, _arg_userHandle)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.SwitchUser(ctx, _arg_who, _arg_userHandle)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -34788,7 +34941,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.StartUserInBackground(ctx, _arg_who, _arg_userHandle)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.StartUserInBackground(ctx, _arg_who, _arg_userHandle)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -34822,7 +34977,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.StopUser(ctx, _arg_who, _arg_userHandle)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.StopUser(ctx, _arg_who, _arg_userHandle)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -34844,7 +35001,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.LogoutUser(ctx, _arg_who)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.LogoutUser(ctx, _arg_who)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -34854,7 +35013,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerLogoutUserInternal:
-		_result, _err := s.Impl.LogoutUserInternal(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.LogoutUserInternal(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -34864,7 +35025,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetLogoutUserId:
-		_result, _err := s.Impl.GetLogoutUserId(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetLogoutUserId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -34886,7 +35049,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetSecondaryUsers(ctx, _arg_who)
+		var _result []os.UserHandle
+		var _err error
+		_result, _err = s.Impl.GetSecondaryUsers(ctx, _arg_who)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -34909,7 +35074,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.AcknowledgeNewUserDisclaimer(ctx)
+		var _err error
+		_err = s.Impl.AcknowledgeNewUserDisclaimer(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -34921,7 +35087,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsNewUserDisclaimerAcknowledged(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsNewUserDisclaimerAcknowledged(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -34988,7 +35156,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.EnableSystemAppWithIntent(ctx, _arg_admin, _arg_callerPackage, _arg_intent)
+		var _result int32
+		_result, _err = s.Impl.EnableSystemAppWithIntent(ctx, _arg_admin, _arg_callerPackage, _arg_intent)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -35030,7 +35199,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.InstallExistingPackage(ctx, _arg_admin, _arg_callerPackage, _arg_packageName)
+		var _result bool
+		_result, _err = s.Impl.InstallExistingPackage(ctx, _arg_admin, _arg_callerPackage, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -35081,7 +35251,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAccountTypesWithManagementDisabled(ctx, _arg_callerPackageName)
+		var _result []string
+		_result, _err = s.Impl.GetAccountTypesWithManagementDisabled(ctx, _arg_callerPackageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -35109,7 +35280,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAccountTypesWithManagementDisabledAsUser(ctx, _arg_callerPackageName, _arg_parent)
+		var _result []string
+		_result, _err = s.Impl.GetAccountTypesWithManagementDisabledAsUser(ctx, _arg_callerPackageName, _arg_parent)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -35163,7 +35335,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.IsSecondaryLockscreenEnabled(ctx, _arg_userHandle)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsSecondaryLockscreenEnabled(ctx, _arg_userHandle)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -35197,7 +35371,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetPreferentialNetworkServiceConfigs(ctx, _arg_preferentialNetworkServiceConfigs)
+		var _err error
+		_err = s.Impl.SetPreferentialNetworkServiceConfigs(ctx, _arg_preferentialNetworkServiceConfigs)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -35206,7 +35381,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetPreferentialNetworkServiceConfigs:
-		_result, _err := s.Impl.GetPreferentialNetworkServiceConfigs(ctx)
+		var _result []PreferentialNetworkServiceConfig
+		var _err error
+		_result, _err = s.Impl.GetPreferentialNetworkServiceConfigs(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -35286,7 +35463,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetLockTaskPackages(ctx, _arg_who, _arg_callerPackageName)
+		var _result []string
+		_result, _err = s.Impl.GetLockTaskPackages(ctx, _arg_who, _arg_callerPackageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -35307,7 +35485,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsLockTaskPermitted(ctx, _arg_pkg)
+		var _result bool
+		_result, _err = s.Impl.IsLockTaskPermitted(ctx, _arg_pkg)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -35362,7 +35541,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetLockTaskFeatures(ctx, _arg_who, _arg_callerPackageName)
+		var _result int32
+		_result, _err = s.Impl.GetLockTaskFeatures(ctx, _arg_who, _arg_callerPackageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -35500,7 +35680,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.HasLockdownAdminConfiguredNetworks(ctx, _arg_who)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.HasLockdownAdminConfiguredNetworks(ctx, _arg_who)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -35555,7 +35737,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetTime(ctx, _arg_who, _arg_callerPackageName, _arg_millis)
+		var _result bool
+		_result, _err = s.Impl.SetTime(ctx, _arg_who, _arg_callerPackageName, _arg_millis)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -35585,7 +35768,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetTimeZone(ctx, _arg_who, _arg_callerPackageName, _arg_timeZone)
+		var _result bool
+		_result, _err = s.Impl.SetTimeZone(ctx, _arg_who, _arg_callerPackageName, _arg_timeZone)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -35632,7 +35816,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.IsMasterVolumeMuted(ctx, _arg_admin)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsMasterVolumeMuted(ctx, _arg_admin)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -35699,7 +35885,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsUninstallBlocked(ctx, _arg_packageName)
+		var _result bool
+		_result, _err = s.Impl.IsUninstallBlocked(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -35746,7 +35933,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetCrossProfileCallerIdDisabled(ctx, _arg_who)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.GetCrossProfileCallerIdDisabled(ctx, _arg_who)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -35759,7 +35948,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetCrossProfileCallerIdDisabledForUser(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.GetCrossProfileCallerIdDisabledForUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -35806,7 +35997,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetCrossProfileContactsSearchDisabled(ctx, _arg_who)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.GetCrossProfileContactsSearchDisabled(ctx, _arg_who)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -35819,7 +36012,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetCrossProfileContactsSearchDisabledForUser(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.GetCrossProfileContactsSearchDisabledForUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -35890,7 +36085,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetManagedProfileCallerIdAccessPolicy(ctx, _arg_policy)
+		var _err error
+		_err = s.Impl.SetManagedProfileCallerIdAccessPolicy(ctx, _arg_policy)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -35899,7 +36095,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetManagedProfileCallerIdAccessPolicy:
-		_result, _err := s.Impl.GetManagedProfileCallerIdAccessPolicy(ctx)
+		var _result PackagePolicy
+		var _err error
+		_result, _err = s.Impl.GetManagedProfileCallerIdAccessPolicy(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -35919,7 +36117,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.HasManagedProfileCallerIdAccess(ctx, _arg_packageName)
+		var _result bool
+		_result, _err = s.Impl.HasManagedProfileCallerIdAccess(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -35941,7 +36140,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetCredentialManagerPolicy(ctx, _arg_policy)
+		var _err error
+		_err = s.Impl.SetCredentialManagerPolicy(ctx, _arg_policy)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -35953,7 +36153,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetCredentialManagerPolicy(ctx)
+		var _result PackagePolicy
+		var _err error
+		_result, _err = s.Impl.GetCredentialManagerPolicy(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -35978,7 +36180,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetManagedProfileContactsAccessPolicy(ctx, _arg_policy)
+		var _err error
+		_err = s.Impl.SetManagedProfileContactsAccessPolicy(ctx, _arg_policy)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -35987,7 +36190,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetManagedProfileContactsAccessPolicy:
-		_result, _err := s.Impl.GetManagedProfileContactsAccessPolicy(ctx)
+		var _result PackagePolicy
+		var _err error
+		_result, _err = s.Impl.GetManagedProfileContactsAccessPolicy(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -36007,7 +36212,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.HasManagedProfileContactsAccess(ctx, _arg_packageName)
+		var _result bool
+		_result, _err = s.Impl.HasManagedProfileContactsAccess(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -36054,7 +36260,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetBluetoothContactSharingDisabled(ctx, _arg_who)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.GetBluetoothContactSharingDisabled(ctx, _arg_who)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -36067,7 +36275,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetBluetoothContactSharingDisabledForUser(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.GetBluetoothContactSharingDisabledForUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -36161,7 +36371,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetTrustAgentConfiguration(ctx, _arg_admin, _arg_agent, _arg_parent)
+		var _result []os.PersistableBundle
+		_result, _err = s.Impl.GetTrustAgentConfiguration(ctx, _arg_admin, _arg_agent, _arg_parent)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -36201,7 +36412,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.AddCrossProfileWidgetProvider(ctx, _arg_admin, _arg_callerPackageName, _arg_packageName)
+		var _result bool
+		_result, _err = s.Impl.AddCrossProfileWidgetProvider(ctx, _arg_admin, _arg_callerPackageName, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -36231,7 +36443,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.RemoveCrossProfileWidgetProvider(ctx, _arg_admin, _arg_callerPackageName, _arg_packageName)
+		var _result bool
+		_result, _err = s.Impl.RemoveCrossProfileWidgetProvider(ctx, _arg_admin, _arg_callerPackageName, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -36257,7 +36470,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetCrossProfileWidgetProviders(ctx, _arg_admin, _arg_callerPackageName)
+		var _result []string
+		_result, _err = s.Impl.GetCrossProfileWidgetProviders(ctx, _arg_admin, _arg_callerPackageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -36299,7 +36513,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetAutoTimeRequired:
-		_result, _err := s.Impl.GetAutoTimeRequired(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.GetAutoTimeRequired(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -36354,7 +36570,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAutoTimeEnabled(ctx, _arg_who, _arg_callerPackageName)
+		var _result bool
+		_result, _err = s.Impl.GetAutoTimeEnabled(ctx, _arg_who, _arg_callerPackageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -36409,7 +36626,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAutoTimeZoneEnabled(ctx, _arg_who, _arg_callerPackageName)
+		var _result bool
+		_result, _err = s.Impl.GetAutoTimeZoneEnabled(ctx, _arg_who, _arg_callerPackageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -36456,7 +36674,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetForceEphemeralUsers(ctx, _arg_who)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.GetForceEphemeralUsers(ctx, _arg_who)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -36481,7 +36701,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsRemovingAdmin(ctx, _arg_adminReceiver)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsRemovingAdmin(ctx, _arg_adminReceiver)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -36515,7 +36737,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetUserIcon(ctx, _arg_admin, _arg_icon)
+		var _err error
+		_err = s.Impl.SetUserIcon(ctx, _arg_admin, _arg_icon)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -36561,7 +36784,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetSystemUpdatePolicy:
-		_result, _err := s.Impl.GetSystemUpdatePolicy(ctx)
+		var _result SystemUpdatePolicy
+		var _err error
+		_result, _err = s.Impl.GetSystemUpdatePolicy(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -36574,7 +36799,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDevicePolicyManagerClearSystemUpdatePolicyFreezePeriodRecord:
-		_err := s.Impl.ClearSystemUpdatePolicyFreezePeriodRecord(ctx)
+		var _err error
+		_err = s.Impl.ClearSystemUpdatePolicyFreezePeriodRecord(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -36599,7 +36825,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetKeyguardDisabled(ctx, _arg_admin, _arg_disabled)
+		var _result bool
+		_result, _err = s.Impl.SetKeyguardDisabled(ctx, _arg_admin, _arg_disabled)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -36629,7 +36856,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetStatusBarDisabled(ctx, _arg_who, _arg_callerPackageName, _arg_disabled)
+		var _result bool
+		_result, _err = s.Impl.SetStatusBarDisabled(ctx, _arg_who, _arg_callerPackageName, _arg_disabled)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -36643,7 +36871,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsStatusBarDisabled(ctx, _arg_callerPackage)
+		var _result bool
+		_result, _err = s.Impl.IsStatusBarDisabled(ctx, _arg_callerPackage)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -36653,7 +36882,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetDoNotAskCredentialsOnBoot:
-		_result, _err := s.Impl.GetDoNotAskCredentialsOnBoot(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.GetDoNotAskCredentialsOnBoot(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -36675,7 +36906,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.NotifyPendingSystemUpdate(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.NotifyPendingSystemUpdate(ctx, _arg_info)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -36700,7 +36932,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetPendingSystemUpdate(ctx, _arg_admin, _arg_callerPackage)
+		var _result SystemUpdateInfo
+		_result, _err = s.Impl.GetPendingSystemUpdate(ctx, _arg_admin, _arg_callerPackage)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -36754,7 +36987,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetPermissionPolicy(ctx, _arg_admin)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetPermissionPolicy(ctx, _arg_admin)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -36849,7 +37084,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetPermissionGrantState(ctx, _arg_admin, _arg_callerPackage, _arg_packageName, _arg_permission)
+		var _result int32
+		_result, _err = s.Impl.GetPermissionGrantState(ctx, _arg_admin, _arg_callerPackage, _arg_packageName, _arg_permission)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -36867,7 +37103,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsProvisioningAllowed(ctx, _arg_action, _arg_packageName)
+		var _result bool
+		_result, _err = s.Impl.IsProvisioningAllowed(ctx, _arg_action, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -36885,7 +37122,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CheckProvisioningPrecondition(ctx, _arg_action, _arg_packageName)
+		var _result int32
+		_result, _err = s.Impl.CheckProvisioningPrecondition(ctx, _arg_action, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -36955,7 +37193,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetKeepUninstalledPackages(ctx, _arg_admin, _arg_callerPackage)
+		var _result []string
+		_result, _err = s.Impl.GetKeepUninstalledPackages(ctx, _arg_admin, _arg_callerPackage)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -36984,7 +37223,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.IsManagedProfile(ctx, _arg_admin)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsManagedProfile(ctx, _arg_admin)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -37010,7 +37251,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetWifiMacAddress(ctx, _arg_admin, _arg_callerPackageName)
+		var _result string
+		_result, _err = s.Impl.GetWifiMacAddress(ctx, _arg_admin, _arg_callerPackageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -37032,7 +37274,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.Reboot(ctx, _arg_admin)
+		var _err error
+		_err = s.Impl.Reboot(ctx, _arg_admin)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -37098,7 +37341,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetShortSupportMessage(ctx, _arg_admin, _arg_callerPackageName)
+		var _result string
+		_result, _err = s.Impl.GetShortSupportMessage(ctx, _arg_admin, _arg_callerPackageName)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -37169,7 +37413,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetLongSupportMessage(ctx, _arg_admin)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetLongSupportMessage(ctx, _arg_admin)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -37206,7 +37452,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetShortSupportMessageForUser(ctx, _arg_admin)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetShortSupportMessageForUser(ctx, _arg_admin)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -37243,7 +37491,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetLongSupportMessageForUser(ctx, _arg_admin)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetLongSupportMessageForUser(ctx, _arg_admin)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -37309,7 +37559,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.ClearOrganizationIdForUser(ctx)
+		var _err error
+		_err = s.Impl.ClearOrganizationIdForUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -37330,7 +37581,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetOrganizationColor(ctx, _arg_admin)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetOrganizationColor(ctx, _arg_admin)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -37343,7 +37596,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetOrganizationColorForUser(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetOrganizationColorForUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -37410,7 +37665,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetOrganizationName(ctx, _arg_admin, _arg_callerPackageName)
+		var _result string
+		_result, _err = s.Impl.GetOrganizationName(ctx, _arg_admin, _arg_callerPackageName)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -37432,7 +37688,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetDeviceOwnerOrganizationName:
-		_result, _err := s.Impl.GetDeviceOwnerOrganizationName(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetDeviceOwnerOrganizationName(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -37457,7 +37715,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetOrganizationNameForUser(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetOrganizationNameForUser(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -37482,7 +37742,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetUserProvisioningState(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetUserProvisioningState(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -37539,7 +37801,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetAffiliationIds(ctx, _arg_admin, _arg_ids)
+		var _err error
+		_err = s.Impl.SetAffiliationIds(ctx, _arg_admin, _arg_ids)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -37560,7 +37823,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetAffiliationIds(ctx, _arg_admin)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.GetAffiliationIds(ctx, _arg_admin)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -37577,7 +37842,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDevicePolicyManagerIsCallingUserAffiliated:
-		_result, _err := s.Impl.IsCallingUserAffiliated(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsCallingUserAffiliated(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -37590,7 +37857,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsAffiliatedUser(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsAffiliatedUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -37645,7 +37914,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsSecurityLoggingEnabled(ctx, _arg_admin, _arg_packageName)
+		var _result bool
+		_result, _err = s.Impl.IsSecurityLoggingEnabled(ctx, _arg_admin, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -37671,7 +37941,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.RetrieveSecurityLogs(ctx, _arg_admin, _arg_packageName)
+		var _result pm.ParceledListSlice
+		_result, _err = s.Impl.RetrieveSecurityLogs(ctx, _arg_admin, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -37700,7 +37971,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.RetrievePreRebootSecurityLogs(ctx, _arg_admin, _arg_packageName)
+		var _result pm.ParceledListSlice
+		_result, _err = s.Impl.RetrievePreRebootSecurityLogs(ctx, _arg_admin, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -37713,7 +37985,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDevicePolicyManagerForceNetworkLogs:
-		_result, _err := s.Impl.ForceNetworkLogs(ctx)
+		var _result int64
+		var _err error
+		_result, _err = s.Impl.ForceNetworkLogs(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -37723,7 +37997,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerForceSecurityLogs:
-		_result, _err := s.Impl.ForceSecurityLogs(ctx)
+		var _result int64
+		var _err error
+		_result, _err = s.Impl.ForceSecurityLogs(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -37754,7 +38030,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsAuditLogEnabled(ctx, _arg_callerPackage)
+		var _result bool
+		_result, _err = s.Impl.IsAuditLogEnabled(ctx, _arg_callerPackage)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -37803,7 +38080,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsUninstallInQueue(ctx, _arg_packageName)
+		var _result bool
+		_result, _err = s.Impl.IsUninstallInQueue(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -37826,7 +38104,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerIsDeviceProvisioned:
-		_result, _err := s.Impl.IsDeviceProvisioned(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsDeviceProvisioned(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -37836,7 +38116,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerIsDeviceProvisioningConfigApplied:
-		_result, _err := s.Impl.IsDeviceProvisioningConfigApplied(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsDeviceProvisioningConfigApplied(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -37846,7 +38128,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerSetDeviceProvisioningConfigApplied:
-		_err := s.Impl.SetDeviceProvisioningConfigApplied(ctx)
+		var _err error
+		_err = s.Impl.SetDeviceProvisioningConfigApplied(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -37858,7 +38141,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.ForceUpdateUserSetupComplete(ctx)
+		var _err error
+		_err = s.Impl.ForceUpdateUserSetupComplete(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -37904,7 +38188,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.IsBackupServiceEnabled(ctx, _arg_admin)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsBackupServiceEnabled(ctx, _arg_admin)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -37959,7 +38245,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsNetworkLoggingEnabled(ctx, _arg_admin, _arg_packageName)
+		var _result bool
+		_result, _err = s.Impl.IsNetworkLoggingEnabled(ctx, _arg_admin, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -37989,7 +38276,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.RetrieveNetworkLogs(ctx, _arg_admin, _arg_packageName, _arg_batchToken)
+		var _result []NetworkEvent
+		_result, _err = s.Impl.RetrieveNetworkLogs(ctx, _arg_admin, _arg_packageName, _arg_batchToken)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -38069,7 +38357,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.BindDeviceAdminServiceAsUser(ctx, _arg_admin, _arg_caller, _arg_token, _arg_service, _arg_connection, _arg_flags, _arg_targetUserId)
+		var _result bool
+		_result, _err = s.Impl.BindDeviceAdminServiceAsUser(ctx, _arg_admin, _arg_caller, _arg_token, _arg_service, _arg_connection, _arg_flags, _arg_targetUserId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -38103,7 +38392,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetBindDeviceAdminTargetUsers(ctx, _arg_admin)
+		var _result []os.UserHandle
+		var _err error
+		_result, _err = s.Impl.GetBindDeviceAdminTargetUsers(ctx, _arg_admin)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -38135,7 +38426,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.IsEphemeralUser(ctx, _arg_admin)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsEphemeralUser(ctx, _arg_admin)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -38145,7 +38438,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetLastSecurityLogRetrievalTime:
-		_result, _err := s.Impl.GetLastSecurityLogRetrievalTime(ctx)
+		var _result int64
+		var _err error
+		_result, _err = s.Impl.GetLastSecurityLogRetrievalTime(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -38155,7 +38450,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetLastBugReportRequestTime:
-		_result, _err := s.Impl.GetLastBugReportRequestTime(ctx)
+		var _result int64
+		var _err error
+		_result, _err = s.Impl.GetLastBugReportRequestTime(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -38165,7 +38462,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetLastNetworkLogRetrievalTime:
-		_result, _err := s.Impl.GetLastNetworkLogRetrievalTime(ctx)
+		var _result int64
+		var _err error
+		_result, _err = s.Impl.GetLastNetworkLogRetrievalTime(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -38199,7 +38498,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 			}
 			_arg_token = _bytes
 		}
-		_result, _err := s.Impl.SetResetPasswordToken(ctx, _arg_admin, _arg_callerPackageName, _arg_token)
+		var _result bool
+		_result, _err = s.Impl.SetResetPasswordToken(ctx, _arg_admin, _arg_callerPackageName, _arg_token)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -38225,7 +38525,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ClearResetPasswordToken(ctx, _arg_admin, _arg_callerPackageName)
+		var _result bool
+		_result, _err = s.Impl.ClearResetPasswordToken(ctx, _arg_admin, _arg_callerPackageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -38251,7 +38552,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsResetPasswordTokenActive(ctx, _arg_admin, _arg_callerPackageName)
+		var _result bool
+		_result, _err = s.Impl.IsResetPasswordTokenActive(ctx, _arg_admin, _arg_callerPackageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -38293,7 +38595,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ResetPasswordWithToken(ctx, _arg_admin, _arg_callerPackageName, _arg_password, _arg_token, _arg_flags)
+		var _result bool
+		_result, _err = s.Impl.ResetPasswordWithToken(ctx, _arg_admin, _arg_callerPackageName, _arg_password, _arg_token, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -38303,7 +38606,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerIsCurrentInputMethodSetByOwner:
-		_result, _err := s.Impl.IsCurrentInputMethodSetByOwner(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsCurrentInputMethodSetByOwner(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -38325,7 +38630,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetOwnerInstalledCaCerts(ctx, _arg_user)
+		var _result pm.StringParceledListSlice
+		var _err error
+		_result, _err = s.Impl.GetOwnerInstalledCaCerts(ctx, _arg_user)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -38410,7 +38717,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerIsLogoutEnabled:
-		_result, _err := s.Impl.IsLogoutEnabled(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsLogoutEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -38439,7 +38748,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetDisallowedSystemApps(ctx, _arg_admin, _arg_provisioningAction)
+		var _result []string
+		_result, _err = s.Impl.GetDisallowedSystemApps(ctx, _arg_admin, _arg_provisioningAction)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -38492,7 +38802,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.TransferOwnership(ctx, _arg_admin, _arg_target, _arg_bundle)
+		var _err error
+		_err = s.Impl.TransferOwnership(ctx, _arg_admin, _arg_target, _arg_bundle)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -38501,7 +38812,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetTransferOwnershipBundle:
-		_result, _err := s.Impl.GetTransferOwnershipBundle(ctx)
+		var _result os.PersistableBundle
+		var _err error
+		_result, _err = s.Impl.GetTransferOwnershipBundle(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -38600,7 +38913,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetStartUserSessionMessage(ctx, _arg_admin)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetStartUserSessionMessage(ctx, _arg_admin)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -38634,7 +38949,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetEndUserSessionMessage(ctx, _arg_admin)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetEndUserSessionMessage(ctx, _arg_admin)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -38687,7 +39004,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.SetMeteredDataDisabledPackages(ctx, _arg_admin, _arg_packageNames)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.SetMeteredDataDisabledPackages(ctx, _arg_admin, _arg_packageNames)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -38716,7 +39035,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetMeteredDataDisabledPackages(ctx, _arg_admin)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.GetMeteredDataDisabledPackages(ctx, _arg_admin)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -38757,7 +39078,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.AddOverrideApn(ctx, _arg_admin, _arg_apnSetting)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.AddOverrideApn(ctx, _arg_admin, _arg_apnSetting)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -38795,7 +39118,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.UpdateOverrideApn(ctx, _arg_admin, _arg_apnId, _arg_apnSetting)
+		var _result bool
+		_result, _err = s.Impl.UpdateOverrideApn(ctx, _arg_admin, _arg_apnId, _arg_apnSetting)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -38821,7 +39145,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.RemoveOverrideApn(ctx, _arg_admin, _arg_apnId)
+		var _result bool
+		_result, _err = s.Impl.RemoveOverrideApn(ctx, _arg_admin, _arg_apnId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -38843,7 +39168,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetOverrideApns(ctx, _arg_admin)
+		var _result []data.ApnSetting
+		var _err error
+		_result, _err = s.Impl.GetOverrideApns(ctx, _arg_admin)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -38900,7 +39227,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.IsOverrideApnEnabled(ctx, _arg_admin)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsOverrideApnEnabled(ctx, _arg_admin)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -38929,7 +39258,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsMeteredDataDisabledPackageForUser(ctx, _arg_admin, _arg_packageName)
+		var _result bool
+		_result, _err = s.Impl.IsMeteredDataDisabledPackageForUser(ctx, _arg_admin, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -38959,7 +39289,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetGlobalPrivateDns(ctx, _arg_admin, _arg_mode, _arg_privateDnsHost)
+		var _result int32
+		_result, _err = s.Impl.SetGlobalPrivateDns(ctx, _arg_admin, _arg_mode, _arg_privateDnsHost)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -38981,7 +39312,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetGlobalPrivateDnsMode(ctx, _arg_admin)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetGlobalPrivateDnsMode(ctx, _arg_admin)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -39003,7 +39336,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetGlobalPrivateDnsHost(ctx, _arg_admin)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetGlobalPrivateDnsHost(ctx, _arg_admin)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -39123,7 +39458,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetCrossProfileCalendarPackages(ctx, _arg_admin, _arg_packageNames)
+		var _err error
+		_err = s.Impl.SetCrossProfileCalendarPackages(ctx, _arg_admin, _arg_packageNames)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -39144,7 +39480,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetCrossProfileCalendarPackages(ctx, _arg_admin)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.GetCrossProfileCalendarPackages(ctx, _arg_admin)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -39168,7 +39506,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsPackageAllowedToAccessCalendarForUser(ctx, _arg_packageName)
+		var _result bool
+		_result, _err = s.Impl.IsPackageAllowedToAccessCalendarForUser(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -39181,7 +39520,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetCrossProfileCalendarPackagesForUser(ctx)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.GetCrossProfileCalendarPackagesForUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -39229,7 +39570,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetCrossProfilePackages(ctx, _arg_admin, _arg_packageNames)
+		var _err error
+		_err = s.Impl.SetCrossProfilePackages(ctx, _arg_admin, _arg_packageNames)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -39250,7 +39592,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetCrossProfilePackages(ctx, _arg_admin)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.GetCrossProfilePackages(ctx, _arg_admin)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -39270,7 +39614,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAllCrossProfilePackages(ctx)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.GetAllCrossProfilePackages(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -39287,7 +39633,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetDefaultCrossProfilePackages:
-		_result, _err := s.Impl.GetDefaultCrossProfilePackages(ctx)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.GetDefaultCrossProfilePackages(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -39304,7 +39652,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDevicePolicyManagerIsManagedKiosk:
-		_result, _err := s.Impl.IsManagedKiosk(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsManagedKiosk(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -39314,7 +39664,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerIsUnattendedManagedKiosk:
-		_result, _err := s.Impl.IsUnattendedManagedKiosk(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsUnattendedManagedKiosk(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -39348,7 +39700,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.StartViewCalendarEventInManagedProfile(ctx, _arg_packageName, _arg_eventId, _arg_start, _arg_end, _arg_allDay, _arg_flags)
+		var _result bool
+		_result, _err = s.Impl.StartViewCalendarEventInManagedProfile(ctx, _arg_packageName, _arg_eventId, _arg_start, _arg_end, _arg_allDay, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -39386,7 +39739,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetKeyGrantForApp(ctx, _arg_admin, _arg_callerPackage, _arg_alias, _arg_packageName, _arg_hasGrant)
+		var _result bool
+		_result, _err = s.Impl.SetKeyGrantForApp(ctx, _arg_admin, _arg_callerPackage, _arg_alias, _arg_packageName, _arg_hasGrant)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -39404,7 +39758,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetKeyPairGrants(ctx, _arg_callerPackage, _arg_alias)
+		var _result ParcelableGranteeMap
+		_result, _err = s.Impl.GetKeyPairGrants(ctx, _arg_callerPackage, _arg_alias)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -39429,7 +39784,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetKeyGrantToWifiAuth(ctx, _arg_callerPackage, _arg_alias, _arg_hasGrant)
+		var _result bool
+		_result, _err = s.Impl.SetKeyGrantToWifiAuth(ctx, _arg_callerPackage, _arg_alias, _arg_hasGrant)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -39447,7 +39803,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsKeyPairGrantedToWifiAuth(ctx, _arg_callerPackage, _arg_alias)
+		var _result bool
+		_result, _err = s.Impl.IsKeyPairGrantedToWifiAuth(ctx, _arg_callerPackage, _arg_alias)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -39517,7 +39874,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetUserControlDisabledPackages(ctx, _arg_admin, _arg_callerPackageName)
+		var _result []string
+		_result, _err = s.Impl.GetUserControlDisabledPackages(ctx, _arg_admin, _arg_callerPackageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -39575,7 +39933,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.IsCommonCriteriaModeEnabled(ctx, _arg_admin)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsCommonCriteriaModeEnabled(ctx, _arg_admin)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -39597,7 +39957,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetPersonalAppsSuspendedReasons(ctx, _arg_admin)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetPersonalAppsSuspendedReasons(ctx, _arg_admin)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -39644,7 +40006,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetManagedProfileMaximumTimeOff(ctx, _arg_admin)
+		var _result int64
+		var _err error
+		_result, _err = s.Impl.GetManagedProfileMaximumTimeOff(ctx, _arg_admin)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -39679,7 +40043,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerAcknowledgeDeviceCompliant:
-		_err := s.Impl.AcknowledgeDeviceCompliant(ctx)
+		var _err error
+		_err = s.Impl.AcknowledgeDeviceCompliant(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -39688,7 +40053,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerIsComplianceAcknowledgementRequired:
-		_result, _err := s.Impl.IsComplianceAcknowledgementRequired(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsComplianceAcknowledgementRequired(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -39701,7 +40068,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CanProfileOwnerResetPasswordWhenLocked(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.CanProfileOwnerResetPasswordWhenLocked(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -39732,7 +40101,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsSafeOperation(ctx, _arg_reason)
+		var _result bool
+		_result, _err = s.Impl.IsSafeOperation(ctx, _arg_reason)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -39746,7 +40116,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetEnrollmentSpecificId(ctx, _arg_callerPackage)
+		var _result string
+		_result, _err = s.Impl.GetEnrollmentSpecificId(ctx, _arg_callerPackage)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -39792,7 +40163,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CreateAndProvisionManagedProfile(ctx, _arg_provisioningParams, _arg_callerPackage)
+		var _result os.UserHandle
+		_result, _err = s.Impl.CreateAndProvisionManagedProfile(ctx, _arg_provisioningParams, _arg_callerPackage)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -39854,7 +40226,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.FinalizeWorkProfileProvisioning(ctx, _arg_managedProfileUser, _arg_migratedAccount)
+		var _err error
+		_err = s.Impl.FinalizeWorkProfileProvisioning(ctx, _arg_managedProfileUser, _arg_migratedAccount)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -39900,7 +40273,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetDeviceOwnerType(ctx, _arg_admin)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetDeviceOwnerType(ctx, _arg_admin)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -39913,7 +40288,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.ResetDefaultCrossProfileIntentFilters(ctx)
+		var _err error
+		_err = s.Impl.ResetDefaultCrossProfileIntentFilters(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -39922,7 +40298,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerCanAdminGrantSensorsPermissions:
-		_result, _err := s.Impl.CanAdminGrantSensorsPermissions(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.CanAdminGrantSensorsPermissions(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -39953,7 +40331,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsUsbDataSignalingEnabled(ctx, _arg_callerPackage)
+		var _result bool
+		_result, _err = s.Impl.IsUsbDataSignalingEnabled(ctx, _arg_callerPackage)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -39963,7 +40342,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerCanUsbDataSignalingBeDisabled:
-		_result, _err := s.Impl.CanUsbDataSignalingBeDisabled(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.CanUsbDataSignalingBeDisabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -39990,7 +40371,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetMinimumRequiredWifiSecurityLevel:
-		_result, _err := s.Impl.GetMinimumRequiredWifiSecurityLevel(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetMinimumRequiredWifiSecurityLevel(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -40029,7 +40412,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetWifiSsidPolicy(ctx, _arg_callerPackageName)
+		var _result WifiSsidPolicy
+		_result, _err = s.Impl.GetWifiSsidPolicy(ctx, _arg_callerPackageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -40046,7 +40430,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsTheftDetectionTriggered(ctx, _arg_callerPackageName)
+		var _result bool
+		_result, _err = s.Impl.IsTheftDetectionTriggered(ctx, _arg_callerPackageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -40056,7 +40441,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerListForegroundAffiliatedUsers:
-		_result, _err := s.Impl.ListForegroundAffiliatedUsers(ctx)
+		var _result []os.UserHandle
+		var _err error
+		_result, _err = s.Impl.ListForegroundAffiliatedUsers(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -40100,7 +40487,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetDrawables(ctx, _arg_drawables)
+		var _err error
+		_err = s.Impl.SetDrawables(ctx, _arg_drawables)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -40128,7 +40516,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ResetDrawables(ctx, _arg_drawableIds)
+		var _err error
+		_err = s.Impl.ResetDrawables(ctx, _arg_drawableIds)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -40149,7 +40538,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetDrawable(ctx, _arg_drawableId, _arg_drawableStyle, _arg_drawableSource)
+		var _result ParcelableResource
+		_result, _err = s.Impl.GetDrawable(ctx, _arg_drawableId, _arg_drawableStyle, _arg_drawableSource)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -40162,7 +40552,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDevicePolicyManagerIsDpcDownloaded:
-		_result, _err := s.Impl.IsDpcDownloaded(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsDpcDownloaded(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -40209,7 +40601,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetStrings(ctx, _arg_strings)
+		var _err error
+		_err = s.Impl.SetStrings(ctx, _arg_strings)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -40237,7 +40630,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ResetStrings(ctx, _arg_stringIds)
+		var _err error
+		_err = s.Impl.ResetStrings(ctx, _arg_stringIds)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -40250,7 +40644,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetString(ctx, _arg_stringId)
+		var _result ParcelableResource
+		_result, _err = s.Impl.GetString(ctx, _arg_stringId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -40263,7 +40658,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDevicePolicyManagerResetShouldAllowBypassingDevicePolicyManagementRoleQualificationState:
-		_err := s.Impl.ResetShouldAllowBypassingDevicePolicyManagementRoleQualificationState(ctx)
+		var _err error
+		_err = s.Impl.ResetShouldAllowBypassingDevicePolicyManagementRoleQualificationState(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -40272,7 +40668,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerShouldAllowBypassingDevicePolicyManagementRoleQualification:
-		_result, _err := s.Impl.ShouldAllowBypassingDevicePolicyManagementRoleQualification(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.ShouldAllowBypassingDevicePolicyManagementRoleQualification(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -40294,7 +40692,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetPolicyManagedProfiles(ctx, _arg_userHandle)
+		var _result []os.UserHandle
+		var _err error
+		_result, _err = s.Impl.GetPolicyManagedProfiles(ctx, _arg_userHandle)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -40354,7 +40754,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetApplicationExemptions(ctx, _arg_packageName)
+		var _result []int32
+		_result, _err = s.Impl.GetApplicationExemptions(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -40392,7 +40793,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetMtePolicy(ctx, _arg_callerPackageName)
+		var _result int32
+		_result, _err = s.Impl.GetMtePolicy(ctx, _arg_callerPackageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -40414,7 +40816,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetManagedSubscriptionsPolicy(ctx, _arg_policy)
+		var _err error
+		_err = s.Impl.SetManagedSubscriptionsPolicy(ctx, _arg_policy)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -40423,7 +40826,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetManagedSubscriptionsPolicy:
-		_result, _err := s.Impl.GetManagedSubscriptionsPolicy(ctx)
+		var _result ManagedSubscriptionsPolicy
+		var _err error
+		_result, _err = s.Impl.GetManagedSubscriptionsPolicy(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -40436,7 +40841,9 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetDevicePolicyState:
-		_result, _err := s.Impl.GetDevicePolicyState(ctx)
+		var _result DevicePolicyState
+		var _err error
+		_result, _err = s.Impl.GetDevicePolicyState(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -40453,7 +40860,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.TriggerDevicePolicyEngineMigration(ctx, _arg_forceMigration)
+		var _result bool
+		_result, _err = s.Impl.TriggerDevicePolicyEngineMigration(ctx, _arg_forceMigration)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -40467,7 +40875,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsDeviceFinanced(ctx, _arg_callerPackageName)
+		var _result bool
+		_result, _err = s.Impl.IsDeviceFinanced(ctx, _arg_callerPackageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -40481,7 +40890,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetFinancedDeviceKioskRoleHolder(ctx, _arg_callerPackageName)
+		var _result string
+		_result, _err = s.Impl.GetFinancedDeviceKioskRoleHolder(ctx, _arg_callerPackageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -40491,7 +40901,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIDevicePolicyManagerCalculateHasIncompatibleAccounts:
-		_err := s.Impl.CalculateHasIncompatibleAccounts(ctx)
+		var _err error
+		_err = s.Impl.CalculateHasIncompatibleAccounts(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -40545,7 +40956,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetContentProtectionPolicy(ctx, _arg_who, _arg_callerPackageName)
+		var _result int32
+		_result, _err = s.Impl.GetContentProtectionPolicy(ctx, _arg_who, _arg_callerPackageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -40559,7 +40971,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetSubscriptionIds(ctx, _arg_callerPackageName)
+		var _result []int32
+		_result, _err = s.Impl.GetSubscriptionIds(ctx, _arg_callerPackageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -40597,7 +41010,8 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetMaxPolicyStorageLimit(ctx, _arg_packageName)
+		var _result int32
+		_result, _err = s.Impl.GetMaxPolicyStorageLimit(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -40723,7 +41137,7 @@ type IDevicePolicyManagerServer interface {
 	InstallKeyPair(ctx context.Context, who content.ComponentName, callerPackage string, privKeyBuffer []byte, certBuffer []byte, certChainBuffer []byte, alias string, requestAccess bool, isUserSelectable bool) (bool, error)
 	RemoveKeyPair(ctx context.Context, who content.ComponentName, callerPackage string, alias string) (bool, error)
 	HasKeyPair(ctx context.Context, callerPackage string, alias string) (bool, error)
-	GenerateKeyPair(ctx context.Context, who content.ComponentName, callerPackage string, algorithm string, keySpec keystore.ParcelableKeyGenParameterSpec, idAttestationFlags int32, attestationChain *keymaster.KeymasterCertificateChain) (bool, error)
+	GenerateKeyPair(ctx context.Context, who content.ComponentName, callerPackage string, algorithm string, keySpec keystore.ParcelableKeyGenParameterSpec, idAttestationFlags int32) (bool, keymaster.KeymasterCertificateChain, error)
 	SetKeyPairCertificate(ctx context.Context, who content.ComponentName, callerPackage string, alias string, certBuffer []byte, certChainBuffer []byte, isUserSelectable bool) (bool, error)
 	ChoosePrivateKeyAlias(ctx context.Context, uid int32, uri net.Uri, alias string, aliasCallback binder.IBinder) error
 	SetDelegatedScopes(ctx context.Context, who content.ComponentName, delegatePackage string, scopes []string) error
@@ -41869,9 +42283,8 @@ func (w *devicePolicyManagerStubWrapper) GenerateKeyPair(
 	algorithm string,
 	keySpec keystore.ParcelableKeyGenParameterSpec,
 	idAttestationFlags int32,
-	attestationChain *keymaster.KeymasterCertificateChain,
-) (bool, error) {
-	return w.impl.GenerateKeyPair(ctx, who, callerPackage, algorithm, keySpec, idAttestationFlags, attestationChain)
+) (bool, keymaster.KeymasterCertificateChain, error) {
+	return w.impl.GenerateKeyPair(ctx, who, callerPackage, algorithm, keySpec, idAttestationFlags)
 }
 
 func (w *devicePolicyManagerStubWrapper) SetKeyPairCertificate(

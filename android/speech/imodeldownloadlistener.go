@@ -234,10 +234,12 @@ func (s *ModelDownloadListenerStub) OnTransaction(
 		_err = s.Impl.OnProgress(ctx, _arg_completedPercent)
 		return nil, _err
 	case TransactionIModelDownloadListenerOnSuccess:
-		_err := s.Impl.OnSuccess(ctx)
+		var _err error
+		_err = s.Impl.OnSuccess(ctx)
 		return nil, _err
 	case TransactionIModelDownloadListenerOnScheduled:
-		_err := s.Impl.OnScheduled(ctx)
+		var _err error
+		_err = s.Impl.OnScheduled(ctx)
 		return nil, _err
 	case TransactionIModelDownloadListenerOnError:
 		_arg_error_, _err := _data.ReadInt32()

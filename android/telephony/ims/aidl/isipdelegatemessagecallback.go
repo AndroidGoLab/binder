@@ -241,7 +241,8 @@ func (s *SipDelegateMessageCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnMessageReceived(ctx, _arg_message)
+		var _err error
+		_err = s.Impl.OnMessageReceived(ctx, _arg_message)
 		return nil, _err
 	case TransactionISipDelegateMessageCallbackOnMessageSent:
 		_arg_viaTransactionId, _err := _data.ReadString16()

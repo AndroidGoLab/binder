@@ -669,7 +669,9 @@ func (s *VehicleStub) OnTransaction(
 
 	switch code {
 	case TransactionIVehicleGetAllPropConfigs:
-		_result, _err := s.Impl.GetAllPropConfigs(ctx)
+		var _result VehiclePropConfigs
+		var _err error
+		_result, _err = s.Impl.GetAllPropConfigs(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -701,7 +703,9 @@ func (s *VehicleStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetPropConfigs(ctx, _arg_props)
+		var _result VehiclePropConfigs
+		var _err error
+		_result, _err = s.Impl.GetPropConfigs(ctx, _arg_props)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -736,7 +740,8 @@ func (s *VehicleStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.GetValues(ctx, _arg_callback, _arg_requests)
+		var _err error
+		_err = s.Impl.GetValues(ctx, _arg_callback, _arg_requests)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -779,7 +784,8 @@ func (s *VehicleStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetValues(ctx, _arg_callback, _arg_requests)
+		var _err error
+		_err = s.Impl.SetValues(ctx, _arg_callback, _arg_requests)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -888,7 +894,8 @@ func (s *VehicleStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.Unsubscribe(ctx, _arg_callback, _arg_propIds)
+		var _err error
+		_err = s.Impl.Unsubscribe(ctx, _arg_callback, _arg_propIds)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

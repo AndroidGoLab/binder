@@ -123,10 +123,12 @@ func (s *PnoScanEventStub) OnTransaction(
 
 	switch code {
 	case TransactionIPnoScanEventOnPnoNetworkFound:
-		_err := s.Impl.OnPnoNetworkFound(ctx)
+		var _err error
+		_err = s.Impl.OnPnoNetworkFound(ctx)
 		return nil, _err
 	case TransactionIPnoScanEventOnPnoScanFailed:
-		_err := s.Impl.OnPnoScanFailed(ctx)
+		var _err error
+		_err = s.Impl.OnPnoScanFailed(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

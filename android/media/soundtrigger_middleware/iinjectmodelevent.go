@@ -92,7 +92,8 @@ func (s *InjectModelEventStub) OnTransaction(
 
 	switch code {
 	case TransactionIInjectModelEventTriggerUnloadModel:
-		_err := s.Impl.TriggerUnloadModel(ctx)
+		var _err error
+		_err = s.Impl.TriggerUnloadModel(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

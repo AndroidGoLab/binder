@@ -648,7 +648,8 @@ func (s *RadioConfigStub) OnTransaction(
 				_arg_radioConfigIndication = NewRadioConfigIndicationProxy(_radioConfigIndicationBinder)
 			}
 		}
-		_err := s.Impl.SetResponseFunctions(ctx, _arg_radioConfigResponse, _arg_radioConfigIndication)
+		var _err error
+		_err = s.Impl.SetResponseFunctions(ctx, _arg_radioConfigResponse, _arg_radioConfigIndication)
 		return nil, _err
 	case TransactionIRadioConfigSetSimSlotsMapping:
 		_arg_serial, _err := _data.ReadInt32()

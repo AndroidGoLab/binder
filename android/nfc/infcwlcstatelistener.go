@@ -131,7 +131,8 @@ func (s *NfcWlcStateListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnWlcStateChanged(ctx, _arg_wlcListenerDeviceInfo)
+		var _err error
+		_err = s.Impl.OnWlcStateChanged(ctx, _arg_wlcListenerDeviceInfo)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

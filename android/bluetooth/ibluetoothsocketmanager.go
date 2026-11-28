@@ -967,7 +967,8 @@ func (s *BluetoothSocketManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.ConnectSocket(ctx, _arg_device, _arg_type_, _arg_uuid, _arg_port, _arg_flag, _arg_attributionSource)
+		var _result int32
+		_result, _err = s.Impl.ConnectSocket(ctx, _arg_device, _arg_type_, _arg_uuid, _arg_port, _arg_flag, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1058,7 +1059,8 @@ func (s *BluetoothSocketManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.ConnectSocketWithOffload(ctx, _arg_device, _arg_type_, _arg_uuid, _arg_port, _arg_flag, _arg_dataPath, _arg_socketName, _arg_hubId, _arg_endpointId, _arg_maximumPacketSize, _arg_attributionSource)
+		var _result int32
+		_result, _err = s.Impl.ConnectSocketWithOffload(ctx, _arg_device, _arg_type_, _arg_uuid, _arg_port, _arg_flag, _arg_dataPath, _arg_socketName, _arg_hubId, _arg_endpointId, _arg_maximumPacketSize, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1121,7 +1123,8 @@ func (s *BluetoothSocketManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.CreateSocketChannel(ctx, _arg_type_, _arg_serviceName, _arg_uuid, _arg_port, _arg_flag, _arg_attributionSource)
+		var _result int32
+		_result, _err = s.Impl.CreateSocketChannel(ctx, _arg_type_, _arg_serviceName, _arg_uuid, _arg_port, _arg_flag, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1204,7 +1207,8 @@ func (s *BluetoothSocketManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.CreateSocketChannelWithOffload(ctx, _arg_type_, _arg_serviceName, _arg_uuid, _arg_port, _arg_flag, _arg_dataPath, _arg_socketName, _arg_hubId, _arg_endpointId, _arg_maximumPacketSize, _arg_attributionSource)
+		var _result int32
+		_result, _err = s.Impl.CreateSocketChannelWithOffload(ctx, _arg_type_, _arg_serviceName, _arg_uuid, _arg_port, _arg_flag, _arg_dataPath, _arg_socketName, _arg_hubId, _arg_endpointId, _arg_maximumPacketSize, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1250,7 +1254,8 @@ func (s *BluetoothSocketManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.RequestMaximumTxDataLength(ctx, _arg_device, _arg_attributionSource)
+		var _err error
+		_err = s.Impl.RequestMaximumTxDataLength(ctx, _arg_device, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1295,7 +1300,9 @@ func (s *BluetoothSocketManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetL2capLocalChannelId(ctx, _arg_connectionUuid, _arg_attributionSource)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetL2capLocalChannelId(ctx, _arg_connectionUuid, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1341,7 +1348,9 @@ func (s *BluetoothSocketManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetL2capRemoteChannelId(ctx, _arg_connectionUuid, _arg_attributionSource)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetL2capRemoteChannelId(ctx, _arg_connectionUuid, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

@@ -383,7 +383,9 @@ func (s *SuspendControlServiceInternalStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_result, _err := s.Impl.EnableAutosuspend(ctx, _arg_token)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.EnableAutosuspend(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -405,7 +407,9 @@ func (s *SuspendControlServiceInternalStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISuspendControlServiceInternalForceSuspend:
-		_result, _err := s.Impl.ForceSuspend(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.ForceSuspend(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -415,7 +419,9 @@ func (s *SuspendControlServiceInternalStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionISuspendControlServiceInternalGetWakeLockStats:
-		_result, _err := s.Impl.GetWakeLockStats(ctx)
+		var _result []WakeLockInfo
+		var _err error
+		_result, _err = s.Impl.GetWakeLockStats(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -433,7 +439,9 @@ func (s *SuspendControlServiceInternalStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISuspendControlServiceInternalGetWakeupStats:
-		_result, _err := s.Impl.GetWakeupStats(ctx)
+		var _result []WakeupInfo
+		var _err error
+		_result, _err = s.Impl.GetWakeupStats(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -451,7 +459,9 @@ func (s *SuspendControlServiceInternalStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISuspendControlServiceInternalGetSuspendStats:
-		_result, _err := s.Impl.GetSuspendStats(ctx)
+		var _result SuspendInfo
+		var _err error
+		_result, _err = s.Impl.GetSuspendStats(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

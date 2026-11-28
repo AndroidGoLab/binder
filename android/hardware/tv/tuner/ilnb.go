@@ -453,7 +453,8 @@ func (s *LnbStub) OnTransaction(
 				_arg_callback = NewLnbCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.SetCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.SetCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -524,7 +525,8 @@ func (s *LnbStub) OnTransaction(
 			}
 			_arg_diseqcMessage = _bytes
 		}
-		_err := s.Impl.SendDiseqcMessage(ctx, _arg_diseqcMessage)
+		var _err error
+		_err = s.Impl.SendDiseqcMessage(ctx, _arg_diseqcMessage)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -533,7 +535,8 @@ func (s *LnbStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionILnbClose:
-		_err := s.Impl.Close(ctx)
+		var _err error
+		_err = s.Impl.Close(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

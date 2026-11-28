@@ -205,7 +205,8 @@ func (s *GlobalDragListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnCrossWindowDrop(ctx, _arg_taskInfo)
+		var _err error
+		_err = s.Impl.OnCrossWindowDrop(ctx, _arg_taskInfo)
 		return nil, _err
 	case TransactionIGlobalDragListenerOnUnhandledDrop:
 		var _arg_event viewTypes.DragEvent
@@ -230,7 +231,8 @@ func (s *GlobalDragListenerStub) OnTransaction(
 				_arg_callback = NewUnhandledDragCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.OnUnhandledDrop(ctx, _arg_event, _arg_callback)
+		var _err error
+		_err = s.Impl.OnUnhandledDrop(ctx, _arg_event, _arg_callback)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

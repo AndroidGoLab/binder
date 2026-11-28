@@ -479,7 +479,7 @@ type INotificationManager interface {
 	CanUseFullScreenIntent(ctx context.Context, attributionSource content.AttributionSource) (bool, error)
 	SetPrivateNotificationsAllowed(ctx context.Context, allow bool) error
 	GetPrivateNotificationsAllowed(ctx context.Context) (bool, error)
-	PullStats(ctx context.Context, startNs int64, report int32, doAgg bool, stats *[]int32) (int64, error)
+	PullStats(ctx context.Context, startNs int64, report int32, doAgg bool) (int64, []int32, error)
 	GetListenerFilter(ctx context.Context, cn content.ComponentName) (serviceNotification.NotificationListenerFilter, error)
 	SetListenerFilter(ctx context.Context, cn content.ComponentName, nlf serviceNotification.NotificationListenerFilter) error
 	MigrateNotificationFilter(ctx context.Context, token serviceNotification.INotificationListener, defaultTypes int32, disallowedPkgs []string) error
@@ -11525,11 +11525,7 @@ func (p *NotificationManagerProxy) PullStats(
 	startNs int64,
 	report int32,
 	doAgg bool,
-	stats *[]int32,
-) (_result int64, _err error) {
-	if stats == nil {
-		return _result, fmt.Errorf("%s: nil stats destination", DescriptorINotificationManager+"."+MethodINotificationManagerPullStats)
-	}
+) (_result int64, _outStats []int32, _err error) {
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -11555,7 +11551,7 @@ func (p *NotificationManagerProxy) PullStats(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerPullStats, _di, _err)
+					return _result, _outStats, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerPullStats, _di, _err)
 				}
 			case 0:
 				_data.WriteInt64(startNs)
@@ -11570,7 +11566,7 @@ func (p *NotificationManagerProxy) PullStats(
 
 	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerPullStats)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerPullStats, _err)
+		return _result, _outStats, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerPullStats, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
@@ -11583,38 +11579,38 @@ func (p *NotificationManagerProxy) PullStats(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _result, _outStats, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerPullStats)
+		return _result, _outStats, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorINotificationManager+"."+MethodINotificationManagerPullStats)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _result, _outStats, _err
 	}
 
 	_result, _err = _reply.ReadInt64()
 	if _err != nil {
-		return _result, _err
+		return _result, _outStats, _err
 	}
 	if _paramMap == nil {
 		_outCount0, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _err
+			return _result, _outStats, _err
 		}
 		if _outCount0 > 1000000 {
-			return _result, fmt.Errorf("array count too large: %d", _outCount0)
+			return _result, _outStats, fmt.Errorf("array count too large: %d", _outCount0)
 		}
 		if _outCount0 >= 0 {
-			(*stats) = make([]int32, _outCount0)
+			_outStats = make([]int32, _outCount0)
 			for _i := int32(0); _i < _outCount0; _i++ {
-				(*stats)[_i], _err = _reply.ReadParcelFileDescriptor()
+				_outStats[_i], _err = _reply.ReadParcelFileDescriptor()
 				if _err != nil {
-					return _result, _err
+					return _result, _outStats, _err
 				}
 			}
 		} else {
-			(*stats) = nil
+			_outStats = nil
 		}
 	} else {
 		for _, _pi := range _paramMap {
@@ -11622,27 +11618,27 @@ func (p *NotificationManagerProxy) PullStats(
 			case 3:
 				_outCount1, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _result, _outStats, _err
 				}
 				if _outCount1 > 1000000 {
-					return _result, fmt.Errorf("array count too large: %d", _outCount1)
+					return _result, _outStats, fmt.Errorf("array count too large: %d", _outCount1)
 				}
 				if _outCount1 >= 0 {
-					(*stats) = make([]int32, _outCount1)
+					_outStats = make([]int32, _outCount1)
 					for _i := int32(0); _i < _outCount1; _i++ {
-						(*stats)[_i], _err = _reply.ReadParcelFileDescriptor()
+						_outStats[_i], _err = _reply.ReadParcelFileDescriptor()
 						if _err != nil {
-							return _result, _err
+							return _result, _outStats, _err
 						}
 					}
 				} else {
-					(*stats) = nil
+					_outStats = nil
 				}
 			}
 		}
 	}
 
-	return _result, nil
+	return _result, _outStats, nil
 }
 
 func (p *NotificationManagerProxy) GetListenerFilter(
@@ -12484,7 +12480,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsInCall(ctx, _arg_pkg, _arg_uid)
+		var _result bool
+		_result, _err = s.Impl.IsInCall(ctx, _arg_pkg, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -12523,7 +12520,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CanShowBadge(ctx, _arg_pkg, _arg_uid)
+		var _result bool
+		_result, _err = s.Impl.CanShowBadge(ctx, _arg_pkg, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -12541,7 +12539,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.HasSentValidMsg(ctx, _arg_pkg, _arg_uid)
+		var _result bool
+		_result, _err = s.Impl.HasSentValidMsg(ctx, _arg_pkg, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -12559,7 +12558,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsInInvalidMsgState(ctx, _arg_pkg, _arg_uid)
+		var _result bool
+		_result, _err = s.Impl.IsInInvalidMsgState(ctx, _arg_pkg, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -12577,7 +12577,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.HasUserDemotedInvalidMsgApp(ctx, _arg_pkg, _arg_uid)
+		var _result bool
+		_result, _err = s.Impl.HasUserDemotedInvalidMsgApp(ctx, _arg_pkg, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -12616,7 +12617,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.HasSentValidBubble(ctx, _arg_pkg, _arg_uid)
+		var _result bool
+		_result, _err = s.Impl.HasSentValidBubble(ctx, _arg_pkg, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -12676,7 +12678,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.AreNotificationsEnabledForPackage(ctx, _arg_pkg, _arg_uid)
+		var _result bool
+		_result, _err = s.Impl.AreNotificationsEnabledForPackage(ctx, _arg_pkg, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -12690,7 +12693,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.AreNotificationsEnabled(ctx, _arg_pkg)
+		var _result bool
+		_result, _err = s.Impl.AreNotificationsEnabled(ctx, _arg_pkg)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -12704,7 +12708,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetPackageImportance(ctx, _arg_pkg)
+		var _result int32
+		_result, _err = s.Impl.GetPackageImportance(ctx, _arg_pkg)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -12722,7 +12727,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsImportanceLocked(ctx, _arg_pkg, _arg_uid)
+		var _result bool
+		_result, _err = s.Impl.IsImportanceLocked(ctx, _arg_pkg, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -12736,7 +12742,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAllowedAssistantAdjustments(ctx, _arg_pkg)
+		var _result []string
+		_result, _err = s.Impl.GetAllowedAssistantAdjustments(ctx, _arg_pkg)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -12757,7 +12764,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ShouldHideSilentStatusIcons(ctx, _arg_callingPkg)
+		var _result bool
+		_result, _err = s.Impl.ShouldHideSilentStatusIcons(ctx, _arg_callingPkg)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -12805,7 +12813,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.AreBubblesAllowed(ctx, _arg_pkg)
+		var _result bool
+		_result, _err = s.Impl.AreBubblesAllowed(ctx, _arg_pkg)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -12827,7 +12836,9 @@ func (s *NotificationManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.AreBubblesEnabled(ctx, _arg_user)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.AreBubblesEnabled(ctx, _arg_user)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -12845,7 +12856,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetBubblePreferenceForPackage(ctx, _arg_pkg, _arg_uid)
+		var _result int32
+		_result, _err = s.Impl.GetBubblePreferenceForPackage(ctx, _arg_pkg, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -12938,7 +12950,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetConversations(ctx, _arg_onlyImportant)
+		var _result types.ParceledListSlice
+		_result, _err = s.Impl.GetConversations(ctx, _arg_onlyImportant)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -12959,7 +12972,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetConversationsForPackage(ctx, _arg_pkg, _arg_uid)
+		var _result types.ParceledListSlice
+		_result, _err = s.Impl.GetConversationsForPackage(ctx, _arg_pkg, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -12984,7 +12998,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetNotificationChannelGroupsForPackage(ctx, _arg_pkg, _arg_uid, _arg_includeDeleted)
+		var _result types.ParceledListSlice
+		_result, _err = s.Impl.GetNotificationChannelGroupsForPackage(ctx, _arg_pkg, _arg_uid, _arg_includeDeleted)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -13009,7 +13024,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetNotificationChannelGroupForPackage(ctx, _arg_groupId, _arg_pkg, _arg_uid)
+		var _result NotificationChannelGroup
+		_result, _err = s.Impl.GetNotificationChannelGroupForPackage(ctx, _arg_groupId, _arg_pkg, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -13038,7 +13054,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetPopulatedNotificationChannelGroupForPackage(ctx, _arg_pkg, _arg_uid, _arg_groupId, _arg_includeDeleted)
+		var _result NotificationChannelGroup
+		_result, _err = s.Impl.GetPopulatedNotificationChannelGroupForPackage(ctx, _arg_pkg, _arg_uid, _arg_groupId, _arg_includeDeleted)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -13059,7 +13076,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetRecentBlockedNotificationChannelGroupsForPackage(ctx, _arg_pkg, _arg_uid)
+		var _result types.ParceledListSlice
+		_result, _err = s.Impl.GetRecentBlockedNotificationChannelGroupsForPackage(ctx, _arg_pkg, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -13163,7 +13181,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINotificationManagerUnlockAllNotificationChannels:
-		_err := s.Impl.UnlockAllNotificationChannels(ctx)
+		var _err error
+		_err = s.Impl.UnlockAllNotificationChannels(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -13187,7 +13206,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetNotificationChannel(ctx, _arg_callingPkg, _arg_pkg, _arg_channelId)
+		var _result NotificationChannel
+		_result, _err = s.Impl.GetNotificationChannel(ctx, _arg_callingPkg, _arg_pkg, _arg_channelId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -13235,7 +13255,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetConversationNotificationChannel(ctx, _arg_callingPkg, _arg_pkg, _arg_channelId, _arg_returnParentIfNoConversationChannel, _arg_conversationId)
+		var _result NotificationChannel
+		_result, _err = s.Impl.GetConversationNotificationChannel(ctx, _arg_callingPkg, _arg_pkg, _arg_channelId, _arg_returnParentIfNoConversationChannel, _arg_conversationId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -13325,7 +13346,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetNotificationChannelForPackage(ctx, _arg_pkg, _arg_uid, _arg_channelId, _arg_conversationId, _arg_includeDeleted)
+		var _result NotificationChannel
+		_result, _err = s.Impl.GetNotificationChannelForPackage(ctx, _arg_pkg, _arg_uid, _arg_channelId, _arg_conversationId, _arg_includeDeleted)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -13378,7 +13400,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetNotificationChannels(ctx, _arg_callingPkg, _arg_targetPkg)
+		var _result types.ParceledListSlice
+		_result, _err = s.Impl.GetNotificationChannels(ctx, _arg_callingPkg, _arg_targetPkg)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -13403,7 +13426,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetNotificationChannelsForPackage(ctx, _arg_pkg, _arg_uid, _arg_includeDeleted)
+		var _result types.ParceledListSlice
+		_result, _err = s.Impl.GetNotificationChannelsForPackage(ctx, _arg_pkg, _arg_uid, _arg_includeDeleted)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -13428,7 +13452,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetNumNotificationChannelsForPackage(ctx, _arg_pkg, _arg_uid, _arg_includeDeleted)
+		var _result int32
+		_result, _err = s.Impl.GetNumNotificationChannelsForPackage(ctx, _arg_pkg, _arg_uid, _arg_includeDeleted)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -13446,7 +13471,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetDeletedChannelCount(ctx, _arg_pkg, _arg_uid)
+		var _result int32
+		_result, _err = s.Impl.GetDeletedChannelCount(ctx, _arg_pkg, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -13464,7 +13490,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetBlockedChannelCount(ctx, _arg_pkg, _arg_uid)
+		var _result int32
+		_result, _err = s.Impl.GetBlockedChannelCount(ctx, _arg_pkg, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -13499,7 +13526,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetNotificationChannelGroup(ctx, _arg_pkg, _arg_channelGroupId)
+		var _result NotificationChannelGroup
+		_result, _err = s.Impl.GetNotificationChannelGroup(ctx, _arg_pkg, _arg_channelGroupId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -13516,7 +13544,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetNotificationChannelGroups(ctx, _arg_pkg)
+		var _result types.ParceledListSlice
+		_result, _err = s.Impl.GetNotificationChannelGroups(ctx, _arg_pkg)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -13537,7 +13566,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.OnlyHasDefaultChannel(ctx, _arg_pkg, _arg_uid)
+		var _result bool
+		_result, _err = s.Impl.OnlyHasDefaultChannel(ctx, _arg_pkg, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -13547,7 +13577,9 @@ func (s *NotificationManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINotificationManagerAreChannelsBypassingDnd:
-		_result, _err := s.Impl.AreChannelsBypassingDnd(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.AreChannelsBypassingDnd(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -13565,7 +13597,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetNotificationChannelsBypassingDnd(ctx, _arg_pkg, _arg_uid)
+		var _result types.ParceledListSlice
+		_result, _err = s.Impl.GetNotificationChannelsBypassingDnd(ctx, _arg_pkg, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -13582,7 +13615,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsPackagePaused(ctx, _arg_pkg)
+		var _result bool
+		_result, _err = s.Impl.IsPackagePaused(ctx, _arg_pkg)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -13620,7 +13654,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsPermissionFixed(ctx, _arg_pkg)
+		var _result bool
+		_result, _err = s.Impl.IsPermissionFixed(ctx, _arg_pkg)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -13630,7 +13665,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINotificationManagerSilenceNotificationSound:
-		_err := s.Impl.SilenceNotificationSound(ctx)
+		var _err error
+		_err = s.Impl.SilenceNotificationSound(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -13643,7 +13679,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetActiveNotifications(ctx, _arg_callingPkg)
+		var _result []serviceNotification.StatusBarNotification
+		_result, _err = s.Impl.GetActiveNotifications(ctx, _arg_callingPkg)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -13683,7 +13720,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetActiveNotificationsWithAttribution(ctx, _arg_callingPkg, _arg_callingAttributionTag)
+		var _result []serviceNotification.StatusBarNotification
+		_result, _err = s.Impl.GetActiveNotificationsWithAttribution(ctx, _arg_callingPkg, _arg_callingAttributionTag)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -13727,7 +13765,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetHistoricalNotifications(ctx, _arg_callingPkg, _arg_count, _arg_includeSnoozed)
+		var _result []serviceNotification.StatusBarNotification
+		_result, _err = s.Impl.GetHistoricalNotifications(ctx, _arg_callingPkg, _arg_count, _arg_includeSnoozed)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -13775,7 +13814,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetHistoricalNotificationsWithAttribution(ctx, _arg_callingPkg, _arg_callingAttributionTag, _arg_count, _arg_includeSnoozed)
+		var _result []serviceNotification.StatusBarNotification
+		_result, _err = s.Impl.GetHistoricalNotificationsWithAttribution(ctx, _arg_callingPkg, _arg_callingAttributionTag, _arg_count, _arg_includeSnoozed)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -13815,7 +13855,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetNotificationHistory(ctx, _arg_callingPkg, _arg_callingAttributionTag)
+		var _result NotificationHistory
+		_result, _err = s.Impl.GetNotificationHistory(ctx, _arg_callingPkg, _arg_callingAttributionTag)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -13982,7 +14023,8 @@ func (s *NotificationManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.CancelNotificationsFromListener(ctx, _arg_token, _arg_keys)
+		var _err error
+		_err = s.Impl.CancelNotificationsFromListener(ctx, _arg_token, _arg_keys)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -14093,7 +14135,8 @@ func (s *NotificationManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.RequestBindListener(ctx, _arg_component)
+		var _err error
+		_err = s.Impl.RequestBindListener(ctx, _arg_component)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -14112,7 +14155,8 @@ func (s *NotificationManagerStub) OnTransaction(
 				_arg_token = serviceNotification.NewNotificationListenerProxy(_tokenBinder)
 			}
 		}
-		_err := s.Impl.RequestUnbindListener(ctx, _arg_token)
+		var _err error
+		_err = s.Impl.RequestUnbindListener(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -14145,7 +14189,8 @@ func (s *NotificationManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.RequestUnbindListenerComponent(ctx, _arg_component)
+		var _err error
+		_err = s.Impl.RequestUnbindListenerComponent(ctx, _arg_component)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -14166,7 +14211,8 @@ func (s *NotificationManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.RequestBindProvider(ctx, _arg_component)
+		var _err error
+		_err = s.Impl.RequestBindProvider(ctx, _arg_component)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -14185,7 +14231,8 @@ func (s *NotificationManagerStub) OnTransaction(
 				_arg_token = serviceNotification.NewConditionProviderProxy(_tokenBinder)
 			}
 		}
-		_err := s.Impl.RequestUnbindProvider(ctx, _arg_token)
+		var _err error
+		_err = s.Impl.RequestUnbindProvider(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -14235,7 +14282,8 @@ func (s *NotificationManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetNotificationsShownFromListener(ctx, _arg_token, _arg_keys)
+		var _err error
+		_err = s.Impl.SetNotificationsShownFromListener(ctx, _arg_token, _arg_keys)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -14289,7 +14337,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetActiveNotificationsFromListener(ctx, _arg_token, _arg_keys, _arg_trim)
+		var _result types.ParceledListSlice
+		_result, _err = s.Impl.GetActiveNotificationsFromListener(ctx, _arg_token, _arg_keys, _arg_trim)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -14328,7 +14377,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetSnoozedNotificationsFromListener(ctx, _arg_token, _arg_trim)
+		var _result types.ParceledListSlice
+		_result, _err = s.Impl.GetSnoozedNotificationsFromListener(ctx, _arg_token, _arg_trim)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -14363,7 +14413,8 @@ func (s *NotificationManagerStub) OnTransaction(
 				_arg_token = serviceNotification.NewNotificationListenerProxy(_tokenBinder)
 			}
 		}
-		_err := s.Impl.ClearRequestedListenerHints(ctx, _arg_token)
+		var _err error
+		_err = s.Impl.ClearRequestedListenerHints(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -14429,7 +14480,9 @@ func (s *NotificationManagerStub) OnTransaction(
 				_arg_token = serviceNotification.NewNotificationListenerProxy(_tokenBinder)
 			}
 		}
-		_result, _err := s.Impl.GetHintsFromListener(ctx, _arg_token)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetHintsFromListener(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -14451,7 +14504,9 @@ func (s *NotificationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerGetHintsFromListenerNoToken:
-		_result, _err := s.Impl.GetHintsFromListenerNoToken(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetHintsFromListenerNoToken(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -14506,7 +14561,9 @@ func (s *NotificationManagerStub) OnTransaction(
 				_arg_token = serviceNotification.NewNotificationListenerProxy(_tokenBinder)
 			}
 		}
-		_result, _err := s.Impl.GetInterruptionFilterFromListener(ctx, _arg_token)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetInterruptionFilterFromListener(ctx, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -14728,7 +14785,8 @@ func (s *NotificationManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetNotificationChannelsFromPrivilegedListener(ctx, _arg_token, _arg_pkg, _arg_user)
+		var _result types.ParceledListSlice
+		_result, _err = s.Impl.GetNotificationChannelsFromPrivilegedListener(ctx, _arg_token, _arg_pkg, _arg_user)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -14779,7 +14837,8 @@ func (s *NotificationManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetNotificationChannelGroupsFromPrivilegedListener(ctx, _arg_token, _arg_pkg, _arg_user)
+		var _result types.ParceledListSlice
+		_result, _err = s.Impl.GetNotificationChannelGroupsFromPrivilegedListener(ctx, _arg_token, _arg_pkg, _arg_user)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -14826,7 +14885,8 @@ func (s *NotificationManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ApplyEnqueuedAdjustmentFromAssistant(ctx, _arg_token, _arg_adjustment)
+		var _err error
+		_err = s.Impl.ApplyEnqueuedAdjustmentFromAssistant(ctx, _arg_token, _arg_adjustment)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -14869,7 +14929,8 @@ func (s *NotificationManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ApplyAdjustmentFromAssistant(ctx, _arg_token, _arg_adjustment)
+		var _err error
+		_err = s.Impl.ApplyAdjustmentFromAssistant(ctx, _arg_token, _arg_adjustment)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -14924,7 +14985,8 @@ func (s *NotificationManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ApplyAdjustmentsFromAssistant(ctx, _arg_token, _arg_adjustments)
+		var _err error
+		_err = s.Impl.ApplyAdjustmentsFromAssistant(ctx, _arg_token, _arg_adjustments)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -15015,7 +15077,9 @@ func (s *NotificationManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerGetEffectsSuppressor:
-		_result, _err := s.Impl.GetEffectsSuppressor(ctx)
+		var _result content.ComponentName
+		var _err error
+		_result, _err = s.Impl.GetEffectsSuppressor(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -15040,7 +15104,9 @@ func (s *NotificationManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.MatchesCallFilter(ctx, _arg_extras)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.MatchesCallFilter(ctx, _arg_extras)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -15079,7 +15145,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsSystemConditionProviderEnabled(ctx, _arg_path)
+		var _result bool
+		_result, _err = s.Impl.IsSystemConditionProviderEnabled(ctx, _arg_path)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -15101,7 +15168,9 @@ func (s *NotificationManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.IsNotificationListenerAccessGranted(ctx, _arg_listener)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsNotificationListenerAccessGranted(ctx, _arg_listener)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -15126,7 +15195,9 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsNotificationListenerAccessGrantedForUser(ctx, _arg_listener)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsNotificationListenerAccessGrantedForUser(ctx, _arg_listener)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -15148,7 +15219,9 @@ func (s *NotificationManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.IsNotificationAssistantAccessGranted(ctx, _arg_assistant)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsNotificationAssistantAccessGranted(ctx, _arg_assistant)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -15272,7 +15345,9 @@ func (s *NotificationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINotificationManagerGetEnabledNotificationListenerPackages:
-		_result, _err := s.Impl.GetEnabledNotificationListenerPackages(ctx)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.GetEnabledNotificationListenerPackages(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -15292,7 +15367,9 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetEnabledNotificationListeners(ctx)
+		var _result []content.ComponentName
+		var _err error
+		_result, _err = s.Impl.GetEnabledNotificationListeners(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -15315,7 +15392,9 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAllowedNotificationAssistantForUser(ctx)
+		var _result content.ComponentName
+		var _err error
+		_result, _err = s.Impl.GetAllowedNotificationAssistantForUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -15328,7 +15407,9 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionINotificationManagerGetAllowedNotificationAssistant:
-		_result, _err := s.Impl.GetAllowedNotificationAssistant(ctx)
+		var _result content.ComponentName
+		var _err error
+		_result, _err = s.Impl.GetAllowedNotificationAssistant(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -15341,7 +15422,9 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionINotificationManagerGetDefaultNotificationAssistant:
-		_result, _err := s.Impl.GetDefaultNotificationAssistant(ctx)
+		var _result content.ComponentName
+		var _err error
+		_result, _err = s.Impl.GetDefaultNotificationAssistant(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -15377,7 +15460,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.HasEnabledNotificationListener(ctx, _arg_packageName)
+		var _result bool
+		_result, _err = s.Impl.HasEnabledNotificationListener(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -15387,7 +15471,9 @@ func (s *NotificationManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionINotificationManagerGetZenMode:
-		_result, _err := s.Impl.GetZenMode(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetZenMode(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -15397,7 +15483,9 @@ func (s *NotificationManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionINotificationManagerGetZenModeConfig:
-		_result, _err := s.Impl.GetZenModeConfig(ctx)
+		var _result serviceNotification.ZenModeConfig
+		var _err error
+		_result, _err = s.Impl.GetZenModeConfig(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -15410,7 +15498,9 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionINotificationManagerGetConsolidatedNotificationPolicy:
-		_result, _err := s.Impl.GetConsolidatedNotificationPolicy(ctx)
+		var _result NotificationManagerPolicy
+		var _err error
+		_result, _err = s.Impl.GetConsolidatedNotificationPolicy(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -15495,7 +15585,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsNotificationPolicyAccessGranted(ctx, _arg_pkg)
+		var _result bool
+		_result, _err = s.Impl.IsNotificationPolicyAccessGranted(ctx, _arg_pkg)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -15509,7 +15600,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetNotificationPolicy(ctx, _arg_pkg)
+		var _result NotificationManagerPolicy
+		_result, _err = s.Impl.GetNotificationPolicy(ctx, _arg_pkg)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -15555,7 +15647,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsNotificationPolicyAccessGrantedForPackage(ctx, _arg_pkg)
+		var _result bool
+		_result, _err = s.Impl.IsNotificationPolicyAccessGrantedForPackage(ctx, _arg_pkg)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -15602,7 +15695,9 @@ func (s *NotificationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINotificationManagerGetDefaultZenPolicy:
-		_result, _err := s.Impl.GetDefaultZenPolicy(ctx)
+		var _result serviceNotification.ZenPolicy
+		var _err error
+		_result, _err = s.Impl.GetDefaultZenPolicy(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -15619,7 +15714,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAutomaticZenRule(ctx, _arg_id)
+		var _result AutomaticZenRule
+		_result, _err = s.Impl.GetAutomaticZenRule(ctx, _arg_id)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -15632,7 +15728,9 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionINotificationManagerGetAutomaticZenRules:
-		_result, _err := s.Impl.GetAutomaticZenRules(ctx)
+		var _result map[string]AutomaticZenRule
+		var _err error
+		_result, _err = s.Impl.GetAutomaticZenRules(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -15653,7 +15751,9 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionINotificationManagerGetZenRules:
-		_result, _err := s.Impl.GetZenRules(ctx)
+		var _result []serviceNotification.ZenModeConfigZenRule
+		var _err error
+		_result, _err = s.Impl.GetZenRules(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -15693,7 +15793,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.AddAutomaticZenRule(ctx, _arg_automaticZenRule, _arg_pkg, _arg_fromUser)
+		var _result string
+		_result, _err = s.Impl.AddAutomaticZenRule(ctx, _arg_automaticZenRule, _arg_pkg, _arg_fromUser)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -15723,7 +15824,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.UpdateAutomaticZenRule(ctx, _arg_id, _arg_automaticZenRule, _arg_fromUser)
+		var _result bool
+		_result, _err = s.Impl.UpdateAutomaticZenRule(ctx, _arg_id, _arg_automaticZenRule, _arg_fromUser)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -15741,7 +15843,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.RemoveAutomaticZenRule(ctx, _arg_id, _arg_fromUser)
+		var _result bool
+		_result, _err = s.Impl.RemoveAutomaticZenRule(ctx, _arg_id, _arg_fromUser)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -15759,7 +15862,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.RemoveAutomaticZenRules(ctx, _arg_packageName, _arg_fromUser)
+		var _result bool
+		_result, _err = s.Impl.RemoveAutomaticZenRules(ctx, _arg_packageName, _arg_fromUser)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -15781,7 +15885,9 @@ func (s *NotificationManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetRuleInstanceCount(ctx, _arg_owner)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetRuleInstanceCount(ctx, _arg_owner)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -15795,7 +15901,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAutomaticZenRuleState(ctx, _arg_id)
+		var _result int32
+		_result, _err = s.Impl.GetAutomaticZenRuleState(ctx, _arg_id)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -15834,7 +15941,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetBackupPayload(ctx, _arg_user)
+		var _result []byte
+		_result, _err = s.Impl.GetBackupPayload(ctx, _arg_user)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -15872,7 +15980,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAppActiveNotifications(ctx, _arg_callingPkg)
+		var _result types.ParceledListSlice
+		_result, _err = s.Impl.GetAppActiveNotifications(ctx, _arg_callingPkg)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -15906,7 +16015,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetNotificationDelegate(ctx, _arg_callingPkg)
+		var _result string
+		_result, _err = s.Impl.GetNotificationDelegate(ctx, _arg_callingPkg)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -15927,7 +16037,8 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CanNotifyAsPackage(ctx, _arg_callingPkg, _arg_targetPkg)
+		var _result bool
+		_result, _err = s.Impl.CanNotifyAsPackage(ctx, _arg_callingPkg, _arg_targetPkg)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -15949,7 +16060,9 @@ func (s *NotificationManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.CanUseFullScreenIntent(ctx, _arg_attributionSource)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.CanUseFullScreenIntent(ctx, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -15984,7 +16097,9 @@ func (s *NotificationManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINotificationManagerGetPrivateNotificationsAllowed:
-		_result, _err := s.Impl.GetPrivateNotificationsAllowed(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.GetPrivateNotificationsAllowed(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -16006,8 +16121,9 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		var _result int64
 		var _arg_stats []int32
-		_result, _err := s.Impl.PullStats(ctx, _arg_startNs, _arg_report, _arg_doAgg, &_arg_stats)
+		_result, _arg_stats, _err = s.Impl.PullStats(ctx, _arg_startNs, _arg_report, _arg_doAgg)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -16040,7 +16156,9 @@ func (s *NotificationManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetListenerFilter(ctx, _arg_cn)
+		var _result serviceNotification.NotificationListenerFilter
+		var _err error
+		_result, _err = s.Impl.GetListenerFilter(ctx, _arg_cn)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -16080,7 +16198,8 @@ func (s *NotificationManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetListenerFilter(ctx, _arg_cn, _arg_nlf)
+		var _err error
+		_err = s.Impl.SetListenerFilter(ctx, _arg_cn, _arg_nlf)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -16405,7 +16524,7 @@ type INotificationManagerServer interface {
 	CanUseFullScreenIntent(ctx context.Context, attributionSource content.AttributionSource) (bool, error)
 	SetPrivateNotificationsAllowed(ctx context.Context, allow bool) error
 	GetPrivateNotificationsAllowed(ctx context.Context) (bool, error)
-	PullStats(ctx context.Context, startNs int64, report int32, doAgg bool, stats *[]int32) (int64, error)
+	PullStats(ctx context.Context, startNs int64, report int32, doAgg bool) (int64, []int32, error)
 	GetListenerFilter(ctx context.Context, cn content.ComponentName) (serviceNotification.NotificationListenerFilter, error)
 	SetListenerFilter(ctx context.Context, cn content.ComponentName, nlf serviceNotification.NotificationListenerFilter) error
 	MigrateNotificationFilter(ctx context.Context, token serviceNotification.INotificationListener, defaultTypes int32, disallowedPkgs []string) error
@@ -17594,9 +17713,8 @@ func (w *notificationManagerStubWrapper) PullStats(
 	startNs int64,
 	report int32,
 	doAgg bool,
-	stats *[]int32,
-) (int64, error) {
-	return w.impl.PullStats(ctx, startNs, report, doAgg, stats)
+) (int64, []int32, error) {
+	return w.impl.PullStats(ctx, startNs, report, doAgg)
 }
 
 func (w *notificationManagerStubWrapper) GetListenerFilter(

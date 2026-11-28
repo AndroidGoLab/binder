@@ -64,7 +64,7 @@ type IAudioTrack interface {
 	AttachAuxEffect(ctx context.Context, effectId int32) (int32, error)
 	SetParameters(ctx context.Context, keyValuePairs string) (int32, error)
 	SelectPresentation(ctx context.Context, presentationId int32, programId int32) (int32, error)
-	GetTimestamp(ctx context.Context, timestamp *AudioTimestampInternal) (int32, error)
+	GetTimestamp(ctx context.Context) (int32, AudioTimestampInternal, error)
 	Signal(ctx context.Context) error
 	ApplyVolumeShaper(ctx context.Context, configuration VolumeShaperConfiguration, operation VolumeShaperOperation) (int32, error)
 	GetVolumeShaperState(ctx context.Context, id int32) (VolumeShaperState, error)
@@ -504,11 +504,7 @@ func (p *AudioTrackProxy) SelectPresentation(
 
 func (p *AudioTrackProxy) GetTimestamp(
 	ctx context.Context,
-	timestamp *AudioTimestampInternal,
-) (_result int32, _err error) {
-	if timestamp == nil {
-		return _result, fmt.Errorf("%s: nil timestamp destination", DescriptorIAudioTrack+"."+MethodIAudioTrackGetTimestamp)
-	}
+) (_result int32, _outTimestamp AudioTimestampInternal, _err error) {
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -528,7 +524,7 @@ func (p *AudioTrackProxy) GetTimestamp(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackGetTimestamp, _di, _err)
+					return _result, _outTimestamp, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackGetTimestamp, _di, _err)
 				}
 			case 0:
 			}
@@ -537,7 +533,7 @@ func (p *AudioTrackProxy) GetTimestamp(
 
 	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioTrack, MethodIAudioTrackGetTimestamp)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioTrack, MethodIAudioTrackGetTimestamp, _err)
+		return _result, _outTimestamp, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioTrack, MethodIAudioTrackGetTimestamp, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
@@ -550,29 +546,29 @@ func (p *AudioTrackProxy) GetTimestamp(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _result, _outTimestamp, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAudioTrack+"."+MethodIAudioTrackGetTimestamp)
+		return _result, _outTimestamp, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIAudioTrack+"."+MethodIAudioTrackGetTimestamp)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _result, _outTimestamp, _err
 	}
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _result, _outTimestamp, _err
 	}
 	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _result, _outTimestamp, _err
 			}
 			if _nullInd != 0 {
-				if _err = (*timestamp).UnmarshalParcel(_reply); _err != nil {
-					return _result, _err
+				if _err = _outTimestamp.UnmarshalParcel(_reply); _err != nil {
+					return _result, _outTimestamp, _err
 				}
 			}
 		}
@@ -583,11 +579,11 @@ func (p *AudioTrackProxy) GetTimestamp(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _result, _err
+						return _result, _outTimestamp, _err
 					}
 					if _nullInd != 0 {
-						if _err = (*timestamp).UnmarshalParcel(_reply); _err != nil {
-							return _result, _err
+						if _err = _outTimestamp.UnmarshalParcel(_reply); _err != nil {
+							return _result, _outTimestamp, _err
 						}
 					}
 				}
@@ -595,7 +591,7 @@ func (p *AudioTrackProxy) GetTimestamp(
 		}
 	}
 
-	return _result, nil
+	return _result, _outTimestamp, nil
 }
 
 func (p *AudioTrackProxy) Signal(
@@ -1137,7 +1133,9 @@ func (s *AudioTrackStub) OnTransaction(
 
 	switch code {
 	case TransactionIAudioTrackGetCblk:
-		_result, _err := s.Impl.GetCblk(ctx)
+		var _result SharedFileRegion
+		var _err error
+		_result, _err = s.Impl.GetCblk(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1150,7 +1148,9 @@ func (s *AudioTrackStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAudioTrackStart:
-		_result, _err := s.Impl.Start(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.Start(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1160,7 +1160,8 @@ func (s *AudioTrackStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAudioTrackStop:
-		_err := s.Impl.Stop(ctx)
+		var _err error
+		_err = s.Impl.Stop(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1169,7 +1170,8 @@ func (s *AudioTrackStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioTrackFlush:
-		_err := s.Impl.Flush(ctx)
+		var _err error
+		_err = s.Impl.Flush(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1178,7 +1180,8 @@ func (s *AudioTrackStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioTrackPause:
-		_err := s.Impl.Pause(ctx)
+		var _err error
+		_err = s.Impl.Pause(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1191,7 +1194,8 @@ func (s *AudioTrackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.AttachAuxEffect(ctx, _arg_effectId)
+		var _result int32
+		_result, _err = s.Impl.AttachAuxEffect(ctx, _arg_effectId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1205,7 +1209,8 @@ func (s *AudioTrackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetParameters(ctx, _arg_keyValuePairs)
+		var _result int32
+		_result, _err = s.Impl.SetParameters(ctx, _arg_keyValuePairs)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1223,7 +1228,8 @@ func (s *AudioTrackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SelectPresentation(ctx, _arg_presentationId, _arg_programId)
+		var _result int32
+		_result, _err = s.Impl.SelectPresentation(ctx, _arg_presentationId, _arg_programId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1233,8 +1239,10 @@ func (s *AudioTrackStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAudioTrackGetTimestamp:
+		var _result int32
 		var _arg_timestamp AudioTimestampInternal
-		_result, _err := s.Impl.GetTimestamp(ctx, &_arg_timestamp)
+		var _err error
+		_result, _arg_timestamp, _err = s.Impl.GetTimestamp(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1248,7 +1256,8 @@ func (s *AudioTrackStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAudioTrackSignal:
-		_err := s.Impl.Signal(ctx)
+		var _err error
+		_err = s.Impl.Signal(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1281,7 +1290,9 @@ func (s *AudioTrackStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.ApplyVolumeShaper(ctx, _arg_configuration, _arg_operation)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.ApplyVolumeShaper(ctx, _arg_configuration, _arg_operation)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1295,7 +1306,8 @@ func (s *AudioTrackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetVolumeShaperState(ctx, _arg_id)
+		var _result VolumeShaperState
+		_result, _err = s.Impl.GetVolumeShaperState(ctx, _arg_id)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1308,7 +1320,9 @@ func (s *AudioTrackStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIAudioTrackGetDualMonoMode:
-		_result, _err := s.Impl.GetDualMonoMode(ctx)
+		var _result common.AudioDualMonoMode
+		var _err error
+		_result, _err = s.Impl.GetDualMonoMode(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1332,7 +1346,9 @@ func (s *AudioTrackStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioTrackGetAudioDescriptionMixLevel:
-		_result, _err := s.Impl.GetAudioDescriptionMixLevel(ctx)
+		var _result float32
+		var _err error
+		_result, _err = s.Impl.GetAudioDescriptionMixLevel(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1355,7 +1371,9 @@ func (s *AudioTrackStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioTrackGetPlaybackRateParameters:
-		_result, _err := s.Impl.GetPlaybackRateParameters(ctx)
+		var _result common.AudioPlaybackRate
+		var _err error
+		_result, _err = s.Impl.GetPlaybackRateParameters(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1380,7 +1398,8 @@ func (s *AudioTrackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetPlaybackRateParameters(ctx, _arg_playbackRate)
+		var _err error
+		_err = s.Impl.SetPlaybackRateParameters(ctx, _arg_playbackRate)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1405,7 +1424,7 @@ type IAudioTrackServer interface {
 	AttachAuxEffect(ctx context.Context, effectId int32) (int32, error)
 	SetParameters(ctx context.Context, keyValuePairs string) (int32, error)
 	SelectPresentation(ctx context.Context, presentationId int32, programId int32) (int32, error)
-	GetTimestamp(ctx context.Context, timestamp *AudioTimestampInternal) (int32, error)
+	GetTimestamp(ctx context.Context) (int32, AudioTimestampInternal, error)
 	Signal(ctx context.Context) error
 	ApplyVolumeShaper(ctx context.Context, configuration VolumeShaperConfiguration, operation VolumeShaperOperation) (int32, error)
 	GetVolumeShaperState(ctx context.Context, id int32) (VolumeShaperState, error)
@@ -1480,9 +1499,8 @@ func (w *audioTrackStubWrapper) SelectPresentation(
 
 func (w *audioTrackStubWrapper) GetTimestamp(
 	ctx context.Context,
-	timestamp *AudioTimestampInternal,
-) (int32, error) {
-	return w.impl.GetTimestamp(ctx, timestamp)
+) (int32, AudioTimestampInternal, error) {
+	return w.impl.GetTimestamp(ctx)
 }
 
 func (w *audioTrackStubWrapper) Signal(

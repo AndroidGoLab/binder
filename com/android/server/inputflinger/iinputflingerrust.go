@@ -159,7 +159,9 @@ func (s *InputFlingerRustStub) OnTransaction(
 				_arg_callbacks = NewInputFilterIInputFilterCallbacksProxy(_callbacksBinder)
 			}
 		}
-		_result, _err := s.Impl.CreateInputFilter(ctx, _arg_callbacks)
+		var _result IInputFilter
+		var _err error
+		_result, _err = s.Impl.CreateInputFilter(ctx, _arg_callbacks)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

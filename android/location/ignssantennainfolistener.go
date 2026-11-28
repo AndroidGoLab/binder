@@ -157,7 +157,8 @@ func (s *GnssAntennaInfoListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnGnssAntennaInfoChanged(ctx, _arg_antennaInfos)
+		var _err error
+		_err = s.Impl.OnGnssAntennaInfoChanged(ctx, _arg_antennaInfos)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

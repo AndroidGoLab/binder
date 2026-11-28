@@ -2676,7 +2676,6 @@ func newCmdAndroidViewIRecentsAnimationRunner() *cobra.Command {
 	}
 
 	cmd.AddCommand(newCmdAndroidViewIRecentsAnimationRunner_OnAnimationCanceled())
-	cmd.AddCommand(newCmdAndroidViewIRecentsAnimationRunner_OnAnimationStart())
 	cmd.AddCommand(newCmdAndroidViewIRecentsAnimationRunner_OnTasksAppeared())
 
 	return cmd
@@ -2751,93 +2750,6 @@ func newCmdAndroidViewIRecentsAnimationRunner_OnAnimationCanceled() *cobra.Comma
 	_ = cmd.MarkFlagRequired("taskIds")
 	cmd.Flags().String("taskSnapshots", "", "taskSnapshots (JSON []TaskSnapshot)")
 	_ = cmd.MarkFlagRequired("taskSnapshots")
-
-	return cmd
-}
-
-func newCmdAndroidViewIRecentsAnimationRunner_OnAnimationStart() *cobra.Command {
-	cmd := &cobra.Command{
-		Use:   "on-animation-start",
-		Short: "Call OnAnimationStart(controller IRecentsAnimationController, apps []RemoteAnimationTarget, wallpapers []RemoteAnimationTarget, homeContentInsets Rect, minimizedHomeBounds Rect, extras Bundle)",
-		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := cmd.Context()
-
-			conn, err := conn.Open(ctx, cmd)
-			if err != nil {
-				return err
-			}
-			defer conn.Close(ctx)
-
-			serviceName, _ := cmd.Flags().GetString("service-name")
-			var svc binder.IBinder
-			if serviceName != "" {
-				svc, err = conn.GetService(ctx, serviceName)
-			} else {
-				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.view.IRecentsAnimationRunner")
-			}
-			if err != nil {
-				return err
-			}
-
-			svcProxy := view.NewRecentsAnimationRunnerProxy(svc)
-
-			flagControllerName, err := cmd.Flags().GetString("controller")
-			if err != nil {
-				return fmt.Errorf("reading flag controller: %w", err)
-			}
-			flagControllerBinder, err := conn.GetService(ctx, flagControllerName)
-			if err != nil {
-				return fmt.Errorf("resolving service %q for controller: %w", flagControllerName, err)
-			}
-			var flagController view.IRecentsAnimationController = view.NewRecentsAnimationControllerProxy(flagControllerBinder)
-
-			flagAppsJSON, err := cmd.Flags().GetString("apps")
-			if err != nil {
-				return fmt.Errorf("reading flag apps: %w", err)
-			}
-			var flagApps []view.RemoteAnimationTarget
-			if flagAppsJSON != "" {
-				if err := json.Unmarshal([]byte(flagAppsJSON), &flagApps); err != nil {
-					return fmt.Errorf("invalid JSON for apps: %w", err)
-				}
-			}
-
-			flagWallpapersJSON, err := cmd.Flags().GetString("wallpapers")
-			if err != nil {
-				return fmt.Errorf("reading flag wallpapers: %w", err)
-			}
-			var flagWallpapers []view.RemoteAnimationTarget
-			if flagWallpapersJSON != "" {
-				if err := json.Unmarshal([]byte(flagWallpapersJSON), &flagWallpapers); err != nil {
-					return fmt.Errorf("invalid JSON for wallpapers: %w", err)
-				}
-			}
-
-			var flagHomeContentInsets graphics.Rect
-
-			var flagMinimizedHomeBounds graphics.Rect
-
-			var flagExtras types2.Bundle
-
-			err = svcProxy.OnAnimationStart(ctx, flagController, flagApps, flagWallpapers, flagHomeContentInsets, flagMinimizedHomeBounds, flagExtras)
-			if err != nil {
-				return fmt.Errorf("android.view.IRecentsAnimationRunner.OnAnimationStart: %w", err)
-			}
-
-			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("status", "ok")
-			return nil
-		},
-	}
-
-	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
-	cmd.Flags().String("controller", "", "controller (service name for IRecentsAnimationController)")
-	_ = cmd.MarkFlagRequired("controller")
-	cmd.Flags().String("apps", "", "apps (JSON []RemoteAnimationTarget)")
-	_ = cmd.MarkFlagRequired("apps")
-	cmd.Flags().String("wallpapers", "", "wallpapers (JSON []RemoteAnimationTarget)")
-	_ = cmd.MarkFlagRequired("wallpapers")
 
 	return cmd
 }
@@ -4167,7 +4079,6 @@ func newCmdAndroidViewIWindow() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidViewIWindow_DispatchGetNewSurface())
 	cmd.AddCommand(newCmdAndroidViewIWindow_CloseSystemDialogs())
 	cmd.AddCommand(newCmdAndroidViewIWindow_DispatchWallpaperOffsets())
-	cmd.AddCommand(newCmdAndroidViewIWindow_DispatchWallpaperCommand())
 	cmd.AddCommand(newCmdAndroidViewIWindow_DispatchDragEvent())
 	cmd.AddCommand(newCmdAndroidViewIWindow_UpdatePointerIcon())
 	cmd.AddCommand(newCmdAndroidViewIWindow_DispatchWindowShown())
@@ -4795,86 +4706,6 @@ func newCmdAndroidViewIWindow_DispatchWallpaperOffsets() *cobra.Command {
 	return cmd
 }
 
-func newCmdAndroidViewIWindow_DispatchWallpaperCommand() *cobra.Command {
-	cmd := &cobra.Command{
-		Use:   "dispatch-wallpaper-command",
-		Short: "Call DispatchWallpaperCommand(action string, x int32, y int32, z int32, extras Bundle, sync bool)",
-		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := cmd.Context()
-
-			conn, err := conn.Open(ctx, cmd)
-			if err != nil {
-				return err
-			}
-			defer conn.Close(ctx)
-
-			serviceName, _ := cmd.Flags().GetString("service-name")
-			var svc binder.IBinder
-			if serviceName != "" {
-				svc, err = conn.GetService(ctx, serviceName)
-			} else {
-				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.view.IWindow")
-			}
-			if err != nil {
-				return err
-			}
-
-			svcProxy := view.NewWindowProxy(svc)
-
-			flagAction, err := cmd.Flags().GetString("action")
-			if err != nil {
-				return fmt.Errorf("reading flag action: %w", err)
-			}
-
-			flagX, err := cmd.Flags().GetInt32("x")
-			if err != nil {
-				return fmt.Errorf("reading flag x: %w", err)
-			}
-
-			flagY, err := cmd.Flags().GetInt32("y")
-			if err != nil {
-				return fmt.Errorf("reading flag y: %w", err)
-			}
-
-			flagZ, err := cmd.Flags().GetInt32("z")
-			if err != nil {
-				return fmt.Errorf("reading flag z: %w", err)
-			}
-
-			var flagExtras types2.Bundle
-
-			flagSync, err := cmd.Flags().GetBool("sync")
-			if err != nil {
-				return fmt.Errorf("reading flag sync: %w", err)
-			}
-
-			err = svcProxy.DispatchWallpaperCommand(ctx, flagAction, flagX, flagY, flagZ, flagExtras, flagSync)
-			if err != nil {
-				return fmt.Errorf("android.view.IWindow.DispatchWallpaperCommand: %w", err)
-			}
-
-			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("status", "ok")
-			return nil
-		},
-	}
-
-	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
-	cmd.Flags().String("action", "", "action (string)")
-	_ = cmd.MarkFlagRequired("action")
-	cmd.Flags().Int32("x", 0, "x (int32)")
-	_ = cmd.MarkFlagRequired("x")
-	cmd.Flags().Int32("y", 0, "y (int32)")
-	_ = cmd.MarkFlagRequired("y")
-	cmd.Flags().Int32("z", 0, "z (int32)")
-	_ = cmd.MarkFlagRequired("z")
-	cmd.Flags().Bool("sync", false, "sync (bool)")
-	_ = cmd.MarkFlagRequired("sync")
-
-	return cmd
-}
-
 func newCmdAndroidViewIWindow_DispatchDragEvent() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "dispatch-drag-event",
@@ -5445,7 +5276,6 @@ func newCmdAndroidViewIWindowManager() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidViewIWindowManager_SetForcedDisplayScalingMode())
 	cmd.AddCommand(newCmdAndroidViewIWindowManager_SetEventDispatching())
 	cmd.AddCommand(newCmdAndroidViewIWindowManager_IsWindowToken())
-	cmd.AddCommand(newCmdAndroidViewIWindowManager_AddWindowToken())
 	cmd.AddCommand(newCmdAndroidViewIWindowManager_RemoveWindowToken())
 	cmd.AddCommand(newCmdAndroidViewIWindowManager_SetDisplayChangeWindowController())
 	cmd.AddCommand(newCmdAndroidViewIWindowManager_AddShellRoot())
@@ -5501,7 +5331,6 @@ func newCmdAndroidViewIWindowManager() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidViewIWindowManager_UpdateStaticPrivacyIndicatorBounds())
 	cmd.AddCommand(newCmdAndroidViewIWindowManager_SetNavBarVirtualKeyHapticFeedbackEnabled())
 	cmd.AddCommand(newCmdAndroidViewIWindowManager_HasNavigationBar())
-	cmd.AddCommand(newCmdAndroidViewIWindowManager_LockNow())
 	cmd.AddCommand(newCmdAndroidViewIWindowManager_IsSafeModeEnabled())
 	cmd.AddCommand(newCmdAndroidViewIWindowManager_ClearWindowContentFrameStats())
 	cmd.AddCommand(newCmdAndroidViewIWindowManager_GetWindowContentFrameStats())
@@ -5551,7 +5380,6 @@ func newCmdAndroidViewIWindowManager() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidViewIWindowManager_GetSupportedDisplayHashAlgorithms())
 	cmd.AddCommand(newCmdAndroidViewIWindowManager_VerifyDisplayHash())
 	cmd.AddCommand(newCmdAndroidViewIWindowManager_SetDisplayHashThrottlingEnabled())
-	cmd.AddCommand(newCmdAndroidViewIWindowManager_AttachWindowContextToDisplayArea())
 	cmd.AddCommand(newCmdAndroidViewIWindowManager_AttachWindowContextToWindowToken())
 	cmd.AddCommand(newCmdAndroidViewIWindowManager_AttachWindowContextToDisplayContent())
 	cmd.AddCommand(newCmdAndroidViewIWindowManager_DetachWindowContext())
@@ -5809,7 +5637,7 @@ func newCmdAndroidViewIWindowManager_GetInitialDisplaySize() *cobra.Command {
 			}
 
 			var flagSize graphics.Point
-			err = svcProxy.GetInitialDisplaySize(ctx, flagDisplayId, &flagSize)
+			flagSize, err = svcProxy.GetInitialDisplaySize(ctx, flagDisplayId)
 			if err != nil {
 				return fmt.Errorf("android.view.IWindowManager.GetInitialDisplaySize: %w", err)
 			}
@@ -5863,7 +5691,7 @@ func newCmdAndroidViewIWindowManager_GetBaseDisplaySize() *cobra.Command {
 			}
 
 			var flagSize graphics.Point
-			err = svcProxy.GetBaseDisplaySize(ctx, flagDisplayId, &flagSize)
+			flagSize, err = svcProxy.GetBaseDisplaySize(ctx, flagDisplayId)
 			if err != nil {
 				return fmt.Errorf("android.view.IWindowManager.GetBaseDisplaySize: %w", err)
 			}
@@ -6413,76 +6241,6 @@ func newCmdAndroidViewIWindowManager_IsWindowToken() *cobra.Command {
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().String("binder_", "", "binder_ (service name)")
 	_ = cmd.MarkFlagRequired("binder_")
-
-	return cmd
-}
-
-func newCmdAndroidViewIWindowManager_AddWindowToken() *cobra.Command {
-	cmd := &cobra.Command{
-		Use:   "add-window-token",
-		Short: "Call AddWindowToken(token binder.IBinder, type_ int32, displayId int32, options Bundle)",
-		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := cmd.Context()
-
-			conn, err := conn.Open(ctx, cmd)
-			if err != nil {
-				return err
-			}
-			defer conn.Close(ctx)
-
-			serviceName, _ := cmd.Flags().GetString("service-name")
-			var svc binder.IBinder
-			if serviceName != "" {
-				svc, err = conn.GetService(ctx, serviceName)
-			} else {
-				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.view.IWindowManager")
-			}
-			if err != nil {
-				return err
-			}
-
-			svcProxy := view.NewWindowManagerProxy(svc)
-
-			flagTokenName, err := cmd.Flags().GetString("token")
-			if err != nil {
-				return fmt.Errorf("reading flag token: %w", err)
-			}
-			flagToken, err := conn.GetService(ctx, flagTokenName)
-			if err != nil {
-				return fmt.Errorf("resolving binder %q: %w", flagTokenName, err)
-			}
-
-			flagType_, err := cmd.Flags().GetInt32("type_")
-			if err != nil {
-				return fmt.Errorf("reading flag type_: %w", err)
-			}
-
-			flagDisplayId, err := cmd.Flags().GetInt32("displayId")
-			if err != nil {
-				return fmt.Errorf("reading flag displayId: %w", err)
-			}
-
-			var flagOptions types2.Bundle
-
-			err = svcProxy.AddWindowToken(ctx, flagToken, flagType_, flagDisplayId, flagOptions)
-			if err != nil {
-				return fmt.Errorf("android.view.IWindowManager.AddWindowToken: %w", err)
-			}
-
-			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("status", "ok")
-			return nil
-		},
-	}
-
-	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
-	cmd.Flags().String("token", "", "token (service name)")
-	_ = cmd.MarkFlagRequired("token")
-	cmd.Flags().Int32("type_", 0, "type_ (int32)")
-	_ = cmd.MarkFlagRequired("type_")
-	cmd.Flags().Int32("displayId", 0, "displayId (int32)")
-	_ = cmd.MarkFlagRequired("displayId")
 
 	return cmd
 }
@@ -9468,51 +9226,6 @@ func newCmdAndroidViewIWindowManager_HasNavigationBar() *cobra.Command {
 	return cmd
 }
 
-func newCmdAndroidViewIWindowManager_LockNow() *cobra.Command {
-	cmd := &cobra.Command{
-		Use:   "lock-now",
-		Short: "Call LockNow(options Bundle)",
-		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := cmd.Context()
-
-			conn, err := conn.Open(ctx, cmd)
-			if err != nil {
-				return err
-			}
-			defer conn.Close(ctx)
-
-			serviceName, _ := cmd.Flags().GetString("service-name")
-			var svc binder.IBinder
-			if serviceName != "" {
-				svc, err = conn.GetService(ctx, serviceName)
-			} else {
-				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.view.IWindowManager")
-			}
-			if err != nil {
-				return err
-			}
-
-			svcProxy := view.NewWindowManagerProxy(svc)
-
-			var flagOptions types2.Bundle
-
-			err = svcProxy.LockNow(ctx, flagOptions)
-			if err != nil {
-				return fmt.Errorf("android.view.IWindowManager.LockNow: %w", err)
-			}
-
-			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("status", "ok")
-			return nil
-		},
-	}
-
-	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
-
-	return cmd
-}
-
 func newCmdAndroidViewIWindowManager_IsSafeModeEnabled() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "is-safe-mode-enabled",
@@ -9925,7 +9638,7 @@ func newCmdAndroidViewIWindowManager_GetStableInsets() *cobra.Command {
 			}
 
 			var flagOutInsets graphics.Rect
-			err = svcProxy.GetStableInsets(ctx, flagDisplayId, &flagOutInsets)
+			flagOutInsets, err = svcProxy.GetStableInsets(ctx, flagDisplayId)
 			if err != nil {
 				return fmt.Errorf("android.view.IWindowManager.GetStableInsets: %w", err)
 			}
@@ -10055,7 +9768,7 @@ func newCmdAndroidViewIWindowManager_CreateInputConsumer() *cobra.Command {
 			}
 
 			var flagInputChannel view.InputChannel
-			err = svcProxy.CreateInputConsumer(ctx, flagToken, flagName, flagDisplayId, &flagInputChannel)
+			flagInputChannel, err = svcProxy.CreateInputConsumer(ctx, flagToken, flagName, flagDisplayId)
 			if err != nil {
 				return fmt.Errorf("android.view.IWindowManager.CreateInputConsumer: %w", err)
 			}
@@ -11416,7 +11129,7 @@ func newCmdAndroidViewIWindowManager_MirrorDisplay() *cobra.Command {
 			}
 
 			var flagOutSurfaceControl view.SurfaceControl
-			result, err := svcProxy.MirrorDisplay(ctx, flagDisplayId, &flagOutSurfaceControl)
+			result, flagOutSurfaceControl, err := svcProxy.MirrorDisplay(ctx, flagDisplayId)
 			if err != nil {
 				return fmt.Errorf("android.view.IWindowManager.MirrorDisplay: %w", err)
 			}
@@ -11598,7 +11311,7 @@ func newCmdAndroidViewIWindowManager_GetWindowInsets() *cobra.Command {
 			}
 
 			var flagOutInsetsState view.InsetsState
-			result, err := svcProxy.GetWindowInsets(ctx, flagDisplayId, flagToken, &flagOutInsetsState)
+			result, flagOutInsetsState, err := svcProxy.GetWindowInsets(ctx, flagDisplayId, flagToken)
 			if err != nil {
 				return fmt.Errorf("android.view.IWindowManager.GetWindowInsets: %w", err)
 			}
@@ -12090,89 +11803,6 @@ func newCmdAndroidViewIWindowManager_SetDisplayHashThrottlingEnabled() *cobra.Co
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().Bool("enable", false, "enable (bool)")
 	_ = cmd.MarkFlagRequired("enable")
-
-	return cmd
-}
-
-func newCmdAndroidViewIWindowManager_AttachWindowContextToDisplayArea() *cobra.Command {
-	cmd := &cobra.Command{
-		Use:   "attach-window-context-to-display-area",
-		Short: "Call AttachWindowContextToDisplayArea(appThread IApplicationThread, clientToken binder.IBinder, type_ int32, displayId int32, options *Bundle) -> WindowContextInfo",
-		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := cmd.Context()
-
-			conn, err := conn.Open(ctx, cmd)
-			if err != nil {
-				return err
-			}
-			defer conn.Close(ctx)
-
-			serviceName, _ := cmd.Flags().GetString("service-name")
-			var svc binder.IBinder
-			if serviceName != "" {
-				svc, err = conn.GetService(ctx, serviceName)
-			} else {
-				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.view.IWindowManager")
-			}
-			if err != nil {
-				return err
-			}
-
-			svcProxy := view.NewWindowManagerProxy(svc)
-
-			flagAppThreadName, err := cmd.Flags().GetString("appThread")
-			if err != nil {
-				return fmt.Errorf("reading flag appThread: %w", err)
-			}
-			flagAppThreadBinder, err := conn.GetService(ctx, flagAppThreadName)
-			if err != nil {
-				return fmt.Errorf("resolving service %q for appThread: %w", flagAppThreadName, err)
-			}
-			var flagAppThread types3.IApplicationThread = app.NewApplicationThreadProxy(flagAppThreadBinder)
-
-			flagClientTokenName, err := cmd.Flags().GetString("clientToken")
-			if err != nil {
-				return fmt.Errorf("reading flag clientToken: %w", err)
-			}
-			flagClientToken, err := conn.GetService(ctx, flagClientTokenName)
-			if err != nil {
-				return fmt.Errorf("resolving binder %q: %w", flagClientTokenName, err)
-			}
-
-			flagType_, err := cmd.Flags().GetInt32("type_")
-			if err != nil {
-				return fmt.Errorf("reading flag type_: %w", err)
-			}
-
-			flagDisplayId, err := cmd.Flags().GetInt32("displayId")
-			if err != nil {
-				return fmt.Errorf("reading flag displayId: %w", err)
-			}
-
-			var flagOptionsVal types2.Bundle
-			flagOptions := &flagOptionsVal
-
-			result, err := svcProxy.AttachWindowContextToDisplayArea(ctx, flagAppThread, flagClientToken, flagType_, flagDisplayId, flagOptions)
-			if err != nil {
-				return fmt.Errorf("android.view.IWindowManager.AttachWindowContextToDisplayArea: %w", err)
-			}
-
-			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("result", result)
-			return nil
-		},
-	}
-
-	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
-	cmd.Flags().String("appThread", "", "appThread (service name for IApplicationThread)")
-	_ = cmd.MarkFlagRequired("appThread")
-	cmd.Flags().String("clientToken", "", "clientToken (service name)")
-	_ = cmd.MarkFlagRequired("clientToken")
-	cmd.Flags().Int32("type_", 0, "type_ (int32)")
-	_ = cmd.MarkFlagRequired("type_")
-	cmd.Flags().Int32("displayId", 0, "displayId (int32)")
-	_ = cmd.MarkFlagRequired("displayId")
 
 	return cmd
 }
@@ -13174,7 +12804,7 @@ func newCmdAndroidViewIWindowManager_AddToSurfaceSyncGroup() *cobra.Command {
 			var flagCompletedListener window.ISurfaceSyncGroupCompletedListener = window.NewSurfaceSyncGroupCompletedListenerProxy(flagCompletedListenerBinder)
 
 			var flagAddToSurfaceSyncGroupResult window.AddToSurfaceSyncGroupResult
-			result, err := svcProxy.AddToSurfaceSyncGroup(ctx, flagSyncGroupToken, flagParentSyncGroupMerge, flagCompletedListener, &flagAddToSurfaceSyncGroupResult)
+			result, flagAddToSurfaceSyncGroupResult, err := svcProxy.AddToSurfaceSyncGroup(ctx, flagSyncGroupToken, flagParentSyncGroupMerge, flagCompletedListener)
 			if err != nil {
 				return fmt.Errorf("android.view.IWindowManager.AddToSurfaceSyncGroup: %w", err)
 			}
@@ -13857,8 +13487,6 @@ func newCmdAndroidViewIWindowSession() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidViewIWindowSession_SetShouldZoomOutWallpaper())
 	cmd.AddCommand(newCmdAndroidViewIWindowSession_WallpaperOffsetsComplete())
 	cmd.AddCommand(newCmdAndroidViewIWindowSession_SetWallpaperDisplayOffset())
-	cmd.AddCommand(newCmdAndroidViewIWindowSession_SendWallpaperCommand())
-	cmd.AddCommand(newCmdAndroidViewIWindowSession_WallpaperCommandComplete())
 	cmd.AddCommand(newCmdAndroidViewIWindowSession_OnRectangleOnScreenRequested())
 	cmd.AddCommand(newCmdAndroidViewIWindowSession_GetWindowId())
 	cmd.AddCommand(newCmdAndroidViewIWindowSession_PokeDrawLock())
@@ -13935,15 +13563,13 @@ func newCmdAndroidViewIWindowSession_AddToDisplay() *cobra.Command {
 				return fmt.Errorf("reading flag requestedVisibleTypes: %w", err)
 			}
 
+			flagSizeCompatScaleLen, _ := cmd.Flags().GetInt32("size-compat-scale-length")
 			var flagOutInputChannel view.InputChannel
 			var flagInsetsState view.InsetsState
 			var flagActiveControls view.InsetsSourceControlArray
 			var flagAttachedFrame graphics.Rect
 			var flagSizeCompatScale []float32
-			if _n, _ := cmd.Flags().GetInt32("size-compat-scale-length"); _n > 0 {
-				flagSizeCompatScale = make([]float32, _n)
-			}
-			result, err := svcProxy.AddToDisplay(ctx, flagWindow, flagAttrs, flagViewVisibility, flagLayerStackId, flagRequestedVisibleTypes, &flagOutInputChannel, &flagInsetsState, &flagActiveControls, &flagAttachedFrame, &flagSizeCompatScale)
+			result, flagOutInputChannel, flagInsetsState, flagActiveControls, flagAttachedFrame, flagSizeCompatScale, err := svcProxy.AddToDisplay(ctx, flagWindow, flagAttrs, flagViewVisibility, flagLayerStackId, flagRequestedVisibleTypes, int(flagSizeCompatScaleLen))
 			if err != nil {
 				return fmt.Errorf("android.view.IWindowSession.AddToDisplay: %w", err)
 			}
@@ -14029,15 +13655,13 @@ func newCmdAndroidViewIWindowSession_AddToDisplayAsUser() *cobra.Command {
 				return fmt.Errorf("reading flag requestedVisibleTypes: %w", err)
 			}
 
+			flagSizeCompatScaleLen, _ := cmd.Flags().GetInt32("size-compat-scale-length")
 			var flagOutInputChannel view.InputChannel
 			var flagInsetsState view.InsetsState
 			var flagActiveControls view.InsetsSourceControlArray
 			var flagAttachedFrame graphics.Rect
 			var flagSizeCompatScale []float32
-			if _n, _ := cmd.Flags().GetInt32("size-compat-scale-length"); _n > 0 {
-				flagSizeCompatScale = make([]float32, _n)
-			}
-			result, err := svcProxy.AddToDisplayAsUser(ctx, flagWindow, flagAttrs, flagViewVisibility, flagLayerStackId, flagRequestedVisibleTypes, &flagOutInputChannel, &flagInsetsState, &flagActiveControls, &flagAttachedFrame, &flagSizeCompatScale)
+			result, flagOutInputChannel, flagInsetsState, flagActiveControls, flagAttachedFrame, flagSizeCompatScale, err := svcProxy.AddToDisplayAsUser(ctx, flagWindow, flagAttrs, flagViewVisibility, flagLayerStackId, flagRequestedVisibleTypes, int(flagSizeCompatScaleLen))
 			if err != nil {
 				return fmt.Errorf("android.view.IWindowSession.AddToDisplayAsUser: %w", err)
 			}
@@ -14118,13 +13742,11 @@ func newCmdAndroidViewIWindowSession_AddToDisplayWithoutInputChannel() *cobra.Co
 				return fmt.Errorf("reading flag layerStackId: %w", err)
 			}
 
+			flagSizeCompatScaleLen, _ := cmd.Flags().GetInt32("size-compat-scale-length")
 			var flagInsetsState view.InsetsState
 			var flagAttachedFrame graphics.Rect
 			var flagSizeCompatScale []float32
-			if _n, _ := cmd.Flags().GetInt32("size-compat-scale-length"); _n > 0 {
-				flagSizeCompatScale = make([]float32, _n)
-			}
-			result, err := svcProxy.AddToDisplayWithoutInputChannel(ctx, flagWindow, flagAttrs, flagViewVisibility, flagLayerStackId, &flagInsetsState, &flagAttachedFrame, &flagSizeCompatScale)
+			result, flagInsetsState, flagAttachedFrame, flagSizeCompatScale, err := svcProxy.AddToDisplayWithoutInputChannel(ctx, flagWindow, flagAttrs, flagViewVisibility, flagLayerStackId, int(flagSizeCompatScaleLen))
 			if err != nil {
 				return fmt.Errorf("android.view.IWindowSession.AddToDisplayWithoutInputChannel: %w", err)
 			}
@@ -14280,8 +13902,8 @@ func newCmdAndroidViewIWindowSession_Relayout() *cobra.Command {
 			var flagOutSurfaceControl view.SurfaceControl
 			var flagInsetsState view.InsetsState
 			var flagActiveControls view.InsetsSourceControlArray
-			var flagBundle types2.Bundle
-			result, err := svcProxy.Relayout(ctx, flagWindow, flagAttrs, flagRequestedWidth, flagRequestedHeight, flagViewVisibility, flagFlags, flagSeq, flagLastSyncSeqId, &flagOutFrames, &flagOutMergedConfiguration, &flagOutSurfaceControl, &flagInsetsState, &flagActiveControls, &flagBundle)
+			var flagBundle os3.Bundle
+			result, flagOutFrames, flagOutMergedConfiguration, flagOutSurfaceControl, flagInsetsState, flagActiveControls, flagBundle, err := svcProxy.Relayout(ctx, flagWindow, flagAttrs, flagRequestedWidth, flagRequestedHeight, flagViewVisibility, flagFlags, flagSeq, flagLastSyncSeqId)
 			if err != nil {
 				return fmt.Errorf("android.view.IWindowSession.Relayout: %w", err)
 			}
@@ -15477,153 +15099,6 @@ func newCmdAndroidViewIWindowSession_SetWallpaperDisplayOffset() *cobra.Command 
 	return cmd
 }
 
-func newCmdAndroidViewIWindowSession_SendWallpaperCommand() *cobra.Command {
-	cmd := &cobra.Command{
-		Use:   "send-wallpaper-command",
-		Short: "Call SendWallpaperCommand(window binder.IBinder, action string, x int32, y int32, z int32, extras Bundle, sync bool)",
-		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := cmd.Context()
-
-			conn, err := conn.Open(ctx, cmd)
-			if err != nil {
-				return err
-			}
-			defer conn.Close(ctx)
-
-			serviceName, _ := cmd.Flags().GetString("service-name")
-			var svc binder.IBinder
-			if serviceName != "" {
-				svc, err = conn.GetService(ctx, serviceName)
-			} else {
-				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.view.IWindowSession")
-			}
-			if err != nil {
-				return err
-			}
-
-			svcProxy := view.NewWindowSessionProxy(svc)
-
-			flagWindowName, err := cmd.Flags().GetString("window")
-			if err != nil {
-				return fmt.Errorf("reading flag window: %w", err)
-			}
-			flagWindow, err := conn.GetService(ctx, flagWindowName)
-			if err != nil {
-				return fmt.Errorf("resolving binder %q: %w", flagWindowName, err)
-			}
-
-			flagAction, err := cmd.Flags().GetString("action")
-			if err != nil {
-				return fmt.Errorf("reading flag action: %w", err)
-			}
-
-			flagX, err := cmd.Flags().GetInt32("x")
-			if err != nil {
-				return fmt.Errorf("reading flag x: %w", err)
-			}
-
-			flagY, err := cmd.Flags().GetInt32("y")
-			if err != nil {
-				return fmt.Errorf("reading flag y: %w", err)
-			}
-
-			flagZ, err := cmd.Flags().GetInt32("z")
-			if err != nil {
-				return fmt.Errorf("reading flag z: %w", err)
-			}
-
-			var flagExtras types2.Bundle
-
-			flagSync, err := cmd.Flags().GetBool("sync")
-			if err != nil {
-				return fmt.Errorf("reading flag sync: %w", err)
-			}
-
-			err = svcProxy.SendWallpaperCommand(ctx, flagWindow, flagAction, flagX, flagY, flagZ, flagExtras, flagSync)
-			if err != nil {
-				return fmt.Errorf("android.view.IWindowSession.SendWallpaperCommand: %w", err)
-			}
-
-			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("status", "ok")
-			return nil
-		},
-	}
-
-	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
-	cmd.Flags().String("window", "", "window (service name)")
-	_ = cmd.MarkFlagRequired("window")
-	cmd.Flags().String("action", "", "action (string)")
-	_ = cmd.MarkFlagRequired("action")
-	cmd.Flags().Int32("x", 0, "x (int32)")
-	_ = cmd.MarkFlagRequired("x")
-	cmd.Flags().Int32("y", 0, "y (int32)")
-	_ = cmd.MarkFlagRequired("y")
-	cmd.Flags().Int32("z", 0, "z (int32)")
-	_ = cmd.MarkFlagRequired("z")
-	cmd.Flags().Bool("sync", false, "sync (bool)")
-	_ = cmd.MarkFlagRequired("sync")
-
-	return cmd
-}
-
-func newCmdAndroidViewIWindowSession_WallpaperCommandComplete() *cobra.Command {
-	cmd := &cobra.Command{
-		Use:   "wallpaper-command-complete",
-		Short: "Call WallpaperCommandComplete(window binder.IBinder, result Bundle)",
-		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := cmd.Context()
-
-			conn, err := conn.Open(ctx, cmd)
-			if err != nil {
-				return err
-			}
-			defer conn.Close(ctx)
-
-			serviceName, _ := cmd.Flags().GetString("service-name")
-			var svc binder.IBinder
-			if serviceName != "" {
-				svc, err = conn.GetService(ctx, serviceName)
-			} else {
-				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.view.IWindowSession")
-			}
-			if err != nil {
-				return err
-			}
-
-			svcProxy := view.NewWindowSessionProxy(svc)
-
-			flagWindowName, err := cmd.Flags().GetString("window")
-			if err != nil {
-				return fmt.Errorf("reading flag window: %w", err)
-			}
-			flagWindow, err := conn.GetService(ctx, flagWindowName)
-			if err != nil {
-				return fmt.Errorf("resolving binder %q: %w", flagWindowName, err)
-			}
-
-			var flagResult types2.Bundle
-
-			err = svcProxy.WallpaperCommandComplete(ctx, flagWindow, flagResult)
-			if err != nil {
-				return fmt.Errorf("android.view.IWindowSession.WallpaperCommandComplete: %w", err)
-			}
-
-			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("status", "ok")
-			return nil
-		},
-	}
-
-	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
-	cmd.Flags().String("window", "", "window (service name)")
-	_ = cmd.MarkFlagRequired("window")
-
-	return cmd
-}
-
 func newCmdAndroidViewIWindowSession_OnRectangleOnScreenRequested() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "on-rectangle-on-screen-requested",
@@ -16379,7 +15854,7 @@ func newCmdAndroidViewIWindowSession_GrantInputChannel() *cobra.Command {
 			}
 
 			var flagOutInputChannel view.InputChannel
-			err = svcProxy.GrantInputChannel(ctx, flagDisplayId, flagSurface, flagClientToken, flagHostInputTransferToken, flagFlags, flagPrivateFlags, flagInputFeatures, flagType_, flagWindowToken, flagEmbeddedInputTransferToken, flagInputHandleName, &flagOutInputChannel)
+			flagOutInputChannel, err = svcProxy.GrantInputChannel(ctx, flagDisplayId, flagSurface, flagClientToken, flagHostInputTransferToken, flagFlags, flagPrivateFlags, flagInputFeatures, flagType_, flagWindowToken, flagEmbeddedInputTransferToken, flagInputHandleName)
 			if err != nil {
 				return fmt.Errorf("android.view.IWindowSession.GrantInputChannel: %w", err)
 			}

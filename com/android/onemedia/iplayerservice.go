@@ -442,7 +442,9 @@ func (s *PlayerServiceStub) OnTransaction(
 
 	switch code {
 	case TransactionIPlayerServiceGetSessionToken:
-		_result, _err := s.Impl.GetSessionToken(ctx)
+		var _result session.MediaSessionToken
+		var _err error
+		_result, _err = s.Impl.GetSessionToken(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -465,7 +467,8 @@ func (s *PlayerServiceStub) OnTransaction(
 				_arg_cb = NewPlayerCallbackProxy(_cbBinder)
 			}
 		}
-		_err := s.Impl.RegisterCallback(ctx, _arg_cb)
+		var _err error
+		_err = s.Impl.RegisterCallback(ctx, _arg_cb)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -496,7 +499,8 @@ func (s *PlayerServiceStub) OnTransaction(
 				_arg_cb = NewPlayerCallbackProxy(_cbBinder)
 			}
 		}
-		_err := s.Impl.UnregisterCallback(ctx, _arg_cb)
+		var _err error
+		_err = s.Impl.UnregisterCallback(ctx, _arg_cb)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -576,7 +580,8 @@ func (s *PlayerServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetIcon(ctx, _arg_icon)
+		var _err error
+		_err = s.Impl.SetIcon(ctx, _arg_icon)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

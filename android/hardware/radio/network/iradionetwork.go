@@ -2884,7 +2884,8 @@ func (s *RadioNetworkStub) OnTransaction(
 		_err = s.Impl.IsNrDualConnectivityEnabled(ctx, _arg_serial)
 		return nil, _err
 	case TransactionIRadioNetworkResponseAcknowledgement:
-		_err := s.Impl.ResponseAcknowledgement(ctx)
+		var _err error
+		_err = s.Impl.ResponseAcknowledgement(ctx)
 		return nil, _err
 	case TransactionIRadioNetworkSetAllowedNetworkTypesBitmap:
 		_arg_serial, _err := _data.ReadInt32()
@@ -3091,7 +3092,8 @@ func (s *RadioNetworkStub) OnTransaction(
 				_arg_radioNetworkIndication = NewRadioNetworkIndicationProxy(_radioNetworkIndicationBinder)
 			}
 		}
-		_err := s.Impl.SetResponseFunctions(ctx, _arg_radioNetworkResponse, _arg_radioNetworkIndication)
+		var _err error
+		_err = s.Impl.SetResponseFunctions(ctx, _arg_radioNetworkResponse, _arg_radioNetworkIndication)
 		return nil, _err
 	case TransactionIRadioNetworkSetSignalStrengthReportingCriteria:
 		_arg_serial, _err := _data.ReadInt32()

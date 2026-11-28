@@ -182,7 +182,8 @@ func (s *UsageCallbackStub) OnTransaction(
 				return nil, fmt.Errorf("android.net.DataUsageRequest _arg_request: %w", parcel.ErrIncompleteCodec)
 			}
 		}
-		_err := s.Impl.OnThresholdReached(ctx, _arg_request)
+		var _err error
+		_err = s.Impl.OnThresholdReached(ctx, _arg_request)
 		return nil, _err
 	case TransactionIUsageCallbackOnCallbackReleased:
 		var _arg_request *types.DataUsageRequest
@@ -195,7 +196,8 @@ func (s *UsageCallbackStub) OnTransaction(
 				return nil, fmt.Errorf("android.net.DataUsageRequest _arg_request: %w", parcel.ErrIncompleteCodec)
 			}
 		}
-		_err := s.Impl.OnCallbackReleased(ctx, _arg_request)
+		var _err error
+		_err = s.Impl.OnCallbackReleased(ctx, _arg_request)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

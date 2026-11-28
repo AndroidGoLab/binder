@@ -172,7 +172,8 @@ func (s *SyncContextStub) OnTransaction(
 
 	switch code {
 	case TransactionISyncContextSendHeartbeat:
-		_err := s.Impl.SendHeartbeat(ctx)
+		var _err error
+		_err = s.Impl.SendHeartbeat(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -193,7 +194,8 @@ func (s *SyncContextStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnFinished(ctx, _arg_result)
+		var _err error
+		_err = s.Impl.OnFinished(ctx, _arg_result)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

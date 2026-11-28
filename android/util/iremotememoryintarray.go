@@ -564,7 +564,9 @@ func (s *RemoteMemoryIntArrayStub) OnTransaction(
 
 	switch code {
 	case TransactionIRemoteMemoryIntArrayPeekInstance:
-		_result, _err := s.Impl.PeekInstance(ctx)
+		var _result MemoryIntArray
+		var _err error
+		_result, _err = s.Impl.PeekInstance(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -590,7 +592,9 @@ func (s *RemoteMemoryIntArrayStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIRemoteMemoryIntArrayIsWritable:
-		_result, _err := s.Impl.IsWritable(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsWritable(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -604,7 +608,8 @@ func (s *RemoteMemoryIntArrayStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.Get(ctx, _arg_index)
+		var _result int32
+		_result, _err = s.Impl.Get(ctx, _arg_index)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -631,7 +636,9 @@ func (s *RemoteMemoryIntArrayStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIRemoteMemoryIntArraySize:
-		_result, _err := s.Impl.Size(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.Size(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -641,7 +648,8 @@ func (s *RemoteMemoryIntArrayStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIRemoteMemoryIntArrayClose:
-		_err := s.Impl.Close(ctx)
+		var _err error
+		_err = s.Impl.Close(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -650,7 +658,9 @@ func (s *RemoteMemoryIntArrayStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIRemoteMemoryIntArrayIsClosed:
-		_result, _err := s.Impl.IsClosed(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsClosed(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -672,7 +682,8 @@ func (s *RemoteMemoryIntArrayStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.AccessLastElementInRemoteProcess(ctx, _arg_array)
+		var _err error
+		_err = s.Impl.AccessLastElementInRemoteProcess(ctx, _arg_array)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

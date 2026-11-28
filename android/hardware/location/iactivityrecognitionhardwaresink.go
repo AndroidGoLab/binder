@@ -142,7 +142,8 @@ func (s *ActivityRecognitionHardwareSinkStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnActivityChanged(ctx, _arg_event)
+		var _err error
+		_err = s.Impl.OnActivityChanged(ctx, _arg_event)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

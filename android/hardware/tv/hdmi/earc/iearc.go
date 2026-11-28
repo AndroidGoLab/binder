@@ -401,7 +401,9 @@ func (s *EArcStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIEArcIsEArcEnabled:
-		_result, _err := s.Impl.IsEArcEnabled(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsEArcEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -421,7 +423,8 @@ func (s *EArcStub) OnTransaction(
 				_arg_callback = NewEArcCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.SetCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.SetCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -446,7 +449,8 @@ func (s *EArcStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetState(ctx, _arg_portId)
+		var _result IEArcStatus
+		_result, _err = s.Impl.GetState(ctx, _arg_portId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -460,7 +464,8 @@ func (s *EArcStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetLastReportedAudioCapabilities(ctx, _arg_portId)
+		var _result []byte
+		_result, _err = s.Impl.GetLastReportedAudioCapabilities(ctx, _arg_portId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

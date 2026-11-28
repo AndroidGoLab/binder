@@ -649,7 +649,8 @@ func (s *ProtectedStub) OnTransaction(
 
 	switch code {
 	case TransactionIProtectedProtectedByInternet:
-		_err := s.Impl.ProtectedByInternet(ctx)
+		var _err error
+		_err = s.Impl.ProtectedByInternet(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -658,7 +659,8 @@ func (s *ProtectedStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIProtectedProtectedByVibrate:
-		_err := s.Impl.ProtectedByVibrate(ctx)
+		var _err error
+		_err = s.Impl.ProtectedByVibrate(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -667,7 +669,8 @@ func (s *ProtectedStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIProtectedProtectedByInternetAndVibrateImplicitly:
-		_err := s.Impl.ProtectedByInternetAndVibrateImplicitly(ctx)
+		var _err error
+		_err = s.Impl.ProtectedByInternetAndVibrateImplicitly(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -676,7 +679,8 @@ func (s *ProtectedStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIProtectedProtectedByInternetAndAccessNetworkStateImplicitly:
-		_err := s.Impl.ProtectedByInternetAndAccessNetworkStateImplicitly(ctx)
+		var _err error
+		_err = s.Impl.ProtectedByInternetAndAccessNetworkStateImplicitly(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -685,7 +689,8 @@ func (s *ProtectedStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIProtectedProtectedByInternetAndReadSyncSettingsImplicitly:
-		_err := s.Impl.ProtectedByInternetAndReadSyncSettingsImplicitly(ctx)
+		var _err error
+		_err = s.Impl.ProtectedByInternetAndReadSyncSettingsImplicitly(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -694,7 +699,8 @@ func (s *ProtectedStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIProtectedProtectedByTurnScreenOn:
-		_err := s.Impl.ProtectedByTurnScreenOn(ctx)
+		var _err error
+		_err = s.Impl.ProtectedByTurnScreenOn(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -703,7 +709,8 @@ func (s *ProtectedStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIProtectedProtectedByReadContacts:
-		_err := s.Impl.ProtectedByReadContacts(ctx)
+		var _err error
+		_err = s.Impl.ProtectedByReadContacts(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -712,7 +719,8 @@ func (s *ProtectedStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIProtectedProtectedByReadCalendar:
-		_err := s.Impl.ProtectedByReadCalendar(ctx)
+		var _err error
+		_err = s.Impl.ProtectedByReadCalendar(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -721,7 +729,8 @@ func (s *ProtectedStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIProtectedProtectedByInternetAndVibrate:
-		_err := s.Impl.ProtectedByInternetAndVibrate(ctx)
+		var _err error
+		_err = s.Impl.ProtectedByInternetAndVibrate(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -730,7 +739,8 @@ func (s *ProtectedStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIProtectedProtectedByInternetAndReadSyncSettings:
-		_err := s.Impl.ProtectedByInternetAndReadSyncSettings(ctx)
+		var _err error
+		_err = s.Impl.ProtectedByInternetAndReadSyncSettings(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -739,7 +749,8 @@ func (s *ProtectedStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIProtectedProtectedByAccessWifiStateOrVibrate:
-		_err := s.Impl.ProtectedByAccessWifiStateOrVibrate(ctx)
+		var _err error
+		_err = s.Impl.ProtectedByAccessWifiStateOrVibrate(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -748,7 +759,8 @@ func (s *ProtectedStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIProtectedProtectedByInternetOrVibrate:
-		_err := s.Impl.ProtectedByInternetOrVibrate(ctx)
+		var _err error
+		_err = s.Impl.ProtectedByInternetOrVibrate(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -757,7 +769,8 @@ func (s *ProtectedStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIProtectedNotProtected:
-		_err := s.Impl.NotProtected(ctx)
+		var _err error
+		_err = s.Impl.NotProtected(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -766,7 +779,8 @@ func (s *ProtectedStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIProtectedManuallyProtected:
-		_err := s.Impl.ManuallyProtected(ctx)
+		var _err error
+		_err = s.Impl.ManuallyProtected(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

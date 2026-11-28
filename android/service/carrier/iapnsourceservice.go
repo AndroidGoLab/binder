@@ -152,7 +152,8 @@ func (s *ApnSourceServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetApns(ctx, _arg_subId)
+		var _result []content.ContentValues
+		_result, _err = s.Impl.GetApns(ctx, _arg_subId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

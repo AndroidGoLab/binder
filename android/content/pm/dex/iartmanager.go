@@ -287,7 +287,8 @@ func (s *ArtManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsRuntimeProfilingEnabled(ctx, _arg_profileType)
+		var _result bool
+		_result, _err = s.Impl.IsRuntimeProfilingEnabled(ctx, _arg_profileType)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

@@ -157,7 +157,8 @@ func (s *FaceAuthenticatorsRegisteredCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnAllAuthenticatorsRegistered(ctx, _arg_sensors)
+		var _err error
+		_err = s.Impl.OnAllAuthenticatorsRegistered(ctx, _arg_sensors)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

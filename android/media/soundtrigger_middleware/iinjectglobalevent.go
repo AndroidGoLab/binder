@@ -189,7 +189,8 @@ func (s *InjectGlobalEventStub) OnTransaction(
 
 	switch code {
 	case TransactionIInjectGlobalEventTriggerRestart:
-		_err := s.Impl.TriggerRestart(ctx)
+		var _err error
+		_err = s.Impl.TriggerRestart(ctx)
 		return nil, _err
 	case TransactionIInjectGlobalEventSetResourceContention:
 		_arg_isContended, _err := _data.ReadBool()
@@ -209,7 +210,8 @@ func (s *InjectGlobalEventStub) OnTransaction(
 		_err = s.Impl.SetResourceContention(ctx, _arg_isContended, _arg_callback)
 		return nil, _err
 	case TransactionIInjectGlobalEventTriggerOnResourcesAvailable:
-		_err := s.Impl.TriggerOnResourcesAvailable(ctx)
+		var _err error
+		_err = s.Impl.TriggerOnResourcesAvailable(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

@@ -163,10 +163,12 @@ func (s *KeyguardCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnRemoteContentReady(ctx, _arg_surfacePackage)
+		var _err error
+		_err = s.Impl.OnRemoteContentReady(ctx, _arg_surfacePackage)
 		return nil, _err
 	case TransactionIKeyguardCallbackOnDismiss:
-		_err := s.Impl.OnDismiss(ctx)
+		var _err error
+		_err = s.Impl.OnDismiss(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

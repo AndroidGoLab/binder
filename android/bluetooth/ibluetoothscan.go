@@ -1304,7 +1304,8 @@ func (s *BluetoothScanStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.RegisterScanner(ctx, _arg_callback, _arg_workSource, _arg_attributionSource)
+		var _err error
+		_err = s.Impl.RegisterScanner(ctx, _arg_callback, _arg_workSource, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1495,7 +1496,8 @@ func (s *BluetoothScanStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.RegisterPiAndStartScan(ctx, _arg_intent, _arg_settings, _arg_filters, _arg_attributionSource)
+		var _err error
+		_err = s.Impl.RegisterPiAndStartScan(ctx, _arg_intent, _arg_settings, _arg_filters, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1577,7 +1579,8 @@ func (s *BluetoothScanStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.StopScanForIntent(ctx, _arg_intent, _arg_attributionSource)
+		var _err error
+		_err = s.Impl.StopScanForIntent(ctx, _arg_intent, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1720,7 +1723,8 @@ func (s *BluetoothScanStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.UnregisterSync(ctx, _arg_callback, _arg_attributionSource)
+		var _err error
+		_err = s.Impl.UnregisterSync(ctx, _arg_callback, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1869,7 +1873,9 @@ func (s *BluetoothScanStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.NumHwTrackFiltersAvailable(ctx, _arg_attributionSource)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.NumHwTrackFiltersAvailable(ctx, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

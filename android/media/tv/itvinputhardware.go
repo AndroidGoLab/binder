@@ -317,7 +317,9 @@ func (s *TvInputHardwareStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.SetSurface(ctx, _arg_surface, _arg_config)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.SetSurface(ctx, _arg_surface, _arg_config)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

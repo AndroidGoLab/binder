@@ -4313,7 +4313,8 @@ func (s *LockSettingsStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetBoolean(ctx, _arg_key, _arg_defaultValue)
+		var _result bool
+		_result, _err = s.Impl.GetBoolean(ctx, _arg_key, _arg_defaultValue)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4334,7 +4335,8 @@ func (s *LockSettingsStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetLong(ctx, _arg_key, _arg_defaultValue)
+		var _result int64
+		_result, _err = s.Impl.GetLong(ctx, _arg_key, _arg_defaultValue)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4355,7 +4357,8 @@ func (s *LockSettingsStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetString(ctx, _arg_key, _arg_defaultValue)
+		var _result string
+		_result, _err = s.Impl.GetString(ctx, _arg_key, _arg_defaultValue)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4392,7 +4395,9 @@ func (s *LockSettingsStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetLockCredential(ctx, _arg_credential, _arg_savedCredential)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.SetLockCredential(ctx, _arg_credential, _arg_savedCredential)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4405,7 +4410,8 @@ func (s *LockSettingsStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.ResetKeyStore(ctx)
+		var _err error
+		_err = s.Impl.ResetKeyStore(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4439,7 +4445,9 @@ func (s *LockSettingsStub) OnTransaction(
 				_arg_progressCallback = NewCheckCredentialProgressCallbackProxy(_progressCallbackBinder)
 			}
 		}
-		_result, _err := s.Impl.CheckCredential(ctx, _arg_credential, _arg_progressCallback)
+		var _result VerifyCredentialResponse
+		var _err error
+		_result, _err = s.Impl.CheckCredential(ctx, _arg_credential, _arg_progressCallback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4483,7 +4491,8 @@ func (s *LockSettingsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.VerifyCredential(ctx, _arg_credential, _arg_flags)
+		var _result VerifyCredentialResponse
+		_result, _err = s.Impl.VerifyCredential(ctx, _arg_credential, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4515,7 +4524,8 @@ func (s *LockSettingsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.VerifyTiedProfileChallenge(ctx, _arg_credential, _arg_flags)
+		var _result VerifyCredentialResponse
+		_result, _err = s.Impl.VerifyTiedProfileChallenge(ctx, _arg_credential, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4539,7 +4549,8 @@ func (s *LockSettingsStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.VerifyGatekeeperPasswordHandle(ctx, _arg_gatekeeperPasswordHandle, _arg_challenge)
+		var _result VerifyCredentialResponse
+		_result, _err = s.Impl.VerifyGatekeeperPasswordHandle(ctx, _arg_gatekeeperPasswordHandle, _arg_challenge)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4568,7 +4579,9 @@ func (s *LockSettingsStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetCredentialType(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetCredentialType(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4581,7 +4594,9 @@ func (s *LockSettingsStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetPinLength(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetPinLength(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4594,7 +4609,9 @@ func (s *LockSettingsStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.RefreshStoredPinLength(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.RefreshStoredPinLength(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4619,7 +4636,9 @@ func (s *LockSettingsStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetHashFactor(ctx, _arg_currentCredential)
+		var _result []byte
+		var _err error
+		_result, _err = s.Impl.GetHashFactor(ctx, _arg_currentCredential)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4660,7 +4679,9 @@ func (s *LockSettingsStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetSeparateProfileChallengeEnabled(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.GetSeparateProfileChallengeEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4680,7 +4701,8 @@ func (s *LockSettingsStub) OnTransaction(
 				_arg_tracker = trust.NewStrongAuthTrackerProxy(_trackerBinder)
 			}
 		}
-		_err := s.Impl.RegisterStrongAuthTracker(ctx, _arg_tracker)
+		var _err error
+		_err = s.Impl.RegisterStrongAuthTracker(ctx, _arg_tracker)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4711,7 +4733,8 @@ func (s *LockSettingsStub) OnTransaction(
 				_arg_tracker = trust.NewStrongAuthTrackerProxy(_trackerBinder)
 			}
 		}
-		_err := s.Impl.UnregisterStrongAuthTracker(ctx, _arg_tracker)
+		var _err error
+		_err = s.Impl.UnregisterStrongAuthTracker(ctx, _arg_tracker)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4767,7 +4790,8 @@ func (s *LockSettingsStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.ScheduleNonStrongBiometricIdleTimeout(ctx)
+		var _err error
+		_err = s.Impl.ScheduleNonStrongBiometricIdleTimeout(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4776,7 +4800,8 @@ func (s *LockSettingsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionILockSettingsSystemReady:
-		_err := s.Impl.SystemReady(ctx)
+		var _err error
+		_err = s.Impl.SystemReady(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4788,7 +4813,8 @@ func (s *LockSettingsStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.UserPresent(ctx)
+		var _err error
+		_err = s.Impl.UserPresent(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4800,7 +4826,9 @@ func (s *LockSettingsStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetStrongAuthForUser(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetStrongAuthForUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4813,7 +4841,9 @@ func (s *LockSettingsStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.HasPendingEscrowToken(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.HasPendingEscrowToken(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4852,7 +4882,9 @@ func (s *LockSettingsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionILockSettingsGetKeyChainSnapshot:
-		_result, _err := s.Impl.GetKeyChainSnapshot(ctx)
+		var _result recovery.KeyChainSnapshot
+		var _err error
+		_result, _err = s.Impl.GetKeyChainSnapshot(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4869,7 +4901,8 @@ func (s *LockSettingsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GenerateKey(ctx, _arg_alias)
+		var _result string
+		_result, _err = s.Impl.GenerateKey(ctx, _arg_alias)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4891,7 +4924,8 @@ func (s *LockSettingsStub) OnTransaction(
 			}
 			_arg_metadata = _bytes
 		}
-		_result, _err := s.Impl.GenerateKeyWithMetadata(ctx, _arg_alias, _arg_metadata)
+		var _result string
+		_result, _err = s.Impl.GenerateKeyWithMetadata(ctx, _arg_alias, _arg_metadata)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4913,7 +4947,8 @@ func (s *LockSettingsStub) OnTransaction(
 			}
 			_arg_keyBytes = _bytes
 		}
-		_result, _err := s.Impl.ImportKey(ctx, _arg_alias, _arg_keyBytes)
+		var _result string
+		_result, _err = s.Impl.ImportKey(ctx, _arg_alias, _arg_keyBytes)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4943,7 +4978,8 @@ func (s *LockSettingsStub) OnTransaction(
 			}
 			_arg_metadata = _bytes
 		}
-		_result, _err := s.Impl.ImportKeyWithMetadata(ctx, _arg_alias, _arg_keyBytes, _arg_metadata)
+		var _result string
+		_result, _err = s.Impl.ImportKeyWithMetadata(ctx, _arg_alias, _arg_keyBytes, _arg_metadata)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4957,7 +4993,8 @@ func (s *LockSettingsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetKey(ctx, _arg_alias)
+		var _result string
+		_result, _err = s.Impl.GetKey(ctx, _arg_alias)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4992,7 +5029,8 @@ func (s *LockSettingsStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetSnapshotCreatedPendingIntent(ctx, _arg_intent)
+		var _err error
+		_err = s.Impl.SetSnapshotCreatedPendingIntent(ctx, _arg_intent)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5021,7 +5059,8 @@ func (s *LockSettingsStub) OnTransaction(
 			}
 			_arg_serverParams = _bytes
 		}
-		_err := s.Impl.SetServerParams(ctx, _arg_serverParams)
+		var _err error
+		_err = s.Impl.SetServerParams(ctx, _arg_serverParams)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5047,7 +5086,9 @@ func (s *LockSettingsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionILockSettingsGetRecoveryStatus:
-		_result, _err := s.Impl.GetRecoveryStatus(ctx)
+		var _result map[any]any
+		var _err error
+		_result, _err = s.Impl.GetRecoveryStatus(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5084,7 +5125,8 @@ func (s *LockSettingsStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetRecoverySecretTypes(ctx, _arg_secretTypes)
+		var _err error
+		_err = s.Impl.SetRecoverySecretTypes(ctx, _arg_secretTypes)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5093,7 +5135,9 @@ func (s *LockSettingsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionILockSettingsGetRecoverySecretTypes:
-		_result, _err := s.Impl.GetRecoverySecretTypes(ctx)
+		var _result []int32
+		var _err error
+		_result, _err = s.Impl.GetRecoverySecretTypes(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5170,7 +5214,8 @@ func (s *LockSettingsStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.StartRecoverySessionWithCertPath(ctx, _arg_sessionId, _arg_rootCertificateAlias, _arg_verifierCertPath, _arg_vaultParams, _arg_vaultChallenge, _arg_secrets)
+		var _result []byte
+		_result, _err = s.Impl.StartRecoverySessionWithCertPath(ctx, _arg_sessionId, _arg_rootCertificateAlias, _arg_verifierCertPath, _arg_vaultParams, _arg_vaultChallenge, _arg_secrets)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5216,7 +5261,8 @@ func (s *LockSettingsStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.RecoverKeyChainSnapshot(ctx, _arg_sessionId, _arg_recoveryKeyBlob, _arg_applicationKeys)
+		var _result map[any]any
+		_result, _err = s.Impl.RecoverKeyChainSnapshot(ctx, _arg_sessionId, _arg_recoveryKeyBlob, _arg_applicationKeys)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5247,7 +5293,9 @@ func (s *LockSettingsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionILockSettingsStartRemoteLockscreenValidation:
-		_result, _err := s.Impl.StartRemoteLockscreenValidation(ctx)
+		var _result app.RemoteLockscreenValidationSession
+		var _err error
+		_result, _err = s.Impl.StartRemoteLockscreenValidation(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5268,7 +5316,9 @@ func (s *LockSettingsStub) OnTransaction(
 			}
 			_arg_encryptedCredential = _bytes
 		}
-		_result, _err := s.Impl.ValidateRemoteLockscreen(ctx, _arg_encryptedCredential)
+		var _result app.RemoteLockscreenValidationResult
+		var _err error
+		_result, _err = s.Impl.ValidateRemoteLockscreen(ctx, _arg_encryptedCredential)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5281,7 +5331,9 @@ func (s *LockSettingsStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionILockSettingsHasSecureLockScreen:
-		_result, _err := s.Impl.HasSecureLockScreen(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.HasSecureLockScreen(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5294,7 +5346,9 @@ func (s *LockSettingsStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.TryUnlockWithCachedUnifiedChallenge(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.TryUnlockWithCachedUnifiedChallenge(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5307,7 +5361,8 @@ func (s *LockSettingsStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.RemoveCachedUnifiedChallenge(ctx)
+		var _err error
+		_err = s.Impl.RemoveCachedUnifiedChallenge(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5326,7 +5381,9 @@ func (s *LockSettingsStub) OnTransaction(
 				_arg_listener = NewWeakEscrowTokenRemovedListenerProxy(_listenerBinder)
 			}
 		}
-		_result, _err := s.Impl.RegisterWeakEscrowTokenRemovedListener(ctx, _arg_listener)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.RegisterWeakEscrowTokenRemovedListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5358,7 +5415,9 @@ func (s *LockSettingsStub) OnTransaction(
 				_arg_listener = NewWeakEscrowTokenRemovedListenerProxy(_listenerBinder)
 			}
 		}
-		_result, _err := s.Impl.UnregisterWeakEscrowTokenRemovedListener(ctx, _arg_listener)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.UnregisterWeakEscrowTokenRemovedListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5401,7 +5460,9 @@ func (s *LockSettingsStub) OnTransaction(
 				_arg_callback = NewWeakEscrowTokenActivatedListenerProxy(_callbackBinder)
 			}
 		}
-		_result, _err := s.Impl.AddWeakEscrowToken(ctx, _arg_token, _arg_callback)
+		var _result int64
+		var _err error
+		_result, _err = s.Impl.AddWeakEscrowToken(ctx, _arg_token, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5430,7 +5491,8 @@ func (s *LockSettingsStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.RemoveWeakEscrowToken(ctx, _arg_handle)
+		var _result bool
+		_result, _err = s.Impl.RemoveWeakEscrowToken(ctx, _arg_handle)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5447,7 +5509,8 @@ func (s *LockSettingsStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsWeakEscrowTokenActive(ctx, _arg_handle)
+		var _result bool
+		_result, _err = s.Impl.IsWeakEscrowTokenActive(ctx, _arg_handle)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5472,7 +5535,8 @@ func (s *LockSettingsStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsWeakEscrowTokenValid(ctx, _arg_handle, _arg_token)
+		var _result bool
+		_result, _err = s.Impl.IsWeakEscrowTokenValid(ctx, _arg_handle, _arg_token)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5485,7 +5549,8 @@ func (s *LockSettingsStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.UnlockUserKeyIfUnsecured(ctx)
+		var _err error
+		_err = s.Impl.UnlockUserKeyIfUnsecured(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

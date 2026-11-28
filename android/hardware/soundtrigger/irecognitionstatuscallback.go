@@ -417,7 +417,8 @@ func (s *RecognitionStatusCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnKeyphraseDetected(ctx, _arg_recognitionEvent)
+		var _err error
+		_err = s.Impl.OnKeyphraseDetected(ctx, _arg_recognitionEvent)
 		return nil, _err
 	case TransactionIRecognitionStatusCallbackOnGenericSoundTriggerDetected:
 		var _arg_recognitionEvent SoundTriggerGenericRecognitionEvent
@@ -432,19 +433,24 @@ func (s *RecognitionStatusCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnGenericSoundTriggerDetected(ctx, _arg_recognitionEvent)
+		var _err error
+		_err = s.Impl.OnGenericSoundTriggerDetected(ctx, _arg_recognitionEvent)
 		return nil, _err
 	case TransactionIRecognitionStatusCallbackOnRecognitionPaused:
-		_err := s.Impl.OnRecognitionPaused(ctx)
+		var _err error
+		_err = s.Impl.OnRecognitionPaused(ctx)
 		return nil, _err
 	case TransactionIRecognitionStatusCallbackOnRecognitionResumed:
-		_err := s.Impl.OnRecognitionResumed(ctx)
+		var _err error
+		_err = s.Impl.OnRecognitionResumed(ctx)
 		return nil, _err
 	case TransactionIRecognitionStatusCallbackOnPreempted:
-		_err := s.Impl.OnPreempted(ctx)
+		var _err error
+		_err = s.Impl.OnPreempted(ctx)
 		return nil, _err
 	case TransactionIRecognitionStatusCallbackOnModuleDied:
-		_err := s.Impl.OnModuleDied(ctx)
+		var _err error
+		_err = s.Impl.OnModuleDied(ctx)
 		return nil, _err
 	case TransactionIRecognitionStatusCallbackOnResumeFailed:
 		_arg_status, _err := _data.ReadInt32()

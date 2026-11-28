@@ -186,7 +186,8 @@ func (s *CacheQuotaServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ComputeCacheQuotaHints(ctx, _arg_callback, _arg_requests)
+		var _err error
+		_err = s.Impl.ComputeCacheQuotaHints(ctx, _arg_callback, _arg_requests)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

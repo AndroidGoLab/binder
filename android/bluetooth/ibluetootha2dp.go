@@ -2158,7 +2158,9 @@ func (s *BluetoothA2dpStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.Connect(ctx, _arg_device, _arg_attributionSource)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.Connect(ctx, _arg_device, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2204,7 +2206,9 @@ func (s *BluetoothA2dpStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.Disconnect(ctx, _arg_device, _arg_attributionSource)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.Disconnect(ctx, _arg_device, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2238,7 +2242,9 @@ func (s *BluetoothA2dpStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetConnectedDevices(ctx, _arg_attributionSource)
+		var _result []BluetoothDevice
+		var _err error
+		_result, _err = s.Impl.GetConnectedDevices(ctx, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2301,7 +2307,9 @@ func (s *BluetoothA2dpStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetDevicesMatchingConnectionStates(ctx, _arg_states, _arg_attributionSource)
+		var _result []BluetoothDevice
+		var _err error
+		_result, _err = s.Impl.GetDevicesMatchingConnectionStates(ctx, _arg_states, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2357,7 +2365,9 @@ func (s *BluetoothA2dpStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetConnectionState(ctx, _arg_device, _arg_attributionSource)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetConnectionState(ctx, _arg_device, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2403,7 +2413,9 @@ func (s *BluetoothA2dpStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.SetActiveDevice(ctx, _arg_device, _arg_attributionSource)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.SetActiveDevice(ctx, _arg_device, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2437,7 +2449,9 @@ func (s *BluetoothA2dpStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetActiveDevice(ctx, _arg_attributionSource)
+		var _result BluetoothDevice
+		var _err error
+		_result, _err = s.Impl.GetActiveDevice(ctx, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2490,7 +2504,8 @@ func (s *BluetoothA2dpStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.SetConnectionPolicy(ctx, _arg_device, _arg_connectionPolicy, _arg_attributionSource)
+		var _result bool
+		_result, _err = s.Impl.SetConnectionPolicy(ctx, _arg_device, _arg_connectionPolicy, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2536,7 +2551,9 @@ func (s *BluetoothA2dpStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetConnectionPolicy(ctx, _arg_device, _arg_attributionSource)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetConnectionPolicy(ctx, _arg_device, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2601,7 +2618,9 @@ func (s *BluetoothA2dpStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.IsA2dpPlaying(ctx, _arg_device, _arg_attributionSource)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsA2dpPlaying(ctx, _arg_device, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2635,7 +2654,9 @@ func (s *BluetoothA2dpStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetSupportedCodecTypes(ctx, _arg_attributionSource)
+		var _result []BluetoothCodecType
+		var _err error
+		_result, _err = s.Impl.GetSupportedCodecTypes(ctx, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2691,7 +2712,9 @@ func (s *BluetoothA2dpStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetCodecStatus(ctx, _arg_device, _arg_attributionSource)
+		var _result BluetoothCodecStatus
+		var _err error
+		_result, _err = s.Impl.GetCodecStatus(ctx, _arg_device, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2752,7 +2775,8 @@ func (s *BluetoothA2dpStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetCodecConfigPreference(ctx, _arg_device, _arg_codecConfig, _arg_attributionSource)
+		var _err error
+		_err = s.Impl.SetCodecConfigPreference(ctx, _arg_device, _arg_codecConfig, _arg_attributionSource)
 		return nil, _err
 	case TransactionIBluetoothA2dpEnableOptionalCodecs:
 		var _arg_device BluetoothDevice
@@ -2779,7 +2803,8 @@ func (s *BluetoothA2dpStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.EnableOptionalCodecs(ctx, _arg_device, _arg_attributionSource)
+		var _err error
+		_err = s.Impl.EnableOptionalCodecs(ctx, _arg_device, _arg_attributionSource)
 		return nil, _err
 	case TransactionIBluetoothA2dpDisableOptionalCodecs:
 		var _arg_device BluetoothDevice
@@ -2806,7 +2831,8 @@ func (s *BluetoothA2dpStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.DisableOptionalCodecs(ctx, _arg_device, _arg_attributionSource)
+		var _err error
+		_err = s.Impl.DisableOptionalCodecs(ctx, _arg_device, _arg_attributionSource)
 		return nil, _err
 	case TransactionIBluetoothA2dpIsOptionalCodecsSupported:
 		var _arg_device BluetoothDevice
@@ -2833,7 +2859,9 @@ func (s *BluetoothA2dpStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.IsOptionalCodecsSupported(ctx, _arg_device, _arg_attributionSource)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.IsOptionalCodecsSupported(ctx, _arg_device, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2879,7 +2907,9 @@ func (s *BluetoothA2dpStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.IsOptionalCodecsEnabled(ctx, _arg_device, _arg_attributionSource)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.IsOptionalCodecsEnabled(ctx, _arg_device, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2944,7 +2974,9 @@ func (s *BluetoothA2dpStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetDynamicBufferSupport(ctx, _arg_attributionSource)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetDynamicBufferSupport(ctx, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2978,7 +3010,9 @@ func (s *BluetoothA2dpStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetBufferConstraints(ctx, _arg_attributionSource)
+		var _result BufferConstraints
+		var _err error
+		_result, _err = s.Impl.GetBufferConstraints(ctx, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3023,7 +3057,8 @@ func (s *BluetoothA2dpStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.SetBufferLengthMillis(ctx, _arg_codec, _arg_size, _arg_attributionSource)
+		var _result bool
+		_result, _err = s.Impl.SetBufferLengthMillis(ctx, _arg_codec, _arg_size, _arg_attributionSource)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

@@ -215,10 +215,12 @@ func (s *InlineContentProviderStub) OnTransaction(
 		_err = s.Impl.ProvideContent(ctx, _arg_width, _arg_height, _arg_callback)
 		return nil, _err
 	case TransactionIInlineContentProviderRequestSurfacePackage:
-		_err := s.Impl.RequestSurfacePackage(ctx)
+		var _err error
+		_err = s.Impl.RequestSurfacePackage(ctx)
 		return nil, _err
 	case TransactionIInlineContentProviderOnSurfacePackageReleased:
-		_err := s.Impl.OnSurfacePackageReleased(ctx)
+		var _err error
+		_err = s.Impl.OnSurfacePackageReleased(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

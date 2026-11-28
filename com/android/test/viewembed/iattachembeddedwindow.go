@@ -400,7 +400,8 @@ func (s *AttachEmbeddedWindowStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.Relayout(ctx, _arg_lp)
+		var _err error
+		_err = s.Impl.Relayout(ctx, _arg_lp)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -440,7 +441,8 @@ func (s *AttachEmbeddedWindowStub) OnTransaction(
 		_err = s.Impl.AttachEmbeddedSurfaceControl(ctx, _arg_parentSurfaceControl, _arg_displayId, _arg_inputTransferToken)
 		return nil, _err
 	case TransactionIAttachEmbeddedWindowTearDownEmbeddedSurfaceControl:
-		_err := s.Impl.TearDownEmbeddedSurfaceControl(ctx)
+		var _err error
+		_err = s.Impl.TearDownEmbeddedSurfaceControl(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

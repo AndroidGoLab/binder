@@ -621,7 +621,8 @@ func (s *ComposerCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnRefreshRateChangedDebug(ctx, _arg_data)
+		var _err error
+		_err = s.Impl.OnRefreshRateChangedDebug(ctx, _arg_data)
 		return nil, _err
 	case TransactionIComposerCallbackOnHotplugEvent:
 		_arg_display, _err := _data.ReadInt64()

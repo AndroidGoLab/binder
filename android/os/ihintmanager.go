@@ -448,7 +448,8 @@ func (s *HintManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CreateHintSession(ctx, _arg_token, _arg_tids, _arg_durationNanos)
+		var _result IHintSession
+		_result, _err = s.Impl.CreateHintSession(ctx, _arg_token, _arg_tids, _arg_durationNanos)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -472,7 +473,9 @@ func (s *HintManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIHintManagerGetHintSessionPreferredRate:
-		_result, _err := s.Impl.GetHintSessionPreferredRate(ctx)
+		var _result int64
+		var _err error
+		_result, _err = s.Impl.GetHintSessionPreferredRate(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -511,7 +514,8 @@ func (s *HintManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetHintSessionThreads(ctx, _arg_hintSession, _arg_tids)
+		var _err error
+		_err = s.Impl.SetHintSessionThreads(ctx, _arg_hintSession, _arg_tids)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -542,7 +546,9 @@ func (s *HintManagerStub) OnTransaction(
 				_arg_hintSession = NewHintSessionProxy(_hintSessionBinder)
 			}
 		}
-		_result, _err := s.Impl.GetHintSessionThreadIds(ctx, _arg_hintSession)
+		var _result []int32
+		var _err error
+		_result, _err = s.Impl.GetHintSessionThreadIds(ctx, _arg_hintSession)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

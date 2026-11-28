@@ -92,7 +92,8 @@ func (s *TimeDetectorListenerStub) OnTransaction(
 
 	switch code {
 	case TransactionITimeDetectorListenerOnChange:
-		_err := s.Impl.OnChange(ctx)
+		var _err error
+		_err = s.Impl.OnChange(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

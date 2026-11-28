@@ -512,7 +512,8 @@ func (s *MbmsGroupCallServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.Initialize(ctx, _arg_callback, _arg_subId)
+		var _result int32
+		_result, _err = s.Impl.Initialize(ctx, _arg_callback, _arg_subId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -638,7 +639,8 @@ func (s *MbmsGroupCallServiceStub) OnTransaction(
 				_arg_callback = mbms.NewGroupCallCallbackProxy(_callbackBinder)
 			}
 		}
-		_result, _err := s.Impl.StartGroupCall(ctx, _arg_subscriptionId, _arg_tmgi, _arg_saiList, _arg_frequencyList, _arg_callback)
+		var _result int32
+		_result, _err = s.Impl.StartGroupCall(ctx, _arg_subscriptionId, _arg_tmgi, _arg_saiList, _arg_frequencyList, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

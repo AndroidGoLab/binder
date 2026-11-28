@@ -447,7 +447,9 @@ func (s *BinaryTransparencyServiceStub) OnTransaction(
 
 	switch code {
 	case TransactionIBinaryTransparencyServiceGetSignedImageInfo:
-		_result, _err := s.Impl.GetSignedImageInfo(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetSignedImageInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -457,7 +459,8 @@ func (s *BinaryTransparencyServiceStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIBinaryTransparencyServiceRecordMeasurementsForAllPackages:
-		_err := s.Impl.RecordMeasurementsForAllPackages(ctx)
+		var _err error
+		_err = s.Impl.RecordMeasurementsForAllPackages(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -470,7 +473,8 @@ func (s *BinaryTransparencyServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CollectAllApexInfo(ctx, _arg_includeTestOnly)
+		var _result []IBinaryTransparencyServiceApexInfo
+		_result, _err = s.Impl.CollectAllApexInfo(ctx, _arg_includeTestOnly)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -502,7 +506,9 @@ func (s *BinaryTransparencyServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.CollectAllUpdatedPreloadInfo(ctx, _arg_packagesToSkip)
+		var _result []IBinaryTransparencyServiceAppInfo
+		var _err error
+		_result, _err = s.Impl.CollectAllUpdatedPreloadInfo(ctx, _arg_packagesToSkip)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -546,7 +552,9 @@ func (s *BinaryTransparencyServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.CollectAllSilentInstalledMbaInfo(ctx, _arg_packagesToSkip)
+		var _result []IBinaryTransparencyServiceAppInfo
+		var _err error
+		_result, _err = s.Impl.CollectAllSilentInstalledMbaInfo(ctx, _arg_packagesToSkip)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

@@ -487,7 +487,8 @@ func (s *OnsStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetEnable(ctx, _arg_enable)
+		var _result bool
+		_result, _err = s.Impl.SetEnable(ctx, _arg_enable)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -500,7 +501,9 @@ func (s *OnsStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsEnabled(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -558,7 +561,9 @@ func (s *OnsStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetPreferredDataSubscriptionId(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetPreferredDataSubscriptionId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -605,7 +610,8 @@ func (s *OnsStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.UpdateAvailableNetworks(ctx, _arg_availableNetworks, _arg_callbackStub)
+		var _err error
+		_err = s.Impl.UpdateAvailableNetworks(ctx, _arg_availableNetworks, _arg_callbackStub)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

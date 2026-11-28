@@ -725,7 +725,8 @@ func (s *FingerprintServiceReceiverStub) OnTransaction(
 		_err = s.Impl.OnFingerprintDetected(ctx, _arg_sensorId, _arg_isStrongBiometric)
 		return nil, _err
 	case TransactionIFingerprintServiceReceiverOnAuthenticationFailed:
-		_err := s.Impl.OnAuthenticationFailed(ctx)
+		var _err error
+		_err = s.Impl.OnAuthenticationFailed(ctx)
 		return nil, _err
 	case TransactionIFingerprintServiceReceiverOnError:
 		_arg_error_, _err := _data.ReadInt32()
@@ -786,7 +787,8 @@ func (s *FingerprintServiceReceiverStub) OnTransaction(
 		_err = s.Impl.OnUdfpsPointerUp(ctx, _arg_sensorId)
 		return nil, _err
 	case TransactionIFingerprintServiceReceiverOnUdfpsOverlayShown:
-		_err := s.Impl.OnUdfpsOverlayShown(ctx)
+		var _err error
+		_err = s.Impl.OnUdfpsOverlayShown(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

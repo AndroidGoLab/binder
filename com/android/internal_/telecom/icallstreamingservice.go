@@ -274,7 +274,8 @@ func (s *CallStreamingServiceStub) OnTransaction(
 				_arg_streamingCallAdapter = NewStreamingCallAdapterProxy(_streamingCallAdapterBinder)
 			}
 		}
-		_err := s.Impl.SetStreamingCallAdapter(ctx, _arg_streamingCallAdapter)
+		var _err error
+		_err = s.Impl.SetStreamingCallAdapter(ctx, _arg_streamingCallAdapter)
 		return nil, _err
 	case TransactionICallStreamingServiceOnCallStreamingStarted:
 		var _arg_call androidTelecom.StreamingCall
@@ -289,10 +290,12 @@ func (s *CallStreamingServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnCallStreamingStarted(ctx, _arg_call)
+		var _err error
+		_err = s.Impl.OnCallStreamingStarted(ctx, _arg_call)
 		return nil, _err
 	case TransactionICallStreamingServiceOnCallStreamingStopped:
-		_err := s.Impl.OnCallStreamingStopped(ctx)
+		var _err error
+		_err = s.Impl.OnCallStreamingStopped(ctx)
 		return nil, _err
 	case TransactionICallStreamingServiceOnCallStreamingStateChanged:
 		_arg_state, _err := _data.ReadInt32()

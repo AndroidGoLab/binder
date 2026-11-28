@@ -888,7 +888,9 @@ func (s *CameraDeviceStub) OnTransaction(
 
 	switch code {
 	case TransactionICameraDeviceGetCameraCharacteristics:
-		_result, _err := s.Impl.GetCameraCharacteristics(ctx)
+		var _result CameraMetadata
+		var _err error
+		_result, _err = s.Impl.GetCameraCharacteristics(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -905,7 +907,8 @@ func (s *CameraDeviceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetPhysicalCameraCharacteristics(ctx, _arg_physicalCameraId)
+		var _result CameraMetadata
+		_result, _err = s.Impl.GetPhysicalCameraCharacteristics(ctx, _arg_physicalCameraId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -918,7 +921,9 @@ func (s *CameraDeviceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionICameraDeviceGetResourceCost:
-		_result, _err := s.Impl.GetResourceCost(ctx)
+		var _result common.CameraResourceCost
+		var _err error
+		_result, _err = s.Impl.GetResourceCost(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -943,7 +948,9 @@ func (s *CameraDeviceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.IsStreamCombinationSupported(ctx, _arg_streams)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsStreamCombinationSupported(ctx, _arg_streams)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -963,7 +970,9 @@ func (s *CameraDeviceStub) OnTransaction(
 				_arg_callback = NewCameraDeviceCallbackProxy(_callbackBinder)
 			}
 		}
-		_result, _err := s.Impl.Open(ctx, _arg_callback)
+		var _result ICameraDeviceSession
+		var _err error
+		_result, _err = s.Impl.Open(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -997,7 +1006,9 @@ func (s *CameraDeviceStub) OnTransaction(
 				_arg_callback = NewCameraDeviceCallbackProxy(_callbackBinder)
 			}
 		}
-		_result, _err := s.Impl.OpenInjectionSession(ctx, _arg_callback)
+		var _result ICameraInjectionSession
+		var _err error
+		_result, _err = s.Impl.OpenInjectionSession(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1047,7 +1058,9 @@ func (s *CameraDeviceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionICameraDeviceGetTorchStrengthLevel:
-		_result, _err := s.Impl.GetTorchStrengthLevel(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetTorchStrengthLevel(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1062,7 +1075,8 @@ func (s *CameraDeviceStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_type_ := RequestTemplate(_raw_type_)
-		_result, _err := s.Impl.ConstructDefaultRequestSettings(ctx, _arg_type_)
+		var _result CameraMetadata
+		_result, _err = s.Impl.ConstructDefaultRequestSettings(ctx, _arg_type_)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1087,7 +1101,9 @@ func (s *CameraDeviceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.IsStreamCombinationWithSettingsSupported(ctx, _arg_streams)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsStreamCombinationWithSettingsSupported(ctx, _arg_streams)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1109,7 +1125,9 @@ func (s *CameraDeviceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetSessionCharacteristics(ctx, _arg_sessionConfig)
+		var _result CameraMetadata
+		var _err error
+		_result, _err = s.Impl.GetSessionCharacteristics(ctx, _arg_sessionConfig)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

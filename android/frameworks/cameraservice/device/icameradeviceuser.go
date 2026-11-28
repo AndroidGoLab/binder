@@ -980,7 +980,8 @@ func (s *CameraDeviceUserStub) OnTransaction(
 
 	switch code {
 	case TransactionICameraDeviceUserBeginConfigure:
-		_err := s.Impl.BeginConfigure(ctx)
+		var _err error
+		_err = s.Impl.BeginConfigure(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -989,7 +990,9 @@ func (s *CameraDeviceUserStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionICameraDeviceUserCancelRepeatingRequest:
-		_result, _err := s.Impl.CancelRepeatingRequest(ctx)
+		var _result int64
+		var _err error
+		_result, _err = s.Impl.CancelRepeatingRequest(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1004,7 +1007,8 @@ func (s *CameraDeviceUserStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_templateId := TemplateId(_raw_templateId)
-		_result, _err := s.Impl.CreateDefaultRequest(ctx, _arg_templateId)
+		var _result CameraMetadata
+		_result, _err = s.Impl.CreateDefaultRequest(ctx, _arg_templateId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1029,7 +1033,9 @@ func (s *CameraDeviceUserStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.CreateStream(ctx, _arg_outputConfiguration)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.CreateStream(ctx, _arg_outputConfiguration)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1052,7 +1058,8 @@ func (s *CameraDeviceUserStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionICameraDeviceUserDisconnect:
-		_err := s.Impl.Disconnect(ctx)
+		var _err error
+		_err = s.Impl.Disconnect(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1091,7 +1098,9 @@ func (s *CameraDeviceUserStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionICameraDeviceUserFlush:
-		_result, _err := s.Impl.Flush(ctx)
+		var _result int64
+		var _err error
+		_result, _err = s.Impl.Flush(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1101,7 +1110,9 @@ func (s *CameraDeviceUserStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionICameraDeviceUserGetCaptureRequestMetadataQueue:
-		_result, _err := s.Impl.GetCaptureRequestMetadataQueue(ctx)
+		var _result fmq.MQDescriptor
+		var _err error
+		_result, _err = s.Impl.GetCaptureRequestMetadataQueue(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1114,7 +1125,9 @@ func (s *CameraDeviceUserStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionICameraDeviceUserGetCaptureResultMetadataQueue:
-		_result, _err := s.Impl.GetCaptureResultMetadataQueue(ctx)
+		var _result fmq.MQDescriptor
+		var _err error
+		_result, _err = s.Impl.GetCaptureResultMetadataQueue(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1139,7 +1152,9 @@ func (s *CameraDeviceUserStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.IsSessionConfigurationSupported(ctx, _arg_sessionConfiguration)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsSessionConfigurationSupported(ctx, _arg_sessionConfiguration)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1190,7 +1205,8 @@ func (s *CameraDeviceUserStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SubmitRequestList(ctx, _arg_requestList, _arg_isRepeating)
+		var _result SubmitInfo
+		_result, _err = s.Impl.SubmitRequestList(ctx, _arg_requestList, _arg_isRepeating)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1228,7 +1244,8 @@ func (s *CameraDeviceUserStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionICameraDeviceUserWaitUntilIdle:
-		_err := s.Impl.WaitUntilIdle(ctx)
+		var _err error
+		_err = s.Impl.WaitUntilIdle(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

@@ -146,7 +146,8 @@ func (s *AudioRoutingCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnAppsNeedingAudioRoutingChanged(ctx, _arg_appUids)
+		var _err error
+		_err = s.Impl.OnAppsNeedingAudioRoutingChanged(ctx, _arg_appUids)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

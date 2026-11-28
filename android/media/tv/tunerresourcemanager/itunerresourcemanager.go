@@ -85,7 +85,7 @@ const (
 
 type ITunerResourceManager interface {
 	AsBinder() binder.IBinder
-	RegisterClientProfile(ctx context.Context, profile ResourceClientProfile, listener IResourcesReclaimListener, clientId *[]int32) error
+	RegisterClientProfile(ctx context.Context, profile ResourceClientProfile, listener IResourcesReclaimListener, clientIdLen int) ([]int32, error)
 	UnregisterClientProfile(ctx context.Context, clientId int32) error
 	UpdateClientPriority(ctx context.Context, clientId int32, priority int32, niceValue int32) (bool, error)
 	HasUnusedFrontend(ctx context.Context, frontendType int32) (bool, error)
@@ -94,16 +94,16 @@ type ITunerResourceManager interface {
 	UpdateCasInfo(ctx context.Context, casSystemId int32, maxSessionNum int32) error
 	SetDemuxInfoList(ctx context.Context, infos []TunerDemuxInfo) error
 	SetLnbInfoList(ctx context.Context, lnbIds []int32) error
-	RequestFrontend(ctx context.Context, request TunerFrontendRequest, frontendHandle *[]int32) (bool, error)
+	RequestFrontend(ctx context.Context, request TunerFrontendRequest, frontendHandleLen int) (bool, []int32, error)
 	SetMaxNumberOfFrontends(ctx context.Context, frontendType int32, maxNum int32) (bool, error)
 	GetMaxNumberOfFrontends(ctx context.Context, frontendType int32) (int32, error)
 	ShareFrontend(ctx context.Context, selfClientId int32, targetClientId int32) error
 	TransferOwner(ctx context.Context, resourceType int32, currentOwnerId int32, newOwnerId int32) (bool, error)
-	RequestDemux(ctx context.Context, request TunerDemuxRequest, demuxHandle *[]int32) (bool, error)
-	RequestDescrambler(ctx context.Context, request TunerDescramblerRequest, descramblerHandle *[]int32) (bool, error)
-	RequestCasSession(ctx context.Context, request CasSessionRequest, casSessionHandle *[]int32) (bool, error)
-	RequestCiCam(ctx context.Context, request TunerCiCamRequest, ciCamHandle *[]int32) (bool, error)
-	RequestLnb(ctx context.Context, request TunerLnbRequest, lnbHandle *[]int32) (bool, error)
+	RequestDemux(ctx context.Context, request TunerDemuxRequest, demuxHandleLen int) (bool, []int32, error)
+	RequestDescrambler(ctx context.Context, request TunerDescramblerRequest, descramblerHandleLen int) (bool, []int32, error)
+	RequestCasSession(ctx context.Context, request CasSessionRequest, casSessionHandleLen int) (bool, []int32, error)
+	RequestCiCam(ctx context.Context, request TunerCiCamRequest, ciCamHandleLen int) (bool, []int32, error)
+	RequestLnb(ctx context.Context, request TunerLnbRequest, lnbHandleLen int) (bool, []int32, error)
 	ReleaseFrontend(ctx context.Context, frontendHandle int32, clientId int32) error
 	ReleaseDemux(ctx context.Context, demuxHandle int32, clientId int32) error
 	ReleaseDescrambler(ctx context.Context, descramblerHandle int32, clientId int32) error
@@ -140,11 +140,8 @@ func (p *TunerResourceManagerProxy) RegisterClientProfile(
 	ctx context.Context,
 	profile ResourceClientProfile,
 	listener IResourcesReclaimListener,
-	clientId *[]int32,
-) (_err error) {
-	if clientId == nil {
-		return fmt.Errorf("%s: nil clientId destination", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRegisterClientProfile)
-	}
+	clientIdLen int,
+) (_outClientId []int32, _err error) {
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -167,38 +164,38 @@ func (p *TunerResourceManagerProxy) RegisterClientProfile(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := profile.MarshalParcel(ctx, _data); _err != nil {
-			return _err
+			return _outClientId, _err
 		}
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
-			return _err
+			return _outClientId, _err
 		}
-		_data.WriteInt32(int32(len((*clientId))))
+		_data.WriteInt32(int32(clientIdLen))
 	} else {
 		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
-					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRegisterClientProfile, _di, _err)
+					return _outClientId, fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRegisterClientProfile, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := profile.MarshalParcel(ctx, _data); _err != nil {
-					return _err
+					return _outClientId, _err
 				}
 			case 1:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
-					return _err
+					return _outClientId, _err
 				}
 			case 2:
-				_data.WriteInt32(int32(len((*clientId))))
+				_data.WriteInt32(int32(clientIdLen))
 			}
 		}
 	}
 
 	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerResourceManager, MethodITunerResourceManagerRegisterClientProfile)
 	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerResourceManager, MethodITunerResourceManagerRegisterClientProfile, _err)
+		return _outClientId, fmt.Errorf("resolving %s.%s: %w", DescriptorITunerResourceManager, MethodITunerResourceManagerRegisterClientProfile, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
@@ -211,10 +208,10 @@ func (p *TunerResourceManagerProxy) RegisterClientProfile(
 		}()
 	}
 	if _err != nil {
-		return _err
+		return _outClientId, _err
 	}
 	if !_replyOwned {
-		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRegisterClientProfile)
+		return _outClientId, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRegisterClientProfile)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -226,26 +223,26 @@ func (p *TunerResourceManagerProxy) RegisterClientProfile(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _err
+		return _outClientId, _err
 	}
 	if _paramMap == nil {
 		_outCount0, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _err
+			return _outClientId, _err
 		}
 		if _outCount0 > 1000000 {
-			return fmt.Errorf("array count too large: %d", _outCount0)
+			return _outClientId, fmt.Errorf("array count too large: %d", _outCount0)
 		}
 		if _outCount0 >= 0 {
-			(*clientId) = make([]int32, _outCount0)
+			_outClientId = make([]int32, _outCount0)
 			for _i := int32(0); _i < _outCount0; _i++ {
-				(*clientId)[_i], _err = _reply.ReadInt32()
+				_outClientId[_i], _err = _reply.ReadInt32()
 				if _err != nil {
-					return _err
+					return _outClientId, _err
 				}
 			}
 		} else {
-			(*clientId) = nil
+			_outClientId = nil
 		}
 	} else {
 		for _, _pi := range _paramMap {
@@ -253,27 +250,27 @@ func (p *TunerResourceManagerProxy) RegisterClientProfile(
 			case 2:
 				_outCount1, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _err
+					return _outClientId, _err
 				}
 				if _outCount1 > 1000000 {
-					return fmt.Errorf("array count too large: %d", _outCount1)
+					return _outClientId, fmt.Errorf("array count too large: %d", _outCount1)
 				}
 				if _outCount1 >= 0 {
-					(*clientId) = make([]int32, _outCount1)
+					_outClientId = make([]int32, _outCount1)
 					for _i := int32(0); _i < _outCount1; _i++ {
-						(*clientId)[_i], _err = _reply.ReadInt32()
+						_outClientId[_i], _err = _reply.ReadInt32()
 						if _err != nil {
-							return _err
+							return _outClientId, _err
 						}
 					}
 				} else {
-					(*clientId) = nil
+					_outClientId = nil
 				}
 			}
 		}
 	}
 
-	return nil
+	return _outClientId, nil
 }
 
 func (p *TunerResourceManagerProxy) UnregisterClientProfile(
@@ -848,11 +845,8 @@ func (p *TunerResourceManagerProxy) SetLnbInfoList(
 func (p *TunerResourceManagerProxy) RequestFrontend(
 	ctx context.Context,
 	request TunerFrontendRequest,
-	frontendHandle *[]int32,
-) (_result bool, _err error) {
-	if frontendHandle == nil {
-		return _result, fmt.Errorf("%s: nil frontendHandle destination", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestFrontend)
-	}
+	frontendHandleLen int,
+) (_result bool, _outFrontendHandle []int32, _err error) {
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -869,31 +863,31 @@ func (p *TunerResourceManagerProxy) RequestFrontend(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _result, _outFrontendHandle, _err
 		}
-		_data.WriteInt32(int32(len((*frontendHandle))))
+		_data.WriteInt32(int32(frontendHandleLen))
 	} else {
 		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestFrontend, _di, _err)
+					return _result, _outFrontendHandle, fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestFrontend, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := request.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _result, _outFrontendHandle, _err
 				}
 			case 1:
-				_data.WriteInt32(int32(len((*frontendHandle))))
+				_data.WriteInt32(int32(frontendHandleLen))
 			}
 		}
 	}
 
 	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerResourceManager, MethodITunerResourceManagerRequestFrontend)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITunerResourceManager, MethodITunerResourceManagerRequestFrontend, _err)
+		return _result, _outFrontendHandle, fmt.Errorf("resolving %s.%s: %w", DescriptorITunerResourceManager, MethodITunerResourceManagerRequestFrontend, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
@@ -906,38 +900,38 @@ func (p *TunerResourceManagerProxy) RequestFrontend(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _result, _outFrontendHandle, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestFrontend)
+		return _result, _outFrontendHandle, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestFrontend)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _result, _outFrontendHandle, _err
 	}
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
-		return _result, _err
+		return _result, _outFrontendHandle, _err
 	}
 	if _paramMap == nil {
 		_outCount0, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _err
+			return _result, _outFrontendHandle, _err
 		}
 		if _outCount0 > 1000000 {
-			return _result, fmt.Errorf("array count too large: %d", _outCount0)
+			return _result, _outFrontendHandle, fmt.Errorf("array count too large: %d", _outCount0)
 		}
 		if _outCount0 >= 0 {
-			(*frontendHandle) = make([]int32, _outCount0)
+			_outFrontendHandle = make([]int32, _outCount0)
 			for _i := int32(0); _i < _outCount0; _i++ {
-				(*frontendHandle)[_i], _err = _reply.ReadInt32()
+				_outFrontendHandle[_i], _err = _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _result, _outFrontendHandle, _err
 				}
 			}
 		} else {
-			(*frontendHandle) = nil
+			_outFrontendHandle = nil
 		}
 	} else {
 		for _, _pi := range _paramMap {
@@ -945,27 +939,27 @@ func (p *TunerResourceManagerProxy) RequestFrontend(
 			case 1:
 				_outCount1, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _result, _outFrontendHandle, _err
 				}
 				if _outCount1 > 1000000 {
-					return _result, fmt.Errorf("array count too large: %d", _outCount1)
+					return _result, _outFrontendHandle, fmt.Errorf("array count too large: %d", _outCount1)
 				}
 				if _outCount1 >= 0 {
-					(*frontendHandle) = make([]int32, _outCount1)
+					_outFrontendHandle = make([]int32, _outCount1)
 					for _i := int32(0); _i < _outCount1; _i++ {
-						(*frontendHandle)[_i], _err = _reply.ReadInt32()
+						_outFrontendHandle[_i], _err = _reply.ReadInt32()
 						if _err != nil {
-							return _result, _err
+							return _result, _outFrontendHandle, _err
 						}
 					}
 				} else {
-					(*frontendHandle) = nil
+					_outFrontendHandle = nil
 				}
 			}
 		}
 	}
 
-	return _result, nil
+	return _result, _outFrontendHandle, nil
 }
 
 func (p *TunerResourceManagerProxy) SetMaxNumberOfFrontends(
@@ -1246,11 +1240,8 @@ func (p *TunerResourceManagerProxy) TransferOwner(
 func (p *TunerResourceManagerProxy) RequestDemux(
 	ctx context.Context,
 	request TunerDemuxRequest,
-	demuxHandle *[]int32,
-) (_result bool, _err error) {
-	if demuxHandle == nil {
-		return _result, fmt.Errorf("%s: nil demuxHandle destination", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestDemux)
-	}
+	demuxHandleLen int,
+) (_result bool, _outDemuxHandle []int32, _err error) {
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1267,31 +1258,31 @@ func (p *TunerResourceManagerProxy) RequestDemux(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _result, _outDemuxHandle, _err
 		}
-		_data.WriteInt32(int32(len((*demuxHandle))))
+		_data.WriteInt32(int32(demuxHandleLen))
 	} else {
 		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestDemux, _di, _err)
+					return _result, _outDemuxHandle, fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestDemux, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := request.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _result, _outDemuxHandle, _err
 				}
 			case 1:
-				_data.WriteInt32(int32(len((*demuxHandle))))
+				_data.WriteInt32(int32(demuxHandleLen))
 			}
 		}
 	}
 
 	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerResourceManager, MethodITunerResourceManagerRequestDemux)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITunerResourceManager, MethodITunerResourceManagerRequestDemux, _err)
+		return _result, _outDemuxHandle, fmt.Errorf("resolving %s.%s: %w", DescriptorITunerResourceManager, MethodITunerResourceManagerRequestDemux, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
@@ -1304,38 +1295,38 @@ func (p *TunerResourceManagerProxy) RequestDemux(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _result, _outDemuxHandle, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestDemux)
+		return _result, _outDemuxHandle, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestDemux)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _result, _outDemuxHandle, _err
 	}
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
-		return _result, _err
+		return _result, _outDemuxHandle, _err
 	}
 	if _paramMap == nil {
 		_outCount0, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _err
+			return _result, _outDemuxHandle, _err
 		}
 		if _outCount0 > 1000000 {
-			return _result, fmt.Errorf("array count too large: %d", _outCount0)
+			return _result, _outDemuxHandle, fmt.Errorf("array count too large: %d", _outCount0)
 		}
 		if _outCount0 >= 0 {
-			(*demuxHandle) = make([]int32, _outCount0)
+			_outDemuxHandle = make([]int32, _outCount0)
 			for _i := int32(0); _i < _outCount0; _i++ {
-				(*demuxHandle)[_i], _err = _reply.ReadInt32()
+				_outDemuxHandle[_i], _err = _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _result, _outDemuxHandle, _err
 				}
 			}
 		} else {
-			(*demuxHandle) = nil
+			_outDemuxHandle = nil
 		}
 	} else {
 		for _, _pi := range _paramMap {
@@ -1343,37 +1334,34 @@ func (p *TunerResourceManagerProxy) RequestDemux(
 			case 1:
 				_outCount1, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _result, _outDemuxHandle, _err
 				}
 				if _outCount1 > 1000000 {
-					return _result, fmt.Errorf("array count too large: %d", _outCount1)
+					return _result, _outDemuxHandle, fmt.Errorf("array count too large: %d", _outCount1)
 				}
 				if _outCount1 >= 0 {
-					(*demuxHandle) = make([]int32, _outCount1)
+					_outDemuxHandle = make([]int32, _outCount1)
 					for _i := int32(0); _i < _outCount1; _i++ {
-						(*demuxHandle)[_i], _err = _reply.ReadInt32()
+						_outDemuxHandle[_i], _err = _reply.ReadInt32()
 						if _err != nil {
-							return _result, _err
+							return _result, _outDemuxHandle, _err
 						}
 					}
 				} else {
-					(*demuxHandle) = nil
+					_outDemuxHandle = nil
 				}
 			}
 		}
 	}
 
-	return _result, nil
+	return _result, _outDemuxHandle, nil
 }
 
 func (p *TunerResourceManagerProxy) RequestDescrambler(
 	ctx context.Context,
 	request TunerDescramblerRequest,
-	descramblerHandle *[]int32,
-) (_result bool, _err error) {
-	if descramblerHandle == nil {
-		return _result, fmt.Errorf("%s: nil descramblerHandle destination", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestDescrambler)
-	}
+	descramblerHandleLen int,
+) (_result bool, _outDescramblerHandle []int32, _err error) {
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1390,31 +1378,31 @@ func (p *TunerResourceManagerProxy) RequestDescrambler(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _result, _outDescramblerHandle, _err
 		}
-		_data.WriteInt32(int32(len((*descramblerHandle))))
+		_data.WriteInt32(int32(descramblerHandleLen))
 	} else {
 		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestDescrambler, _di, _err)
+					return _result, _outDescramblerHandle, fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestDescrambler, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := request.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _result, _outDescramblerHandle, _err
 				}
 			case 1:
-				_data.WriteInt32(int32(len((*descramblerHandle))))
+				_data.WriteInt32(int32(descramblerHandleLen))
 			}
 		}
 	}
 
 	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerResourceManager, MethodITunerResourceManagerRequestDescrambler)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITunerResourceManager, MethodITunerResourceManagerRequestDescrambler, _err)
+		return _result, _outDescramblerHandle, fmt.Errorf("resolving %s.%s: %w", DescriptorITunerResourceManager, MethodITunerResourceManagerRequestDescrambler, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
@@ -1427,38 +1415,38 @@ func (p *TunerResourceManagerProxy) RequestDescrambler(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _result, _outDescramblerHandle, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestDescrambler)
+		return _result, _outDescramblerHandle, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestDescrambler)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _result, _outDescramblerHandle, _err
 	}
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
-		return _result, _err
+		return _result, _outDescramblerHandle, _err
 	}
 	if _paramMap == nil {
 		_outCount0, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _err
+			return _result, _outDescramblerHandle, _err
 		}
 		if _outCount0 > 1000000 {
-			return _result, fmt.Errorf("array count too large: %d", _outCount0)
+			return _result, _outDescramblerHandle, fmt.Errorf("array count too large: %d", _outCount0)
 		}
 		if _outCount0 >= 0 {
-			(*descramblerHandle) = make([]int32, _outCount0)
+			_outDescramblerHandle = make([]int32, _outCount0)
 			for _i := int32(0); _i < _outCount0; _i++ {
-				(*descramblerHandle)[_i], _err = _reply.ReadInt32()
+				_outDescramblerHandle[_i], _err = _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _result, _outDescramblerHandle, _err
 				}
 			}
 		} else {
-			(*descramblerHandle) = nil
+			_outDescramblerHandle = nil
 		}
 	} else {
 		for _, _pi := range _paramMap {
@@ -1466,37 +1454,34 @@ func (p *TunerResourceManagerProxy) RequestDescrambler(
 			case 1:
 				_outCount1, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _result, _outDescramblerHandle, _err
 				}
 				if _outCount1 > 1000000 {
-					return _result, fmt.Errorf("array count too large: %d", _outCount1)
+					return _result, _outDescramblerHandle, fmt.Errorf("array count too large: %d", _outCount1)
 				}
 				if _outCount1 >= 0 {
-					(*descramblerHandle) = make([]int32, _outCount1)
+					_outDescramblerHandle = make([]int32, _outCount1)
 					for _i := int32(0); _i < _outCount1; _i++ {
-						(*descramblerHandle)[_i], _err = _reply.ReadInt32()
+						_outDescramblerHandle[_i], _err = _reply.ReadInt32()
 						if _err != nil {
-							return _result, _err
+							return _result, _outDescramblerHandle, _err
 						}
 					}
 				} else {
-					(*descramblerHandle) = nil
+					_outDescramblerHandle = nil
 				}
 			}
 		}
 	}
 
-	return _result, nil
+	return _result, _outDescramblerHandle, nil
 }
 
 func (p *TunerResourceManagerProxy) RequestCasSession(
 	ctx context.Context,
 	request CasSessionRequest,
-	casSessionHandle *[]int32,
-) (_result bool, _err error) {
-	if casSessionHandle == nil {
-		return _result, fmt.Errorf("%s: nil casSessionHandle destination", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestCasSession)
-	}
+	casSessionHandleLen int,
+) (_result bool, _outCasSessionHandle []int32, _err error) {
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1513,31 +1498,31 @@ func (p *TunerResourceManagerProxy) RequestCasSession(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _result, _outCasSessionHandle, _err
 		}
-		_data.WriteInt32(int32(len((*casSessionHandle))))
+		_data.WriteInt32(int32(casSessionHandleLen))
 	} else {
 		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestCasSession, _di, _err)
+					return _result, _outCasSessionHandle, fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestCasSession, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := request.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _result, _outCasSessionHandle, _err
 				}
 			case 1:
-				_data.WriteInt32(int32(len((*casSessionHandle))))
+				_data.WriteInt32(int32(casSessionHandleLen))
 			}
 		}
 	}
 
 	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerResourceManager, MethodITunerResourceManagerRequestCasSession)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITunerResourceManager, MethodITunerResourceManagerRequestCasSession, _err)
+		return _result, _outCasSessionHandle, fmt.Errorf("resolving %s.%s: %w", DescriptorITunerResourceManager, MethodITunerResourceManagerRequestCasSession, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
@@ -1550,38 +1535,38 @@ func (p *TunerResourceManagerProxy) RequestCasSession(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _result, _outCasSessionHandle, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestCasSession)
+		return _result, _outCasSessionHandle, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestCasSession)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _result, _outCasSessionHandle, _err
 	}
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
-		return _result, _err
+		return _result, _outCasSessionHandle, _err
 	}
 	if _paramMap == nil {
 		_outCount0, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _err
+			return _result, _outCasSessionHandle, _err
 		}
 		if _outCount0 > 1000000 {
-			return _result, fmt.Errorf("array count too large: %d", _outCount0)
+			return _result, _outCasSessionHandle, fmt.Errorf("array count too large: %d", _outCount0)
 		}
 		if _outCount0 >= 0 {
-			(*casSessionHandle) = make([]int32, _outCount0)
+			_outCasSessionHandle = make([]int32, _outCount0)
 			for _i := int32(0); _i < _outCount0; _i++ {
-				(*casSessionHandle)[_i], _err = _reply.ReadInt32()
+				_outCasSessionHandle[_i], _err = _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _result, _outCasSessionHandle, _err
 				}
 			}
 		} else {
-			(*casSessionHandle) = nil
+			_outCasSessionHandle = nil
 		}
 	} else {
 		for _, _pi := range _paramMap {
@@ -1589,37 +1574,34 @@ func (p *TunerResourceManagerProxy) RequestCasSession(
 			case 1:
 				_outCount1, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _result, _outCasSessionHandle, _err
 				}
 				if _outCount1 > 1000000 {
-					return _result, fmt.Errorf("array count too large: %d", _outCount1)
+					return _result, _outCasSessionHandle, fmt.Errorf("array count too large: %d", _outCount1)
 				}
 				if _outCount1 >= 0 {
-					(*casSessionHandle) = make([]int32, _outCount1)
+					_outCasSessionHandle = make([]int32, _outCount1)
 					for _i := int32(0); _i < _outCount1; _i++ {
-						(*casSessionHandle)[_i], _err = _reply.ReadInt32()
+						_outCasSessionHandle[_i], _err = _reply.ReadInt32()
 						if _err != nil {
-							return _result, _err
+							return _result, _outCasSessionHandle, _err
 						}
 					}
 				} else {
-					(*casSessionHandle) = nil
+					_outCasSessionHandle = nil
 				}
 			}
 		}
 	}
 
-	return _result, nil
+	return _result, _outCasSessionHandle, nil
 }
 
 func (p *TunerResourceManagerProxy) RequestCiCam(
 	ctx context.Context,
 	request TunerCiCamRequest,
-	ciCamHandle *[]int32,
-) (_result bool, _err error) {
-	if ciCamHandle == nil {
-		return _result, fmt.Errorf("%s: nil ciCamHandle destination", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestCiCam)
-	}
+	ciCamHandleLen int,
+) (_result bool, _outCiCamHandle []int32, _err error) {
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1636,31 +1618,31 @@ func (p *TunerResourceManagerProxy) RequestCiCam(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _result, _outCiCamHandle, _err
 		}
-		_data.WriteInt32(int32(len((*ciCamHandle))))
+		_data.WriteInt32(int32(ciCamHandleLen))
 	} else {
 		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestCiCam, _di, _err)
+					return _result, _outCiCamHandle, fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestCiCam, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := request.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _result, _outCiCamHandle, _err
 				}
 			case 1:
-				_data.WriteInt32(int32(len((*ciCamHandle))))
+				_data.WriteInt32(int32(ciCamHandleLen))
 			}
 		}
 	}
 
 	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerResourceManager, MethodITunerResourceManagerRequestCiCam)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITunerResourceManager, MethodITunerResourceManagerRequestCiCam, _err)
+		return _result, _outCiCamHandle, fmt.Errorf("resolving %s.%s: %w", DescriptorITunerResourceManager, MethodITunerResourceManagerRequestCiCam, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
@@ -1673,38 +1655,38 @@ func (p *TunerResourceManagerProxy) RequestCiCam(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _result, _outCiCamHandle, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestCiCam)
+		return _result, _outCiCamHandle, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestCiCam)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _result, _outCiCamHandle, _err
 	}
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
-		return _result, _err
+		return _result, _outCiCamHandle, _err
 	}
 	if _paramMap == nil {
 		_outCount0, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _err
+			return _result, _outCiCamHandle, _err
 		}
 		if _outCount0 > 1000000 {
-			return _result, fmt.Errorf("array count too large: %d", _outCount0)
+			return _result, _outCiCamHandle, fmt.Errorf("array count too large: %d", _outCount0)
 		}
 		if _outCount0 >= 0 {
-			(*ciCamHandle) = make([]int32, _outCount0)
+			_outCiCamHandle = make([]int32, _outCount0)
 			for _i := int32(0); _i < _outCount0; _i++ {
-				(*ciCamHandle)[_i], _err = _reply.ReadInt32()
+				_outCiCamHandle[_i], _err = _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _result, _outCiCamHandle, _err
 				}
 			}
 		} else {
-			(*ciCamHandle) = nil
+			_outCiCamHandle = nil
 		}
 	} else {
 		for _, _pi := range _paramMap {
@@ -1712,37 +1694,34 @@ func (p *TunerResourceManagerProxy) RequestCiCam(
 			case 1:
 				_outCount1, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _result, _outCiCamHandle, _err
 				}
 				if _outCount1 > 1000000 {
-					return _result, fmt.Errorf("array count too large: %d", _outCount1)
+					return _result, _outCiCamHandle, fmt.Errorf("array count too large: %d", _outCount1)
 				}
 				if _outCount1 >= 0 {
-					(*ciCamHandle) = make([]int32, _outCount1)
+					_outCiCamHandle = make([]int32, _outCount1)
 					for _i := int32(0); _i < _outCount1; _i++ {
-						(*ciCamHandle)[_i], _err = _reply.ReadInt32()
+						_outCiCamHandle[_i], _err = _reply.ReadInt32()
 						if _err != nil {
-							return _result, _err
+							return _result, _outCiCamHandle, _err
 						}
 					}
 				} else {
-					(*ciCamHandle) = nil
+					_outCiCamHandle = nil
 				}
 			}
 		}
 	}
 
-	return _result, nil
+	return _result, _outCiCamHandle, nil
 }
 
 func (p *TunerResourceManagerProxy) RequestLnb(
 	ctx context.Context,
 	request TunerLnbRequest,
-	lnbHandle *[]int32,
-) (_result bool, _err error) {
-	if lnbHandle == nil {
-		return _result, fmt.Errorf("%s: nil lnbHandle destination", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestLnb)
-	}
+	lnbHandleLen int,
+) (_result bool, _outLnbHandle []int32, _err error) {
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1759,31 +1738,31 @@ func (p *TunerResourceManagerProxy) RequestLnb(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
-			return _result, _err
+			return _result, _outLnbHandle, _err
 		}
-		_data.WriteInt32(int32(len((*lnbHandle))))
+		_data.WriteInt32(int32(lnbHandleLen))
 	} else {
 		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestLnb, _di, _err)
+					return _result, _outLnbHandle, fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestLnb, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := request.MarshalParcel(ctx, _data); _err != nil {
-					return _result, _err
+					return _result, _outLnbHandle, _err
 				}
 			case 1:
-				_data.WriteInt32(int32(len((*lnbHandle))))
+				_data.WriteInt32(int32(lnbHandleLen))
 			}
 		}
 	}
 
 	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerResourceManager, MethodITunerResourceManagerRequestLnb)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITunerResourceManager, MethodITunerResourceManagerRequestLnb, _err)
+		return _result, _outLnbHandle, fmt.Errorf("resolving %s.%s: %w", DescriptorITunerResourceManager, MethodITunerResourceManagerRequestLnb, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
@@ -1796,38 +1775,38 @@ func (p *TunerResourceManagerProxy) RequestLnb(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _result, _outLnbHandle, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestLnb)
+		return _result, _outLnbHandle, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestLnb)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _result, _outLnbHandle, _err
 	}
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
-		return _result, _err
+		return _result, _outLnbHandle, _err
 	}
 	if _paramMap == nil {
 		_outCount0, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _err
+			return _result, _outLnbHandle, _err
 		}
 		if _outCount0 > 1000000 {
-			return _result, fmt.Errorf("array count too large: %d", _outCount0)
+			return _result, _outLnbHandle, fmt.Errorf("array count too large: %d", _outCount0)
 		}
 		if _outCount0 >= 0 {
-			(*lnbHandle) = make([]int32, _outCount0)
+			_outLnbHandle = make([]int32, _outCount0)
 			for _i := int32(0); _i < _outCount0; _i++ {
-				(*lnbHandle)[_i], _err = _reply.ReadInt32()
+				_outLnbHandle[_i], _err = _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _result, _outLnbHandle, _err
 				}
 			}
 		} else {
-			(*lnbHandle) = nil
+			_outLnbHandle = nil
 		}
 	} else {
 		for _, _pi := range _paramMap {
@@ -1835,27 +1814,27 @@ func (p *TunerResourceManagerProxy) RequestLnb(
 			case 1:
 				_outCount1, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _result, _outLnbHandle, _err
 				}
 				if _outCount1 > 1000000 {
-					return _result, fmt.Errorf("array count too large: %d", _outCount1)
+					return _result, _outLnbHandle, fmt.Errorf("array count too large: %d", _outCount1)
 				}
 				if _outCount1 >= 0 {
-					(*lnbHandle) = make([]int32, _outCount1)
+					_outLnbHandle = make([]int32, _outCount1)
 					for _i := int32(0); _i < _outCount1; _i++ {
-						(*lnbHandle)[_i], _err = _reply.ReadInt32()
+						_outLnbHandle[_i], _err = _reply.ReadInt32()
 						if _err != nil {
-							return _result, _err
+							return _result, _outLnbHandle, _err
 						}
 					}
 				} else {
-					(*lnbHandle) = nil
+					_outLnbHandle = nil
 				}
 			}
 		}
 	}
 
-	return _result, nil
+	return _result, _outLnbHandle, nil
 }
 
 func (p *TunerResourceManagerProxy) ReleaseFrontend(
@@ -2831,7 +2810,7 @@ func (s *TunerResourceManagerStub) OnTransaction(
 				_arg_listener = NewResourcesReclaimListenerProxy(_listenerBinder)
 			}
 		}
-		var _arg_clientId []int32
+		var _arg_clientIdLen int
 		{
 			_outLen, _err := _data.ReadInt32()
 			if _err != nil {
@@ -2840,11 +2819,11 @@ func (s *TunerResourceManagerStub) OnTransaction(
 			if _outLen > 1000000 {
 				return nil, fmt.Errorf("out array length too large: %d", _outLen)
 			}
-			if _outLen >= 0 {
-				_arg_clientId = make([]int32, _outLen)
-			}
+			_arg_clientIdLen = int(_outLen)
 		}
-		_err := s.Impl.RegisterClientProfile(ctx, _arg_profile, _arg_listener, &_arg_clientId)
+		var _arg_clientId []int32
+		var _err error
+		_arg_clientId, _err = s.Impl.RegisterClientProfile(ctx, _arg_profile, _arg_listener, _arg_clientIdLen)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -2898,7 +2877,8 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.UpdateClientPriority(ctx, _arg_clientId, _arg_priority, _arg_niceValue)
+		var _result bool
+		_result, _err = s.Impl.UpdateClientPriority(ctx, _arg_clientId, _arg_priority, _arg_niceValue)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2912,7 +2892,8 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.HasUnusedFrontend(ctx, _arg_frontendType)
+		var _result bool
+		_result, _err = s.Impl.HasUnusedFrontend(ctx, _arg_frontendType)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2930,7 +2911,8 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsLowestPriority(ctx, _arg_clientId, _arg_frontendType)
+		var _result bool
+		_result, _err = s.Impl.IsLowestPriority(ctx, _arg_clientId, _arg_frontendType)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -2964,7 +2946,8 @@ func (s *TunerResourceManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetFrontendInfoList(ctx, _arg_infos)
+		var _err error
+		_err = s.Impl.SetFrontendInfoList(ctx, _arg_infos)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3014,7 +2997,8 @@ func (s *TunerResourceManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetDemuxInfoList(ctx, _arg_infos)
+		var _err error
+		_err = s.Impl.SetDemuxInfoList(ctx, _arg_infos)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3042,7 +3026,8 @@ func (s *TunerResourceManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetLnbInfoList(ctx, _arg_lnbIds)
+		var _err error
+		_err = s.Impl.SetLnbInfoList(ctx, _arg_lnbIds)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3063,7 +3048,7 @@ func (s *TunerResourceManagerStub) OnTransaction(
 				}
 			}
 		}
-		var _arg_frontendHandle []int32
+		var _arg_frontendHandleLen int
 		{
 			_outLen, _err := _data.ReadInt32()
 			if _err != nil {
@@ -3072,11 +3057,12 @@ func (s *TunerResourceManagerStub) OnTransaction(
 			if _outLen > 1000000 {
 				return nil, fmt.Errorf("out array length too large: %d", _outLen)
 			}
-			if _outLen >= 0 {
-				_arg_frontendHandle = make([]int32, _outLen)
-			}
+			_arg_frontendHandleLen = int(_outLen)
 		}
-		_result, _err := s.Impl.RequestFrontend(ctx, _arg_request, &_arg_frontendHandle)
+		var _result bool
+		var _arg_frontendHandle []int32
+		var _err error
+		_result, _arg_frontendHandle, _err = s.Impl.RequestFrontend(ctx, _arg_request, _arg_frontendHandleLen)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3102,7 +3088,8 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetMaxNumberOfFrontends(ctx, _arg_frontendType, _arg_maxNum)
+		var _result bool
+		_result, _err = s.Impl.SetMaxNumberOfFrontends(ctx, _arg_frontendType, _arg_maxNum)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3116,7 +3103,8 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetMaxNumberOfFrontends(ctx, _arg_frontendType)
+		var _result int32
+		_result, _err = s.Impl.GetMaxNumberOfFrontends(ctx, _arg_frontendType)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3155,7 +3143,8 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.TransferOwner(ctx, _arg_resourceType, _arg_currentOwnerId, _arg_newOwnerId)
+		var _result bool
+		_result, _err = s.Impl.TransferOwner(ctx, _arg_resourceType, _arg_currentOwnerId, _arg_newOwnerId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3177,7 +3166,7 @@ func (s *TunerResourceManagerStub) OnTransaction(
 				}
 			}
 		}
-		var _arg_demuxHandle []int32
+		var _arg_demuxHandleLen int
 		{
 			_outLen, _err := _data.ReadInt32()
 			if _err != nil {
@@ -3186,11 +3175,12 @@ func (s *TunerResourceManagerStub) OnTransaction(
 			if _outLen > 1000000 {
 				return nil, fmt.Errorf("out array length too large: %d", _outLen)
 			}
-			if _outLen >= 0 {
-				_arg_demuxHandle = make([]int32, _outLen)
-			}
+			_arg_demuxHandleLen = int(_outLen)
 		}
-		_result, _err := s.Impl.RequestDemux(ctx, _arg_request, &_arg_demuxHandle)
+		var _result bool
+		var _arg_demuxHandle []int32
+		var _err error
+		_result, _arg_demuxHandle, _err = s.Impl.RequestDemux(ctx, _arg_request, _arg_demuxHandleLen)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3220,7 +3210,7 @@ func (s *TunerResourceManagerStub) OnTransaction(
 				}
 			}
 		}
-		var _arg_descramblerHandle []int32
+		var _arg_descramblerHandleLen int
 		{
 			_outLen, _err := _data.ReadInt32()
 			if _err != nil {
@@ -3229,11 +3219,12 @@ func (s *TunerResourceManagerStub) OnTransaction(
 			if _outLen > 1000000 {
 				return nil, fmt.Errorf("out array length too large: %d", _outLen)
 			}
-			if _outLen >= 0 {
-				_arg_descramblerHandle = make([]int32, _outLen)
-			}
+			_arg_descramblerHandleLen = int(_outLen)
 		}
-		_result, _err := s.Impl.RequestDescrambler(ctx, _arg_request, &_arg_descramblerHandle)
+		var _result bool
+		var _arg_descramblerHandle []int32
+		var _err error
+		_result, _arg_descramblerHandle, _err = s.Impl.RequestDescrambler(ctx, _arg_request, _arg_descramblerHandleLen)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3263,7 +3254,7 @@ func (s *TunerResourceManagerStub) OnTransaction(
 				}
 			}
 		}
-		var _arg_casSessionHandle []int32
+		var _arg_casSessionHandleLen int
 		{
 			_outLen, _err := _data.ReadInt32()
 			if _err != nil {
@@ -3272,11 +3263,12 @@ func (s *TunerResourceManagerStub) OnTransaction(
 			if _outLen > 1000000 {
 				return nil, fmt.Errorf("out array length too large: %d", _outLen)
 			}
-			if _outLen >= 0 {
-				_arg_casSessionHandle = make([]int32, _outLen)
-			}
+			_arg_casSessionHandleLen = int(_outLen)
 		}
-		_result, _err := s.Impl.RequestCasSession(ctx, _arg_request, &_arg_casSessionHandle)
+		var _result bool
+		var _arg_casSessionHandle []int32
+		var _err error
+		_result, _arg_casSessionHandle, _err = s.Impl.RequestCasSession(ctx, _arg_request, _arg_casSessionHandleLen)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3306,7 +3298,7 @@ func (s *TunerResourceManagerStub) OnTransaction(
 				}
 			}
 		}
-		var _arg_ciCamHandle []int32
+		var _arg_ciCamHandleLen int
 		{
 			_outLen, _err := _data.ReadInt32()
 			if _err != nil {
@@ -3315,11 +3307,12 @@ func (s *TunerResourceManagerStub) OnTransaction(
 			if _outLen > 1000000 {
 				return nil, fmt.Errorf("out array length too large: %d", _outLen)
 			}
-			if _outLen >= 0 {
-				_arg_ciCamHandle = make([]int32, _outLen)
-			}
+			_arg_ciCamHandleLen = int(_outLen)
 		}
-		_result, _err := s.Impl.RequestCiCam(ctx, _arg_request, &_arg_ciCamHandle)
+		var _result bool
+		var _arg_ciCamHandle []int32
+		var _err error
+		_result, _arg_ciCamHandle, _err = s.Impl.RequestCiCam(ctx, _arg_request, _arg_ciCamHandleLen)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3349,7 +3342,7 @@ func (s *TunerResourceManagerStub) OnTransaction(
 				}
 			}
 		}
-		var _arg_lnbHandle []int32
+		var _arg_lnbHandleLen int
 		{
 			_outLen, _err := _data.ReadInt32()
 			if _err != nil {
@@ -3358,11 +3351,12 @@ func (s *TunerResourceManagerStub) OnTransaction(
 			if _outLen > 1000000 {
 				return nil, fmt.Errorf("out array length too large: %d", _outLen)
 			}
-			if _outLen >= 0 {
-				_arg_lnbHandle = make([]int32, _outLen)
-			}
+			_arg_lnbHandleLen = int(_outLen)
 		}
-		_result, _err := s.Impl.RequestLnb(ctx, _arg_request, &_arg_lnbHandle)
+		var _result bool
+		var _arg_lnbHandle []int32
+		var _err error
+		_result, _arg_lnbHandle, _err = s.Impl.RequestLnb(ctx, _arg_request, _arg_lnbHandleLen)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3506,7 +3500,9 @@ func (s *TunerResourceManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.IsHigherPriority(ctx, _arg_challengerProfile, _arg_holderProfile)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsHigherPriority(ctx, _arg_challengerProfile, _arg_holderProfile)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3563,7 +3559,8 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.AcquireLock(ctx, _arg_clientId, _arg_clientThreadId)
+		var _result bool
+		_result, _err = s.Impl.AcquireLock(ctx, _arg_clientId, _arg_clientThreadId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3577,7 +3574,8 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ReleaseLock(ctx, _arg_clientId)
+		var _result bool
+		_result, _err = s.Impl.ReleaseLock(ctx, _arg_clientId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3595,7 +3593,8 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetClientPriority(ctx, _arg_useCase, _arg_pid)
+		var _result int32
+		_result, _err = s.Impl.GetClientPriority(ctx, _arg_useCase, _arg_pid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3613,7 +3612,8 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetConfigPriority(ctx, _arg_useCase, _arg_isForeground)
+		var _result int32
+		_result, _err = s.Impl.GetConfigPriority(ctx, _arg_useCase, _arg_isForeground)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3631,7 +3631,7 @@ func (s *TunerResourceManagerStub) OnTransaction(
 // provide to NewTunerResourceManagerStub. It contains only the business methods,
 // without AsBinder (which is provided by the stub itself).
 type ITunerResourceManagerServer interface {
-	RegisterClientProfile(ctx context.Context, profile ResourceClientProfile, listener IResourcesReclaimListener, clientId *[]int32) error
+	RegisterClientProfile(ctx context.Context, profile ResourceClientProfile, listener IResourcesReclaimListener, clientIdLen int) ([]int32, error)
 	UnregisterClientProfile(ctx context.Context, clientId int32) error
 	UpdateClientPriority(ctx context.Context, clientId int32, priority int32, niceValue int32) (bool, error)
 	HasUnusedFrontend(ctx context.Context, frontendType int32) (bool, error)
@@ -3640,16 +3640,16 @@ type ITunerResourceManagerServer interface {
 	UpdateCasInfo(ctx context.Context, casSystemId int32, maxSessionNum int32) error
 	SetDemuxInfoList(ctx context.Context, infos []TunerDemuxInfo) error
 	SetLnbInfoList(ctx context.Context, lnbIds []int32) error
-	RequestFrontend(ctx context.Context, request TunerFrontendRequest, frontendHandle *[]int32) (bool, error)
+	RequestFrontend(ctx context.Context, request TunerFrontendRequest, frontendHandleLen int) (bool, []int32, error)
 	SetMaxNumberOfFrontends(ctx context.Context, frontendType int32, maxNum int32) (bool, error)
 	GetMaxNumberOfFrontends(ctx context.Context, frontendType int32) (int32, error)
 	ShareFrontend(ctx context.Context, selfClientId int32, targetClientId int32) error
 	TransferOwner(ctx context.Context, resourceType int32, currentOwnerId int32, newOwnerId int32) (bool, error)
-	RequestDemux(ctx context.Context, request TunerDemuxRequest, demuxHandle *[]int32) (bool, error)
-	RequestDescrambler(ctx context.Context, request TunerDescramblerRequest, descramblerHandle *[]int32) (bool, error)
-	RequestCasSession(ctx context.Context, request CasSessionRequest, casSessionHandle *[]int32) (bool, error)
-	RequestCiCam(ctx context.Context, request TunerCiCamRequest, ciCamHandle *[]int32) (bool, error)
-	RequestLnb(ctx context.Context, request TunerLnbRequest, lnbHandle *[]int32) (bool, error)
+	RequestDemux(ctx context.Context, request TunerDemuxRequest, demuxHandleLen int) (bool, []int32, error)
+	RequestDescrambler(ctx context.Context, request TunerDescramblerRequest, descramblerHandleLen int) (bool, []int32, error)
+	RequestCasSession(ctx context.Context, request CasSessionRequest, casSessionHandleLen int) (bool, []int32, error)
+	RequestCiCam(ctx context.Context, request TunerCiCamRequest, ciCamHandleLen int) (bool, []int32, error)
+	RequestLnb(ctx context.Context, request TunerLnbRequest, lnbHandleLen int) (bool, []int32, error)
 	ReleaseFrontend(ctx context.Context, frontendHandle int32, clientId int32) error
 	ReleaseDemux(ctx context.Context, demuxHandle int32, clientId int32) error
 	ReleaseDescrambler(ctx context.Context, descramblerHandle int32, clientId int32) error
@@ -3679,9 +3679,9 @@ func (w *tunerResourceManagerStubWrapper) RegisterClientProfile(
 	ctx context.Context,
 	profile ResourceClientProfile,
 	listener IResourcesReclaimListener,
-	clientId *[]int32,
-) error {
-	return w.impl.RegisterClientProfile(ctx, profile, listener, clientId)
+	clientIdLen int,
+) ([]int32, error) {
+	return w.impl.RegisterClientProfile(ctx, profile, listener, clientIdLen)
 }
 
 func (w *tunerResourceManagerStubWrapper) UnregisterClientProfile(
@@ -3747,9 +3747,9 @@ func (w *tunerResourceManagerStubWrapper) SetLnbInfoList(
 func (w *tunerResourceManagerStubWrapper) RequestFrontend(
 	ctx context.Context,
 	request TunerFrontendRequest,
-	frontendHandle *[]int32,
-) (bool, error) {
-	return w.impl.RequestFrontend(ctx, request, frontendHandle)
+	frontendHandleLen int,
+) (bool, []int32, error) {
+	return w.impl.RequestFrontend(ctx, request, frontendHandleLen)
 }
 
 func (w *tunerResourceManagerStubWrapper) SetMaxNumberOfFrontends(
@@ -3787,41 +3787,41 @@ func (w *tunerResourceManagerStubWrapper) TransferOwner(
 func (w *tunerResourceManagerStubWrapper) RequestDemux(
 	ctx context.Context,
 	request TunerDemuxRequest,
-	demuxHandle *[]int32,
-) (bool, error) {
-	return w.impl.RequestDemux(ctx, request, demuxHandle)
+	demuxHandleLen int,
+) (bool, []int32, error) {
+	return w.impl.RequestDemux(ctx, request, demuxHandleLen)
 }
 
 func (w *tunerResourceManagerStubWrapper) RequestDescrambler(
 	ctx context.Context,
 	request TunerDescramblerRequest,
-	descramblerHandle *[]int32,
-) (bool, error) {
-	return w.impl.RequestDescrambler(ctx, request, descramblerHandle)
+	descramblerHandleLen int,
+) (bool, []int32, error) {
+	return w.impl.RequestDescrambler(ctx, request, descramblerHandleLen)
 }
 
 func (w *tunerResourceManagerStubWrapper) RequestCasSession(
 	ctx context.Context,
 	request CasSessionRequest,
-	casSessionHandle *[]int32,
-) (bool, error) {
-	return w.impl.RequestCasSession(ctx, request, casSessionHandle)
+	casSessionHandleLen int,
+) (bool, []int32, error) {
+	return w.impl.RequestCasSession(ctx, request, casSessionHandleLen)
 }
 
 func (w *tunerResourceManagerStubWrapper) RequestCiCam(
 	ctx context.Context,
 	request TunerCiCamRequest,
-	ciCamHandle *[]int32,
-) (bool, error) {
-	return w.impl.RequestCiCam(ctx, request, ciCamHandle)
+	ciCamHandleLen int,
+) (bool, []int32, error) {
+	return w.impl.RequestCiCam(ctx, request, ciCamHandleLen)
 }
 
 func (w *tunerResourceManagerStubWrapper) RequestLnb(
 	ctx context.Context,
 	request TunerLnbRequest,
-	lnbHandle *[]int32,
-) (bool, error) {
-	return w.impl.RequestLnb(ctx, request, lnbHandle)
+	lnbHandleLen int,
+) (bool, []int32, error) {
+	return w.impl.RequestLnb(ctx, request, lnbHandleLen)
 }
 
 func (w *tunerResourceManagerStubWrapper) ReleaseFrontend(

@@ -123,10 +123,12 @@ func (s *OneHandedStub) OnTransaction(
 
 	switch code {
 	case TransactionIOneHandedStartOneHanded:
-		_err := s.Impl.StartOneHanded(ctx)
+		var _err error
+		_err = s.Impl.StartOneHanded(ctx)
 		return nil, _err
 	case TransactionIOneHandedStopOneHanded:
-		_err := s.Impl.StopOneHanded(ctx)
+		var _err error
+		_err = s.Impl.StopOneHanded(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

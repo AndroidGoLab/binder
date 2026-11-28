@@ -698,7 +698,8 @@ func (s *PreparedModelStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ExecuteSynchronously(ctx, _arg_request, _arg_measureTiming, _arg_deadlineNs, _arg_loopTimeoutDurationNs)
+		var _result ExecutionResult
+		_result, _err = s.Impl.ExecuteSynchronously(ctx, _arg_request, _arg_measureTiming, _arg_deadlineNs, _arg_loopTimeoutDurationNs)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -758,7 +759,8 @@ func (s *PreparedModelStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ExecuteFenced(ctx, _arg_request, _arg_waitFor, _arg_measureTiming, _arg_deadlineNs, _arg_loopTimeoutDurationNs, _arg_durationNs)
+		var _result FencedExecutionResult
+		_result, _err = s.Impl.ExecuteFenced(ctx, _arg_request, _arg_waitFor, _arg_measureTiming, _arg_deadlineNs, _arg_loopTimeoutDurationNs, _arg_durationNs)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -783,7 +785,9 @@ func (s *PreparedModelStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIPreparedModelConfigureExecutionBurst:
-		_result, _err := s.Impl.ConfigureExecutionBurst(ctx)
+		var _result IBurst
+		var _err error
+		_result, _err = s.Impl.ConfigureExecutionBurst(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -831,7 +835,9 @@ func (s *PreparedModelStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.CreateReusableExecution(ctx, _arg_request, _arg_config)
+		var _result IExecution
+		var _err error
+		_result, _err = s.Impl.CreateReusableExecution(ctx, _arg_request, _arg_config)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -883,7 +889,8 @@ func (s *PreparedModelStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ExecuteSynchronouslyWithConfig(ctx, _arg_request, _arg_config, _arg_deadlineNs)
+		var _result ExecutionResult
+		_result, _err = s.Impl.ExecuteSynchronouslyWithConfig(ctx, _arg_request, _arg_config, _arg_deadlineNs)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -947,7 +954,8 @@ func (s *PreparedModelStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ExecuteFencedWithConfig(ctx, _arg_request, _arg_waitFor, _arg_config, _arg_deadlineNs, _arg_durationNs)
+		var _result FencedExecutionResult
+		_result, _err = s.Impl.ExecuteFencedWithConfig(ctx, _arg_request, _arg_waitFor, _arg_config, _arg_deadlineNs, _arg_durationNs)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

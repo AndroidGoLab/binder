@@ -92,7 +92,8 @@ func (s *VibratorCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIVibratorCallbackOnComplete:
-		_err := s.Impl.OnComplete(ctx)
+		var _err error
+		_err = s.Impl.OnComplete(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

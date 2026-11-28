@@ -328,7 +328,8 @@ func (s *OtaDexoptStub) OnTransaction(
 
 	switch code {
 	case TransactionIOtaDexoptPrepare:
-		_err := s.Impl.Prepare(ctx)
+		var _err error
+		_err = s.Impl.Prepare(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -337,7 +338,8 @@ func (s *OtaDexoptStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIOtaDexoptCleanup:
-		_err := s.Impl.Cleanup(ctx)
+		var _err error
+		_err = s.Impl.Cleanup(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -346,7 +348,9 @@ func (s *OtaDexoptStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIOtaDexoptIsDone:
-		_result, _err := s.Impl.IsDone(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsDone(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -356,7 +360,9 @@ func (s *OtaDexoptStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIOtaDexoptGetProgress:
-		_result, _err := s.Impl.GetProgress(ctx)
+		var _result float32
+		var _err error
+		_result, _err = s.Impl.GetProgress(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -366,7 +372,8 @@ func (s *OtaDexoptStub) OnTransaction(
 		_reply.WriteFloat32(_result)
 		return _reply, nil
 	case TransactionIOtaDexoptDexoptNextPackage:
-		_err := s.Impl.DexoptNextPackage(ctx)
+		var _err error
+		_err = s.Impl.DexoptNextPackage(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -375,7 +382,9 @@ func (s *OtaDexoptStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIOtaDexoptNextDexoptCommand:
-		_result, _err := s.Impl.NextDexoptCommand(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.NextDexoptCommand(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

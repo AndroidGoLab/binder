@@ -212,7 +212,8 @@ func (s *BluetoothProfileServiceConnectionStub) OnTransaction(
 			}
 			_arg_service = _serviceBinder
 		}
-		_err := s.Impl.OnServiceConnected(ctx, _arg_comp, _arg_service)
+		var _err error
+		_err = s.Impl.OnServiceConnected(ctx, _arg_comp, _arg_service)
 		return nil, _err
 	case TransactionIBluetoothProfileServiceConnectionOnServiceDisconnected:
 		var _arg_comp content.ComponentName
@@ -227,7 +228,8 @@ func (s *BluetoothProfileServiceConnectionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnServiceDisconnected(ctx, _arg_comp)
+		var _err error
+		_err = s.Impl.OnServiceDisconnected(ctx, _arg_comp)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

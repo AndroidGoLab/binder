@@ -145,7 +145,9 @@ func (s *BenchmarkStub) OnTransaction(
 			}
 			_arg_data = _bytes
 		}
-		_result, _err := s.Impl.SendVec(ctx, _arg_data)
+		var _result []byte
+		var _err error
+		_result, _err = s.Impl.SendVec(ctx, _arg_data)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

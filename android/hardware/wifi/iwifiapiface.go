@@ -399,7 +399,9 @@ func (s *WifiApIfaceStub) OnTransaction(
 
 	switch code {
 	case TransactionIWifiApIfaceGetName:
-		_result, _err := s.Impl.GetName(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetName(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -409,7 +411,9 @@ func (s *WifiApIfaceStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIWifiApIfaceGetBridgedInstances:
-		_result, _err := s.Impl.GetBridgedInstances(ctx)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.GetBridgedInstances(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -424,7 +428,9 @@ func (s *WifiApIfaceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWifiApIfaceGetFactoryMacAddress:
-		_result, _err := s.Impl.GetFactoryMacAddress(ctx)
+		var _result []byte
+		var _err error
+		_result, _err = s.Impl.GetFactoryMacAddress(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -446,7 +452,8 @@ func (s *WifiApIfaceStub) OnTransaction(
 			}
 			_arg_code = _bytes
 		}
-		_err := s.Impl.SetCountryCode(ctx, _arg_code)
+		var _err error
+		_err = s.Impl.SetCountryCode(ctx, _arg_code)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -455,7 +462,8 @@ func (s *WifiApIfaceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWifiApIfaceResetToFactoryMacAddress:
-		_err := s.Impl.ResetToFactoryMacAddress(ctx)
+		var _err error
+		_err = s.Impl.ResetToFactoryMacAddress(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -472,7 +480,8 @@ func (s *WifiApIfaceStub) OnTransaction(
 			}
 			_arg_mac = _bytes
 		}
-		_err := s.Impl.SetMacAddress(ctx, _arg_mac)
+		var _err error
+		_err = s.Impl.SetMacAddress(ctx, _arg_mac)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

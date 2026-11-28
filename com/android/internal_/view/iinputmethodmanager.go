@@ -3059,7 +3059,9 @@ func (s *InputMethodManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetCurrentInputMethodInfoAsUser(ctx)
+		var _result viewInputmethod.InputMethodInfo
+		var _err error
+		_result, _err = s.Impl.GetCurrentInputMethodInfoAsUser(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3091,7 +3093,8 @@ func (s *InputMethodManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetInputMethodList(ctx, _arg_directBootAwareness)
+		var _result []viewInputmethod.InputMethodInfo
+		_result, _err = s.Impl.GetInputMethodList(ctx, _arg_directBootAwareness)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3126,7 +3129,9 @@ func (s *InputMethodManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetEnabledInputMethodList(ctx)
+		var _result []viewInputmethod.InputMethodInfo
+		var _err error
+		_result, _err = s.Impl.GetEnabledInputMethodList(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3169,7 +3174,8 @@ func (s *InputMethodManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetEnabledInputMethodSubtypeList(ctx, _arg_imiId, _arg_allowsImplicitlyEnabledSubtypes)
+		var _result []viewInputmethod.InputMethodSubtype
+		_result, _err = s.Impl.GetEnabledInputMethodSubtypeList(ctx, _arg_imiId, _arg_allowsImplicitlyEnabledSubtypes)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3204,7 +3210,9 @@ func (s *InputMethodManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetLastInputMethodSubtype(ctx)
+		var _result viewInputmethod.InputMethodSubtype
+		var _err error
+		_result, _err = s.Impl.GetLastInputMethodSubtype(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3284,7 +3292,8 @@ func (s *InputMethodManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ShowSoftInput(ctx, _arg_client, _arg_windowToken, _arg_statsToken, _arg_flags, _arg_lastClickToolType, _arg_resultReceiver, _arg_reason)
+		var _result bool
+		_result, _err = s.Impl.ShowSoftInput(ctx, _arg_client, _arg_windowToken, _arg_statsToken, _arg_flags, _arg_lastClickToolType, _arg_resultReceiver, _arg_reason)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3357,7 +3366,8 @@ func (s *InputMethodManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.HideSoftInput(ctx, _arg_client, _arg_windowToken, _arg_statsToken, _arg_flags, _arg_resultReceiver, _arg_reason)
+		var _result bool
+		_result, _err = s.Impl.HideSoftInput(ctx, _arg_client, _arg_windowToken, _arg_statsToken, _arg_flags, _arg_resultReceiver, _arg_reason)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3379,7 +3389,8 @@ func (s *InputMethodManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputMethodManagerHideSoftInputFromServerForTest:
-		_err := s.Impl.HideSoftInputFromServerForTest(ctx)
+		var _err error
+		_err = s.Impl.HideSoftInputFromServerForTest(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3474,7 +3485,8 @@ func (s *InputMethodManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.StartInputOrWindowGainedFocus(ctx, _arg_startInputReason, _arg_client, _arg_windowToken, _arg_startInputFlags, _arg_softInputMode, _arg_windowFlags, _arg_editorInfo, _arg_inputConnection, _arg_remoteAccessibilityInputConnection, _arg_unverifiedTargetSdkVersion, _arg_imeDispatcher)
+		var _result internalInputmethod.InputBindResult
+		_result, _err = s.Impl.StartInputOrWindowGainedFocus(ctx, _arg_startInputReason, _arg_client, _arg_windowToken, _arg_startInputFlags, _arg_softInputMode, _arg_windowFlags, _arg_editorInfo, _arg_inputConnection, _arg_remoteAccessibilityInputConnection, _arg_unverifiedTargetSdkVersion, _arg_imeDispatcher)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3662,7 +3674,9 @@ func (s *InputMethodManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIInputMethodManagerIsInputMethodPickerShownForTest:
-		_result, _err := s.Impl.IsInputMethodPickerShownForTest(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsInputMethodPickerShownForTest(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3675,7 +3689,9 @@ func (s *InputMethodManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetCurrentInputMethodSubtype(ctx)
+		var _result viewInputmethod.InputMethodSubtype
+		var _err error
+		_result, _err = s.Impl.GetCurrentInputMethodSubtype(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3797,7 +3813,9 @@ func (s *InputMethodManagerStub) OnTransaction(
 				_arg_client = internalInputmethod.NewInputMethodClientProxy(_clientBinder)
 			}
 		}
-		_result, _err := s.Impl.GetInputMethodWindowVisibleHeight(ctx, _arg_client)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetInputMethodWindowVisibleHeight(ctx, _arg_client)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -3834,7 +3852,8 @@ func (s *InputMethodManagerStub) OnTransaction(
 		_err = s.Impl.ReportPerceptibleAsync(ctx, _arg_windowToken, _arg_perceptible)
 		return nil, _err
 	case TransactionIInputMethodManagerRemoveImeSurface:
-		_err := s.Impl.RemoveImeSurface(ctx)
+		var _err error
+		_err = s.Impl.RemoveImeSurface(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3851,7 +3870,8 @@ func (s *InputMethodManagerStub) OnTransaction(
 			}
 			_arg_windowToken = _windowTokenBinder
 		}
-		_err := s.Impl.RemoveImeSurfaceFromWindowAsync(ctx, _arg_windowToken)
+		var _err error
+		_err = s.Impl.RemoveImeSurfaceFromWindowAsync(ctx, _arg_windowToken)
 		return nil, _err
 	case TransactionIInputMethodManagerStartProtoDump:
 		var _arg_protoDump []byte
@@ -3879,7 +3899,9 @@ func (s *InputMethodManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIInputMethodManagerIsImeTraceEnabled:
-		_result, _err := s.Impl.IsImeTraceEnabled(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsImeTraceEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3889,7 +3911,8 @@ func (s *InputMethodManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIInputMethodManagerStartImeTrace:
-		_err := s.Impl.StartImeTrace(ctx)
+		var _err error
+		_err = s.Impl.StartImeTrace(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3898,7 +3921,8 @@ func (s *InputMethodManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIInputMethodManagerStopImeTrace:
-		_err := s.Impl.StopImeTrace(ctx)
+		var _err error
+		_err = s.Impl.StopImeTrace(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -3917,7 +3941,8 @@ func (s *InputMethodManagerStub) OnTransaction(
 				_arg_client = internalInputmethod.NewInputMethodClientProxy(_clientBinder)
 			}
 		}
-		_err := s.Impl.StartStylusHandwriting(ctx, _arg_client)
+		var _err error
+		_err = s.Impl.StartStylusHandwriting(ctx, _arg_client)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4051,7 +4076,8 @@ func (s *InputMethodManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.AcceptStylusHandwritingDelegation(ctx, _arg_client, _arg_delegatePackageName, _arg_delegatorPackageName, _arg_flags)
+		var _result bool
+		_result, _err = s.Impl.AcceptStylusHandwritingDelegation(ctx, _arg_client, _arg_delegatePackageName, _arg_delegatorPackageName, _arg_flags)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4118,7 +4144,8 @@ func (s *InputMethodManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsStylusHandwritingAvailableAsUser(ctx, _arg_connectionless)
+		var _result bool
+		_result, _err = s.Impl.IsStylusHandwritingAvailableAsUser(ctx, _arg_connectionless)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4138,7 +4165,8 @@ func (s *InputMethodManagerStub) OnTransaction(
 				_arg_client = internalInputmethod.NewInputMethodClientProxy(_clientBinder)
 			}
 		}
-		_err := s.Impl.AddVirtualStylusIdForTestSession(ctx, _arg_client)
+		var _err error
+		_err = s.Impl.AddVirtualStylusIdForTestSession(ctx, _arg_client)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4194,7 +4222,9 @@ func (s *InputMethodManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputMethodManagerGetImeTrackerService:
-		_result, _err := s.Impl.GetImeTrackerService(ctx)
+		var _result internalInputmethod.IImeTracker
+		var _err error
+		_result, _err = s.Impl.GetImeTrackerService(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

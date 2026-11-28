@@ -36,7 +36,7 @@ type IOccupantAwareness interface {
 	GetCapabilityForRole(ctx context.Context, occupantRole Role) (int32, error)
 	GetState(ctx context.Context, occupantRole Role, detectionCapability int32) (OccupantAwarenessStatus, error)
 	SetCallback(ctx context.Context, callback IOccupantAwarenessClientCallback) error
-	GetLatestDetection(ctx context.Context, detections *OccupantDetections) error
+	GetLatestDetection(ctx context.Context) (OccupantDetections, error)
 }
 
 const (
@@ -367,11 +367,7 @@ func (p *OccupantAwarenessProxy) SetCallback(
 
 func (p *OccupantAwarenessProxy) GetLatestDetection(
 	ctx context.Context,
-	detections *OccupantDetections,
-) (_err error) {
-	if detections == nil {
-		return fmt.Errorf("%s: nil detections destination", DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessGetLatestDetection)
-	}
+) (_outDetections OccupantDetections, _err error) {
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -391,7 +387,7 @@ func (p *OccupantAwarenessProxy) GetLatestDetection(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
-					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessGetLatestDetection, _di, _err)
+					return _outDetections, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessGetLatestDetection, _di, _err)
 				}
 			case 0:
 			}
@@ -400,7 +396,7 @@ func (p *OccupantAwarenessProxy) GetLatestDetection(
 
 	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIOccupantAwareness, MethodIOccupantAwarenessGetLatestDetection, TransactionIOccupantAwarenessGetLatestDetection)
 	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOccupantAwareness, MethodIOccupantAwarenessGetLatestDetection, _err)
+		return _outDetections, fmt.Errorf("resolving %s.%s: %w", DescriptorIOccupantAwareness, MethodIOccupantAwarenessGetLatestDetection, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
@@ -413,24 +409,24 @@ func (p *OccupantAwarenessProxy) GetLatestDetection(
 		}()
 	}
 	if _err != nil {
-		return _err
+		return _outDetections, _err
 	}
 	if !_replyOwned {
-		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessGetLatestDetection)
+		return _outDetections, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessGetLatestDetection)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _err
+		return _outDetections, _err
 	}
 	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _err
+				return _outDetections, _err
 			}
 			if _nullInd != 0 {
-				if _err = (*detections).UnmarshalParcel(_reply); _err != nil {
-					return _err
+				if _err = _outDetections.UnmarshalParcel(_reply); _err != nil {
+					return _outDetections, _err
 				}
 			}
 		}
@@ -441,11 +437,11 @@ func (p *OccupantAwarenessProxy) GetLatestDetection(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _err
+						return _outDetections, _err
 					}
 					if _nullInd != 0 {
-						if _err = (*detections).UnmarshalParcel(_reply); _err != nil {
-							return _err
+						if _err = _outDetections.UnmarshalParcel(_reply); _err != nil {
+							return _outDetections, _err
 						}
 					}
 				}
@@ -453,7 +449,7 @@ func (p *OccupantAwarenessProxy) GetLatestDetection(
 		}
 	}
 
-	return nil
+	return _outDetections, nil
 }
 
 // OccupantAwarenessStub dispatches incoming binder transactions
@@ -480,7 +476,9 @@ func (s *OccupantAwarenessStub) OnTransaction(
 
 	switch code {
 	case TransactionIOccupantAwarenessStartDetection:
-		_result, _err := s.Impl.StartDetection(ctx)
+		var _result OccupantAwarenessStatus
+		var _err error
+		_result, _err = s.Impl.StartDetection(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -490,7 +488,9 @@ func (s *OccupantAwarenessStub) OnTransaction(
 		_reply.WritePaddedByte(byte(_result))
 		return _reply, nil
 	case TransactionIOccupantAwarenessStopDetection:
-		_result, _err := s.Impl.StopDetection(ctx)
+		var _result OccupantAwarenessStatus
+		var _err error
+		_result, _err = s.Impl.StopDetection(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -505,7 +505,8 @@ func (s *OccupantAwarenessStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_occupantRole := Role(_raw_occupantRole)
-		_result, _err := s.Impl.GetCapabilityForRole(ctx, _arg_occupantRole)
+		var _result int32
+		_result, _err = s.Impl.GetCapabilityForRole(ctx, _arg_occupantRole)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -524,7 +525,8 @@ func (s *OccupantAwarenessStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetState(ctx, _arg_occupantRole, _arg_detectionCapability)
+		var _result OccupantAwarenessStatus
+		_result, _err = s.Impl.GetState(ctx, _arg_occupantRole, _arg_detectionCapability)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -544,7 +546,8 @@ func (s *OccupantAwarenessStub) OnTransaction(
 				_arg_callback = NewOccupantAwarenessClientCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.SetCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.SetCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -566,7 +569,8 @@ func (s *OccupantAwarenessStub) OnTransaction(
 		return _reply, nil
 	case TransactionIOccupantAwarenessGetLatestDetection:
 		var _arg_detections OccupantDetections
-		_err := s.Impl.GetLatestDetection(ctx, &_arg_detections)
+		var _err error
+		_arg_detections, _err = s.Impl.GetLatestDetection(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -592,7 +596,7 @@ type IOccupantAwarenessServer interface {
 	GetCapabilityForRole(ctx context.Context, occupantRole Role) (int32, error)
 	GetState(ctx context.Context, occupantRole Role, detectionCapability int32) (OccupantAwarenessStatus, error)
 	SetCallback(ctx context.Context, callback IOccupantAwarenessClientCallback) error
-	GetLatestDetection(ctx context.Context, detections *OccupantDetections) error
+	GetLatestDetection(ctx context.Context) (OccupantDetections, error)
 }
 
 type occupantAwarenessStubWrapper struct {
@@ -640,9 +644,8 @@ func (w *occupantAwarenessStubWrapper) SetCallback(
 
 func (w *occupantAwarenessStubWrapper) GetLatestDetection(
 	ctx context.Context,
-	detections *OccupantDetections,
-) error {
-	return w.impl.GetLatestDetection(ctx, detections)
+) (OccupantDetections, error) {
+	return w.impl.GetLatestDetection(ctx)
 }
 
 var _ IOccupantAwareness = (*occupantAwarenessStubWrapper)(nil)

@@ -157,7 +157,8 @@ func (s *NearbyMediaDevicesUpdateCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnDevicesUpdated(ctx, _arg_nearbyDevices)
+		var _err error
+		_err = s.Impl.OnDevicesUpdated(ctx, _arg_nearbyDevices)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

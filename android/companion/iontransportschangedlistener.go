@@ -157,7 +157,8 @@ func (s *OnTransportsChangedListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnTransportsChanged(ctx, _arg_associations)
+		var _err error
+		_err = s.Impl.OnTransportsChanged(ctx, _arg_associations)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

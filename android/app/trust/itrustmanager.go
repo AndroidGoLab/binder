@@ -1127,7 +1127,8 @@ func (s *TrustManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.ReportUserMayRequestUnlock(ctx)
+		var _err error
+		_err = s.Impl.ReportUserMayRequestUnlock(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1155,7 +1156,8 @@ func (s *TrustManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.ReportEnabledTrustAgentsChanged(ctx)
+		var _err error
+		_err = s.Impl.ReportEnabledTrustAgentsChanged(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1174,7 +1176,8 @@ func (s *TrustManagerStub) OnTransaction(
 				_arg_trustListener = NewTrustListenerProxy(_trustListenerBinder)
 			}
 		}
-		_err := s.Impl.RegisterTrustListener(ctx, _arg_trustListener)
+		var _err error
+		_err = s.Impl.RegisterTrustListener(ctx, _arg_trustListener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1205,7 +1208,8 @@ func (s *TrustManagerStub) OnTransaction(
 				_arg_trustListener = NewTrustListenerProxy(_trustListenerBinder)
 			}
 		}
-		_err := s.Impl.UnregisterTrustListener(ctx, _arg_trustListener)
+		var _err error
+		_err = s.Impl.UnregisterTrustListener(ctx, _arg_trustListener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1226,7 +1230,8 @@ func (s *TrustManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITrustManagerReportKeyguardShowingChanged:
-		_err := s.Impl.ReportKeyguardShowingChanged(ctx)
+		var _err error
+		_err = s.Impl.ReportKeyguardShowingChanged(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1258,7 +1263,8 @@ func (s *TrustManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsDeviceLocked(ctx, _arg_deviceId)
+		var _result bool
+		_result, _err = s.Impl.IsDeviceLocked(ctx, _arg_deviceId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1275,7 +1281,8 @@ func (s *TrustManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsDeviceSecure(ctx, _arg_deviceId)
+		var _result bool
+		_result, _err = s.Impl.IsDeviceSecure(ctx, _arg_deviceId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1288,7 +1295,9 @@ func (s *TrustManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsTrustUsuallyManaged(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsTrustUsuallyManaged(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1313,7 +1322,8 @@ func (s *TrustManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.UnlockedByBiometricForUser(ctx, _arg_source)
+		var _err error
+		_err = s.Impl.UnlockedByBiometricForUser(ctx, _arg_source)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1350,7 +1360,9 @@ func (s *TrustManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsActiveUnlockRunning(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsActiveUnlockRunning(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

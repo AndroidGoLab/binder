@@ -579,7 +579,8 @@ func (s *ContentCaptureServiceStub) OnTransaction(
 		_err = s.Impl.OnConnected(ctx, _arg_callback, _arg_verbose, _arg_debug)
 		return nil, _err
 	case TransactionIContentCaptureServiceOnDisconnected:
-		_err := s.Impl.OnDisconnected(ctx)
+		var _err error
+		_err = s.Impl.OnDisconnected(ctx)
 		return nil, _err
 	case TransactionIContentCaptureServiceOnSessionStarted:
 		var _arg_context_ viewContentcapture.ContentCaptureContext
@@ -657,7 +658,8 @@ func (s *ContentCaptureServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnDataRemovalRequest(ctx, _arg_request)
+		var _err error
+		_err = s.Impl.OnDataRemovalRequest(ctx, _arg_request)
 		return nil, _err
 	case TransactionIContentCaptureServiceOnDataShared:
 		var _arg_request viewContentcapture.DataShareRequest
@@ -682,7 +684,8 @@ func (s *ContentCaptureServiceStub) OnTransaction(
 				_arg_callback = NewDataShareCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.OnDataShared(ctx, _arg_request, _arg_callback)
+		var _err error
+		_err = s.Impl.OnDataShared(ctx, _arg_request, _arg_callback)
 		return nil, _err
 	case TransactionIContentCaptureServiceOnActivityEvent:
 		var _arg_event ActivityEvent
@@ -697,7 +700,8 @@ func (s *ContentCaptureServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnActivityEvent(ctx, _arg_event)
+		var _err error
+		_err = s.Impl.OnActivityEvent(ctx, _arg_event)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

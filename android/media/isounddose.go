@@ -746,7 +746,8 @@ func (s *SoundDoseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.InitCachedAudioDeviceCategories(ctx, _arg_audioDevices)
+		var _err error
+		_err = s.Impl.InitCachedAudioDeviceCategories(ctx, _arg_audioDevices)
 		return nil, _err
 	case TransactionISoundDoseSetAudioDeviceCategory:
 		var _arg_audioDevice ISoundDoseAudioDeviceCategory
@@ -761,10 +762,13 @@ func (s *SoundDoseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetAudioDeviceCategory(ctx, _arg_audioDevice)
+		var _err error
+		_err = s.Impl.SetAudioDeviceCategory(ctx, _arg_audioDevice)
 		return nil, _err
 	case TransactionISoundDoseGetOutputRs2UpperBound:
-		_result, _err := s.Impl.GetOutputRs2UpperBound(ctx)
+		var _result float32
+		var _err error
+		_result, _err = s.Impl.GetOutputRs2UpperBound(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -774,7 +778,9 @@ func (s *SoundDoseStub) OnTransaction(
 		_reply.WriteFloat32(_result)
 		return _reply, nil
 	case TransactionISoundDoseGetCsd:
-		_result, _err := s.Impl.GetCsd(ctx)
+		var _result float32
+		var _err error
+		_result, _err = s.Impl.GetCsd(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -784,7 +790,9 @@ func (s *SoundDoseStub) OnTransaction(
 		_reply.WriteFloat32(_result)
 		return _reply, nil
 	case TransactionISoundDoseIsSoundDoseHalSupported:
-		_result, _err := s.Impl.IsSoundDoseHalSupported(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsSoundDoseHalSupported(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

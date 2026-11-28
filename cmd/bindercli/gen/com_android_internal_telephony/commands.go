@@ -17,8 +17,8 @@ import (
 	"github.com/AndroidGoLab/binder/cmd/bindercli/output"
 	"github.com/spf13/cobra"
 
-	types3 "github.com/AndroidGoLab/binder/android/app/types"
-	types4 "github.com/AndroidGoLab/binder/android/content/types"
+	types4 "github.com/AndroidGoLab/binder/android/app/types"
+	types3 "github.com/AndroidGoLab/binder/android/content/types"
 	types2 "github.com/AndroidGoLab/binder/android/net/types"
 	"github.com/AndroidGoLab/binder/android/os/types"
 	"github.com/AndroidGoLab/binder/android/telecom"
@@ -1363,8 +1363,6 @@ func newCmdComAndroidInternalTelephonyIMms() *cobra.Command {
 		Short: "com.android.internal.telephony.IMms methods",
 	}
 
-	cmd.AddCommand(newCmdComAndroidInternalTelephonyIMms_SendMessage())
-	cmd.AddCommand(newCmdComAndroidInternalTelephonyIMms_DownloadMessage())
 	cmd.AddCommand(newCmdComAndroidInternalTelephonyIMms_ImportTextMessage())
 	cmd.AddCommand(newCmdComAndroidInternalTelephonyIMms_ImportMultimediaMessage())
 	cmd.AddCommand(newCmdComAndroidInternalTelephonyIMms_DeleteStoredMessage())
@@ -1373,163 +1371,8 @@ func newCmdComAndroidInternalTelephonyIMms() *cobra.Command {
 	cmd.AddCommand(newCmdComAndroidInternalTelephonyIMms_ArchiveStoredConversation())
 	cmd.AddCommand(newCmdComAndroidInternalTelephonyIMms_AddTextMessageDraft())
 	cmd.AddCommand(newCmdComAndroidInternalTelephonyIMms_AddMultimediaMessageDraft())
-	cmd.AddCommand(newCmdComAndroidInternalTelephonyIMms_SendStoredMessage())
 	cmd.AddCommand(newCmdComAndroidInternalTelephonyIMms_SetAutoPersisting())
 	cmd.AddCommand(newCmdComAndroidInternalTelephonyIMms_GetAutoPersisting())
-
-	return cmd
-}
-
-func newCmdComAndroidInternalTelephonyIMms_SendMessage() *cobra.Command {
-	cmd := &cobra.Command{
-		Use:   "send-message",
-		Short: "Call SendMessage(subId int32, callingPkg string, contentUri Uri, locationUrl string, configOverrides Bundle, sentIntent PendingIntent, messageId int64)",
-		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := cmd.Context()
-
-			conn, err := conn.Open(ctx, cmd)
-			if err != nil {
-				return err
-			}
-			defer conn.Close(ctx)
-
-			serviceName, _ := cmd.Flags().GetString("service-name")
-			var svc binder.IBinder
-			if serviceName != "" {
-				svc, err = conn.GetService(ctx, serviceName)
-			} else {
-				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telephony.IMms")
-			}
-			if err != nil {
-				return err
-			}
-
-			svcProxy := telephony.NewMmsProxy(svc)
-
-			flagSubId, err := cmd.Flags().GetInt32("subId")
-			if err != nil {
-				return fmt.Errorf("reading flag subId: %w", err)
-			}
-
-			flagCallingPkg, err := cmd.Flags().GetString("callingPkg")
-			if err != nil {
-				return fmt.Errorf("reading flag callingPkg: %w", err)
-			}
-
-			var flagContentUri types2.Uri
-
-			flagLocationUrl, err := cmd.Flags().GetString("locationUrl")
-			if err != nil {
-				return fmt.Errorf("reading flag locationUrl: %w", err)
-			}
-
-			var flagConfigOverrides types.Bundle
-
-			var flagSentIntent types3.PendingIntent
-
-			flagMessageId, err := cmd.Flags().GetInt64("messageId")
-			if err != nil {
-				return fmt.Errorf("reading flag messageId: %w", err)
-			}
-
-			err = svcProxy.SendMessage(ctx, flagSubId, flagCallingPkg, flagContentUri, flagLocationUrl, flagConfigOverrides, flagSentIntent, flagMessageId)
-			if err != nil {
-				return fmt.Errorf("com.android.internal.telephony.IMms.SendMessage: %w", err)
-			}
-
-			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("status", "ok")
-			return nil
-		},
-	}
-
-	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
-	cmd.Flags().Int32("subId", 0, "subId (int32)")
-	_ = cmd.MarkFlagRequired("subId")
-	cmd.Flags().String("callingPkg", "", "callingPkg (string)")
-	_ = cmd.MarkFlagRequired("callingPkg")
-	cmd.Flags().String("locationUrl", "", "locationUrl (string)")
-	_ = cmd.MarkFlagRequired("locationUrl")
-	cmd.Flags().Int64("messageId", 0, "messageId (int64)")
-	_ = cmd.MarkFlagRequired("messageId")
-
-	return cmd
-}
-
-func newCmdComAndroidInternalTelephonyIMms_DownloadMessage() *cobra.Command {
-	cmd := &cobra.Command{
-		Use:   "download-message",
-		Short: "Call DownloadMessage(subId int32, callingPkg string, locationUrl string, contentUri Uri, configOverrides Bundle, downloadedIntent PendingIntent, messageId int64)",
-		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := cmd.Context()
-
-			conn, err := conn.Open(ctx, cmd)
-			if err != nil {
-				return err
-			}
-			defer conn.Close(ctx)
-
-			serviceName, _ := cmd.Flags().GetString("service-name")
-			var svc binder.IBinder
-			if serviceName != "" {
-				svc, err = conn.GetService(ctx, serviceName)
-			} else {
-				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telephony.IMms")
-			}
-			if err != nil {
-				return err
-			}
-
-			svcProxy := telephony.NewMmsProxy(svc)
-
-			flagSubId, err := cmd.Flags().GetInt32("subId")
-			if err != nil {
-				return fmt.Errorf("reading flag subId: %w", err)
-			}
-
-			flagCallingPkg, err := cmd.Flags().GetString("callingPkg")
-			if err != nil {
-				return fmt.Errorf("reading flag callingPkg: %w", err)
-			}
-
-			flagLocationUrl, err := cmd.Flags().GetString("locationUrl")
-			if err != nil {
-				return fmt.Errorf("reading flag locationUrl: %w", err)
-			}
-
-			var flagContentUri types2.Uri
-
-			var flagConfigOverrides types.Bundle
-
-			var flagDownloadedIntent types3.PendingIntent
-
-			flagMessageId, err := cmd.Flags().GetInt64("messageId")
-			if err != nil {
-				return fmt.Errorf("reading flag messageId: %w", err)
-			}
-
-			err = svcProxy.DownloadMessage(ctx, flagSubId, flagCallingPkg, flagLocationUrl, flagContentUri, flagConfigOverrides, flagDownloadedIntent, flagMessageId)
-			if err != nil {
-				return fmt.Errorf("com.android.internal.telephony.IMms.DownloadMessage: %w", err)
-			}
-
-			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("status", "ok")
-			return nil
-		},
-	}
-
-	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
-	cmd.Flags().Int32("subId", 0, "subId (int32)")
-	_ = cmd.MarkFlagRequired("subId")
-	cmd.Flags().String("callingPkg", "", "callingPkg (string)")
-	_ = cmd.MarkFlagRequired("callingPkg")
-	cmd.Flags().String("locationUrl", "", "locationUrl (string)")
-	_ = cmd.MarkFlagRequired("locationUrl")
-	cmd.Flags().Int64("messageId", 0, "messageId (int64)")
-	_ = cmd.MarkFlagRequired("messageId")
 
 	return cmd
 }
@@ -1848,7 +1691,7 @@ func newCmdComAndroidInternalTelephonyIMms_UpdateStoredMessageStatus() *cobra.Co
 
 			var flagMessageUri types2.Uri
 
-			var flagStatusValues types4.ContentValues
+			var flagStatusValues types3.ContentValues
 
 			result, err := svcProxy.UpdateStoredMessageStatus(ctx, flagCallingPkg, flagMessageUri, flagStatusValues)
 			if err != nil {
@@ -2043,69 +1886,6 @@ func newCmdComAndroidInternalTelephonyIMms_AddMultimediaMessageDraft() *cobra.Co
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
-	cmd.Flags().String("callingPkg", "", "callingPkg (string)")
-	_ = cmd.MarkFlagRequired("callingPkg")
-
-	return cmd
-}
-
-func newCmdComAndroidInternalTelephonyIMms_SendStoredMessage() *cobra.Command {
-	cmd := &cobra.Command{
-		Use:   "send-stored-message",
-		Short: "Call SendStoredMessage(subId int32, callingPkg string, messageUri Uri, configOverrides Bundle, sentIntent PendingIntent)",
-		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := cmd.Context()
-
-			conn, err := conn.Open(ctx, cmd)
-			if err != nil {
-				return err
-			}
-			defer conn.Close(ctx)
-
-			serviceName, _ := cmd.Flags().GetString("service-name")
-			var svc binder.IBinder
-			if serviceName != "" {
-				svc, err = conn.GetService(ctx, serviceName)
-			} else {
-				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telephony.IMms")
-			}
-			if err != nil {
-				return err
-			}
-
-			svcProxy := telephony.NewMmsProxy(svc)
-
-			flagSubId, err := cmd.Flags().GetInt32("subId")
-			if err != nil {
-				return fmt.Errorf("reading flag subId: %w", err)
-			}
-
-			flagCallingPkg, err := cmd.Flags().GetString("callingPkg")
-			if err != nil {
-				return fmt.Errorf("reading flag callingPkg: %w", err)
-			}
-
-			var flagMessageUri types2.Uri
-
-			var flagConfigOverrides types.Bundle
-
-			var flagSentIntent types3.PendingIntent
-
-			err = svcProxy.SendStoredMessage(ctx, flagSubId, flagCallingPkg, flagMessageUri, flagConfigOverrides, flagSentIntent)
-			if err != nil {
-				return fmt.Errorf("com.android.internal.telephony.IMms.SendStoredMessage: %w", err)
-			}
-
-			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("status", "ok")
-			return nil
-		},
-	}
-
-	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
-	cmd.Flags().Int32("subId", 0, "subId (int32)")
-	_ = cmd.MarkFlagRequired("subId")
 	cmd.Flags().String("callingPkg", "", "callingPkg (string)")
 	_ = cmd.MarkFlagRequired("callingPkg")
 
@@ -7152,9 +6932,9 @@ func newCmdComAndroidInternalTelephonyISms_SendDataForSubscriber() *cobra.Comman
 				return fmt.Errorf("invalid hex for data: %w", err)
 			}
 
-			var flagSentIntent types3.PendingIntent
+			var flagSentIntent types4.PendingIntent
 
-			var flagDeliveryIntent types3.PendingIntent
+			var flagDeliveryIntent types4.PendingIntent
 
 			err = svcProxy.SendDataForSubscriber(ctx, flagSubId, flagCallingPkg, flagCallingattributionTag, flagDestAddr, flagScAddr, flagDestPort, flagData, flagSentIntent, flagDeliveryIntent)
 			if err != nil {
@@ -7243,9 +7023,9 @@ func newCmdComAndroidInternalTelephonyISms_SendTextForSubscriber() *cobra.Comman
 				return fmt.Errorf("reading flag text: %w", err)
 			}
 
-			var flagSentIntent types3.PendingIntent
+			var flagSentIntent types4.PendingIntent
 
-			var flagDeliveryIntent types3.PendingIntent
+			var flagDeliveryIntent types4.PendingIntent
 
 			flagPersistMessageForNonDefaultSmsApp, err := cmd.Flags().GetBool("persistMessageForNonDefaultSmsApp")
 			if err != nil {
@@ -7346,9 +7126,9 @@ func newCmdComAndroidInternalTelephonyISms_SendTextForSubscriberWithOptions() *c
 				return fmt.Errorf("reading flag text: %w", err)
 			}
 
-			var flagSentIntent types3.PendingIntent
+			var flagSentIntent types4.PendingIntent
 
-			var flagDeliveryIntent types3.PendingIntent
+			var flagDeliveryIntent types4.PendingIntent
 
 			flagPersistMessageForNonDefaultSmsApp, err := cmd.Flags().GetBool("persistMessageForNonDefaultSmsApp")
 			if err != nil {
@@ -7452,7 +7232,7 @@ func newCmdComAndroidInternalTelephonyISms_InjectSmsPduForSubscriber() *cobra.Co
 				return fmt.Errorf("reading flag format: %w", err)
 			}
 
-			var flagReceivedIntent types3.PendingIntent
+			var flagReceivedIntent types4.PendingIntent
 
 			err = svcProxy.InjectSmsPduForSubscriber(ctx, flagSubId, flagPdu, flagFormat, flagReceivedIntent)
 			if err != nil {
@@ -7541,7 +7321,7 @@ func newCmdComAndroidInternalTelephonyISms_SendMultipartTextForSubscriber() *cob
 			if err != nil {
 				return fmt.Errorf("reading flag sentIntents: %w", err)
 			}
-			var flagSentIntents []types3.PendingIntent
+			var flagSentIntents []types4.PendingIntent
 			if flagSentIntentsJSON != "" {
 				if err := json.Unmarshal([]byte(flagSentIntentsJSON), &flagSentIntents); err != nil {
 					return fmt.Errorf("invalid JSON for sentIntents: %w", err)
@@ -7552,7 +7332,7 @@ func newCmdComAndroidInternalTelephonyISms_SendMultipartTextForSubscriber() *cob
 			if err != nil {
 				return fmt.Errorf("reading flag deliveryIntents: %w", err)
 			}
-			var flagDeliveryIntents []types3.PendingIntent
+			var flagDeliveryIntents []types4.PendingIntent
 			if flagDeliveryIntentsJSON != "" {
 				if err := json.Unmarshal([]byte(flagDeliveryIntentsJSON), &flagDeliveryIntents); err != nil {
 					return fmt.Errorf("invalid JSON for deliveryIntents: %w", err)
@@ -7670,7 +7450,7 @@ func newCmdComAndroidInternalTelephonyISms_SendMultipartTextForSubscriberWithOpt
 			if err != nil {
 				return fmt.Errorf("reading flag sentIntents: %w", err)
 			}
-			var flagSentIntents []types3.PendingIntent
+			var flagSentIntents []types4.PendingIntent
 			if flagSentIntentsJSON != "" {
 				if err := json.Unmarshal([]byte(flagSentIntentsJSON), &flagSentIntents); err != nil {
 					return fmt.Errorf("invalid JSON for sentIntents: %w", err)
@@ -7681,7 +7461,7 @@ func newCmdComAndroidInternalTelephonyISms_SendMultipartTextForSubscriberWithOpt
 			if err != nil {
 				return fmt.Errorf("reading flag deliveryIntents: %w", err)
 			}
-			var flagDeliveryIntents []types3.PendingIntent
+			var flagDeliveryIntents []types4.PendingIntent
 			if flagDeliveryIntentsJSON != "" {
 				if err := json.Unmarshal([]byte(flagDeliveryIntentsJSON), &flagDeliveryIntents); err != nil {
 					return fmt.Errorf("invalid JSON for deliveryIntents: %w", err)
@@ -8531,9 +8311,9 @@ func newCmdComAndroidInternalTelephonyISms_SendStoredText() *cobra.Command {
 				return fmt.Errorf("reading flag scAddress: %w", err)
 			}
 
-			var flagSentIntent types3.PendingIntent
+			var flagSentIntent types4.PendingIntent
 
-			var flagDeliveryIntent types3.PendingIntent
+			var flagDeliveryIntent types4.PendingIntent
 
 			err = svcProxy.SendStoredText(ctx, flagSubId, flagCallingPkg, flagCallingAttributionTag, flagMessageUri, flagScAddress, flagSentIntent, flagDeliveryIntent)
 			if err != nil {
@@ -8612,7 +8392,7 @@ func newCmdComAndroidInternalTelephonyISms_SendStoredMultipartText() *cobra.Comm
 			if err != nil {
 				return fmt.Errorf("reading flag sentIntents: %w", err)
 			}
-			var flagSentIntents []types3.PendingIntent
+			var flagSentIntents []types4.PendingIntent
 			if flagSentIntentsJSON != "" {
 				if err := json.Unmarshal([]byte(flagSentIntentsJSON), &flagSentIntents); err != nil {
 					return fmt.Errorf("invalid JSON for sentIntents: %w", err)
@@ -8623,7 +8403,7 @@ func newCmdComAndroidInternalTelephonyISms_SendStoredMultipartText() *cobra.Comm
 			if err != nil {
 				return fmt.Errorf("reading flag deliveryIntents: %w", err)
 			}
-			var flagDeliveryIntents []types3.PendingIntent
+			var flagDeliveryIntents []types4.PendingIntent
 			if flagDeliveryIntentsJSON != "" {
 				if err := json.Unmarshal([]byte(flagDeliveryIntentsJSON), &flagDeliveryIntents); err != nil {
 					return fmt.Errorf("invalid JSON for deliveryIntents: %w", err)
@@ -8745,7 +8525,7 @@ func newCmdComAndroidInternalTelephonyISms_CreateAppSpecificSmsToken() *cobra.Co
 				return fmt.Errorf("reading flag callingPkg: %w", err)
 			}
 
-			var flagIntent types3.PendingIntent
+			var flagIntent types4.PendingIntent
 
 			result, err := svcProxy.CreateAppSpecificSmsToken(ctx, flagSubId, flagCallingPkg, flagIntent)
 			if err != nil {
@@ -8809,7 +8589,7 @@ func newCmdComAndroidInternalTelephonyISms_CreateAppSpecificSmsTokenWithPackageI
 				return fmt.Errorf("reading flag prefixes: %w", err)
 			}
 
-			var flagIntent types3.PendingIntent
+			var flagIntent types4.PendingIntent
 
 			result, err := svcProxy.CreateAppSpecificSmsTokenWithPackageInfo(ctx, flagSubId, flagCallingPkg, flagPrefixes, flagIntent)
 			if err != nil {
@@ -15917,7 +15697,7 @@ func newCmdComAndroidInternalTelephonyITelephony_SendVisualVoicemailSmsForSubscr
 				return fmt.Errorf("reading flag text: %w", err)
 			}
 
-			var flagSentIntent types3.PendingIntent
+			var flagSentIntent types4.PendingIntent
 
 			err = svcProxy.SendVisualVoicemailSmsForSubscriber(ctx, flagCallingAttributeTag, flagSubId, flagNumber, flagPort, flagText, flagSentIntent)
 			if err != nil {
@@ -19487,7 +19267,7 @@ func newCmdComAndroidInternalTelephonyITelephony_GetCarrierPackageNamesForIntent
 
 			svcProxy := telephony.NewTelephonyProxy(svc)
 
-			var flagIntent types4.Intent
+			var flagIntent types3.Intent
 
 			flagPhoneId, err := cmd.Flags().GetInt32("phoneId")
 			if err != nil {
@@ -34769,7 +34549,7 @@ func newCmdComAndroidInternalTelephonyITelephony_SetDomainSelectionServiceOverri
 
 			svcProxy := telephony.NewTelephonyProxy(svc)
 
-			var flagComponentName types4.ComponentName
+			var flagComponentName types3.ComponentName
 
 			result, err := svcProxy.SetDomainSelectionServiceOverride(ctx, flagComponentName)
 			if err != nil {
@@ -39457,7 +39237,7 @@ func newCmdComAndroidInternalTelephonyIWapPushManager_ProcessMessage() *cobra.Co
 				return fmt.Errorf("reading flag content_type: %w", err)
 			}
 
-			var flagIntent types4.Intent
+			var flagIntent types3.Intent
 
 			result, err := svcProxy.ProcessMessage(ctx, flagApp_id, flagContent_type, flagIntent)
 			if err != nil {

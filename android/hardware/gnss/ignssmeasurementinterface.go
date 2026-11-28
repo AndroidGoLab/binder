@@ -323,7 +323,8 @@ func (s *GnssMeasurementInterfaceStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIGnssMeasurementInterfaceClose:
-		_err := s.Impl.Close(ctx)
+		var _err error
+		_err = s.Impl.Close(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -354,7 +355,8 @@ func (s *GnssMeasurementInterfaceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetCallbackWithOptions(ctx, _arg_callback, _arg_options)
+		var _err error
+		_err = s.Impl.SetCallbackWithOptions(ctx, _arg_callback, _arg_options)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

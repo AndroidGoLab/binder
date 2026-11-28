@@ -831,7 +831,9 @@ func (s *WifiRttControllerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWifiRttControllerGetBoundIface:
-		_result, _err := s.Impl.GetBoundIface(ctx)
+		var _result IWifiStaIface
+		var _err error
+		_result, _err = s.Impl.GetBoundIface(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -855,7 +857,9 @@ func (s *WifiRttControllerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIWifiRttControllerGetCapabilities:
-		_result, _err := s.Impl.GetCapabilities(ctx)
+		var _result RttCapabilities
+		var _err error
+		_result, _err = s.Impl.GetCapabilities(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -868,7 +872,9 @@ func (s *WifiRttControllerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIWifiRttControllerGetResponderInfo:
-		_result, _err := s.Impl.GetResponderInfo(ctx)
+		var _result RttResponder
+		var _err error
+		_result, _err = s.Impl.GetResponderInfo(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -965,7 +971,8 @@ func (s *WifiRttControllerStub) OnTransaction(
 				_arg_callback = NewWifiRttControllerEventCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.RegisterEventCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.RegisterEventCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

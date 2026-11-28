@@ -290,7 +290,8 @@ func (s *WwanSelectorCallbackStub) OnTransaction(
 		_err = s.Impl.OnDomainSelected(ctx, _arg_domain, _arg_useEmergencyPdn)
 		return nil, _err
 	case TransactionIWwanSelectorCallbackOnCancel:
-		_err := s.Impl.OnCancel(ctx)
+		var _err error
+		_err = s.Impl.OnCancel(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

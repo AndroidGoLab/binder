@@ -754,7 +754,9 @@ func (s *PersistentDataBlockServiceStub) OnTransaction(
 			}
 			_arg_data = _bytes
 		}
-		_result, _err := s.Impl.Write(ctx, _arg_data)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.Write(ctx, _arg_data)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -764,7 +766,9 @@ func (s *PersistentDataBlockServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIPersistentDataBlockServiceRead:
-		_result, _err := s.Impl.Read(ctx)
+		var _result []byte
+		var _err error
+		_result, _err = s.Impl.Read(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -774,7 +778,8 @@ func (s *PersistentDataBlockServiceStub) OnTransaction(
 		_reply.WriteByteArray(_result)
 		return _reply, nil
 	case TransactionIPersistentDataBlockServiceWipe:
-		_err := s.Impl.Wipe(ctx)
+		var _err error
+		_err = s.Impl.Wipe(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -783,7 +788,9 @@ func (s *PersistentDataBlockServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPersistentDataBlockServiceGetDataBlockSize:
-		_result, _err := s.Impl.GetDataBlockSize(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetDataBlockSize(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -793,7 +800,9 @@ func (s *PersistentDataBlockServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIPersistentDataBlockServiceGetMaximumDataBlockSize:
-		_result, _err := s.Impl.GetMaximumDataBlockSize(ctx)
+		var _result int64
+		var _err error
+		_result, _err = s.Impl.GetMaximumDataBlockSize(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -816,7 +825,9 @@ func (s *PersistentDataBlockServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPersistentDataBlockServiceGetOemUnlockEnabled:
-		_result, _err := s.Impl.GetOemUnlockEnabled(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.GetOemUnlockEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -826,7 +837,9 @@ func (s *PersistentDataBlockServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIPersistentDataBlockServiceGetFlashLockState:
-		_result, _err := s.Impl.GetFlashLockState(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetFlashLockState(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -836,7 +849,9 @@ func (s *PersistentDataBlockServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIPersistentDataBlockServiceHasFrpCredentialHandle:
-		_result, _err := s.Impl.HasFrpCredentialHandle(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.HasFrpCredentialHandle(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -846,7 +861,9 @@ func (s *PersistentDataBlockServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIPersistentDataBlockServiceGetPersistentDataPackageName:
-		_result, _err := s.Impl.GetPersistentDataPackageName(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetPersistentDataPackageName(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -856,7 +873,9 @@ func (s *PersistentDataBlockServiceStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIPersistentDataBlockServiceIsFactoryResetProtectionActive:
-		_result, _err := s.Impl.IsFactoryResetProtectionActive(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsFactoryResetProtectionActive(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -874,7 +893,9 @@ func (s *PersistentDataBlockServiceStub) OnTransaction(
 			}
 			_arg_secret = _bytes
 		}
-		_result, _err := s.Impl.DeactivateFactoryResetProtection(ctx, _arg_secret)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.DeactivateFactoryResetProtection(ctx, _arg_secret)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -892,7 +913,9 @@ func (s *PersistentDataBlockServiceStub) OnTransaction(
 			}
 			_arg_secret = _bytes
 		}
-		_result, _err := s.Impl.SetFactoryResetProtectionSecret(ctx, _arg_secret)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.SetFactoryResetProtectionSecret(ctx, _arg_secret)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

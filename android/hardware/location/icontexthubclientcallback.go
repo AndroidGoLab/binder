@@ -484,10 +484,12 @@ func (s *ContextHubClientCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnMessageFromNanoApp(ctx, _arg_message)
+		var _err error
+		_err = s.Impl.OnMessageFromNanoApp(ctx, _arg_message)
 		return nil, _err
 	case TransactionIContextHubClientCallbackOnHubReset:
-		_err := s.Impl.OnHubReset(ctx)
+		var _err error
+		_err = s.Impl.OnHubReset(ctx)
 		return nil, _err
 	case TransactionIContextHubClientCallbackOnNanoAppAborted:
 		_arg_nanoAppId, _err := _data.ReadInt64()

@@ -495,7 +495,9 @@ func (s *IpConnectivityMetricsStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.LogEvent(ctx, _arg_event)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.LogEvent(ctx, _arg_event)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -617,7 +619,8 @@ func (s *IpConnectivityMetricsStub) OnTransaction(
 				_arg_callback = NewNetdEventCallbackProxy(_callbackBinder)
 			}
 		}
-		_result, _err := s.Impl.AddNetdEventCallback(ctx, _arg_callerType, _arg_callback)
+		var _result bool
+		_result, _err = s.Impl.AddNetdEventCallback(ctx, _arg_callerType, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -643,7 +646,8 @@ func (s *IpConnectivityMetricsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.RemoveNetdEventCallback(ctx, _arg_callerType)
+		var _result bool
+		_result, _err = s.Impl.RemoveNetdEventCallback(ctx, _arg_callerType)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

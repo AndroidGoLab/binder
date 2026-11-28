@@ -272,7 +272,8 @@ func (s *AccessibilityEmbeddedConnectionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.AssociateEmbeddedHierarchy(ctx, _arg_hostToken, _arg_sourceId)
+		var _result binder.IBinder
+		_result, _err = s.Impl.AssociateEmbeddedHierarchy(ctx, _arg_hostToken, _arg_sourceId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -296,7 +297,8 @@ func (s *AccessibilityEmbeddedConnectionStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIAccessibilityEmbeddedConnectionDisassociateEmbeddedHierarchy:
-		_err := s.Impl.DisassociateEmbeddedHierarchy(ctx)
+		var _err error
+		_err = s.Impl.DisassociateEmbeddedHierarchy(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -324,7 +326,8 @@ func (s *AccessibilityEmbeddedConnectionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetWindowMatrix(ctx, _arg_matrixValues)
+		var _err error
+		_err = s.Impl.SetWindowMatrix(ctx, _arg_matrixValues)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

@@ -205,7 +205,8 @@ func (s *FilterCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnFilterEvent(ctx, _arg_events)
+		var _err error
+		_err = s.Impl.OnFilterEvent(ctx, _arg_events)
 		return nil, _err
 	case TransactionIFilterCallbackOnFilterStatus:
 		_raw_status, _err := _data.ReadPaddedByte()

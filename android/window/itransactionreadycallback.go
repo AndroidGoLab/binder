@@ -152,7 +152,8 @@ func (s *TransactionReadyCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnTransactionReady(ctx, _arg_t)
+		var _err error
+		_err = s.Impl.OnTransactionReady(ctx, _arg_t)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

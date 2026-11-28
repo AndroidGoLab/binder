@@ -316,7 +316,8 @@ func (s *ConfirmationUIStub) OnTransaction(
 
 	switch code {
 	case TransactionIConfirmationUIAbort:
-		_err := s.Impl.Abort(ctx)
+		var _err error
+		_err = s.Impl.Abort(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -337,7 +338,8 @@ func (s *ConfirmationUIStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.DeliverSecureInputEvent(ctx, _arg_secureInputToken)
+		var _err error
+		_err = s.Impl.DeliverSecureInputEvent(ctx, _arg_secureInputToken)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

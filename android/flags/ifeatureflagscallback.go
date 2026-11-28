@@ -131,7 +131,8 @@ func (s *FeatureFlagsCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnFlagChange(ctx, _arg_flag)
+		var _err error
+		_err = s.Impl.OnFlagChange(ctx, _arg_flag)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

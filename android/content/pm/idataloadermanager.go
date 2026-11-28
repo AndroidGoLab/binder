@@ -344,7 +344,8 @@ func (s *DataLoaderManagerStub) OnTransaction(
 				_arg_listener = NewDataLoaderStatusListenerProxy(_listenerBinder)
 			}
 		}
-		_result, _err := s.Impl.BindToDataLoader(ctx, _arg_id, _arg_params, _arg_bindDelayMs, _arg_listener)
+		var _result bool
+		_result, _err = s.Impl.BindToDataLoader(ctx, _arg_id, _arg_params, _arg_bindDelayMs, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -370,7 +371,8 @@ func (s *DataLoaderManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetDataLoader(ctx, _arg_dataLoaderId)
+		var _result IDataLoader
+		_result, _err = s.Impl.GetDataLoader(ctx, _arg_dataLoaderId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

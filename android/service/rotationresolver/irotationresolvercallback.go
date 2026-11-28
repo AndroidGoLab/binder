@@ -237,7 +237,8 @@ func (s *RotationResolverCallbackStub) OnTransaction(
 				_arg_cancellation = os.NewCancellationSignalProxy(_cancellationBinder)
 			}
 		}
-		_err := s.Impl.OnCancellable(ctx, _arg_cancellation)
+		var _err error
+		_err = s.Impl.OnCancellable(ctx, _arg_cancellation)
 		return nil, _err
 	case TransactionIRotationResolverCallbackOnSuccess:
 		_arg_recommendedRotation, _err := _data.ReadInt32()

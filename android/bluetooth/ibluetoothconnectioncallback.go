@@ -194,7 +194,8 @@ func (s *BluetoothConnectionCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnDeviceConnected(ctx, _arg_device)
+		var _err error
+		_err = s.Impl.OnDeviceConnected(ctx, _arg_device)
 		return nil, _err
 	case TransactionIBluetoothConnectionCallbackOnDeviceDisconnected:
 		var _arg_device BluetoothDevice

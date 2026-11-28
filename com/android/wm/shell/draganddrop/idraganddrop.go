@@ -108,7 +108,9 @@ func (s *DragAndDropStub) OnTransaction(
 
 	switch code {
 	case TransactionIDragAndDropIsReadyToHandleDrag:
-		_result, _err := s.Impl.IsReadyToHandleDrag(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsReadyToHandleDrag(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

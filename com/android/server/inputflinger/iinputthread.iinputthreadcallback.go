@@ -103,7 +103,8 @@ func (s *InputThreadIInputThreadCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIInputThreadIInputThreadCallbackLoopOnce:
-		_err := s.Impl.LoopOnce(ctx)
+		var _err error
+		_err = s.Impl.LoopOnce(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

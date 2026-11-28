@@ -1159,7 +1159,9 @@ func (s *OverlayManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAllOverlays(ctx)
+		var _result map[string][]OverlayInfo
+		var _err error
+		_result, _err = s.Impl.GetAllOverlays(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1190,7 +1192,8 @@ func (s *OverlayManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetOverlayInfosForTarget(ctx, _arg_targetPackageName)
+		var _result []OverlayInfo
+		_result, _err = s.Impl.GetOverlayInfosForTarget(ctx, _arg_targetPackageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1217,7 +1220,8 @@ func (s *OverlayManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetOverlayInfo(ctx, _arg_packageName)
+		var _result OverlayInfo
+		_result, _err = s.Impl.GetOverlayInfo(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1245,7 +1249,9 @@ func (s *OverlayManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetOverlayInfoByIdentifier(ctx, _arg_packageName)
+		var _result OverlayInfo
+		var _err error
+		_result, _err = s.Impl.GetOverlayInfoByIdentifier(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1269,7 +1275,8 @@ func (s *OverlayManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetEnabled(ctx, _arg_packageName, _arg_enable)
+		var _result bool
+		_result, _err = s.Impl.SetEnabled(ctx, _arg_packageName, _arg_enable)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1290,7 +1297,8 @@ func (s *OverlayManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetEnabledExclusive(ctx, _arg_packageName, _arg_enable)
+		var _result bool
+		_result, _err = s.Impl.SetEnabledExclusive(ctx, _arg_packageName, _arg_enable)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1307,7 +1315,8 @@ func (s *OverlayManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetEnabledExclusiveInCategory(ctx, _arg_packageName)
+		var _result bool
+		_result, _err = s.Impl.SetEnabledExclusiveInCategory(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1328,7 +1337,8 @@ func (s *OverlayManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetPriority(ctx, _arg_packageName, _arg_newParentPackageName)
+		var _result bool
+		_result, _err = s.Impl.SetPriority(ctx, _arg_packageName, _arg_newParentPackageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1345,7 +1355,8 @@ func (s *OverlayManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetHighestPriority(ctx, _arg_packageName)
+		var _result bool
+		_result, _err = s.Impl.SetHighestPriority(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1362,7 +1373,8 @@ func (s *OverlayManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetLowestPriority(ctx, _arg_packageName)
+		var _result bool
+		_result, _err = s.Impl.SetLowestPriority(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1372,7 +1384,9 @@ func (s *OverlayManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIOverlayManagerGetDefaultOverlayPackages:
-		_result, _err := s.Impl.GetDefaultOverlayPackages(ctx)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.GetDefaultOverlayPackages(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1417,7 +1431,8 @@ func (s *OverlayManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.Commit(ctx, _arg_transaction)
+		var _err error
+		_err = s.Impl.Commit(ctx, _arg_transaction)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1426,7 +1441,9 @@ func (s *OverlayManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIOverlayManagerGetPartitionOrder:
-		_result, _err := s.Impl.GetPartitionOrder(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetPartitionOrder(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1436,7 +1453,9 @@ func (s *OverlayManagerStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIOverlayManagerIsDefaultPartitionOrder:
-		_result, _err := s.Impl.IsDefaultPartitionOrder(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsDefaultPartitionOrder(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

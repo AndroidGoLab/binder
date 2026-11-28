@@ -1513,7 +1513,8 @@ func (s *PermissionControllerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.GrantOrUpgradeDefaultRuntimePermissions(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.GrantOrUpgradeDefaultRuntimePermissions(ctx, _arg_callback)
 		return nil, _err
 	case TransactionIPermissionControllerNotifyOneTimePermissionSessionTimeout:
 		_arg_packageName, _err := _data.ReadString16()
@@ -1615,7 +1616,8 @@ func (s *PermissionControllerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.GetUnusedAppCount(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.GetUnusedAppCount(ctx, _arg_callback)
 		return nil, _err
 	case TransactionIPermissionControllerGetHibernationEligibility:
 		_arg_packageName, _err := _data.ReadString16()

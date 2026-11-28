@@ -131,7 +131,8 @@ func (s *HdmiHotplugEventListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnReceived(ctx, _arg_event)
+		var _err error
+		_err = s.Impl.OnReceived(ctx, _arg_event)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

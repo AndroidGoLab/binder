@@ -325,7 +325,9 @@ func (s *InputFilterStub) OnTransaction(
 
 	switch code {
 	case TransactionIInputFilterIsEnabled:
-		_result, _err := s.Impl.IsEnabled(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -347,7 +349,8 @@ func (s *InputFilterStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.NotifyKey(ctx, _arg_event)
+		var _err error
+		_err = s.Impl.NotifyKey(ctx, _arg_event)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -380,7 +383,8 @@ func (s *InputFilterStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.NotifyInputDevicesChanged(ctx, _arg_deviceInfos)
+		var _err error
+		_err = s.Impl.NotifyInputDevicesChanged(ctx, _arg_deviceInfos)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -401,7 +405,8 @@ func (s *InputFilterStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.NotifyConfigurationChanged(ctx, _arg_config)
+		var _err error
+		_err = s.Impl.NotifyConfigurationChanged(ctx, _arg_config)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

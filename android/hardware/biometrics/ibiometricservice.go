@@ -1495,7 +1495,8 @@ func (s *BiometricServiceStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CreateTestSession(ctx, _arg_sensorId, _arg_callback)
+		var _result ITestSession
+		_result, _err = s.Impl.CreateTestSession(ctx, _arg_sensorId, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1522,7 +1523,9 @@ func (s *BiometricServiceStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetSensorProperties(ctx)
+		var _result []SensorPropertiesInternal
+		var _err error
+		_result, _err = s.Impl.GetSensorProperties(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1582,7 +1585,8 @@ func (s *BiometricServiceStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.Authenticate(ctx, _arg_token, _arg_operationId, _arg_receiver, _arg_promptInfo)
+		var _result int64
+		_result, _err = s.Impl.Authenticate(ctx, _arg_token, _arg_operationId, _arg_receiver, _arg_promptInfo)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1653,7 +1657,8 @@ func (s *BiometricServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CanAuthenticate(ctx, _arg_authenticators)
+		var _result int32
+		_result, _err = s.Impl.CanAuthenticate(ctx, _arg_authenticators)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1670,7 +1675,8 @@ func (s *BiometricServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetLastAuthenticationTime(ctx, _arg_authenticators)
+		var _result int64
+		_result, _err = s.Impl.GetLastAuthenticationTime(ctx, _arg_authenticators)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1686,7 +1692,9 @@ func (s *BiometricServiceStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.HasEnrolledBiometrics(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.HasEnrolledBiometrics(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1749,7 +1757,8 @@ func (s *BiometricServiceStub) OnTransaction(
 				_arg_callback = NewBiometricEnabledOnKeyguardCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.RegisterEnabledOnKeyguardCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.RegisterEnabledOnKeyguardCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1828,7 +1837,9 @@ func (s *BiometricServiceStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAuthenticatorIds(ctx)
+		var _result []int64
+		var _err error
+		_result, _err = s.Impl.GetAuthenticatorIds(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1903,7 +1914,8 @@ func (s *BiometricServiceStub) OnTransaction(
 			}
 			_arg_hardwareAuthToken = _bytes
 		}
-		_err := s.Impl.ResetLockout(ctx, _arg_hardwareAuthToken)
+		var _err error
+		_err = s.Impl.ResetLockout(ctx, _arg_hardwareAuthToken)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1916,7 +1928,8 @@ func (s *BiometricServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetCurrentStrength(ctx, _arg_sensorId)
+		var _result int32
+		_result, _err = s.Impl.GetCurrentStrength(ctx, _arg_sensorId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1939,7 +1952,8 @@ func (s *BiometricServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetCurrentModality(ctx, _arg_authenticators)
+		var _result int32
+		_result, _err = s.Impl.GetCurrentModality(ctx, _arg_authenticators)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1953,7 +1967,8 @@ func (s *BiometricServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetSupportedModalities(ctx, _arg_authenticators)
+		var _result int32
+		_result, _err = s.Impl.GetSupportedModalities(ctx, _arg_authenticators)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

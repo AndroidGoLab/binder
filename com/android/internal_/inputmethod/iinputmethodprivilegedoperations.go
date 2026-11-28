@@ -1137,7 +1137,8 @@ func (s *InputMethodPrivilegedOperationsStub) OnTransaction(
 			}
 			_arg_startInputToken = _startInputTokenBinder
 		}
-		_err := s.Impl.ReportStartInputAsync(ctx, _arg_startInputToken)
+		var _err error
+		_err = s.Impl.ReportStartInputAsync(ctx, _arg_startInputToken)
 		return nil, _err
 	case TransactionIInputMethodPrivilegedOperationsCreateInputContentUriToken:
 		var _arg_contentUri net.Uri
@@ -1321,7 +1322,8 @@ func (s *InputMethodPrivilegedOperationsStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SwitchToPreviousInputMethod(ctx, _arg_future)
+		var _err error
+		_err = s.Impl.SwitchToPreviousInputMethod(ctx, _arg_future)
 		return nil, _err
 	case TransactionIInputMethodPrivilegedOperationsSwitchToNextInputMethod:
 		_arg_onlyCurrentIme, _err := _data.ReadBool()
@@ -1355,10 +1357,12 @@ func (s *InputMethodPrivilegedOperationsStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ShouldOfferSwitchingToNextInputMethod(ctx, _arg_future)
+		var _err error
+		_err = s.Impl.ShouldOfferSwitchingToNextInputMethod(ctx, _arg_future)
 		return nil, _err
 	case TransactionIInputMethodPrivilegedOperationsNotifyUserActionAsync:
-		_err := s.Impl.NotifyUserActionAsync(ctx)
+		var _err error
+		_err = s.Impl.NotifyUserActionAsync(ctx)
 		return nil, _err
 	case TransactionIInputMethodPrivilegedOperationsApplyImeVisibilityAsync:
 		var _arg_showOrHideInputToken binder.IBinder

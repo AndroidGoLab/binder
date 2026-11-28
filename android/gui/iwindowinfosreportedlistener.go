@@ -92,7 +92,8 @@ func (s *WindowInfosReportedListenerStub) OnTransaction(
 
 	switch code {
 	case TransactionIWindowInfosReportedListenerOnWindowInfosReported:
-		_err := s.Impl.OnWindowInfosReported(ctx)
+		var _err error
+		_err = s.Impl.OnWindowInfosReported(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

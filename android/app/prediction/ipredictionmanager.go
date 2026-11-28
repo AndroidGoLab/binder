@@ -875,7 +875,8 @@ func (s *PredictionManagerStub) OnTransaction(
 			}
 			_arg_token = _tokenBinder
 		}
-		_err := s.Impl.CreatePredictionSession(ctx, _arg_context_, _arg_sessionId, _arg_token)
+		var _err error
+		_err = s.Impl.CreatePredictionSession(ctx, _arg_context_, _arg_sessionId, _arg_token)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -920,7 +921,8 @@ func (s *PredictionManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.NotifyAppTargetEvent(ctx, _arg_sessionId, _arg_event)
+		var _err error
+		_err = s.Impl.NotifyAppTargetEvent(ctx, _arg_sessionId, _arg_event)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1000,7 +1002,8 @@ func (s *PredictionManagerStub) OnTransaction(
 				_arg_callback = NewPredictionCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.SortAppTargets(ctx, _arg_sessionId, _arg_targets, _arg_callback)
+		var _err error
+		_err = s.Impl.SortAppTargets(ctx, _arg_sessionId, _arg_targets, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1043,7 +1046,8 @@ func (s *PredictionManagerStub) OnTransaction(
 				_arg_callback = NewPredictionCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.RegisterPredictionUpdates(ctx, _arg_sessionId, _arg_callback)
+		var _err error
+		_err = s.Impl.RegisterPredictionUpdates(ctx, _arg_sessionId, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1086,7 +1090,8 @@ func (s *PredictionManagerStub) OnTransaction(
 				_arg_callback = NewPredictionCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.UnregisterPredictionUpdates(ctx, _arg_sessionId, _arg_callback)
+		var _err error
+		_err = s.Impl.UnregisterPredictionUpdates(ctx, _arg_sessionId, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1119,7 +1124,8 @@ func (s *PredictionManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.RequestPredictionUpdate(ctx, _arg_sessionId)
+		var _err error
+		_err = s.Impl.RequestPredictionUpdate(ctx, _arg_sessionId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1140,7 +1146,8 @@ func (s *PredictionManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnDestroyPredictionSession(ctx, _arg_sessionId)
+		var _err error
+		_err = s.Impl.OnDestroyPredictionSession(ctx, _arg_sessionId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1171,7 +1178,8 @@ func (s *PredictionManagerStub) OnTransaction(
 				_arg_callback = os.NewRemoteCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.RequestServiceFeatures(ctx, _arg_sessionId, _arg_callback)
+		var _err error
+		_err = s.Impl.RequestServiceFeatures(ctx, _arg_sessionId, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

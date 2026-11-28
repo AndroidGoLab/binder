@@ -143,7 +143,8 @@ func (s *WindowlessStartingSurfaceCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnSurfaceAdded(ctx, _arg_addedSurface)
+		var _err error
+		_err = s.Impl.OnSurfaceAdded(ctx, _arg_addedSurface)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

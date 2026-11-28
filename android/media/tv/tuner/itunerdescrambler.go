@@ -447,7 +447,8 @@ func (s *TunerDescramblerStub) OnTransaction(
 				_arg_tunerDemux = NewTunerDemuxProxy(_tunerDemuxBinder)
 			}
 		}
-		_err := s.Impl.SetDemuxSource(ctx, _arg_tunerDemux)
+		var _err error
+		_err = s.Impl.SetDemuxSource(ctx, _arg_tunerDemux)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -476,7 +477,8 @@ func (s *TunerDescramblerStub) OnTransaction(
 			}
 			_arg_keyToken = _bytes
 		}
-		_err := s.Impl.SetKeyToken(ctx, _arg_keyToken)
+		var _err error
+		_err = s.Impl.SetKeyToken(ctx, _arg_keyToken)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -507,7 +509,8 @@ func (s *TunerDescramblerStub) OnTransaction(
 				_arg_optionalSourceFilter = NewTunerFilterProxy(_optionalSourceFilterBinder)
 			}
 		}
-		_err := s.Impl.AddPid(ctx, _arg_pid, _arg_optionalSourceFilter)
+		var _err error
+		_err = s.Impl.AddPid(ctx, _arg_pid, _arg_optionalSourceFilter)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -550,7 +553,8 @@ func (s *TunerDescramblerStub) OnTransaction(
 				_arg_optionalSourceFilter = NewTunerFilterProxy(_optionalSourceFilterBinder)
 			}
 		}
-		_err := s.Impl.RemovePid(ctx, _arg_pid, _arg_optionalSourceFilter)
+		var _err error
+		_err = s.Impl.RemovePid(ctx, _arg_pid, _arg_optionalSourceFilter)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -571,7 +575,8 @@ func (s *TunerDescramblerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionITunerDescramblerClose:
-		_err := s.Impl.Close(ctx)
+		var _err error
+		_err = s.Impl.Close(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

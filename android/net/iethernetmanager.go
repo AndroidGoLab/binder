@@ -1102,7 +1102,9 @@ func (s *EthernetManagerStub) OnTransaction(
 
 	switch code {
 	case TransactionIEthernetManagerGetAvailableInterfaces:
-		_result, _err := s.Impl.GetAvailableInterfaces(ctx)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.GetAvailableInterfaces(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1123,7 +1125,8 @@ func (s *EthernetManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetConfiguration(ctx, _arg_iface)
+		var _result *IpConfiguration
+		_result, _err = s.Impl.GetConfiguration(ctx, _arg_iface)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1163,7 +1166,8 @@ func (s *EthernetManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsAvailable(ctx, _arg_iface)
+		var _result bool
+		_result, _err = s.Impl.IsAvailable(ctx, _arg_iface)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1183,7 +1187,8 @@ func (s *EthernetManagerStub) OnTransaction(
 				_arg_listener = NewEthernetServiceListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.AddListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.AddListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1214,7 +1219,8 @@ func (s *EthernetManagerStub) OnTransaction(
 				_arg_listener = NewEthernetServiceListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.RemoveListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.RemoveListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1258,7 +1264,8 @@ func (s *EthernetManagerStub) OnTransaction(
 				_arg_callback = NewTetheredInterfaceCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.RequestTetheredInterface(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.RequestTetheredInterface(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1289,7 +1296,8 @@ func (s *EthernetManagerStub) OnTransaction(
 				_arg_callback = NewTetheredInterfaceCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.ReleaseTetheredInterface(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.ReleaseTetheredInterface(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1438,7 +1446,9 @@ func (s *EthernetManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIEthernetManagerGetInterfaceList:
-		_result, _err := s.Impl.GetInterfaceList(ctx)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.GetInterfaceList(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

@@ -726,7 +726,9 @@ func (s *ImsRcsFeatureStub) OnTransaction(
 
 	switch code {
 	case TransactionIImsRcsFeatureQueryCapabilityStatus:
-		_result, _err := s.Impl.QueryCapabilityStatus(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.QueryCapabilityStatus(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -736,7 +738,9 @@ func (s *ImsRcsFeatureStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIImsRcsFeatureGetFeatureState:
-		_result, _err := s.Impl.GetFeatureState(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetFeatureState(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -756,7 +760,8 @@ func (s *ImsRcsFeatureStub) OnTransaction(
 				_arg_c = NewImsCapabilityCallbackProxy(_cBinder)
 			}
 		}
-		_err := s.Impl.AddCapabilityCallback(ctx, _arg_c)
+		var _err error
+		_err = s.Impl.AddCapabilityCallback(ctx, _arg_c)
 		return nil, _err
 	case TransactionIImsRcsFeatureRemoveCapabilityCallback:
 		var _arg_c IImsCapabilityCallback
@@ -769,7 +774,8 @@ func (s *ImsRcsFeatureStub) OnTransaction(
 				_arg_c = NewImsCapabilityCallbackProxy(_cBinder)
 			}
 		}
-		_err := s.Impl.RemoveCapabilityCallback(ctx, _arg_c)
+		var _err error
+		_err = s.Impl.RemoveCapabilityCallback(ctx, _arg_c)
 		return nil, _err
 	case TransactionIImsRcsFeatureChangeCapabilitiesConfiguration:
 		var _arg_r feature.CapabilityChangeRequest
@@ -794,7 +800,8 @@ func (s *ImsRcsFeatureStub) OnTransaction(
 				_arg_c = NewImsCapabilityCallbackProxy(_cBinder)
 			}
 		}
-		_err := s.Impl.ChangeCapabilitiesConfiguration(ctx, _arg_r, _arg_c)
+		var _err error
+		_err = s.Impl.ChangeCapabilitiesConfiguration(ctx, _arg_r, _arg_c)
 		return nil, _err
 	case TransactionIImsRcsFeatureQueryCapabilityConfiguration:
 		_arg_capability, _err := _data.ReadInt32()
@@ -828,7 +835,8 @@ func (s *ImsRcsFeatureStub) OnTransaction(
 				_arg_listener = NewCapabilityExchangeEventListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.SetCapabilityExchangeEventListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.SetCapabilityExchangeEventListener(ctx, _arg_listener)
 		return nil, _err
 	case TransactionIImsRcsFeaturePublishCapabilities:
 		_arg_pidfXml, _err := _data.ReadString16()
@@ -882,7 +890,8 @@ func (s *ImsRcsFeatureStub) OnTransaction(
 				_arg_cb = NewSubscribeResponseCallbackProxy(_cbBinder)
 			}
 		}
-		_err := s.Impl.SubscribeForCapabilities(ctx, _arg_uris, _arg_cb)
+		var _err error
+		_err = s.Impl.SubscribeForCapabilities(ctx, _arg_uris, _arg_cb)
 		return nil, _err
 	case TransactionIImsRcsFeatureSendOptionsCapabilityRequest:
 		var _arg_contactUri types.Uri
@@ -926,7 +935,8 @@ func (s *ImsRcsFeatureStub) OnTransaction(
 				_arg_cb = NewOptionsResponseCallbackProxy(_cbBinder)
 			}
 		}
-		_err := s.Impl.SendOptionsCapabilityRequest(ctx, _arg_contactUri, _arg_myCapabilities, _arg_cb)
+		var _err error
+		_err = s.Impl.SendOptionsCapabilityRequest(ctx, _arg_contactUri, _arg_myCapabilities, _arg_cb)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

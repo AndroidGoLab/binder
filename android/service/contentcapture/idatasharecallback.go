@@ -163,10 +163,12 @@ func (s *DataShareCallbackStub) OnTransaction(
 				_arg_adapter = NewDataShareReadAdapterProxy(_adapterBinder)
 			}
 		}
-		_err := s.Impl.Accept(ctx, _arg_adapter)
+		var _err error
+		_err = s.Impl.Accept(ctx, _arg_adapter)
 		return nil, _err
 	case TransactionIDataShareCallbackReject:
-		_err := s.Impl.Reject(ctx)
+		var _err error
+		_err = s.Impl.Reject(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

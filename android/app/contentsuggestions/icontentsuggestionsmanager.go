@@ -729,7 +729,8 @@ func (s *ContentSuggestionsManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ProvideContextBitmap(ctx, _arg_bitmap, _arg_imageContextRequestExtras)
+		var _err error
+		_err = s.Impl.ProvideContextBitmap(ctx, _arg_bitmap, _arg_imageContextRequestExtras)
 		return nil, _err
 	case TransactionIContentSuggestionsManagerSuggestContentSelections:
 		if _, _err := _data.ReadInt32(); _err != nil {
@@ -757,7 +758,8 @@ func (s *ContentSuggestionsManagerStub) OnTransaction(
 				_arg_callback = NewSelectionsCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.SuggestContentSelections(ctx, _arg_request, _arg_callback)
+		var _err error
+		_err = s.Impl.SuggestContentSelections(ctx, _arg_request, _arg_callback)
 		return nil, _err
 	case TransactionIContentSuggestionsManagerClassifyContentSelections:
 		if _, _err := _data.ReadInt32(); _err != nil {
@@ -785,7 +787,8 @@ func (s *ContentSuggestionsManagerStub) OnTransaction(
 				_arg_callback = NewClassificationsCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.ClassifyContentSelections(ctx, _arg_request, _arg_callback)
+		var _err error
+		_err = s.Impl.ClassifyContentSelections(ctx, _arg_request, _arg_callback)
 		return nil, _err
 	case TransactionIContentSuggestionsManagerNotifyInteraction:
 		if _, _err := _data.ReadInt32(); _err != nil {
@@ -823,13 +826,15 @@ func (s *ContentSuggestionsManagerStub) OnTransaction(
 				_arg_receiver = internalOs.NewResultReceiverProxy(_receiverBinder)
 			}
 		}
-		_err := s.Impl.IsEnabled(ctx, _arg_receiver)
+		var _err error
+		_err = s.Impl.IsEnabled(ctx, _arg_receiver)
 		return nil, _err
 	case TransactionIContentSuggestionsManagerResetTemporaryService:
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.ResetTemporaryService(ctx)
+		var _err error
+		_err = s.Impl.ResetTemporaryService(ctx)
 		return nil, _err
 	case TransactionIContentSuggestionsManagerSetTemporaryService:
 		if _, _err := _data.ReadInt32(); _err != nil {

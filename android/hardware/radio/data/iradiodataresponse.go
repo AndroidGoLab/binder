@@ -1023,7 +1023,8 @@ func (s *RadioDataResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.CancelHandoverResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.CancelHandoverResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioDataResponseDeactivateDataCallResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -1038,7 +1039,8 @@ func (s *RadioDataResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.DeactivateDataCallResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.DeactivateDataCallResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioDataResponseGetDataCallListResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -1077,7 +1079,8 @@ func (s *RadioDataResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.GetDataCallListResponse(ctx, _arg_info, _arg_dcResponse)
+		var _err error
+		_err = s.Impl.GetDataCallListResponse(ctx, _arg_info, _arg_dcResponse)
 		return nil, _err
 	case TransactionIRadioDataResponseGetSlicingConfigResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -1104,7 +1107,8 @@ func (s *RadioDataResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.GetSlicingConfigResponse(ctx, _arg_info, _arg_slicingConfig)
+		var _err error
+		_err = s.Impl.GetSlicingConfigResponse(ctx, _arg_info, _arg_slicingConfig)
 		return nil, _err
 	case TransactionIRadioDataResponseReleasePduSessionIdResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -1119,7 +1123,8 @@ func (s *RadioDataResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ReleasePduSessionIdResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.ReleasePduSessionIdResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioDataResponseSetDataAllowedResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -1134,7 +1139,8 @@ func (s *RadioDataResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetDataAllowedResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.SetDataAllowedResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioDataResponseSetDataProfileResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -1149,7 +1155,8 @@ func (s *RadioDataResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetDataProfileResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.SetDataProfileResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioDataResponseSetDataThrottlingResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -1164,7 +1171,8 @@ func (s *RadioDataResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetDataThrottlingResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.SetDataThrottlingResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioDataResponseSetInitialAttachApnResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -1179,7 +1187,8 @@ func (s *RadioDataResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetInitialAttachApnResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.SetInitialAttachApnResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioDataResponseSetupDataCallResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -1206,7 +1215,8 @@ func (s *RadioDataResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetupDataCallResponse(ctx, _arg_info, _arg_dcResponse)
+		var _err error
+		_err = s.Impl.SetupDataCallResponse(ctx, _arg_info, _arg_dcResponse)
 		return nil, _err
 	case TransactionIRadioDataResponseStartHandoverResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -1221,7 +1231,8 @@ func (s *RadioDataResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.StartHandoverResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.StartHandoverResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioDataResponseStartKeepaliveResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -1248,7 +1259,8 @@ func (s *RadioDataResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.StartKeepaliveResponse(ctx, _arg_info, _arg_status)
+		var _err error
+		_err = s.Impl.StartKeepaliveResponse(ctx, _arg_info, _arg_status)
 		return nil, _err
 	case TransactionIRadioDataResponseStopKeepaliveResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -1263,7 +1275,8 @@ func (s *RadioDataResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.StopKeepaliveResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.StopKeepaliveResponse(ctx, _arg_info)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

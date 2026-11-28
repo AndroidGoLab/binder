@@ -1756,7 +1756,8 @@ func (s *TvInteractiveAppSessionCallbackStub) OnTransaction(
 				_arg_session = NewTvInteractiveAppSessionProxy(_sessionBinder)
 			}
 		}
-		_err := s.Impl.OnSessionCreated(ctx, _arg_session)
+		var _err error
+		_err = s.Impl.OnSessionCreated(ctx, _arg_session)
 		return nil, _err
 	case TransactionITvInteractiveAppSessionCallbackOnLayoutSurface:
 		_arg_left, _err := _data.ReadInt32()
@@ -1790,7 +1791,8 @@ func (s *TvInteractiveAppSessionCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnBroadcastInfoRequest(ctx, _arg_request)
+		var _err error
+		_err = s.Impl.OnBroadcastInfoRequest(ctx, _arg_request)
 		return nil, _err
 	case TransactionITvInteractiveAppSessionCallbackOnRemoveBroadcastInfo:
 		_arg_id, _err := _data.ReadInt32()
@@ -1849,7 +1851,8 @@ func (s *TvInteractiveAppSessionCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnAdBufferReady(ctx, _arg_buffer)
+		var _err error
+		_err = s.Impl.OnAdBufferReady(ctx, _arg_buffer)
 		return nil, _err
 	case TransactionITvInteractiveAppSessionCallbackOnCommandRequest:
 		_arg_cmdType, _err := _data.ReadString16()
@@ -1902,34 +1905,44 @@ func (s *TvInteractiveAppSessionCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnSetVideoBounds(ctx, _arg_rect)
+		var _err error
+		_err = s.Impl.OnSetVideoBounds(ctx, _arg_rect)
 		return nil, _err
 	case TransactionITvInteractiveAppSessionCallbackOnRequestCurrentVideoBounds:
-		_err := s.Impl.OnRequestCurrentVideoBounds(ctx)
+		var _err error
+		_err = s.Impl.OnRequestCurrentVideoBounds(ctx)
 		return nil, _err
 	case TransactionITvInteractiveAppSessionCallbackOnRequestCurrentChannelUri:
-		_err := s.Impl.OnRequestCurrentChannelUri(ctx)
+		var _err error
+		_err = s.Impl.OnRequestCurrentChannelUri(ctx)
 		return nil, _err
 	case TransactionITvInteractiveAppSessionCallbackOnRequestCurrentChannelLcn:
-		_err := s.Impl.OnRequestCurrentChannelLcn(ctx)
+		var _err error
+		_err = s.Impl.OnRequestCurrentChannelLcn(ctx)
 		return nil, _err
 	case TransactionITvInteractiveAppSessionCallbackOnRequestStreamVolume:
-		_err := s.Impl.OnRequestStreamVolume(ctx)
+		var _err error
+		_err = s.Impl.OnRequestStreamVolume(ctx)
 		return nil, _err
 	case TransactionITvInteractiveAppSessionCallbackOnRequestTrackInfoList:
-		_err := s.Impl.OnRequestTrackInfoList(ctx)
+		var _err error
+		_err = s.Impl.OnRequestTrackInfoList(ctx)
 		return nil, _err
 	case TransactionITvInteractiveAppSessionCallbackOnRequestCurrentTvInputId:
-		_err := s.Impl.OnRequestCurrentTvInputId(ctx)
+		var _err error
+		_err = s.Impl.OnRequestCurrentTvInputId(ctx)
 		return nil, _err
 	case TransactionITvInteractiveAppSessionCallbackOnRequestTimeShiftMode:
-		_err := s.Impl.OnRequestTimeShiftMode(ctx)
+		var _err error
+		_err = s.Impl.OnRequestTimeShiftMode(ctx)
 		return nil, _err
 	case TransactionITvInteractiveAppSessionCallbackOnRequestAvailableSpeeds:
-		_err := s.Impl.OnRequestAvailableSpeeds(ctx)
+		var _err error
+		_err = s.Impl.OnRequestAvailableSpeeds(ctx)
 		return nil, _err
 	case TransactionITvInteractiveAppSessionCallbackOnRequestSelectedTrackInfo:
-		_err := s.Impl.OnRequestSelectedTrackInfo(ctx)
+		var _err error
+		_err = s.Impl.OnRequestSelectedTrackInfo(ctx)
 		return nil, _err
 	case TransactionITvInteractiveAppSessionCallbackOnRequestStartRecording:
 		_arg_requestId, _err := _data.ReadString16()
@@ -2158,7 +2171,8 @@ func (s *TvInteractiveAppSessionCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnAdRequest(ctx, _arg_request)
+		var _err error
+		_err = s.Impl.OnAdRequest(ctx, _arg_request)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

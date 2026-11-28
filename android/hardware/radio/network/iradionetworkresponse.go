@@ -3074,7 +3074,8 @@ func (s *RadioNetworkResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.GetAvailableBandModesResponse(ctx, _arg_info, _arg_bandModes)
+		var _err error
+		_err = s.Impl.GetAvailableBandModesResponse(ctx, _arg_info, _arg_bandModes)
 		return nil, _err
 	case TransactionIRadioNetworkResponseGetAvailableNetworksResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -3113,7 +3114,8 @@ func (s *RadioNetworkResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.GetAvailableNetworksResponse(ctx, _arg_info, _arg_networkInfos)
+		var _err error
+		_err = s.Impl.GetAvailableNetworksResponse(ctx, _arg_info, _arg_networkInfos)
 		return nil, _err
 	case TransactionIRadioNetworkResponseGetBarringInfoResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -3164,7 +3166,8 @@ func (s *RadioNetworkResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.GetBarringInfoResponse(ctx, _arg_info, _arg_cellIdentity, _arg_barringInfos)
+		var _err error
+		_err = s.Impl.GetBarringInfoResponse(ctx, _arg_info, _arg_cellIdentity, _arg_barringInfos)
 		return nil, _err
 	case TransactionIRadioNetworkResponseGetCdmaRoamingPreferenceResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -3223,7 +3226,8 @@ func (s *RadioNetworkResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.GetCellInfoListResponse(ctx, _arg_info, _arg_cellInfo)
+		var _err error
+		_err = s.Impl.GetCellInfoListResponse(ctx, _arg_info, _arg_cellInfo)
 		return nil, _err
 	case TransactionIRadioNetworkResponseGetDataRegistrationStateResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -3250,7 +3254,8 @@ func (s *RadioNetworkResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.GetDataRegistrationStateResponse(ctx, _arg_info, _arg_dataRegResponse)
+		var _err error
+		_err = s.Impl.GetDataRegistrationStateResponse(ctx, _arg_info, _arg_dataRegResponse)
 		return nil, _err
 	case TransactionIRadioNetworkResponseGetImsRegistrationStateResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -3347,7 +3352,8 @@ func (s *RadioNetworkResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.GetSignalStrengthResponse(ctx, _arg_info, _arg_signalStrength)
+		var _err error
+		_err = s.Impl.GetSignalStrengthResponse(ctx, _arg_info, _arg_signalStrength)
 		return nil, _err
 	case TransactionIRadioNetworkResponseGetSystemSelectionChannelsResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -3386,7 +3392,8 @@ func (s *RadioNetworkResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.GetSystemSelectionChannelsResponse(ctx, _arg_info, _arg_specifiers)
+		var _err error
+		_err = s.Impl.GetSystemSelectionChannelsResponse(ctx, _arg_info, _arg_specifiers)
 		return nil, _err
 	case TransactionIRadioNetworkResponseGetVoiceRadioTechnologyResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -3433,7 +3440,8 @@ func (s *RadioNetworkResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.GetVoiceRegistrationStateResponse(ctx, _arg_info, _arg_voiceRegResponse)
+		var _err error
+		_err = s.Impl.GetVoiceRegistrationStateResponse(ctx, _arg_info, _arg_voiceRegResponse)
 		return nil, _err
 	case TransactionIRadioNetworkResponseIsNrDualConnectivityEnabledResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -3467,7 +3475,8 @@ func (s *RadioNetworkResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetAllowedNetworkTypesBitmapResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.SetAllowedNetworkTypesBitmapResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioNetworkResponseSetBandModeResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -3482,7 +3491,8 @@ func (s *RadioNetworkResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetBandModeResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.SetBandModeResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioNetworkResponseSetBarringPasswordResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -3497,7 +3507,8 @@ func (s *RadioNetworkResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetBarringPasswordResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.SetBarringPasswordResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioNetworkResponseSetCdmaRoamingPreferenceResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -3512,7 +3523,8 @@ func (s *RadioNetworkResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetCdmaRoamingPreferenceResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.SetCdmaRoamingPreferenceResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioNetworkResponseSetCellInfoListRateResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -3527,7 +3539,8 @@ func (s *RadioNetworkResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetCellInfoListRateResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.SetCellInfoListRateResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioNetworkResponseSetIndicationFilterResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -3542,7 +3555,8 @@ func (s *RadioNetworkResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetIndicationFilterResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.SetIndicationFilterResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioNetworkResponseSetLinkCapacityReportingCriteriaResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -3557,7 +3571,8 @@ func (s *RadioNetworkResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetLinkCapacityReportingCriteriaResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.SetLinkCapacityReportingCriteriaResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioNetworkResponseSetLocationUpdatesResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -3572,7 +3587,8 @@ func (s *RadioNetworkResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetLocationUpdatesResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.SetLocationUpdatesResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioNetworkResponseSetNetworkSelectionModeAutomaticResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -3587,7 +3603,8 @@ func (s *RadioNetworkResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetNetworkSelectionModeAutomaticResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.SetNetworkSelectionModeAutomaticResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioNetworkResponseSetNetworkSelectionModeManualResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -3602,7 +3619,8 @@ func (s *RadioNetworkResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetNetworkSelectionModeManualResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.SetNetworkSelectionModeManualResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioNetworkResponseSetNrDualConnectivityStateResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -3617,7 +3635,8 @@ func (s *RadioNetworkResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetNrDualConnectivityStateResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.SetNrDualConnectivityStateResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioNetworkResponseSetSignalStrengthReportingCriteriaResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -3632,7 +3651,8 @@ func (s *RadioNetworkResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetSignalStrengthReportingCriteriaResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.SetSignalStrengthReportingCriteriaResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioNetworkResponseSetSuppServiceNotificationsResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -3647,7 +3667,8 @@ func (s *RadioNetworkResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetSuppServiceNotificationsResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.SetSuppServiceNotificationsResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioNetworkResponseSetSystemSelectionChannelsResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -3662,7 +3683,8 @@ func (s *RadioNetworkResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetSystemSelectionChannelsResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.SetSystemSelectionChannelsResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioNetworkResponseStartNetworkScanResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -3677,7 +3699,8 @@ func (s *RadioNetworkResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.StartNetworkScanResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.StartNetworkScanResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioNetworkResponseStopNetworkScanResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -3692,7 +3715,8 @@ func (s *RadioNetworkResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.StopNetworkScanResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.StopNetworkScanResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioNetworkResponseSupplyNetworkDepersonalizationResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -3726,7 +3750,8 @@ func (s *RadioNetworkResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetUsageSettingResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.SetUsageSettingResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioNetworkResponseGetUsageSettingResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -3773,7 +3798,8 @@ func (s *RadioNetworkResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetEmergencyModeResponse(ctx, _arg_info, _arg_regState)
+		var _err error
+		_err = s.Impl.SetEmergencyModeResponse(ctx, _arg_info, _arg_regState)
 		return nil, _err
 	case TransactionIRadioNetworkResponseTriggerEmergencyNetworkScanResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -3788,7 +3814,8 @@ func (s *RadioNetworkResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.TriggerEmergencyNetworkScanResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.TriggerEmergencyNetworkScanResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioNetworkResponseExitEmergencyModeResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -3803,7 +3830,8 @@ func (s *RadioNetworkResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ExitEmergencyModeResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.ExitEmergencyModeResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioNetworkResponseCancelEmergencyNetworkScanResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -3818,7 +3846,8 @@ func (s *RadioNetworkResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.CancelEmergencyNetworkScanResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.CancelEmergencyNetworkScanResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioNetworkResponseSetNullCipherAndIntegrityEnabledResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -3833,7 +3862,8 @@ func (s *RadioNetworkResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetNullCipherAndIntegrityEnabledResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.SetNullCipherAndIntegrityEnabledResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioNetworkResponseIsNullCipherAndIntegrityEnabledResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -3886,7 +3916,8 @@ func (s *RadioNetworkResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetN1ModeEnabledResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.SetN1ModeEnabledResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioNetworkResponseIsCellularIdentifierTransparencyEnabledResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -3920,7 +3951,8 @@ func (s *RadioNetworkResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetCellularIdentifierTransparencyEnabledResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.SetCellularIdentifierTransparencyEnabledResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioNetworkResponseSetSecurityAlgorithmsUpdatedEnabledResponse:
 		var _arg_info radio.RadioResponseInfo
@@ -3935,7 +3967,8 @@ func (s *RadioNetworkResponseStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetSecurityAlgorithmsUpdatedEnabledResponse(ctx, _arg_info)
+		var _err error
+		_err = s.Impl.SetSecurityAlgorithmsUpdatedEnabledResponse(ctx, _arg_info)
 		return nil, _err
 	case TransactionIRadioNetworkResponseIsSecurityAlgorithmsUpdatedEnabledResponse:
 		var _arg_info radio.RadioResponseInfo

@@ -924,7 +924,9 @@ func (s *ThermalStub) OnTransaction(
 
 	switch code {
 	case TransactionIThermalGetCoolingDevices:
-		_result, _err := s.Impl.GetCoolingDevices(ctx)
+		var _result []CoolingDevice
+		var _err error
+		_result, _err = s.Impl.GetCoolingDevices(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -947,7 +949,8 @@ func (s *ThermalStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_type_ := CoolingType(_raw_type_)
-		_result, _err := s.Impl.GetCoolingDevicesWithType(ctx, _arg_type_)
+		var _result []CoolingDevice
+		_result, _err = s.Impl.GetCoolingDevicesWithType(ctx, _arg_type_)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -965,7 +968,9 @@ func (s *ThermalStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIThermalGetTemperatures:
-		_result, _err := s.Impl.GetTemperatures(ctx)
+		var _result []Temperature
+		var _err error
+		_result, _err = s.Impl.GetTemperatures(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -988,7 +993,8 @@ func (s *ThermalStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_type_ := TemperatureType(_raw_type_)
-		_result, _err := s.Impl.GetTemperaturesWithType(ctx, _arg_type_)
+		var _result []Temperature
+		_result, _err = s.Impl.GetTemperaturesWithType(ctx, _arg_type_)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1006,7 +1012,9 @@ func (s *ThermalStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIThermalGetTemperatureThresholds:
-		_result, _err := s.Impl.GetTemperatureThresholds(ctx)
+		var _result []TemperatureThreshold
+		var _err error
+		_result, _err = s.Impl.GetTemperatureThresholds(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1029,7 +1037,8 @@ func (s *ThermalStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_type_ := TemperatureType(_raw_type_)
-		_result, _err := s.Impl.GetTemperatureThresholdsWithType(ctx, _arg_type_)
+		var _result []TemperatureThreshold
+		_result, _err = s.Impl.GetTemperatureThresholdsWithType(ctx, _arg_type_)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1057,7 +1066,8 @@ func (s *ThermalStub) OnTransaction(
 				_arg_callback = NewThermalChangedCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.RegisterThermalChangedCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.RegisterThermalChangedCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1124,7 +1134,8 @@ func (s *ThermalStub) OnTransaction(
 				_arg_callback = NewThermalChangedCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.UnregisterThermalChangedCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.UnregisterThermalChangedCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1191,7 +1202,8 @@ func (s *ThermalStub) OnTransaction(
 				_arg_callback = NewCoolingDeviceChangedCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.UnregisterCoolingDeviceChangedCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.UnregisterCoolingDeviceChangedCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

@@ -149,7 +149,8 @@ func (s *AlarmCompleteListenerStub) OnTransaction(
 			}
 			_arg_who = _whoBinder
 		}
-		_err := s.Impl.AlarmComplete(ctx, _arg_who)
+		var _err error
+		_err = s.Impl.AlarmComplete(ctx, _arg_who)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

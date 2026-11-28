@@ -243,7 +243,8 @@ func (s *PdfRendererStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.OpenDocument(ctx, _arg_source)
+		var _result int32
+		_result, _err = s.Impl.OpenDocument(ctx, _arg_source)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -284,7 +285,8 @@ func (s *PdfRendererStub) OnTransaction(
 		_err = s.Impl.RenderPage(ctx, _arg_pageIndex, _arg_bitmapWidth, _arg_bitmapHeight, _arg_attributes, _arg_destination)
 		return nil, _err
 	case TransactionIPdfRendererCloseDocument:
-		_err := s.Impl.CloseDocument(ctx)
+		var _err error
+		_err = s.Impl.CloseDocument(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

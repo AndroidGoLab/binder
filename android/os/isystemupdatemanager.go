@@ -195,7 +195,9 @@ func (s *SystemUpdateManagerStub) OnTransaction(
 
 	switch code {
 	case TransactionISystemUpdateManagerRetrieveSystemUpdateInfo:
-		_result, _err := s.Impl.RetrieveSystemUpdateInfo(ctx)
+		var _result Bundle
+		var _err error
+		_result, _err = s.Impl.RetrieveSystemUpdateInfo(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -232,7 +234,8 @@ func (s *SystemUpdateManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.UpdateSystemUpdateInfo(ctx, _arg_data)
+		var _err error
+		_err = s.Impl.UpdateSystemUpdateInfo(ctx, _arg_data)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

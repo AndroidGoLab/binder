@@ -921,7 +921,8 @@ func (s *AdbManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAdbManagerDenyDebugging:
-		_err := s.Impl.DenyDebugging(ctx)
+		var _err error
+		_err = s.Impl.DenyDebugging(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -930,7 +931,8 @@ func (s *AdbManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAdbManagerClearDebuggingKeys:
-		_err := s.Impl.ClearDebuggingKeys(ctx)
+		var _err error
+		_err = s.Impl.ClearDebuggingKeys(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -956,7 +958,8 @@ func (s *AdbManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAdbManagerDenyWirelessDebugging:
-		_err := s.Impl.DenyWirelessDebugging(ctx)
+		var _err error
+		_err = s.Impl.DenyWirelessDebugging(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -965,7 +968,9 @@ func (s *AdbManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAdbManagerGetPairedDevices:
-		_result, _err := s.Impl.GetPairedDevices(ctx)
+		var _result []FingerprintAndPairDevice
+		var _err error
+		_result, _err = s.Impl.GetPairedDevices(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -998,7 +1003,8 @@ func (s *AdbManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAdbManagerEnablePairingByPairingCode:
-		_err := s.Impl.EnablePairingByPairingCode(ctx)
+		var _err error
+		_err = s.Impl.EnablePairingByPairingCode(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1024,7 +1030,9 @@ func (s *AdbManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAdbManagerGetAdbWirelessPort:
-		_result, _err := s.Impl.GetAdbWirelessPort(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetAdbWirelessPort(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1034,7 +1042,8 @@ func (s *AdbManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAdbManagerDisablePairing:
-		_err := s.Impl.DisablePairing(ctx)
+		var _err error
+		_err = s.Impl.DisablePairing(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1043,7 +1052,9 @@ func (s *AdbManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAdbManagerIsAdbWifiSupported:
-		_result, _err := s.Impl.IsAdbWifiSupported(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsAdbWifiSupported(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1053,7 +1064,9 @@ func (s *AdbManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIAdbManagerIsAdbWifiQrSupported:
-		_result, _err := s.Impl.IsAdbWifiQrSupported(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsAdbWifiQrSupported(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1073,7 +1086,8 @@ func (s *AdbManagerStub) OnTransaction(
 				_arg_callback = NewAdbCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.RegisterCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.RegisterCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1104,7 +1118,8 @@ func (s *AdbManagerStub) OnTransaction(
 				_arg_callback = NewAdbCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.UnregisterCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.UnregisterCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

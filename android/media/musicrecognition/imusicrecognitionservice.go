@@ -239,7 +239,8 @@ func (s *MusicRecognitionServiceStub) OnTransaction(
 				_arg_callback = NewMusicRecognitionAttributionTagCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.GetAttributionTag(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.GetAttributionTag(ctx, _arg_callback)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

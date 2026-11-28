@@ -4211,7 +4211,8 @@ func (s *StorageManagerStub) OnTransaction(
 				_arg_listener = NewStorageEventListenerProxy(_listenerBinder)
 			}
 		}
-		_err := s.Impl.RegisterListener(ctx, _arg_listener)
+		var _err error
+		_err = s.Impl.RegisterListener(ctx, _arg_listener)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4242,7 +4243,8 @@ func (s *StorageManagerStub) OnTransaction(
 				_arg_observer = NewStorageShutdownObserverProxy(_observerBinder)
 			}
 		}
-		_err := s.Impl.Shutdown(ctx, _arg_observer)
+		var _err error
+		_err = s.Impl.Shutdown(ctx, _arg_observer)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -4365,7 +4367,8 @@ func (s *StorageManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsObbMounted(ctx, _arg_rawPath)
+		var _result bool
+		_result, _err = s.Impl.IsObbMounted(ctx, _arg_rawPath)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4379,7 +4382,8 @@ func (s *StorageManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetMountedObbPath(ctx, _arg_rawPath)
+		var _result string
+		_result, _err = s.Impl.GetMountedObbPath(ctx, _arg_rawPath)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4399,7 +4403,8 @@ func (s *StorageManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetVolumeList(ctx, _arg_flags)
+		var _result []StorageVolume
+		_result, _err = s.Impl.GetVolumeList(ctx, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4436,7 +4441,9 @@ func (s *StorageManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStorageManagerLastMaintenance:
-		_result, _err := s.Impl.LastMaintenance(ctx)
+		var _result int64
+		var _err error
+		_result, _err = s.Impl.LastMaintenance(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4446,7 +4453,8 @@ func (s *StorageManagerStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIStorageManagerRunMaintenance:
-		_err := s.Impl.RunMaintenance(ctx)
+		var _err error
+		_err = s.Impl.RunMaintenance(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4455,7 +4463,9 @@ func (s *StorageManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStorageManagerGetDisks:
-		_result, _err := s.Impl.GetDisks(ctx)
+		var _result []DiskInfo
+		var _err error
+		_result, _err = s.Impl.GetDisks(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4479,7 +4489,8 @@ func (s *StorageManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetVolumes(ctx, _arg_flags)
+		var _result []VolumeInfo
+		_result, _err = s.Impl.GetVolumes(ctx, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4503,7 +4514,8 @@ func (s *StorageManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetVolumeRecords(ctx, _arg_flags)
+		var _result []VolumeRecord
+		_result, _err = s.Impl.GetVolumeRecords(ctx, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4656,7 +4668,8 @@ func (s *StorageManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStorageManagerForgetAllVolumes:
-		_err := s.Impl.ForgetAllVolumes(ctx)
+		var _err error
+		_err = s.Impl.ForgetAllVolumes(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4665,7 +4678,9 @@ func (s *StorageManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStorageManagerGetPrimaryStorageUuid:
-		_result, _err := s.Impl.GetPrimaryStorageUuid(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetPrimaryStorageUuid(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4781,7 +4796,8 @@ func (s *StorageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.DestroyUserStorageKeys(ctx)
+		var _err error
+		_err = s.Impl.DestroyUserStorageKeys(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4801,7 +4817,8 @@ func (s *StorageManagerStub) OnTransaction(
 			}
 			_arg_secret = _bytes
 		}
-		_err := s.Impl.UnlockCeStorage(ctx, _arg_secret)
+		var _err error
+		_err = s.Impl.UnlockCeStorage(ctx, _arg_secret)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4813,7 +4830,8 @@ func (s *StorageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.LockCeStorage(ctx)
+		var _err error
+		_err = s.Impl.LockCeStorage(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4825,7 +4843,9 @@ func (s *StorageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsCeStorageUnlocked(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsCeStorageUnlocked(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4886,7 +4906,8 @@ func (s *StorageManagerStub) OnTransaction(
 			}
 			_arg_secret = _bytes
 		}
-		_err := s.Impl.SetCeStorageProtection(ctx, _arg_secret)
+		var _err error
+		_err = s.Impl.SetCeStorageProtection(ctx, _arg_secret)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4930,7 +4951,9 @@ func (s *StorageManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIStorageManagerMountProxyFileDescriptorBridge:
-		_result, _err := s.Impl.MountProxyFileDescriptorBridge(ctx)
+		var _result os.AppFuseMount
+		var _err error
+		_result, _err = s.Impl.MountProxyFileDescriptorBridge(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4955,7 +4978,8 @@ func (s *StorageManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.OpenProxyFileDescriptor(ctx, _arg_mountPointId, _arg_fileId, _arg_mode)
+		var _result int32
+		_result, _err = s.Impl.OpenProxyFileDescriptor(ctx, _arg_mountPointId, _arg_fileId, _arg_mode)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4973,7 +4997,8 @@ func (s *StorageManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetCacheQuotaBytes(ctx, _arg_volumeUuid, _arg_uid)
+		var _result int64
+		_result, _err = s.Impl.GetCacheQuotaBytes(ctx, _arg_volumeUuid, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -4991,7 +5016,8 @@ func (s *StorageManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetCacheSizeBytes(ctx, _arg_volumeUuid, _arg_uid)
+		var _result int64
+		_result, _err = s.Impl.GetCacheSizeBytes(ctx, _arg_volumeUuid, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5012,7 +5038,8 @@ func (s *StorageManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAllocatableBytes(ctx, _arg_volumeUuid, _arg_flags)
+		var _result int64
+		_result, _err = s.Impl.GetAllocatableBytes(ctx, _arg_volumeUuid, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5046,7 +5073,8 @@ func (s *StorageManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStorageManagerRunIdleMaintenance:
-		_err := s.Impl.RunIdleMaintenance(ctx)
+		var _err error
+		_err = s.Impl.RunIdleMaintenance(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5055,7 +5083,8 @@ func (s *StorageManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStorageManagerAbortIdleMaintenance:
-		_err := s.Impl.AbortIdleMaintenance(ctx)
+		var _err error
+		_err = s.Impl.AbortIdleMaintenance(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5064,7 +5093,8 @@ func (s *StorageManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStorageManagerCommitChanges:
-		_err := s.Impl.CommitChanges(ctx)
+		var _err error
+		_err = s.Impl.CommitChanges(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5073,7 +5103,9 @@ func (s *StorageManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStorageManagerSupportsCheckpoint:
-		_result, _err := s.Impl.SupportsCheckpoint(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.SupportsCheckpoint(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5096,7 +5128,9 @@ func (s *StorageManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStorageManagerNeedsCheckpoint:
-		_result, _err := s.Impl.NeedsCheckpoint(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.NeedsCheckpoint(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5164,7 +5198,8 @@ func (s *StorageManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetManageSpaceActivityIntent(ctx, _arg_packageName, _arg_requestCode)
+		var _result appTypes.PendingIntent
+		_result, _err = s.Impl.GetManageSpaceActivityIntent(ctx, _arg_packageName, _arg_requestCode)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -5247,7 +5282,8 @@ func (s *StorageManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetExternalStorageMountMode(ctx, _arg_uid, _arg_packageName)
+		var _result int32
+		_result, _err = s.Impl.GetExternalStorageMountMode(ctx, _arg_uid, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5273,7 +5309,8 @@ func (s *StorageManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsAppIoBlocked(ctx, _arg_volumeUuid, _arg_uid, _arg_tid, _arg_reason)
+		var _result bool
+		_result, _err = s.Impl.IsAppIoBlocked(ctx, _arg_volumeUuid, _arg_uid, _arg_tid, _arg_reason)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5296,7 +5333,9 @@ func (s *StorageManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIStorageManagerGetCloudMediaProvider:
-		_result, _err := s.Impl.GetCloudMediaProvider(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetCloudMediaProvider(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5306,7 +5345,9 @@ func (s *StorageManagerStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIStorageManagerGetInternalStorageBlockDeviceSize:
-		_result, _err := s.Impl.GetInternalStorageBlockDeviceSize(ctx)
+		var _result int64
+		var _err error
+		_result, _err = s.Impl.GetInternalStorageBlockDeviceSize(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -5316,7 +5357,9 @@ func (s *StorageManagerStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIStorageManagerGetInternalStorageRemainingLifetime:
-		_result, _err := s.Impl.GetInternalStorageRemainingLifetime(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetInternalStorageRemainingLifetime(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

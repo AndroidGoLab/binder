@@ -533,7 +533,8 @@ func (s *MediaCommunicationServiceStub) OnTransaction(
 				return nil, fmt.Errorf("android.media.Session2Token _arg_sessionToken: %w", parcel.ErrIncompleteCodec)
 			}
 		}
-		_err := s.Impl.NotifySession2Created(ctx, _arg_sessionToken)
+		var _err error
+		_err = s.Impl.NotifySession2Created(ctx, _arg_sessionToken)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -554,7 +555,8 @@ func (s *MediaCommunicationServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsTrusted(ctx, _arg_controllerPackageName, _arg_controllerPid, _arg_controllerUid)
+		var _result bool
+		_result, _err = s.Impl.IsTrusted(ctx, _arg_controllerPackageName, _arg_controllerPid, _arg_controllerUid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -567,7 +569,9 @@ func (s *MediaCommunicationServiceStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetSession2Tokens(ctx)
+		var _result MediaParceledListSlice
+		var _err error
+		_result, _err = s.Impl.GetSession2Tokens(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -654,7 +658,8 @@ func (s *MediaCommunicationServiceStub) OnTransaction(
 				_arg_callback = NewMediaCommunicationServiceCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.UnregisterCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.UnregisterCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

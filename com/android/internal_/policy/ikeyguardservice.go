@@ -1257,7 +1257,8 @@ func (s *KeyguardServiceStub) OnTransaction(
 				_arg_callback = NewKeyguardStateCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.AddStateMonitorCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.AddStateMonitorCallback(ctx, _arg_callback)
 		return nil, _err
 	case TransactionIKeyguardServiceVerifyUnlock:
 		var _arg_callback IKeyguardExitCallback
@@ -1270,7 +1271,8 @@ func (s *KeyguardServiceStub) OnTransaction(
 				_arg_callback = NewKeyguardExitCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.VerifyUnlock(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.VerifyUnlock(ctx, _arg_callback)
 		return nil, _err
 	case TransactionIKeyguardServiceDismiss:
 		var _arg_callback IKeyguardDismissCallback
@@ -1290,10 +1292,12 @@ func (s *KeyguardServiceStub) OnTransaction(
 		_err = s.Impl.Dismiss(ctx, _arg_callback, _arg_message)
 		return nil, _err
 	case TransactionIKeyguardServiceOnDreamingStarted:
-		_err := s.Impl.OnDreamingStarted(ctx)
+		var _err error
+		_err = s.Impl.OnDreamingStarted(ctx)
 		return nil, _err
 	case TransactionIKeyguardServiceOnDreamingStopped:
-		_err := s.Impl.OnDreamingStopped(ctx)
+		var _err error
+		_err = s.Impl.OnDreamingStopped(ctx)
 		return nil, _err
 	case TransactionIKeyguardServiceOnStartedGoingToSleep:
 		_arg_pmSleepReason, _err := _data.ReadInt32()
@@ -1325,7 +1329,8 @@ func (s *KeyguardServiceStub) OnTransaction(
 		_err = s.Impl.OnStartedWakingUp(ctx, _arg_pmWakeReason, _arg_cameraGestureTriggered)
 		return nil, _err
 	case TransactionIKeyguardServiceOnFinishedWakingUp:
-		_err := s.Impl.OnFinishedWakingUp(ctx)
+		var _err error
+		_err = s.Impl.OnFinishedWakingUp(ctx)
 		return nil, _err
 	case TransactionIKeyguardServiceOnScreenTurningOn:
 		var _arg_callback IKeyguardDrawnCallback
@@ -1338,16 +1343,20 @@ func (s *KeyguardServiceStub) OnTransaction(
 				_arg_callback = NewKeyguardDrawnCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.OnScreenTurningOn(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.OnScreenTurningOn(ctx, _arg_callback)
 		return nil, _err
 	case TransactionIKeyguardServiceOnScreenTurnedOn:
-		_err := s.Impl.OnScreenTurnedOn(ctx)
+		var _err error
+		_err = s.Impl.OnScreenTurnedOn(ctx)
 		return nil, _err
 	case TransactionIKeyguardServiceOnScreenTurningOff:
-		_err := s.Impl.OnScreenTurningOff(ctx)
+		var _err error
+		_err = s.Impl.OnScreenTurningOff(ctx)
 		return nil, _err
 	case TransactionIKeyguardServiceOnScreenTurnedOff:
-		_err := s.Impl.OnScreenTurnedOff(ctx)
+		var _err error
+		_err = s.Impl.OnScreenTurnedOff(ctx)
 		return nil, _err
 	case TransactionIKeyguardServiceSetKeyguardEnabled:
 		_arg_enabled, _err := _data.ReadBool()
@@ -1357,7 +1366,8 @@ func (s *KeyguardServiceStub) OnTransaction(
 		_err = s.Impl.SetKeyguardEnabled(ctx, _arg_enabled)
 		return nil, _err
 	case TransactionIKeyguardServiceOnSystemReady:
-		_err := s.Impl.OnSystemReady(ctx)
+		var _err error
+		_err = s.Impl.OnSystemReady(ctx)
 		return nil, _err
 	case TransactionIKeyguardServiceDoKeyguardTimeout:
 		var _arg_options types.Bundle
@@ -1372,7 +1382,8 @@ func (s *KeyguardServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.DoKeyguardTimeout(ctx, _arg_options)
+		var _err error
+		_err = s.Impl.DoKeyguardTimeout(ctx, _arg_options)
 		return nil, _err
 	case TransactionIKeyguardServiceSetSwitchingUser:
 		_arg_switching, _err := _data.ReadBool()
@@ -1385,10 +1396,12 @@ func (s *KeyguardServiceStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.SetCurrentUser(ctx)
+		var _err error
+		_err = s.Impl.SetCurrentUser(ctx)
 		return nil, _err
 	case TransactionIKeyguardServiceOnBootCompleted:
-		_err := s.Impl.OnBootCompleted(ctx)
+		var _err error
+		_err = s.Impl.OnBootCompleted(ctx)
 		return nil, _err
 	case TransactionIKeyguardServiceStartKeyguardExitAnimation:
 		_arg_startTime, _err := _data.ReadInt64()
@@ -1402,7 +1415,8 @@ func (s *KeyguardServiceStub) OnTransaction(
 		_err = s.Impl.StartKeyguardExitAnimation(ctx, _arg_startTime, _arg_fadeoutDuration)
 		return nil, _err
 	case TransactionIKeyguardServiceOnShortPowerPressedGoHome:
-		_err := s.Impl.OnShortPowerPressedGoHome(ctx)
+		var _err error
+		_err = s.Impl.OnShortPowerPressedGoHome(ctx)
 		return nil, _err
 	case TransactionIKeyguardServiceDismissKeyguardToLaunch:
 		var _arg_intentToLaunch contentTypes.Intent
@@ -1417,7 +1431,8 @@ func (s *KeyguardServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.DismissKeyguardToLaunch(ctx, _arg_intentToLaunch)
+		var _err error
+		_err = s.Impl.DismissKeyguardToLaunch(ctx, _arg_intentToLaunch)
 		return nil, _err
 	case TransactionIKeyguardServiceOnSystemKeyPressed:
 		_arg_keycode, _err := _data.ReadInt32()
@@ -1427,7 +1442,8 @@ func (s *KeyguardServiceStub) OnTransaction(
 		_err = s.Impl.OnSystemKeyPressed(ctx, _arg_keycode)
 		return nil, _err
 	case TransactionIKeyguardServiceShowDismissibleKeyguard:
-		_err := s.Impl.ShowDismissibleKeyguard(ctx)
+		var _err error
+		_err = s.Impl.ShowDismissibleKeyguard(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

@@ -502,7 +502,7 @@ type IPackageManager interface {
 	GetInstalledApplications(ctx context.Context, flags int64) (ParceledListSlice, error)
 	GetPersistentApplications(ctx context.Context, flags int32) (ParceledListSlice, error)
 	ResolveContentProvider(ctx context.Context, name string, flags int64) (ProviderInfo, error)
-	QuerySyncProviders(ctx context.Context, outNames *[]string, outInfo *[]ProviderInfo) error
+	QuerySyncProviders(ctx context.Context, outNames []string, outInfo []ProviderInfo) ([]string, []ProviderInfo, error)
 	QueryContentProviders(ctx context.Context, processName string, uid int32, flags int64, metaDataKey string) (ParceledListSlice, error)
 	GetInstrumentationInfoAsUser(ctx context.Context, className content.ComponentName, flags int32) (InstrumentationInfo, error)
 	QueryInstrumentationAsUser(ctx context.Context, targetPackage string, flags int32) (ParceledListSlice, error)
@@ -521,7 +521,7 @@ type IPackageManager interface {
 	AddPreferredActivity(ctx context.Context, filter content.IntentFilter, match int32, set []content.ComponentName, activity content.ComponentName, removeExisting bool) error
 	ReplacePreferredActivity(ctx context.Context, filter content.IntentFilter, match int32, set []content.ComponentName, activity content.ComponentName) error
 	ClearPackagePreferredActivities(ctx context.Context, packageName string) error
-	GetPreferredActivities(ctx context.Context, outFilters *[]content.IntentFilter, outActivities *[]content.ComponentName, packageName string) (int32, error)
+	GetPreferredActivities(ctx context.Context, packageName string) (int32, []content.IntentFilter, []content.ComponentName, error)
 	AddPersistentPreferredActivity(ctx context.Context, filter content.IntentFilter, activity content.ComponentName) error
 	ClearPackagePersistentPreferredActivities(ctx context.Context, packageName string) error
 	ClearPersistentPreferredActivity(ctx context.Context, filter content.IntentFilter) error
@@ -542,7 +542,7 @@ type IPackageManager interface {
 	RestoreDefaultApps(ctx context.Context, backup []byte) error
 	GetDomainVerificationBackup(ctx context.Context) ([]byte, error)
 	RestoreDomainVerification(ctx context.Context, backup []byte) error
-	GetHomeActivities(ctx context.Context, outHomeCandidates *[]ResolveInfo) (content.ComponentName, error)
+	GetHomeActivities(ctx context.Context) (content.ComponentName, []ResolveInfo, error)
 	SetHomeActivity(ctx context.Context, className content.ComponentName) error
 	OverrideLabelAndIcon(ctx context.Context, componentName content.ComponentName, nonLocalizedLabel string, icon int32) error
 	RestoreLabelAndIcon(ctx context.Context, componentName content.ComponentName) error
@@ -4144,15 +4144,11 @@ func (p *PackageManagerProxy) ResolveContentProvider(
 
 func (p *PackageManagerProxy) QuerySyncProviders(
 	ctx context.Context,
-	outNames *[]string,
-	outInfo *[]ProviderInfo,
-) (_err error) {
-	if outNames == nil {
-		return fmt.Errorf("%s: nil outNames destination", DescriptorIPackageManager+"."+MethodIPackageManagerQuerySyncProviders)
-	}
-	if outInfo == nil {
-		return fmt.Errorf("%s: nil outInfo destination", DescriptorIPackageManager+"."+MethodIPackageManagerQuerySyncProviders)
-	}
+	outNames []string,
+	outInfo []ProviderInfo,
+) (_outOutNames []string, _outOutInfo []ProviderInfo, _err error) {
+	_outOutNames = outNames
+	_outOutInfo = outInfo
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -4167,22 +4163,22 @@ func (p *PackageManagerProxy) QuerySyncProviders(
 	}
 	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if (*outNames) == nil {
+		if _outOutNames == nil {
 			_data.WriteInt32(-1)
 		} else {
-			_data.WriteInt32(int32(len((*outNames))))
-			for _, _item := range *outNames {
+			_data.WriteInt32(int32(len(_outOutNames)))
+			for _, _item := range _outOutNames {
 				_data.WriteString16(_item)
 			}
 		}
-		if (*outInfo) == nil {
+		if _outOutInfo == nil {
 			_data.WriteInt32(-1)
 		} else {
-			_data.WriteInt32(int32(len((*outInfo))))
-			for _, _item := range *outInfo {
+			_data.WriteInt32(int32(len(_outOutInfo)))
+			for _, _item := range _outOutInfo {
 				_data.WriteInt32(1)
 				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
-					return _err
+					return _outOutNames, _outOutInfo, _err
 				}
 			}
 		}
@@ -4192,26 +4188,26 @@ func (p *PackageManagerProxy) QuerySyncProviders(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
-					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPackageManager+"."+MethodIPackageManagerQuerySyncProviders, _di, _err)
+					return _outOutNames, _outOutInfo, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPackageManager+"."+MethodIPackageManagerQuerySyncProviders, _di, _err)
 				}
 			case 0:
-				if (*outNames) == nil {
+				if _outOutNames == nil {
 					_data.WriteInt32(-1)
 				} else {
-					_data.WriteInt32(int32(len((*outNames))))
-					for _, _item := range *outNames {
+					_data.WriteInt32(int32(len(_outOutNames)))
+					for _, _item := range _outOutNames {
 						_data.WriteString16(_item)
 					}
 				}
 			case 1:
-				if (*outInfo) == nil {
+				if _outOutInfo == nil {
 					_data.WriteInt32(-1)
 				} else {
-					_data.WriteInt32(int32(len((*outInfo))))
-					for _, _item := range *outInfo {
+					_data.WriteInt32(int32(len(_outOutInfo)))
+					for _, _item := range _outOutInfo {
 						_data.WriteInt32(1)
 						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
-							return _err
+							return _outOutNames, _outOutInfo, _err
 						}
 					}
 				}
@@ -4221,7 +4217,7 @@ func (p *PackageManagerProxy) QuerySyncProviders(
 
 	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerQuerySyncProviders)
 	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerQuerySyncProviders, _err)
+		return _outOutNames, _outOutInfo, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerQuerySyncProviders, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
@@ -4234,53 +4230,53 @@ func (p *PackageManagerProxy) QuerySyncProviders(
 		}()
 	}
 	if _err != nil {
-		return _err
+		return _outOutNames, _outOutInfo, _err
 	}
 	if !_replyOwned {
-		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPackageManager+"."+MethodIPackageManagerQuerySyncProviders)
+		return _outOutNames, _outOutInfo, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPackageManager+"."+MethodIPackageManagerQuerySyncProviders)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _err
+		return _outOutNames, _outOutInfo, _err
 	}
 	if _paramMap == nil {
 		_outCount0, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _err
+			return _outOutNames, _outOutInfo, _err
 		}
 		if _outCount0 > 1000000 {
-			return fmt.Errorf("array count too large: %d", _outCount0)
+			return _outOutNames, _outOutInfo, fmt.Errorf("array count too large: %d", _outCount0)
 		}
 		if _outCount0 >= 0 {
-			(*outNames) = make([]string, _outCount0)
+			_outOutNames = make([]string, _outCount0)
 			for _i := int32(0); _i < _outCount0; _i++ {
-				(*outNames)[_i], _err = _reply.ReadString16()
+				_outOutNames[_i], _err = _reply.ReadString16()
 				if _err != nil {
-					return _err
+					return _outOutNames, _outOutInfo, _err
 				}
 			}
 		} else {
-			(*outNames) = nil
+			_outOutNames = nil
 		}
 		_outCount1, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _err
+			return _outOutNames, _outOutInfo, _err
 		}
 		if _outCount1 > 1000000 {
-			return fmt.Errorf("array count too large: %d", _outCount1)
+			return _outOutNames, _outOutInfo, fmt.Errorf("array count too large: %d", _outCount1)
 		}
 		if _outCount1 >= 0 {
-			(*outInfo) = make([]ProviderInfo, _outCount1)
+			_outOutInfo = make([]ProviderInfo, _outCount1)
 			for _i := int32(0); _i < _outCount1; _i++ {
 				if _, _err = _reply.ReadInt32(); _err != nil {
-					return _err
+					return _outOutNames, _outOutInfo, _err
 				}
-				if _err = (*outInfo)[_i].UnmarshalParcel(_reply); _err != nil {
-					return _err
+				if _err = _outOutInfo[_i].UnmarshalParcel(_reply); _err != nil {
+					return _outOutNames, _outOutInfo, _err
 				}
 			}
 		} else {
-			(*outInfo) = nil
+			_outOutInfo = nil
 		}
 	} else {
 		for _, _pi := range _paramMap {
@@ -4288,48 +4284,48 @@ func (p *PackageManagerProxy) QuerySyncProviders(
 			case 0:
 				_outCount2, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _err
+					return _outOutNames, _outOutInfo, _err
 				}
 				if _outCount2 > 1000000 {
-					return fmt.Errorf("array count too large: %d", _outCount2)
+					return _outOutNames, _outOutInfo, fmt.Errorf("array count too large: %d", _outCount2)
 				}
 				if _outCount2 >= 0 {
-					(*outNames) = make([]string, _outCount2)
+					_outOutNames = make([]string, _outCount2)
 					for _i := int32(0); _i < _outCount2; _i++ {
-						(*outNames)[_i], _err = _reply.ReadString16()
+						_outOutNames[_i], _err = _reply.ReadString16()
 						if _err != nil {
-							return _err
+							return _outOutNames, _outOutInfo, _err
 						}
 					}
 				} else {
-					(*outNames) = nil
+					_outOutNames = nil
 				}
 			case 1:
 				_outCount3, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _err
+					return _outOutNames, _outOutInfo, _err
 				}
 				if _outCount3 > 1000000 {
-					return fmt.Errorf("array count too large: %d", _outCount3)
+					return _outOutNames, _outOutInfo, fmt.Errorf("array count too large: %d", _outCount3)
 				}
 				if _outCount3 >= 0 {
-					(*outInfo) = make([]ProviderInfo, _outCount3)
+					_outOutInfo = make([]ProviderInfo, _outCount3)
 					for _i := int32(0); _i < _outCount3; _i++ {
 						if _, _err = _reply.ReadInt32(); _err != nil {
-							return _err
+							return _outOutNames, _outOutInfo, _err
 						}
-						if _err = (*outInfo)[_i].UnmarshalParcel(_reply); _err != nil {
-							return _err
+						if _err = _outOutInfo[_i].UnmarshalParcel(_reply); _err != nil {
+							return _outOutNames, _outOutInfo, _err
 						}
 					}
 				} else {
-					(*outInfo) = nil
+					_outOutInfo = nil
 				}
 			}
 		}
 	}
 
-	return nil
+	return _outOutNames, _outOutInfo, nil
 }
 
 func (p *PackageManagerProxy) QueryContentProviders(
@@ -5837,16 +5833,8 @@ func (p *PackageManagerProxy) ClearPackagePreferredActivities(
 
 func (p *PackageManagerProxy) GetPreferredActivities(
 	ctx context.Context,
-	outFilters *[]content.IntentFilter,
-	outActivities *[]content.ComponentName,
 	packageName string,
-) (_result int32, _err error) {
-	if outFilters == nil {
-		return _result, fmt.Errorf("%s: nil outFilters destination", DescriptorIPackageManager+"."+MethodIPackageManagerGetPreferredActivities)
-	}
-	if outActivities == nil {
-		return _result, fmt.Errorf("%s: nil outActivities destination", DescriptorIPackageManager+"."+MethodIPackageManagerGetPreferredActivities)
-	}
+) (_result int32, _outOutFilters []content.IntentFilter, _outOutActivities []content.ComponentName, _err error) {
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -5869,7 +5857,7 @@ func (p *PackageManagerProxy) GetPreferredActivities(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPackageManager+"."+MethodIPackageManagerGetPreferredActivities, _di, _err)
+					return _result, _outOutFilters, _outOutActivities, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPackageManager+"."+MethodIPackageManagerGetPreferredActivities, _di, _err)
 				}
 			case 0:
 			case 1:
@@ -5881,7 +5869,7 @@ func (p *PackageManagerProxy) GetPreferredActivities(
 
 	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetPreferredActivities)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetPreferredActivities, _err)
+		return _result, _outOutFilters, _outOutActivities, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetPreferredActivities, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
@@ -5894,60 +5882,60 @@ func (p *PackageManagerProxy) GetPreferredActivities(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _result, _outOutFilters, _outOutActivities, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPackageManager+"."+MethodIPackageManagerGetPreferredActivities)
+		return _result, _outOutFilters, _outOutActivities, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPackageManager+"."+MethodIPackageManagerGetPreferredActivities)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _result, _outOutFilters, _outOutActivities, _err
 	}
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _result, _outOutFilters, _outOutActivities, _err
 	}
 	if _paramMap == nil {
 		_outCount0, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _err
+			return _result, _outOutFilters, _outOutActivities, _err
 		}
 		if _outCount0 > 1000000 {
-			return _result, fmt.Errorf("array count too large: %d", _outCount0)
+			return _result, _outOutFilters, _outOutActivities, fmt.Errorf("array count too large: %d", _outCount0)
 		}
 		if _outCount0 >= 0 {
-			(*outFilters) = make([]content.IntentFilter, _outCount0)
+			_outOutFilters = make([]content.IntentFilter, _outCount0)
 			for _i := int32(0); _i < _outCount0; _i++ {
 				if _, _err = _reply.ReadInt32(); _err != nil {
-					return _result, _err
+					return _result, _outOutFilters, _outOutActivities, _err
 				}
-				if _err = (*outFilters)[_i].UnmarshalParcel(_reply); _err != nil {
-					return _result, _err
+				if _err = _outOutFilters[_i].UnmarshalParcel(_reply); _err != nil {
+					return _result, _outOutFilters, _outOutActivities, _err
 				}
 			}
 		} else {
-			(*outFilters) = nil
+			_outOutFilters = nil
 		}
 		_outCount1, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _err
+			return _result, _outOutFilters, _outOutActivities, _err
 		}
 		if _outCount1 > 1000000 {
-			return _result, fmt.Errorf("array count too large: %d", _outCount1)
+			return _result, _outOutFilters, _outOutActivities, fmt.Errorf("array count too large: %d", _outCount1)
 		}
 		if _outCount1 >= 0 {
-			(*outActivities) = make([]content.ComponentName, _outCount1)
+			_outOutActivities = make([]content.ComponentName, _outCount1)
 			for _i := int32(0); _i < _outCount1; _i++ {
 				if _, _err = _reply.ReadInt32(); _err != nil {
-					return _result, _err
+					return _result, _outOutFilters, _outOutActivities, _err
 				}
-				if _err = (*outActivities)[_i].UnmarshalParcel(_reply); _err != nil {
-					return _result, _err
+				if _err = _outOutActivities[_i].UnmarshalParcel(_reply); _err != nil {
+					return _result, _outOutFilters, _outOutActivities, _err
 				}
 			}
 		} else {
-			(*outActivities) = nil
+			_outOutActivities = nil
 		}
 	} else {
 		for _, _pi := range _paramMap {
@@ -5955,50 +5943,50 @@ func (p *PackageManagerProxy) GetPreferredActivities(
 			case 0:
 				_outCount2, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _result, _outOutFilters, _outOutActivities, _err
 				}
 				if _outCount2 > 1000000 {
-					return _result, fmt.Errorf("array count too large: %d", _outCount2)
+					return _result, _outOutFilters, _outOutActivities, fmt.Errorf("array count too large: %d", _outCount2)
 				}
 				if _outCount2 >= 0 {
-					(*outFilters) = make([]content.IntentFilter, _outCount2)
+					_outOutFilters = make([]content.IntentFilter, _outCount2)
 					for _i := int32(0); _i < _outCount2; _i++ {
 						if _, _err = _reply.ReadInt32(); _err != nil {
-							return _result, _err
+							return _result, _outOutFilters, _outOutActivities, _err
 						}
-						if _err = (*outFilters)[_i].UnmarshalParcel(_reply); _err != nil {
-							return _result, _err
+						if _err = _outOutFilters[_i].UnmarshalParcel(_reply); _err != nil {
+							return _result, _outOutFilters, _outOutActivities, _err
 						}
 					}
 				} else {
-					(*outFilters) = nil
+					_outOutFilters = nil
 				}
 			case 1:
 				_outCount3, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _result, _outOutFilters, _outOutActivities, _err
 				}
 				if _outCount3 > 1000000 {
-					return _result, fmt.Errorf("array count too large: %d", _outCount3)
+					return _result, _outOutFilters, _outOutActivities, fmt.Errorf("array count too large: %d", _outCount3)
 				}
 				if _outCount3 >= 0 {
-					(*outActivities) = make([]content.ComponentName, _outCount3)
+					_outOutActivities = make([]content.ComponentName, _outCount3)
 					for _i := int32(0); _i < _outCount3; _i++ {
 						if _, _err = _reply.ReadInt32(); _err != nil {
-							return _result, _err
+							return _result, _outOutFilters, _outOutActivities, _err
 						}
-						if _err = (*outActivities)[_i].UnmarshalParcel(_reply); _err != nil {
-							return _result, _err
+						if _err = _outOutActivities[_i].UnmarshalParcel(_reply); _err != nil {
+							return _result, _outOutFilters, _outOutActivities, _err
 						}
 					}
 				} else {
-					(*outActivities) = nil
+					_outOutActivities = nil
 				}
 			}
 		}
 	}
 
-	return _result, nil
+	return _result, _outOutFilters, _outOutActivities, nil
 }
 
 func (p *PackageManagerProxy) AddPersistentPreferredActivity(
@@ -7570,11 +7558,7 @@ func (p *PackageManagerProxy) RestoreDomainVerification(
 
 func (p *PackageManagerProxy) GetHomeActivities(
 	ctx context.Context,
-	outHomeCandidates *[]ResolveInfo,
-) (_result content.ComponentName, _err error) {
-	if outHomeCandidates == nil {
-		return _result, fmt.Errorf("%s: nil outHomeCandidates destination", DescriptorIPackageManager+"."+MethodIPackageManagerGetHomeActivities)
-	}
+) (_result content.ComponentName, _outOutHomeCandidates []ResolveInfo, _err error) {
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -7599,7 +7583,7 @@ func (p *PackageManagerProxy) GetHomeActivities(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPackageManager+"."+MethodIPackageManagerGetHomeActivities, _di, _err)
+					return _result, _outOutHomeCandidates, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPackageManager+"."+MethodIPackageManagerGetHomeActivities, _di, _err)
 				}
 			case 0:
 			}
@@ -7608,7 +7592,7 @@ func (p *PackageManagerProxy) GetHomeActivities(
 
 	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetHomeActivities)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetHomeActivities, _err)
+		return _result, _outOutHomeCandidates, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetHomeActivities, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
@@ -7621,10 +7605,10 @@ func (p *PackageManagerProxy) GetHomeActivities(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _result, _outOutHomeCandidates, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPackageManager+"."+MethodIPackageManagerGetHomeActivities)
+		return _result, _outOutHomeCandidates, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIPackageManager+"."+MethodIPackageManagerGetHomeActivities)
 	}
 	_reply.SetTargetAPILevel(_data.TargetAPILevel())
 	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
@@ -7636,38 +7620,38 @@ func (p *PackageManagerProxy) GetHomeActivities(
 	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _result, _outOutHomeCandidates, _err
 	}
 
 	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _result, _outOutHomeCandidates, _err
 	}
 	if _nullIndicator != 0 {
 		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
+			return _result, _outOutHomeCandidates, _err
 		}
 	}
 	if _paramMap == nil {
 		_outCount0, _err := _reply.ReadInt32()
 		if _err != nil {
-			return _result, _err
+			return _result, _outOutHomeCandidates, _err
 		}
 		if _outCount0 > 1000000 {
-			return _result, fmt.Errorf("array count too large: %d", _outCount0)
+			return _result, _outOutHomeCandidates, fmt.Errorf("array count too large: %d", _outCount0)
 		}
 		if _outCount0 >= 0 {
-			(*outHomeCandidates) = make([]ResolveInfo, _outCount0)
+			_outOutHomeCandidates = make([]ResolveInfo, _outCount0)
 			for _i := int32(0); _i < _outCount0; _i++ {
 				if _, _err = _reply.ReadInt32(); _err != nil {
-					return _result, _err
+					return _result, _outOutHomeCandidates, _err
 				}
-				if _err = (*outHomeCandidates)[_i].UnmarshalParcel(_reply); _err != nil {
-					return _result, _err
+				if _err = _outOutHomeCandidates[_i].UnmarshalParcel(_reply); _err != nil {
+					return _result, _outOutHomeCandidates, _err
 				}
 			}
 		} else {
-			(*outHomeCandidates) = nil
+			_outOutHomeCandidates = nil
 		}
 	} else {
 		for _, _pi := range _paramMap {
@@ -7675,29 +7659,29 @@ func (p *PackageManagerProxy) GetHomeActivities(
 			case 0:
 				_outCount1, _err := _reply.ReadInt32()
 				if _err != nil {
-					return _result, _err
+					return _result, _outOutHomeCandidates, _err
 				}
 				if _outCount1 > 1000000 {
-					return _result, fmt.Errorf("array count too large: %d", _outCount1)
+					return _result, _outOutHomeCandidates, fmt.Errorf("array count too large: %d", _outCount1)
 				}
 				if _outCount1 >= 0 {
-					(*outHomeCandidates) = make([]ResolveInfo, _outCount1)
+					_outOutHomeCandidates = make([]ResolveInfo, _outCount1)
 					for _i := int32(0); _i < _outCount1; _i++ {
 						if _, _err = _reply.ReadInt32(); _err != nil {
-							return _result, _err
+							return _result, _outOutHomeCandidates, _err
 						}
-						if _err = (*outHomeCandidates)[_i].UnmarshalParcel(_reply); _err != nil {
-							return _result, _err
+						if _err = _outOutHomeCandidates[_i].UnmarshalParcel(_reply); _err != nil {
+							return _result, _outOutHomeCandidates, _err
 						}
 					}
 				} else {
-					(*outHomeCandidates) = nil
+					_outOutHomeCandidates = nil
 				}
 			}
 		}
 	}
 
-	return _result, nil
+	return _result, _outOutHomeCandidates, nil
 }
 
 func (p *PackageManagerProxy) SetHomeActivity(
@@ -17185,7 +17169,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsPackageAvailable(ctx, _arg_packageName)
+		var _result bool
+		_result, _err = s.Impl.IsPackageAvailable(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -17206,7 +17191,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetPackageInfo(ctx, _arg_packageName, _arg_flags)
+		var _result PackageInfo
+		_result, _err = s.Impl.GetPackageInfo(ctx, _arg_packageName, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -17238,7 +17224,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetPackageInfoVersioned(ctx, _arg_versionedPackage, _arg_flags)
+		var _result PackageInfo
+		_result, _err = s.Impl.GetPackageInfoVersioned(ctx, _arg_versionedPackage, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -17262,7 +17249,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetPackageUid(ctx, _arg_packageName, _arg_flags)
+		var _result int32
+		_result, _err = s.Impl.GetPackageUid(ctx, _arg_packageName, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -17283,7 +17271,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetPackageGids(ctx, _arg_packageName, _arg_flags)
+		var _result []int32
+		_result, _err = s.Impl.GetPackageGids(ctx, _arg_packageName, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -17319,7 +17308,9 @@ func (s *PackageManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.CurrentToCanonicalPackageNames(ctx, _arg_names)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.CurrentToCanonicalPackageNames(ctx, _arg_names)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -17355,7 +17346,9 @@ func (s *PackageManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.CanonicalToCurrentPackageNames(ctx, _arg_names)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.CanonicalToCurrentPackageNames(ctx, _arg_names)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -17383,7 +17376,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetApplicationInfo(ctx, _arg_packageName, _arg_flags)
+		var _result ApplicationInfo
+		_result, _err = s.Impl.GetApplicationInfo(ctx, _arg_packageName, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -17400,7 +17394,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetTargetSdkVersion(ctx, _arg_packageName)
+		var _result int32
+		_result, _err = s.Impl.GetTargetSdkVersion(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -17429,7 +17424,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetActivityInfo(ctx, _arg_className, _arg_flags)
+		var _result ActivityInfo
+		_result, _err = s.Impl.GetActivityInfo(ctx, _arg_className, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -17473,7 +17469,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ActivitySupportsIntentAsUser(ctx, _arg_className, _arg_intent, _arg_resolvedType)
+		var _result bool
+		_result, _err = s.Impl.ActivitySupportsIntentAsUser(ctx, _arg_className, _arg_intent, _arg_resolvedType)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -17514,7 +17511,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetReceiverInfo(ctx, _arg_className, _arg_flags)
+		var _result ActivityInfo
+		_result, _err = s.Impl.GetReceiverInfo(ctx, _arg_className, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -17546,7 +17544,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetServiceInfo(ctx, _arg_className, _arg_flags)
+		var _result ServiceInfo
+		_result, _err = s.Impl.GetServiceInfo(ctx, _arg_className, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -17578,7 +17577,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetProviderInfo(ctx, _arg_className, _arg_flags)
+		var _result ProviderInfo
+		_result, _err = s.Impl.GetProviderInfo(ctx, _arg_className, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -17595,7 +17595,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsProtectedBroadcast(ctx, _arg_actionName)
+		var _result bool
+		_result, _err = s.Impl.IsProtectedBroadcast(ctx, _arg_actionName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -17616,7 +17617,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CheckSignatures(ctx, _arg_pkg1, _arg_pkg2)
+		var _result int32
+		_result, _err = s.Impl.CheckSignatures(ctx, _arg_pkg1, _arg_pkg2)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -17634,7 +17636,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CheckUidSignatures(ctx, _arg_uid1, _arg_uid2)
+		var _result int32
+		_result, _err = s.Impl.CheckUidSignatures(ctx, _arg_uid1, _arg_uid2)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -17644,7 +17647,9 @@ func (s *PackageManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIPackageManagerGetAllPackages:
-		_result, _err := s.Impl.GetAllPackages(ctx)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.GetAllPackages(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -17665,7 +17670,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetPackagesForUid(ctx, _arg_uid)
+		var _result []string
+		_result, _err = s.Impl.GetPackagesForUid(ctx, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -17686,7 +17692,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetNameForUid(ctx, _arg_uid)
+		var _result string
+		_result, _err = s.Impl.GetNameForUid(ctx, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -17715,7 +17722,9 @@ func (s *PackageManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetNamesForUids(ctx, _arg_uids)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.GetNamesForUids(ctx, _arg_uids)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -17736,7 +17745,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetUidForSharedUser(ctx, _arg_sharedUserName)
+		var _result int32
+		_result, _err = s.Impl.GetUidForSharedUser(ctx, _arg_sharedUserName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -17750,7 +17760,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetFlagsForUid(ctx, _arg_uid)
+		var _result int32
+		_result, _err = s.Impl.GetFlagsForUid(ctx, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -17764,7 +17775,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetPrivateFlagsForUid(ctx, _arg_uid)
+		var _result int32
+		_result, _err = s.Impl.GetPrivateFlagsForUid(ctx, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -17778,7 +17790,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsUidPrivileged(ctx, _arg_uid)
+		var _result bool
+		_result, _err = s.Impl.IsUidPrivileged(ctx, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -17811,7 +17824,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ResolveIntent(ctx, _arg_intent, _arg_resolvedType, _arg_flags)
+		var _result ResolveInfo
+		_result, _err = s.Impl.ResolveIntent(ctx, _arg_intent, _arg_resolvedType, _arg_flags)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -17851,7 +17865,9 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.FindPersistentPreferredActivity(ctx, _arg_intent)
+		var _result ResolveInfo
+		var _err error
+		_result, _err = s.Impl.FindPersistentPreferredActivity(ctx, _arg_intent)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -17900,7 +17916,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CanForwardTo(ctx, _arg_intent, _arg_resolvedType, _arg_sourceUserId, _arg_targetUserId)
+		var _result bool
+		_result, _err = s.Impl.CanForwardTo(ctx, _arg_intent, _arg_resolvedType, _arg_sourceUserId, _arg_targetUserId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -17945,7 +17962,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.QueryIntentActivities(ctx, _arg_intent, _arg_resolvedType, _arg_flags)
+		var _result ParceledListSlice
+		_result, _err = s.Impl.QueryIntentActivities(ctx, _arg_intent, _arg_resolvedType, _arg_flags)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -18048,7 +18066,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.QueryIntentActivityOptions(ctx, _arg_caller, _arg_specifics, _arg_specificTypes, _arg_intent, _arg_resolvedType, _arg_flags)
+		var _result ParceledListSlice
+		_result, _err = s.Impl.QueryIntentActivityOptions(ctx, _arg_caller, _arg_specifics, _arg_specificTypes, _arg_intent, _arg_resolvedType, _arg_flags)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -18096,7 +18115,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.QueryIntentReceivers(ctx, _arg_intent, _arg_resolvedType, _arg_flags)
+		var _result ParceledListSlice
+		_result, _err = s.Impl.QueryIntentReceivers(ctx, _arg_intent, _arg_resolvedType, _arg_flags)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -18144,7 +18164,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ResolveService(ctx, _arg_intent, _arg_resolvedType, _arg_flags)
+		var _result ResolveInfo
+		_result, _err = s.Impl.ResolveService(ctx, _arg_intent, _arg_resolvedType, _arg_flags)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -18192,7 +18213,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.QueryIntentServices(ctx, _arg_intent, _arg_resolvedType, _arg_flags)
+		var _result ParceledListSlice
+		_result, _err = s.Impl.QueryIntentServices(ctx, _arg_intent, _arg_resolvedType, _arg_flags)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -18240,7 +18262,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.QueryIntentContentProviders(ctx, _arg_intent, _arg_resolvedType, _arg_flags)
+		var _result ParceledListSlice
+		_result, _err = s.Impl.QueryIntentContentProviders(ctx, _arg_intent, _arg_resolvedType, _arg_flags)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -18272,7 +18295,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetInstalledPackages(ctx, _arg_flags)
+		var _result ParceledListSlice
+		_result, _err = s.Impl.GetInstalledPackages(ctx, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -18292,7 +18316,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAppMetadataFd(ctx, _arg_packageName)
+		var _result int32
+		_result, _err = s.Impl.GetAppMetadataFd(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -18328,7 +18353,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetPackagesHoldingPermissions(ctx, _arg_permissions, _arg_flags)
+		var _result ParceledListSlice
+		_result, _err = s.Impl.GetPackagesHoldingPermissions(ctx, _arg_permissions, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -18348,7 +18374,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetInstalledApplications(ctx, _arg_flags)
+		var _result ParceledListSlice
+		_result, _err = s.Impl.GetInstalledApplications(ctx, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -18365,7 +18392,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetPersistentApplications(ctx, _arg_flags)
+		var _result ParceledListSlice
+		_result, _err = s.Impl.GetPersistentApplications(ctx, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -18389,7 +18417,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.ResolveContentProvider(ctx, _arg_name, _arg_flags)
+		var _result ProviderInfo
+		_result, _err = s.Impl.ResolveContentProvider(ctx, _arg_name, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -18445,7 +18474,8 @@ func (s *PackageManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.QuerySyncProviders(ctx, &_arg_outNames, &_arg_outInfo)
+		var _err error
+		_arg_outNames, _arg_outInfo, _err = s.Impl.QuerySyncProviders(ctx, _arg_outNames, _arg_outInfo)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -18489,7 +18519,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.QueryContentProviders(ctx, _arg_processName, _arg_uid, _arg_flags, _arg_metaDataKey)
+		var _result ParceledListSlice
+		_result, _err = s.Impl.QueryContentProviders(ctx, _arg_processName, _arg_uid, _arg_flags, _arg_metaDataKey)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -18521,7 +18552,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetInstrumentationInfoAsUser(ctx, _arg_className, _arg_flags)
+		var _result InstrumentationInfo
+		_result, _err = s.Impl.GetInstrumentationInfoAsUser(ctx, _arg_className, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -18545,7 +18577,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.QueryInstrumentationAsUser(ctx, _arg_targetPackage, _arg_flags)
+		var _result ParceledListSlice
+		_result, _err = s.Impl.QueryInstrumentationAsUser(ctx, _arg_targetPackage, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -18747,7 +18780,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.DeleteExistingPackageAsUser(ctx, _arg_versionedPackage, _arg_observer)
+		var _err error
+		_err = s.Impl.DeleteExistingPackageAsUser(ctx, _arg_versionedPackage, _arg_observer)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -18772,7 +18806,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetInstallerPackageName(ctx, _arg_packageName)
+		var _result string
+		_result, _err = s.Impl.GetInstallerPackageName(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -18789,7 +18824,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetInstallSourceInfo(ctx, _arg_packageName)
+		var _result InstallSourceInfo
+		_result, _err = s.Impl.GetInstallSourceInfo(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -18805,7 +18841,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.ResetApplicationPreferences(ctx)
+		var _err error
+		_err = s.Impl.ResetApplicationPreferences(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -18834,7 +18871,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetLastChosenActivity(ctx, _arg_intent, _arg_resolvedType, _arg_flags)
+		var _result ResolveInfo
+		_result, _err = s.Impl.GetLastChosenActivity(ctx, _arg_intent, _arg_resolvedType, _arg_flags)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -19073,13 +19111,14 @@ func (s *PackageManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPackageManagerGetPreferredActivities:
-		var _arg_outFilters []content.IntentFilter
-		var _arg_outActivities []content.ComponentName
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetPreferredActivities(ctx, &_arg_outFilters, &_arg_outActivities, _arg_packageName)
+		var _result int32
+		var _arg_outFilters []content.IntentFilter
+		var _arg_outActivities []content.ComponentName
+		_result, _arg_outFilters, _arg_outActivities, _err = s.Impl.GetPreferredActivities(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -19138,7 +19177,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.AddPersistentPreferredActivity(ctx, _arg_filter, _arg_activity)
+		var _err error
+		_err = s.Impl.AddPersistentPreferredActivity(ctx, _arg_filter, _arg_activity)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -19178,7 +19218,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.ClearPersistentPreferredActivity(ctx, _arg_filter)
+		var _err error
+		_err = s.Impl.ClearPersistentPreferredActivity(ctx, _arg_filter)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -19252,7 +19293,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.RemoveCrossProfileIntentFilter(ctx, _arg_intentFilter, _arg_ownerPackage, _arg_sourceUserId, _arg_targetUserId, _arg_flags)
+		var _result bool
+		_result, _err = s.Impl.RemoveCrossProfileIntentFilter(ctx, _arg_intentFilter, _arg_ownerPackage, _arg_sourceUserId, _arg_targetUserId, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -19305,7 +19347,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetDistractingPackageRestrictionsAsUser(ctx, _arg_packageNames, _arg_restrictionFlags)
+		var _result []string
+		_result, _err = s.Impl.SetDistractingPackageRestrictionsAsUser(ctx, _arg_packageNames, _arg_restrictionFlags)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -19397,7 +19440,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetPackagesSuspendedAsUser(ctx, _arg_packageNames, _arg_suspended, _arg_appExtras, _arg_launcherExtras, _arg_dialogInfo, _arg_flags, _arg_suspendingPackage, _arg_suspendingUserId, _arg_targetUserId)
+		var _result []string
+		_result, _err = s.Impl.SetPackagesSuspendedAsUser(ctx, _arg_packageNames, _arg_suspended, _arg_appExtras, _arg_launcherExtras, _arg_dialogInfo, _arg_flags, _arg_suspendingPackage, _arg_suspendingUserId, _arg_targetUserId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -19436,7 +19480,9 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetUnsuspendablePackagesForUser(ctx, _arg_packageNames)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.GetUnsuspendablePackagesForUser(ctx, _arg_packageNames)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -19460,7 +19506,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsPackageSuspendedForUser(ctx, _arg_packageName)
+		var _result bool
+		_result, _err = s.Impl.IsPackageSuspendedForUser(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -19477,7 +19524,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsPackageQuarantinedForUser(ctx, _arg_packageName)
+		var _result bool
+		_result, _err = s.Impl.IsPackageQuarantinedForUser(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -19494,7 +19542,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsPackageStoppedForUser(ctx, _arg_packageName)
+		var _result bool
+		_result, _err = s.Impl.IsPackageStoppedForUser(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -19511,7 +19560,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetSuspendedPackageAppExtras(ctx, _arg_packageName)
+		var _result os.Bundle
+		_result, _err = s.Impl.GetSuspendedPackageAppExtras(ctx, _arg_packageName)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -19543,7 +19593,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetSuspendingPackage(ctx, _arg_packageName)
+		var _result string
+		_result, _err = s.Impl.GetSuspendingPackage(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -19556,7 +19607,9 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetPreferredActivityBackup(ctx)
+		var _result []byte
+		var _err error
+		_result, _err = s.Impl.GetPreferredActivityBackup(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -19577,7 +19630,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.RestorePreferredActivities(ctx, _arg_backup)
+		var _err error
+		_err = s.Impl.RestorePreferredActivities(ctx, _arg_backup)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -19589,7 +19643,9 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetDefaultAppsBackup(ctx)
+		var _result []byte
+		var _err error
+		_result, _err = s.Impl.GetDefaultAppsBackup(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -19610,7 +19666,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.RestoreDefaultApps(ctx, _arg_backup)
+		var _err error
+		_err = s.Impl.RestoreDefaultApps(ctx, _arg_backup)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -19622,7 +19679,9 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetDomainVerificationBackup(ctx)
+		var _result []byte
+		var _err error
+		_result, _err = s.Impl.GetDomainVerificationBackup(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -19643,7 +19702,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.RestoreDomainVerification(ctx, _arg_backup)
+		var _err error
+		_err = s.Impl.RestoreDomainVerification(ctx, _arg_backup)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -19652,8 +19712,10 @@ func (s *PackageManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPackageManagerGetHomeActivities:
+		var _result content.ComponentName
 		var _arg_outHomeCandidates []ResolveInfo
-		_result, _err := s.Impl.GetHomeActivities(ctx, &_arg_outHomeCandidates)
+		var _err error
+		_result, _arg_outHomeCandidates, _err = s.Impl.GetHomeActivities(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -19704,7 +19766,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.SetHomeActivity(ctx, _arg_className)
+		var _err error
+		_err = s.Impl.SetHomeActivity(ctx, _arg_className)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -19760,7 +19823,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.RestoreLabelAndIcon(ctx, _arg_componentName)
+		var _err error
+		_err = s.Impl.RestoreLabelAndIcon(ctx, _arg_componentName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -19834,7 +19898,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.SetComponentEnabledSettings(ctx, _arg_settings)
+		var _err error
+		_err = s.Impl.SetComponentEnabledSettings(ctx, _arg_settings)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -19858,7 +19923,9 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetComponentEnabledSetting(ctx, _arg_componentName)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetComponentEnabledSetting(ctx, _arg_componentName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -19902,7 +19969,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetApplicationEnabledSetting(ctx, _arg_packageName)
+		var _result int32
+		_result, _err = s.Impl.GetApplicationEnabledSetting(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -19948,7 +20016,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.FlushPackageRestrictionsAsUser(ctx)
+		var _err error
+		_err = s.Impl.FlushPackageRestrictionsAsUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -20227,7 +20296,9 @@ func (s *PackageManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIPackageManagerGetSystemSharedLibraryNames:
-		_result, _err := s.Impl.GetSystemSharedLibraryNames(ctx)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.GetSystemSharedLibraryNames(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -20244,7 +20315,9 @@ func (s *PackageManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIPackageManagerGetSystemSharedLibraryNamesAndPaths:
-		_result, _err := s.Impl.GetSystemSharedLibraryNamesAndPaths(ctx)
+		var _result map[string]string
+		var _err error
+		_result, _err = s.Impl.GetSystemSharedLibraryNamesAndPaths(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -20262,7 +20335,9 @@ func (s *PackageManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIPackageManagerGetSystemAvailableFeatures:
-		_result, _err := s.Impl.GetSystemAvailableFeatures(ctx)
+		var _result ParceledListSlice
+		var _err error
+		_result, _err = s.Impl.GetSystemAvailableFeatures(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -20283,7 +20358,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.HasSystemFeature(ctx, _arg_name, _arg_version)
+		var _result bool
+		_result, _err = s.Impl.HasSystemFeature(ctx, _arg_name, _arg_version)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -20293,7 +20369,9 @@ func (s *PackageManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIPackageManagerGetInitialNonStoppedSystemPackages:
-		_result, _err := s.Impl.GetInitialNonStoppedSystemPackages(ctx)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.GetInitialNonStoppedSystemPackages(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -20310,7 +20388,8 @@ func (s *PackageManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIPackageManagerEnterSafeMode:
-		_err := s.Impl.EnterSafeMode(ctx)
+		var _err error
+		_err = s.Impl.EnterSafeMode(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -20319,7 +20398,9 @@ func (s *PackageManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPackageManagerIsSafeMode:
-		_result, _err := s.Impl.IsSafeMode(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsSafeMode(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -20329,7 +20410,9 @@ func (s *PackageManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIPackageManagerHasSystemUidErrors:
-		_result, _err := s.Impl.HasSystemUidErrors(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.HasSystemUidErrors(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -20431,7 +20514,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.PerformDexOptMode(ctx, _arg_packageName, _arg_checkProfiles, _arg_targetCompilerFilter, _arg_force, _arg_bootComplete, _arg_splitName)
+		var _result bool
+		_result, _err = s.Impl.PerformDexOptMode(ctx, _arg_packageName, _arg_checkProfiles, _arg_targetCompilerFilter, _arg_force, _arg_bootComplete, _arg_splitName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -20453,7 +20537,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.PerformDexOptSecondary(ctx, _arg_packageName, _arg_targetCompilerFilter, _arg_force)
+		var _result bool
+		_result, _err = s.Impl.PerformDexOptSecondary(ctx, _arg_packageName, _arg_targetCompilerFilter, _arg_force)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -20467,7 +20552,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetMoveStatus(ctx, _arg_moveId)
+		var _result int32
+		_result, _err = s.Impl.GetMoveStatus(ctx, _arg_moveId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -20487,7 +20573,8 @@ func (s *PackageManagerStub) OnTransaction(
 				_arg_callback = NewPackageMoveObserverProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.RegisterMoveCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.RegisterMoveCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -20518,7 +20605,8 @@ func (s *PackageManagerStub) OnTransaction(
 				_arg_callback = NewPackageMoveObserverProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.UnregisterMoveCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.UnregisterMoveCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -20547,7 +20635,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.MovePackage(ctx, _arg_packageName, _arg_volumeUuid)
+		var _result int32
+		_result, _err = s.Impl.MovePackage(ctx, _arg_packageName, _arg_volumeUuid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -20561,7 +20650,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.MovePrimaryStorage(ctx, _arg_volumeUuid)
+		var _result int32
+		_result, _err = s.Impl.MovePrimaryStorage(ctx, _arg_volumeUuid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -20575,7 +20665,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetInstallLocation(ctx, _arg_loc)
+		var _result bool
+		_result, _err = s.Impl.SetInstallLocation(ctx, _arg_loc)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -20585,7 +20676,9 @@ func (s *PackageManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIPackageManagerGetInstallLocation:
-		_result, _err := s.Impl.GetInstallLocation(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetInstallLocation(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -20629,7 +20722,8 @@ func (s *PackageManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.InstallExistingPackageAsUser(ctx, _arg_packageName, _arg_installFlags, _arg_installReason, _arg_whiteListedPermissions)
+		var _result int32
+		_result, _err = s.Impl.InstallExistingPackageAsUser(ctx, _arg_packageName, _arg_installFlags, _arg_installReason, _arg_whiteListedPermissions)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -20720,7 +20814,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetIntentVerificationStatus(ctx, _arg_packageName)
+		var _result int32
+		_result, _err = s.Impl.GetIntentVerificationStatus(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -20741,7 +20836,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.UpdateIntentVerificationStatus(ctx, _arg_packageName, _arg_status)
+		var _result bool
+		_result, _err = s.Impl.UpdateIntentVerificationStatus(ctx, _arg_packageName, _arg_status)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -20755,7 +20851,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetIntentFilterVerifications(ctx, _arg_packageName)
+		var _result ParceledListSlice
+		_result, _err = s.Impl.GetIntentFilterVerifications(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -20772,7 +20869,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAllIntentFilters(ctx, _arg_packageName)
+		var _result ParceledListSlice
+		_result, _err = s.Impl.GetAllIntentFilters(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -20785,7 +20883,9 @@ func (s *PackageManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIPackageManagerGetVerifierDeviceIdentity:
-		_result, _err := s.Impl.GetVerifierDeviceIdentity(ctx)
+		var _result VerifierDeviceIdentity
+		var _err error
+		_result, _err = s.Impl.GetVerifierDeviceIdentity(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -20798,7 +20898,9 @@ func (s *PackageManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIPackageManagerIsFirstBoot:
-		_result, _err := s.Impl.IsFirstBoot(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsFirstBoot(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -20808,7 +20910,9 @@ func (s *PackageManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIPackageManagerIsDeviceUpgrading:
-		_result, _err := s.Impl.IsDeviceUpgrading(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsDeviceUpgrading(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -20818,7 +20922,9 @@ func (s *PackageManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIPackageManagerIsStorageLow:
-		_result, _err := s.Impl.IsStorageLow(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsStorageLow(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -20839,7 +20945,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetApplicationHiddenSettingAsUser(ctx, _arg_packageName, _arg_hidden)
+		var _result bool
+		_result, _err = s.Impl.SetApplicationHiddenSettingAsUser(ctx, _arg_packageName, _arg_hidden)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -20856,7 +20963,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetApplicationHiddenSettingAsUser(ctx, _arg_packageName)
+		var _result bool
+		_result, _err = s.Impl.GetApplicationHiddenSettingAsUser(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -20894,7 +21002,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetSystemAppInstallState(ctx, _arg_packageName, _arg_installed)
+		var _result bool
+		_result, _err = s.Impl.SetSystemAppInstallState(ctx, _arg_packageName, _arg_installed)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -20904,7 +21013,9 @@ func (s *PackageManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIPackageManagerGetPackageInstaller:
-		_result, _err := s.Impl.GetPackageInstaller(ctx)
+		var _result IPackageInstaller
+		var _err error
+		_result, _err = s.Impl.GetPackageInstaller(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -20939,7 +21050,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetBlockUninstallForUser(ctx, _arg_packageName, _arg_blockUninstall)
+		var _result bool
+		_result, _err = s.Impl.SetBlockUninstallForUser(ctx, _arg_packageName, _arg_blockUninstall)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -20956,7 +21068,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetBlockUninstallForUser(ctx, _arg_packageName)
+		var _result bool
+		_result, _err = s.Impl.GetBlockUninstallForUser(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -20974,7 +21087,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetKeySetByAlias(ctx, _arg_packageName, _arg_alias)
+		var _result KeySet
+		_result, _err = s.Impl.GetKeySetByAlias(ctx, _arg_packageName, _arg_alias)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -21003,7 +21117,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetSigningKeySet(ctx, _arg_packageName)
+		var _result KeySet
+		_result, _err = s.Impl.GetSigningKeySet(ctx, _arg_packageName)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -21044,7 +21159,8 @@ func (s *PackageManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.IsPackageSignedByKeySet(ctx, _arg_packageName, _arg_ks)
+		var _result bool
+		_result, _err = s.Impl.IsPackageSignedByKeySet(ctx, _arg_packageName, _arg_ks)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -21082,7 +21198,8 @@ func (s *PackageManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.IsPackageSignedByKeySetExactly(ctx, _arg_packageName, _arg_ks)
+		var _result bool
+		_result, _err = s.Impl.IsPackageSignedByKeySetExactly(ctx, _arg_packageName, _arg_ks)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -21104,7 +21221,9 @@ func (s *PackageManagerStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIPackageManagerGetPermissionControllerPackageName:
-		_result, _err := s.Impl.GetPermissionControllerPackageName(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetPermissionControllerPackageName(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -21114,7 +21233,9 @@ func (s *PackageManagerStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIPackageManagerGetSdkSandboxPackageName:
-		_result, _err := s.Impl.GetSdkSandboxPackageName(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetSdkSandboxPackageName(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -21127,7 +21248,9 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetInstantApps(ctx)
+		var _result ParceledListSlice
+		var _err error
+		_result, _err = s.Impl.GetInstantApps(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -21147,7 +21270,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetInstantAppCookie(ctx, _arg_packageName)
+		var _result []byte
+		_result, _err = s.Impl.GetInstantAppCookie(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -21172,7 +21296,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetInstantAppCookie(ctx, _arg_packageName, _arg_cookie)
+		var _result bool
+		_result, _err = s.Impl.SetInstantAppCookie(ctx, _arg_packageName, _arg_cookie)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -21189,7 +21314,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetInstantAppIcon(ctx, _arg_packageName)
+		var _result graphics.Bitmap
+		_result, _err = s.Impl.GetInstantAppIcon(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -21209,7 +21335,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsInstantApp(ctx, _arg_packageName)
+		var _result bool
+		_result, _err = s.Impl.IsInstantApp(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -21227,7 +21354,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetRequiredForSystemUser(ctx, _arg_packageName, _arg_systemUserApp)
+		var _result bool
+		_result, _err = s.Impl.SetRequiredForSystemUser(ctx, _arg_packageName, _arg_systemUserApp)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -21254,7 +21382,9 @@ func (s *PackageManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPackageManagerGetServicesSystemSharedLibraryPackageName:
-		_result, _err := s.Impl.GetServicesSystemSharedLibraryPackageName(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetServicesSystemSharedLibraryPackageName(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -21264,7 +21394,9 @@ func (s *PackageManagerStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIPackageManagerGetSharedSystemSharedLibraryPackageName:
-		_result, _err := s.Impl.GetSharedSystemSharedLibraryPackageName(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetSharedSystemSharedLibraryPackageName(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -21281,7 +21413,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetChangedPackages(ctx, _arg_sequenceNumber)
+		var _result ChangedPackages
+		_result, _err = s.Impl.GetChangedPackages(ctx, _arg_sequenceNumber)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -21298,7 +21431,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsPackageDeviceAdminOnAnyUser(ctx, _arg_packageName)
+		var _result bool
+		_result, _err = s.Impl.IsPackageDeviceAdminOnAnyUser(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -21315,7 +21449,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetInstallReason(ctx, _arg_packageName)
+		var _result int32
+		_result, _err = s.Impl.GetInstallReason(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -21336,7 +21471,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetSharedLibraries(ctx, _arg_packageName, _arg_flags)
+		var _result ParceledListSlice
+		_result, _err = s.Impl.GetSharedLibraries(ctx, _arg_packageName, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -21360,7 +21496,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetDeclaredSharedLibraries(ctx, _arg_packageName, _arg_flags)
+		var _result ParceledListSlice
+		_result, _err = s.Impl.GetDeclaredSharedLibraries(ctx, _arg_packageName, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -21380,7 +21517,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CanRequestPackageInstalls(ctx, _arg_packageName)
+		var _result bool
+		_result, _err = s.Impl.CanRequestPackageInstalls(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -21390,7 +21528,8 @@ func (s *PackageManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIPackageManagerDeletePreloadsFileCache:
-		_err := s.Impl.DeletePreloadsFileCache(ctx)
+		var _err error
+		_err = s.Impl.DeletePreloadsFileCache(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -21399,7 +21538,9 @@ func (s *PackageManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPackageManagerGetInstantAppResolverComponent:
-		_result, _err := s.Impl.GetInstantAppResolverComponent(ctx)
+		var _result content.ComponentName
+		var _err error
+		_result, _err = s.Impl.GetInstantAppResolverComponent(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -21412,7 +21553,9 @@ func (s *PackageManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIPackageManagerGetInstantAppResolverSettingsComponent:
-		_result, _err := s.Impl.GetInstantAppResolverSettingsComponent(ctx)
+		var _result content.ComponentName
+		var _err error
+		_result, _err = s.Impl.GetInstantAppResolverSettingsComponent(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -21425,7 +21568,9 @@ func (s *PackageManagerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIPackageManagerGetInstantAppInstallerComponent:
-		_result, _err := s.Impl.GetInstantAppInstallerComponent(ctx)
+		var _result content.ComponentName
+		var _err error
+		_result, _err = s.Impl.GetInstantAppInstallerComponent(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -21445,7 +21590,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetInstantAppAndroidId(ctx, _arg_packageName)
+		var _result string
+		_result, _err = s.Impl.GetInstantAppAndroidId(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -21455,7 +21601,9 @@ func (s *PackageManagerStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIPackageManagerGetArtManager:
-		_result, _err := s.Impl.GetArtManager(ctx)
+		var _result dex.IArtManager
+		var _err error
+		_result, _err = s.Impl.GetArtManager(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -21518,7 +21666,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetHarmfulAppWarning(ctx, _arg_packageName)
+		var _result string
+		_result, _err = s.Impl.GetHarmfulAppWarning(ctx, _arg_packageName)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -21556,7 +21705,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.HasSigningCertificate(ctx, _arg_packageName, _arg_signingCertificate, _arg_flags)
+		var _result bool
+		_result, _err = s.Impl.HasSigningCertificate(ctx, _arg_packageName, _arg_signingCertificate, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -21582,7 +21732,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.HasUidSigningCertificate(ctx, _arg_uid, _arg_signingCertificate, _arg_flags)
+		var _result bool
+		_result, _err = s.Impl.HasUidSigningCertificate(ctx, _arg_uid, _arg_signingCertificate, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -21592,7 +21743,9 @@ func (s *PackageManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIPackageManagerGetDefaultTextClassifierPackageName:
-		_result, _err := s.Impl.GetDefaultTextClassifierPackageName(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetDefaultTextClassifierPackageName(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -21602,7 +21755,9 @@ func (s *PackageManagerStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIPackageManagerGetSystemTextClassifierPackageName:
-		_result, _err := s.Impl.GetSystemTextClassifierPackageName(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetSystemTextClassifierPackageName(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -21612,7 +21767,9 @@ func (s *PackageManagerStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIPackageManagerGetAttentionServicePackageName:
-		_result, _err := s.Impl.GetAttentionServicePackageName(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetAttentionServicePackageName(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -21622,7 +21779,9 @@ func (s *PackageManagerStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIPackageManagerGetRotationResolverPackageName:
-		_result, _err := s.Impl.GetRotationResolverPackageName(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetRotationResolverPackageName(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -21632,7 +21791,9 @@ func (s *PackageManagerStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIPackageManagerGetWellbeingPackageName:
-		_result, _err := s.Impl.GetWellbeingPackageName(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetWellbeingPackageName(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -21642,7 +21803,9 @@ func (s *PackageManagerStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIPackageManagerGetAppPredictionServicePackageName:
-		_result, _err := s.Impl.GetAppPredictionServicePackageName(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetAppPredictionServicePackageName(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -21652,7 +21815,9 @@ func (s *PackageManagerStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIPackageManagerGetSystemCaptionsServicePackageName:
-		_result, _err := s.Impl.GetSystemCaptionsServicePackageName(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetSystemCaptionsServicePackageName(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -21662,7 +21827,9 @@ func (s *PackageManagerStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIPackageManagerGetSetupWizardPackageName:
-		_result, _err := s.Impl.GetSetupWizardPackageName(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetSetupWizardPackageName(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -21672,7 +21839,9 @@ func (s *PackageManagerStub) OnTransaction(
 		_reply.WriteString16(_result)
 		return _reply, nil
 	case TransactionIPackageManagerGetIncidentReportApproverPackageName:
-		_result, _err := s.Impl.GetIncidentReportApproverPackageName(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetIncidentReportApproverPackageName(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -21689,7 +21858,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsPackageStateProtected(ctx, _arg_packageName)
+		var _result bool
+		_result, _err = s.Impl.IsPackageStateProtected(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -21699,7 +21869,8 @@ func (s *PackageManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIPackageManagerSendDeviceCustomizationReadyBroadcast:
-		_err := s.Impl.SendDeviceCustomizationReadyBroadcast(ctx)
+		var _err error
+		_err = s.Impl.SendDeviceCustomizationReadyBroadcast(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -21712,7 +21883,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetInstalledModules(ctx, _arg_flags)
+		var _result []ModuleInfo
+		_result, _err = s.Impl.GetInstalledModules(ctx, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -21740,7 +21912,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetModuleInfo(ctx, _arg_packageName, _arg_flags)
+		var _result ModuleInfo
+		_result, _err = s.Impl.GetModuleInfo(ctx, _arg_packageName, _arg_flags)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -21756,7 +21929,9 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetRuntimePermissionsVersion(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetRuntimePermissionsVersion(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -21801,7 +21976,8 @@ func (s *PackageManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.NotifyPackagesReplacedReceived(ctx, _arg_packages)
+		var _err error
+		_err = s.Impl.NotifyPackagesReplacedReceived(ctx, _arg_packages)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -21887,7 +22063,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetLaunchIntentSenderForPackage(ctx, _arg_packageName, _arg_featureId)
+		var _result content.IntentSender
+		_result, _err = s.Impl.GetLaunchIntentSenderForPackage(ctx, _arg_packageName, _arg_featureId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -21919,7 +22096,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAppOpPermissionPackages(ctx, _arg_permissionName)
+		var _result []string
+		_result, _err = s.Impl.GetAppOpPermissionPackages(ctx, _arg_permissionName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -21944,7 +22122,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetPermissionGroupInfo(ctx, _arg_name, _arg_flags)
+		var _result PermissionGroupInfo
+		_result, _err = s.Impl.GetPermissionGroupInfo(ctx, _arg_name, _arg_flags)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -21981,7 +22160,9 @@ func (s *PackageManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.AddPermission(ctx, _arg_info)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.AddPermission(ctx, _arg_info)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -22015,7 +22196,9 @@ func (s *PackageManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.AddPermissionAsync(ctx, _arg_info)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.AddPermissionAsync(ctx, _arg_info)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -22061,7 +22244,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CheckPermission(ctx, _arg_permName, _arg_pkgName)
+		var _result int32
+		_result, _err = s.Impl.CheckPermission(ctx, _arg_permName, _arg_pkgName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -22099,7 +22283,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CheckUidPermission(ctx, _arg_permName, _arg_uid)
+		var _result int32
+		_result, _err = s.Impl.CheckUidPermission(ctx, _arg_permName, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -22152,7 +22337,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetSplashScreenTheme(ctx, _arg_packageName)
+		var _result string
+		_result, _err = s.Impl.GetSplashScreenTheme(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -22189,7 +22375,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetUserMinAspectRatio(ctx, _arg_packageName)
+		var _result int32
+		_result, _err = s.Impl.GetUserMinAspectRatio(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -22227,7 +22414,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetMimeGroup(ctx, _arg_packageName, _arg_group)
+		var _result []string
+		_result, _err = s.Impl.GetMimeGroup(ctx, _arg_packageName, _arg_group)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -22248,7 +22436,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsAutoRevokeWhitelisted(ctx, _arg_packageName)
+		var _result bool
+		_result, _err = s.Impl.IsAutoRevokeWhitelisted(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -22292,7 +22481,9 @@ func (s *PackageManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIPackageManagerGetHoldLockToken:
-		_result, _err := s.Impl.GetHoldLockToken(ctx)
+		var _result binder.IBinder
+		var _err error
+		_result, _err = s.Impl.GetHoldLockToken(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -22364,7 +22555,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetPropertyAsUser(ctx, _arg_propertyName, _arg_packageName, _arg_className)
+		var _result PackageManagerProperty
+		_result, _err = s.Impl.GetPropertyAsUser(ctx, _arg_propertyName, _arg_packageName, _arg_className)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -22385,7 +22577,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.QueryProperty(ctx, _arg_propertyName, _arg_componentType)
+		var _result ParceledListSlice
+		_result, _err = s.Impl.QueryProperty(ctx, _arg_propertyName, _arg_componentType)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -22417,7 +22610,8 @@ func (s *PackageManagerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetKeepUninstalledPackages(ctx, _arg_packageList)
+		var _err error
+		_err = s.Impl.SetKeepUninstalledPackages(ctx, _arg_packageList)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -22452,7 +22646,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CanPackageQuery(ctx, _arg_sourcePackageName, _arg_targetPackageNames)
+		var _result []bool
+		_result, _err = s.Impl.CanPackageQuery(ctx, _arg_sourcePackageName, _arg_targetPackageNames)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -22477,7 +22672,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.WaitForHandler(ctx, _arg_timeoutMillis, _arg_forBackgroundHandler)
+		var _result bool
+		_result, _err = s.Impl.WaitForHandler(ctx, _arg_timeoutMillis, _arg_forBackgroundHandler)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -22500,7 +22696,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.RegisterPackageMonitorCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.RegisterPackageMonitorCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -22531,7 +22728,8 @@ func (s *PackageManagerStub) OnTransaction(
 				_arg_callback = os.NewRemoteCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.UnregisterPackageMonitorCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.UnregisterPackageMonitorCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -22559,7 +22757,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetArchivedPackage(ctx, _arg_packageName)
+		var _result ArchivedPackageParcel
+		_result, _err = s.Impl.GetArchivedPackage(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -22592,7 +22791,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetArchivedAppIcon(ctx, _arg_packageName, _arg_user, _arg_callingPackageName)
+		var _result graphics.Bitmap
+		_result, _err = s.Impl.GetArchivedAppIcon(ctx, _arg_packageName, _arg_user, _arg_callingPackageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -22621,7 +22821,8 @@ func (s *PackageManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.IsAppArchivable(ctx, _arg_packageName, _arg_user)
+		var _result bool
+		_result, _err = s.Impl.IsAppArchivable(ctx, _arg_packageName, _arg_user)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -22638,7 +22839,8 @@ func (s *PackageManagerStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAppMetadataSource(ctx, _arg_packageName)
+		var _result int32
+		_result, _err = s.Impl.GetAppMetadataSource(ctx, _arg_packageName)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -22648,7 +22850,9 @@ func (s *PackageManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIPackageManagerGetDomainVerificationAgent:
-		_result, _err := s.Impl.GetDomainVerificationAgent(ctx)
+		var _result content.ComponentName
+		var _err error
+		_result, _err = s.Impl.GetDomainVerificationAgent(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -22710,7 +22914,7 @@ type IPackageManagerServer interface {
 	GetInstalledApplications(ctx context.Context, flags int64) (ParceledListSlice, error)
 	GetPersistentApplications(ctx context.Context, flags int32) (ParceledListSlice, error)
 	ResolveContentProvider(ctx context.Context, name string, flags int64) (ProviderInfo, error)
-	QuerySyncProviders(ctx context.Context, outNames *[]string, outInfo *[]ProviderInfo) error
+	QuerySyncProviders(ctx context.Context, outNames []string, outInfo []ProviderInfo) ([]string, []ProviderInfo, error)
 	QueryContentProviders(ctx context.Context, processName string, uid int32, flags int64, metaDataKey string) (ParceledListSlice, error)
 	GetInstrumentationInfoAsUser(ctx context.Context, className content.ComponentName, flags int32) (InstrumentationInfo, error)
 	QueryInstrumentationAsUser(ctx context.Context, targetPackage string, flags int32) (ParceledListSlice, error)
@@ -22729,7 +22933,7 @@ type IPackageManagerServer interface {
 	AddPreferredActivity(ctx context.Context, filter content.IntentFilter, match int32, set []content.ComponentName, activity content.ComponentName, removeExisting bool) error
 	ReplacePreferredActivity(ctx context.Context, filter content.IntentFilter, match int32, set []content.ComponentName, activity content.ComponentName) error
 	ClearPackagePreferredActivities(ctx context.Context, packageName string) error
-	GetPreferredActivities(ctx context.Context, outFilters *[]content.IntentFilter, outActivities *[]content.ComponentName, packageName string) (int32, error)
+	GetPreferredActivities(ctx context.Context, packageName string) (int32, []content.IntentFilter, []content.ComponentName, error)
 	AddPersistentPreferredActivity(ctx context.Context, filter content.IntentFilter, activity content.ComponentName) error
 	ClearPackagePersistentPreferredActivities(ctx context.Context, packageName string) error
 	ClearPersistentPreferredActivity(ctx context.Context, filter content.IntentFilter) error
@@ -22750,7 +22954,7 @@ type IPackageManagerServer interface {
 	RestoreDefaultApps(ctx context.Context, backup []byte) error
 	GetDomainVerificationBackup(ctx context.Context) ([]byte, error)
 	RestoreDomainVerification(ctx context.Context, backup []byte) error
-	GetHomeActivities(ctx context.Context, outHomeCandidates *[]ResolveInfo) (content.ComponentName, error)
+	GetHomeActivities(ctx context.Context) (content.ComponentName, []ResolveInfo, error)
 	SetHomeActivity(ctx context.Context, className content.ComponentName) error
 	OverrideLabelAndIcon(ctx context.Context, componentName content.ComponentName, nonLocalizedLabel string, icon int32) error
 	RestoreLabelAndIcon(ctx context.Context, componentName content.ComponentName) error
@@ -23222,9 +23426,9 @@ func (w *packageManagerStubWrapper) ResolveContentProvider(
 
 func (w *packageManagerStubWrapper) QuerySyncProviders(
 	ctx context.Context,
-	outNames *[]string,
-	outInfo *[]ProviderInfo,
-) error {
+	outNames []string,
+	outInfo []ProviderInfo,
+) ([]string, []ProviderInfo, error) {
 	return w.impl.QuerySyncProviders(ctx, outNames, outInfo)
 }
 
@@ -23384,11 +23588,9 @@ func (w *packageManagerStubWrapper) ClearPackagePreferredActivities(
 
 func (w *packageManagerStubWrapper) GetPreferredActivities(
 	ctx context.Context,
-	outFilters *[]content.IntentFilter,
-	outActivities *[]content.ComponentName,
 	packageName string,
-) (int32, error) {
-	return w.impl.GetPreferredActivities(ctx, outFilters, outActivities, packageName)
+) (int32, []content.IntentFilter, []content.ComponentName, error) {
+	return w.impl.GetPreferredActivities(ctx, packageName)
 }
 
 func (w *packageManagerStubWrapper) AddPersistentPreferredActivity(
@@ -23549,9 +23751,8 @@ func (w *packageManagerStubWrapper) RestoreDomainVerification(
 
 func (w *packageManagerStubWrapper) GetHomeActivities(
 	ctx context.Context,
-	outHomeCandidates *[]ResolveInfo,
-) (content.ComponentName, error) {
-	return w.impl.GetHomeActivities(ctx, outHomeCandidates)
+) (content.ComponentName, []ResolveInfo, error) {
+	return w.impl.GetHomeActivities(ctx)
 }
 
 func (w *packageManagerStubWrapper) SetHomeActivity(

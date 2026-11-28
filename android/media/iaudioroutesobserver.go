@@ -136,7 +136,8 @@ func (s *AudioRoutesObserverStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.DispatchAudioRoutesChanged(ctx, _arg_newRoutes)
+		var _err error
+		_err = s.Impl.DispatchAudioRoutesChanged(ctx, _arg_newRoutes)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

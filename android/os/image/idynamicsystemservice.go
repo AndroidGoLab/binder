@@ -65,7 +65,7 @@ type IDynamicSystemService interface {
 	SetEnable(ctx context.Context, enable bool, oneShot bool) (bool, error)
 	SetAshmem(ctx context.Context, fd int32, size int64) (bool, error)
 	SubmitFromAshmem(ctx context.Context, bytes int64) (bool, error)
-	GetAvbPublicKey(ctx context.Context, dst *gsi.AvbPublicKey) (bool, error)
+	GetAvbPublicKey(ctx context.Context) (bool, gsi.AvbPublicKey, error)
 	SuggestScratchSize(ctx context.Context) (int64, error)
 	GetActiveDsuSlot(ctx context.Context) (string, error)
 }
@@ -790,11 +790,7 @@ func (p *DynamicSystemServiceProxy) SubmitFromAshmem(
 
 func (p *DynamicSystemServiceProxy) GetAvbPublicKey(
 	ctx context.Context,
-	dst *gsi.AvbPublicKey,
-) (_result bool, _err error) {
-	if dst == nil {
-		return _result, fmt.Errorf("%s: nil dst destination", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceGetAvbPublicKey)
-	}
+) (_result bool, _outDst gsi.AvbPublicKey, _err error) {
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -814,7 +810,7 @@ func (p *DynamicSystemServiceProxy) GetAvbPublicKey(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceGetAvbPublicKey, _di, _err)
+					return _result, _outDst, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceGetAvbPublicKey, _di, _err)
 				}
 			case 0:
 			}
@@ -823,7 +819,7 @@ func (p *DynamicSystemServiceProxy) GetAvbPublicKey(
 
 	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceGetAvbPublicKey)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDynamicSystemService, MethodIDynamicSystemServiceGetAvbPublicKey, _err)
+		return _result, _outDst, fmt.Errorf("resolving %s.%s: %w", DescriptorIDynamicSystemService, MethodIDynamicSystemServiceGetAvbPublicKey, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
@@ -836,29 +832,29 @@ func (p *DynamicSystemServiceProxy) GetAvbPublicKey(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _result, _outDst, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceGetAvbPublicKey)
+		return _result, _outDst, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceGetAvbPublicKey)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _result, _outDst, _err
 	}
 
 	_result, _err = _reply.ReadBool()
 	if _err != nil {
-		return _result, _err
+		return _result, _outDst, _err
 	}
 	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _result, _outDst, _err
 			}
 			if _nullInd != 0 {
-				if _err = (*dst).UnmarshalParcel(_reply); _err != nil {
-					return _result, _err
+				if _err = _outDst.UnmarshalParcel(_reply); _err != nil {
+					return _result, _outDst, _err
 				}
 			}
 		}
@@ -869,11 +865,11 @@ func (p *DynamicSystemServiceProxy) GetAvbPublicKey(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _result, _err
+						return _result, _outDst, _err
 					}
 					if _nullInd != 0 {
-						if _err = (*dst).UnmarshalParcel(_reply); _err != nil {
-							return _result, _err
+						if _err = _outDst.UnmarshalParcel(_reply); _err != nil {
+							return _result, _outDst, _err
 						}
 					}
 				}
@@ -881,7 +877,7 @@ func (p *DynamicSystemServiceProxy) GetAvbPublicKey(
 		}
 	}
 
-	return _result, nil
+	return _result, _outDst, nil
 }
 
 func (p *DynamicSystemServiceProxy) SuggestScratchSize(
@@ -1000,7 +996,8 @@ func (s *DynamicSystemServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.StartInstallation(ctx, _arg_dsuSlot)
+		var _result bool
+		_result, _err = s.Impl.StartInstallation(ctx, _arg_dsuSlot)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1022,7 +1019,8 @@ func (s *DynamicSystemServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CreatePartition(ctx, _arg_name, _arg_size, _arg_readOnly)
+		var _result int32
+		_result, _err = s.Impl.CreatePartition(ctx, _arg_name, _arg_size, _arg_readOnly)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1032,7 +1030,9 @@ func (s *DynamicSystemServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIDynamicSystemServiceClosePartition:
-		_result, _err := s.Impl.ClosePartition(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.ClosePartition(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1042,7 +1042,9 @@ func (s *DynamicSystemServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIDynamicSystemServiceFinishInstallation:
-		_result, _err := s.Impl.FinishInstallation(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.FinishInstallation(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1052,7 +1054,9 @@ func (s *DynamicSystemServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIDynamicSystemServiceGetInstallationProgress:
-		_result, _err := s.Impl.GetInstallationProgress(ctx)
+		var _result gsi.GsiProgress
+		var _err error
+		_result, _err = s.Impl.GetInstallationProgress(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1065,7 +1069,9 @@ func (s *DynamicSystemServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDynamicSystemServiceAbort:
-		_result, _err := s.Impl.Abort(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.Abort(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1075,7 +1081,9 @@ func (s *DynamicSystemServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIDynamicSystemServiceIsInUse:
-		_result, _err := s.Impl.IsInUse(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsInUse(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1085,7 +1093,9 @@ func (s *DynamicSystemServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIDynamicSystemServiceIsInstalled:
-		_result, _err := s.Impl.IsInstalled(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsInstalled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1095,7 +1105,9 @@ func (s *DynamicSystemServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIDynamicSystemServiceIsEnabled:
-		_result, _err := s.Impl.IsEnabled(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsEnabled(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1105,7 +1117,9 @@ func (s *DynamicSystemServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIDynamicSystemServiceRemove:
-		_result, _err := s.Impl.Remove(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.Remove(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1123,7 +1137,8 @@ func (s *DynamicSystemServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetEnable(ctx, _arg_enable, _arg_oneShot)
+		var _result bool
+		_result, _err = s.Impl.SetEnable(ctx, _arg_enable, _arg_oneShot)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1141,7 +1156,8 @@ func (s *DynamicSystemServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetAshmem(ctx, _arg_fd, _arg_size)
+		var _result bool
+		_result, _err = s.Impl.SetAshmem(ctx, _arg_fd, _arg_size)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1155,7 +1171,8 @@ func (s *DynamicSystemServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SubmitFromAshmem(ctx, _arg_bytes)
+		var _result bool
+		_result, _err = s.Impl.SubmitFromAshmem(ctx, _arg_bytes)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1165,8 +1182,10 @@ func (s *DynamicSystemServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIDynamicSystemServiceGetAvbPublicKey:
+		var _result bool
 		var _arg_dst gsi.AvbPublicKey
-		_result, _err := s.Impl.GetAvbPublicKey(ctx, &_arg_dst)
+		var _err error
+		_result, _arg_dst, _err = s.Impl.GetAvbPublicKey(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1180,7 +1199,9 @@ func (s *DynamicSystemServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIDynamicSystemServiceSuggestScratchSize:
-		_result, _err := s.Impl.SuggestScratchSize(ctx)
+		var _result int64
+		var _err error
+		_result, _err = s.Impl.SuggestScratchSize(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1190,7 +1211,9 @@ func (s *DynamicSystemServiceStub) OnTransaction(
 		_reply.WriteInt64(_result)
 		return _reply, nil
 	case TransactionIDynamicSystemServiceGetActiveDsuSlot:
-		_result, _err := s.Impl.GetActiveDsuSlot(ctx)
+		var _result string
+		var _err error
+		_result, _err = s.Impl.GetActiveDsuSlot(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1221,7 +1244,7 @@ type IDynamicSystemServiceServer interface {
 	SetEnable(ctx context.Context, enable bool, oneShot bool) (bool, error)
 	SetAshmem(ctx context.Context, fd int32, size int64) (bool, error)
 	SubmitFromAshmem(ctx context.Context, bytes int64) (bool, error)
-	GetAvbPublicKey(ctx context.Context, dst *gsi.AvbPublicKey) (bool, error)
+	GetAvbPublicKey(ctx context.Context) (bool, gsi.AvbPublicKey, error)
 	SuggestScratchSize(ctx context.Context) (int64, error)
 	GetActiveDsuSlot(ctx context.Context) (string, error)
 }
@@ -1324,9 +1347,8 @@ func (w *dynamicSystemServiceStubWrapper) SubmitFromAshmem(
 
 func (w *dynamicSystemServiceStubWrapper) GetAvbPublicKey(
 	ctx context.Context,
-	dst *gsi.AvbPublicKey,
-) (bool, error) {
-	return w.impl.GetAvbPublicKey(ctx, dst)
+) (bool, gsi.AvbPublicKey, error) {
+	return w.impl.GetAvbPublicKey(ctx)
 }
 
 func (w *dynamicSystemServiceStubWrapper) SuggestScratchSize(

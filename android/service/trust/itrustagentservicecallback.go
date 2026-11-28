@@ -637,10 +637,12 @@ func (s *TrustAgentServiceCallbackStub) OnTransaction(
 		_err = s.Impl.GrantTrust(ctx, _arg_message, _arg_durationMs, _arg_flags, _arg_resultCallback)
 		return nil, _err
 	case TransactionITrustAgentServiceCallbackRevokeTrust:
-		_err := s.Impl.RevokeTrust(ctx)
+		var _err error
+		_err = s.Impl.RevokeTrust(ctx)
 		return nil, _err
 	case TransactionITrustAgentServiceCallbackLockUser:
-		_err := s.Impl.LockUser(ctx)
+		var _err error
+		_err = s.Impl.LockUser(ctx)
 		return nil, _err
 	case TransactionITrustAgentServiceCallbackSetManagingTrust:
 		_arg_managingTrust, _err := _data.ReadBool()
@@ -676,7 +678,8 @@ func (s *TrustAgentServiceCallbackStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_err := s.Impl.AddEscrowToken(ctx, _arg_token)
+		var _err error
+		_err = s.Impl.AddEscrowToken(ctx, _arg_token)
 		return nil, _err
 	case TransactionITrustAgentServiceCallbackIsEscrowTokenActive:
 		_arg_handle, _err := _data.ReadInt64()

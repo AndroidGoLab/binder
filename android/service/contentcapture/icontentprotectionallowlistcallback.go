@@ -146,7 +146,8 @@ func (s *ContentProtectionAllowlistCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetAllowlist(ctx, _arg_packages)
+		var _err error
+		_err = s.Impl.SetAllowlist(ctx, _arg_packages)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

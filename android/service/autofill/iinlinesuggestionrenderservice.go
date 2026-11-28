@@ -352,7 +352,8 @@ func (s *InlineSuggestionRenderServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.GetInlineSuggestionsRendererInfo(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.GetInlineSuggestionsRendererInfo(ctx, _arg_callback)
 		return nil, _err
 	case TransactionIInlineSuggestionRenderServiceDestroySuggestionViews:
 		if _, _err := _data.ReadInt32(); _err != nil {

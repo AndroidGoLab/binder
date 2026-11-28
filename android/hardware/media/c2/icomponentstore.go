@@ -702,7 +702,8 @@ func (s *ComponentStoreStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.CopyBuffer(ctx, _arg_src, _arg_dst)
+		var _err error
+		_err = s.Impl.CopyBuffer(ctx, _arg_src, _arg_dst)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -735,7 +736,8 @@ func (s *ComponentStoreStub) OnTransaction(
 				_arg_pool = bufferpool2.NewClientManagerProxy(_poolBinder)
 			}
 		}
-		_result, _err := s.Impl.CreateComponent(ctx, _arg_name, _arg_listener, _arg_pool)
+		var _result IComponent
+		_result, _err = s.Impl.CreateComponent(ctx, _arg_name, _arg_listener, _arg_pool)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -763,7 +765,8 @@ func (s *ComponentStoreStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CreateInterface(ctx, _arg_name)
+		var _result IComponentInterface
+		_result, _err = s.Impl.CreateInterface(ctx, _arg_name)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -787,7 +790,9 @@ func (s *ComponentStoreStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIComponentStoreGetConfigurable:
-		_result, _err := s.Impl.GetConfigurable(ctx)
+		var _result IConfigurable
+		var _err error
+		_result, _err = s.Impl.GetConfigurable(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -811,7 +816,9 @@ func (s *ComponentStoreStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIComponentStoreGetPoolClientManager:
-		_result, _err := s.Impl.GetPoolClientManager(ctx)
+		var _result bufferpool2.IClientManager
+		var _err error
+		_result, _err = s.Impl.GetPoolClientManager(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -854,7 +861,9 @@ func (s *ComponentStoreStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetStructDescriptors(ctx, _arg_indices)
+		var _result []StructDescriptor
+		var _err error
+		_result, _err = s.Impl.GetStructDescriptors(ctx, _arg_indices)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -872,7 +881,9 @@ func (s *ComponentStoreStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIComponentStoreListComponents:
-		_result, _err := s.Impl.ListComponents(ctx)
+		var _result []IComponentStoreComponentTraits
+		var _err error
+		_result, _err = s.Impl.ListComponents(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -890,7 +901,9 @@ func (s *ComponentStoreStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIComponentStoreCreateInputSurface:
-		_result, _err := s.Impl.CreateInputSurface(ctx)
+		var _result IInputSurface
+		var _err error
+		_result, _err = s.Impl.CreateInputSurface(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

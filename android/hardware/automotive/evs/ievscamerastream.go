@@ -211,7 +211,8 @@ func (s *EvsCameraStreamStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.DeliverFrame(ctx, _arg_buffer)
+		var _err error
+		_err = s.Impl.DeliverFrame(ctx, _arg_buffer)
 		return nil, _err
 	case TransactionIEvsCameraStreamNotify:
 		var _arg_event EvsEventDesc
@@ -226,7 +227,8 @@ func (s *EvsCameraStreamStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.Notify(ctx, _arg_event)
+		var _err error
+		_err = s.Impl.Notify(ctx, _arg_event)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

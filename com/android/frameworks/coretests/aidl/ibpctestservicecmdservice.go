@@ -382,7 +382,8 @@ func (s *BpcTestServiceCmdServiceStub) OnTransaction(
 
 	switch code {
 	case TransactionIBpcTestServiceCmdServiceForceGc:
-		_err := s.Impl.ForceGc(ctx)
+		var _err error
+		_err = s.Impl.ForceGc(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -395,7 +396,8 @@ func (s *BpcTestServiceCmdServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetBinderProxyCount(ctx, _arg_uid)
+		var _result int32
+		_result, _err = s.Impl.GetBinderProxyCount(ctx, _arg_uid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -445,7 +447,8 @@ func (s *BpcTestServiceCmdServiceStub) OnTransaction(
 				_arg_observer = NewBpcCallbackObserverProxy(_observerBinder)
 			}
 		}
-		_err := s.Impl.SetBinderProxyCountCallback(ctx, _arg_observer)
+		var _err error
+		_err = s.Impl.SetBinderProxyCountCallback(ctx, _arg_observer)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

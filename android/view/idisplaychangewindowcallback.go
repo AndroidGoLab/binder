@@ -156,7 +156,8 @@ func (s *DisplayChangeWindowCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ContinueDisplayChange(ctx, _arg_t)
+		var _err error
+		_err = s.Impl.ContinueDisplayChange(ctx, _arg_t)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

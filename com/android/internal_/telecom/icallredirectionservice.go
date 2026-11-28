@@ -223,7 +223,8 @@ func (s *CallRedirectionServiceStub) OnTransaction(
 		_err = s.Impl.PlaceCall(ctx, _arg_adapter, _arg_handle, _arg_initialPhoneAccount, _arg_allowInteractiveResponse)
 		return nil, _err
 	case TransactionICallRedirectionServiceNotifyTimeout:
-		_err := s.Impl.NotifyTimeout(ctx)
+		var _err error
+		_err = s.Impl.NotifyTimeout(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

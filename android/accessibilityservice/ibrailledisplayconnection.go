@@ -144,7 +144,8 @@ func (s *BrailleDisplayConnectionStub) OnTransaction(
 
 	switch code {
 	case TransactionIBrailleDisplayConnectionDisconnect:
-		_err := s.Impl.Disconnect(ctx)
+		var _err error
+		_err = s.Impl.Disconnect(ctx)
 		return nil, _err
 	case TransactionIBrailleDisplayConnectionWrite:
 		var _arg_output []byte
@@ -155,7 +156,8 @@ func (s *BrailleDisplayConnectionStub) OnTransaction(
 			}
 			_arg_output = _bytes
 		}
-		_err := s.Impl.Write(ctx, _arg_output)
+		var _err error
+		_err = s.Impl.Write(ctx, _arg_output)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

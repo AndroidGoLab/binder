@@ -367,10 +367,12 @@ func (s *InlineSuggestionUiCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIInlineSuggestionUiCallbackOnClick:
-		_err := s.Impl.OnClick(ctx)
+		var _err error
+		_err = s.Impl.OnClick(ctx)
 		return nil, _err
 	case TransactionIInlineSuggestionUiCallbackOnLongClick:
-		_err := s.Impl.OnLongClick(ctx)
+		var _err error
+		_err = s.Impl.OnLongClick(ctx)
 		return nil, _err
 	case TransactionIInlineSuggestionUiCallbackOnContent:
 		var _arg_content IInlineSuggestionUi
@@ -406,7 +408,8 @@ func (s *InlineSuggestionUiCallbackStub) OnTransaction(
 		_err = s.Impl.OnContent(ctx, _arg_content, _arg_surface, _arg_width, _arg_height)
 		return nil, _err
 	case TransactionIInlineSuggestionUiCallbackOnError:
-		_err := s.Impl.OnError(ctx)
+		var _err error
+		_err = s.Impl.OnError(ctx)
 		return nil, _err
 	case TransactionIInlineSuggestionUiCallbackOnTransferTouchFocusToImeWindow:
 		var _arg_sourceInputToken binder.IBinder
@@ -436,7 +439,8 @@ func (s *InlineSuggestionUiCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnStartIntentSender(ctx, _arg_intentSender)
+		var _err error
+		_err = s.Impl.OnStartIntentSender(ctx, _arg_intentSender)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

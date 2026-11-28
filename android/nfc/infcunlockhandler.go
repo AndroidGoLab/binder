@@ -160,7 +160,9 @@ func (s *NfcUnlockHandlerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.OnUnlockAttempted(ctx, _arg_tag)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.OnUnlockAttempted(ctx, _arg_tag)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

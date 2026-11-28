@@ -1364,7 +1364,9 @@ func (s *SoundTriggerSessionStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetSoundModel(ctx, _arg_soundModelId)
+		var _result soundtrigger.SoundTriggerGenericSoundModel
+		var _err error
+		_result, _err = s.Impl.GetSoundModel(ctx, _arg_soundModelId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1389,7 +1391,8 @@ func (s *SoundTriggerSessionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.UpdateSoundModel(ctx, _arg_soundModel)
+		var _err error
+		_err = s.Impl.UpdateSoundModel(ctx, _arg_soundModel)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1410,7 +1413,8 @@ func (s *SoundTriggerSessionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.DeleteSoundModel(ctx, _arg_soundModelId)
+		var _err error
+		_err = s.Impl.DeleteSoundModel(ctx, _arg_soundModelId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1457,7 +1461,8 @@ func (s *SoundTriggerSessionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.StartRecognition(ctx, _arg_soundModel, _arg_callback, _arg_config, _arg_runInBatterySaver)
+		var _result int32
+		_result, _err = s.Impl.StartRecognition(ctx, _arg_soundModel, _arg_callback, _arg_config, _arg_runInBatterySaver)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1501,7 +1506,9 @@ func (s *SoundTriggerSessionStub) OnTransaction(
 				_arg_callback = soundtrigger.NewRecognitionStatusCallbackProxy(_callbackBinder)
 			}
 		}
-		_result, _err := s.Impl.StopRecognition(ctx, _arg_soundModelId, _arg_callback)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.StopRecognition(ctx, _arg_soundModelId, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1535,7 +1542,9 @@ func (s *SoundTriggerSessionStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.LoadGenericSoundModel(ctx, _arg_soundModel)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.LoadGenericSoundModel(ctx, _arg_soundModel)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1557,7 +1566,9 @@ func (s *SoundTriggerSessionStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.LoadKeyphraseSoundModel(ctx, _arg_soundModel)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.LoadKeyphraseSoundModel(ctx, _arg_soundModel)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1615,7 +1626,9 @@ func (s *SoundTriggerSessionStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.StartRecognitionForService(ctx, _arg_soundModelId, _arg_params, _arg_callbackIntent, _arg_config)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.StartRecognitionForService(ctx, _arg_soundModelId, _arg_params, _arg_callbackIntent, _arg_config)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1649,7 +1662,9 @@ func (s *SoundTriggerSessionStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.StopRecognitionForService(ctx, _arg_soundModelId)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.StopRecognitionForService(ctx, _arg_soundModelId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1671,7 +1686,9 @@ func (s *SoundTriggerSessionStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.UnloadSoundModel(ctx, _arg_soundModelId)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.UnloadSoundModel(ctx, _arg_soundModelId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1693,7 +1710,9 @@ func (s *SoundTriggerSessionStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.IsRecognitionActive(ctx, _arg_parcelUuid)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsRecognitionActive(ctx, _arg_parcelUuid)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1715,7 +1734,9 @@ func (s *SoundTriggerSessionStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.GetModelState(ctx, _arg_soundModelId)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetModelState(ctx, _arg_soundModelId)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1725,7 +1746,9 @@ func (s *SoundTriggerSessionStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionISoundTriggerSessionGetModuleProperties:
-		_result, _err := s.Impl.GetModuleProperties(ctx)
+		var _result soundtrigger.SoundTriggerModuleProperties
+		var _err error
+		_result, _err = s.Impl.GetModuleProperties(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1759,7 +1782,8 @@ func (s *SoundTriggerSessionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.SetParameter(ctx, _arg_soundModelId, _arg_modelParam, _arg_value)
+		var _result int32
+		_result, _err = s.Impl.SetParameter(ctx, _arg_soundModelId, _arg_modelParam, _arg_value)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1786,7 +1810,8 @@ func (s *SoundTriggerSessionStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_modelParam := soundtrigger.ModelParams(_raw_modelParam)
-		_result, _err := s.Impl.GetParameter(ctx, _arg_soundModelId, _arg_modelParam)
+		var _result int32
+		_result, _err = s.Impl.GetParameter(ctx, _arg_soundModelId, _arg_modelParam)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1813,7 +1838,8 @@ func (s *SoundTriggerSessionStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_modelParam := soundtrigger.ModelParams(_raw_modelParam)
-		_result, _err := s.Impl.QueryParameter(ctx, _arg_soundModelId, _arg_modelParam)
+		var _result soundtrigger.SoundTriggerModelParamRange
+		_result, _err = s.Impl.QueryParameter(ctx, _arg_soundModelId, _arg_modelParam)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

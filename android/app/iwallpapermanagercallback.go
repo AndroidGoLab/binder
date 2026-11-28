@@ -160,7 +160,8 @@ func (s *WallpaperManagerCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIWallpaperManagerCallbackOnWallpaperChanged:
-		_err := s.Impl.OnWallpaperChanged(ctx)
+		var _err error
+		_err = s.Impl.OnWallpaperChanged(ctx)
 		return nil, _err
 	case TransactionIWallpaperManagerCallbackOnWallpaperColorsChanged:
 		var _arg_colors WallpaperColors

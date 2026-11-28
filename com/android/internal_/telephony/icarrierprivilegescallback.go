@@ -241,7 +241,8 @@ func (s *CarrierPrivilegesCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnCarrierPrivilegesChanged(ctx, _arg_privilegedPackageNames, _arg_privilegedUids)
+		var _err error
+		_err = s.Impl.OnCarrierPrivilegesChanged(ctx, _arg_privilegedPackageNames, _arg_privilegedUids)
 		return nil, _err
 	case TransactionICarrierPrivilegesCallbackOnCarrierServiceChanged:
 		_arg_carrierServicePackageName, _err := _data.ReadString16()

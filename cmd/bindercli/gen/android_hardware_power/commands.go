@@ -449,7 +449,7 @@ func newCmdAndroidHardwarePowerIPower_CreateHintSessionWithConfig() *cobra.Comma
 			flagTag := power.SessionTag(flagTagRaw)
 
 			var flagConfig power.SessionConfig
-			result, err := svcProxy.CreateHintSessionWithConfig(ctx, flagTgid, flagUid, flagThreadIds, flagDurationNanos, flagTag, &flagConfig)
+			result, flagConfig, err := svcProxy.CreateHintSessionWithConfig(ctx, flagTgid, flagUid, flagThreadIds, flagDurationNanos, flagTag)
 			if err != nil {
 				return fmt.Errorf("android.hardware.power.IPower.CreateHintSessionWithConfig: %w", err)
 			}

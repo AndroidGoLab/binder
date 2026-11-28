@@ -179,7 +179,8 @@ func (s *ResourcesManagerStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.DumpResources(ctx, _arg_process, _arg_fd, _arg_finishCallback)
+		var _result bool
+		_result, _err = s.Impl.DumpResources(ctx, _arg_process, _arg_fd, _arg_finishCallback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

@@ -136,7 +136,8 @@ func (s *TaskFragmentOrganizerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnTransactionReady(ctx, _arg_transaction)
+		var _err error
+		_err = s.Impl.OnTransactionReady(ctx, _arg_transaction)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

@@ -145,7 +145,8 @@ func (s *NestedStub) OnTransaction(
 
 	switch code {
 	case TransactionINestedProtectedByAccessNetworkState:
-		_err := s.Impl.ProtectedByAccessNetworkState(ctx)
+		var _err error
+		_err = s.Impl.ProtectedByAccessNetworkState(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -154,7 +155,8 @@ func (s *NestedStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINestedProtectedByReadSyncSettings:
-		_err := s.Impl.ProtectedByReadSyncSettings(ctx)
+		var _err error
+		_err = s.Impl.ProtectedByReadSyncSettings(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

@@ -986,7 +986,8 @@ func (s *WallpaperEngineStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetDisplayPadding(ctx, _arg_padding)
+		var _err error
+		_err = s.Impl.SetDisplayPadding(ctx, _arg_padding)
 		return nil, _err
 	case TransactionIWallpaperEngineSetVisibility:
 		_arg_visible, _err := _data.ReadBool()
@@ -996,10 +997,12 @@ func (s *WallpaperEngineStub) OnTransaction(
 		_err = s.Impl.SetVisibility(ctx, _arg_visible)
 		return nil, _err
 	case TransactionIWallpaperEngineOnScreenTurningOn:
-		_err := s.Impl.OnScreenTurningOn(ctx)
+		var _err error
+		_err = s.Impl.OnScreenTurningOn(ctx)
 		return nil, _err
 	case TransactionIWallpaperEngineOnScreenTurnedOn:
-		_err := s.Impl.OnScreenTurnedOn(ctx)
+		var _err error
+		_err = s.Impl.OnScreenTurnedOn(ctx)
 		return nil, _err
 	case TransactionIWallpaperEngineSetInAmbientMode:
 		_arg_inAmbientDisplay, _err := _data.ReadBool()
@@ -1025,7 +1028,8 @@ func (s *WallpaperEngineStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.DispatchPointer(ctx, _arg_event)
+		var _err error
+		_err = s.Impl.DispatchPointer(ctx, _arg_event)
 		return nil, _err
 	case TransactionIWallpaperEngineDispatchWallpaperCommand:
 		_arg_action, _err := _data.ReadString16()
@@ -1059,10 +1063,12 @@ func (s *WallpaperEngineStub) OnTransaction(
 		_err = s.Impl.DispatchWallpaperCommand(ctx, _arg_action, _arg_x, _arg_y, _arg_z, _arg_extras)
 		return nil, _err
 	case TransactionIWallpaperEngineRequestWallpaperColors:
-		_err := s.Impl.RequestWallpaperColors(ctx)
+		var _err error
+		_err = s.Impl.RequestWallpaperColors(ctx)
 		return nil, _err
 	case TransactionIWallpaperEngineDestroy:
-		_err := s.Impl.Destroy(ctx)
+		var _err error
+		_err = s.Impl.Destroy(ctx)
 		return nil, _err
 	case TransactionIWallpaperEngineSetZoomOut:
 		_arg_scale, _err := _data.ReadFloat32()
@@ -1084,7 +1090,8 @@ func (s *WallpaperEngineStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ResizePreview(ctx, _arg_positionInWindow)
+		var _err error
+		_err = s.Impl.ResizePreview(ctx, _arg_positionInWindow)
 		return nil, _err
 	case TransactionIWallpaperEngineRemoveLocalColorsAreas:
 		var _arg_regions []graphics.RectF
@@ -1111,7 +1118,8 @@ func (s *WallpaperEngineStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.RemoveLocalColorsAreas(ctx, _arg_regions)
+		var _err error
+		_err = s.Impl.RemoveLocalColorsAreas(ctx, _arg_regions)
 		return nil, _err
 	case TransactionIWallpaperEngineAddLocalColorsAreas:
 		var _arg_regions []graphics.RectF
@@ -1138,10 +1146,13 @@ func (s *WallpaperEngineStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.AddLocalColorsAreas(ctx, _arg_regions)
+		var _err error
+		_err = s.Impl.AddLocalColorsAreas(ctx, _arg_regions)
 		return nil, _err
 	case TransactionIWallpaperEngineMirrorSurfaceControl:
-		_result, _err := s.Impl.MirrorSurfaceControl(ctx)
+		var _result view.SurfaceControl
+		var _err error
+		_result, _err = s.Impl.MirrorSurfaceControl(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

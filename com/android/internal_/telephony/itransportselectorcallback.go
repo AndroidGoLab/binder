@@ -297,7 +297,8 @@ func (s *TransportSelectorCallbackStub) OnTransaction(
 				_arg_selector = NewDomainSelectorProxy(_selectorBinder)
 			}
 		}
-		_err := s.Impl.OnCreated(ctx, _arg_selector)
+		var _err error
+		_err = s.Impl.OnCreated(ctx, _arg_selector)
 		return nil, _err
 	case TransactionITransportSelectorCallbackOnWlanSelected:
 		_arg_useEmergencyPdn, _err := _data.ReadBool()
@@ -317,7 +318,8 @@ func (s *TransportSelectorCallbackStub) OnTransaction(
 				_arg_cb = NewTransportSelectorResultCallbackProxy(_cbBinder)
 			}
 		}
-		_err := s.Impl.OnWwanSelectedAsync(ctx, _arg_cb)
+		var _err error
+		_err = s.Impl.OnWwanSelectedAsync(ctx, _arg_cb)
 		return nil, _err
 	case TransactionITransportSelectorCallbackOnSelectionTerminated:
 		_arg_cause, _err := _data.ReadInt32()

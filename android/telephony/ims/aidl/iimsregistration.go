@@ -523,7 +523,9 @@ func (s *ImsRegistrationStub) OnTransaction(
 
 	switch code {
 	case TransactionIImsRegistrationGetRegistrationTechnology:
-		_result, _err := s.Impl.GetRegistrationTechnology(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetRegistrationTechnology(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -543,7 +545,8 @@ func (s *ImsRegistrationStub) OnTransaction(
 				_arg_c = NewImsRegistrationCallbackProxy(_cBinder)
 			}
 		}
-		_err := s.Impl.AddRegistrationCallback(ctx, _arg_c)
+		var _err error
+		_err = s.Impl.AddRegistrationCallback(ctx, _arg_c)
 		return nil, _err
 	case TransactionIImsRegistrationRemoveRegistrationCallback:
 		var _arg_c IImsRegistrationCallback
@@ -556,7 +559,8 @@ func (s *ImsRegistrationStub) OnTransaction(
 				_arg_c = NewImsRegistrationCallbackProxy(_cBinder)
 			}
 		}
-		_err := s.Impl.RemoveRegistrationCallback(ctx, _arg_c)
+		var _err error
+		_err = s.Impl.RemoveRegistrationCallback(ctx, _arg_c)
 		return nil, _err
 	case TransactionIImsRegistrationAddEmergencyRegistrationCallback:
 		var _arg_c IImsRegistrationCallback
@@ -569,7 +573,8 @@ func (s *ImsRegistrationStub) OnTransaction(
 				_arg_c = NewImsRegistrationCallbackProxy(_cBinder)
 			}
 		}
-		_err := s.Impl.AddEmergencyRegistrationCallback(ctx, _arg_c)
+		var _err error
+		_err = s.Impl.AddEmergencyRegistrationCallback(ctx, _arg_c)
 		return nil, _err
 	case TransactionIImsRegistrationRemoveEmergencyRegistrationCallback:
 		var _arg_c IImsRegistrationCallback
@@ -582,7 +587,8 @@ func (s *ImsRegistrationStub) OnTransaction(
 				_arg_c = NewImsRegistrationCallbackProxy(_cBinder)
 			}
 		}
-		_err := s.Impl.RemoveEmergencyRegistrationCallback(ctx, _arg_c)
+		var _err error
+		_err = s.Impl.RemoveEmergencyRegistrationCallback(ctx, _arg_c)
 		return nil, _err
 	case TransactionIImsRegistrationTriggerFullNetworkRegistration:
 		_arg_sipCode, _err := _data.ReadInt32()
@@ -596,10 +602,12 @@ func (s *ImsRegistrationStub) OnTransaction(
 		_err = s.Impl.TriggerFullNetworkRegistration(ctx, _arg_sipCode, _arg_sipReason)
 		return nil, _err
 	case TransactionIImsRegistrationTriggerUpdateSipDelegateRegistration:
-		_err := s.Impl.TriggerUpdateSipDelegateRegistration(ctx)
+		var _err error
+		_err = s.Impl.TriggerUpdateSipDelegateRegistration(ctx)
 		return nil, _err
 	case TransactionIImsRegistrationTriggerSipDelegateDeregistration:
-		_err := s.Impl.TriggerSipDelegateDeregistration(ctx)
+		var _err error
+		_err = s.Impl.TriggerSipDelegateDeregistration(ctx)
 		return nil, _err
 	case TransactionIImsRegistrationTriggerDeregistration:
 		_arg_reason, _err := _data.ReadInt32()

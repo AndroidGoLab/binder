@@ -2270,7 +2270,8 @@ func (s *SupplicantStaIfaceCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnAnqpQueryDone(ctx, _arg_bssid, _arg_data, _arg_hs20Data)
+		var _err error
+		_err = s.Impl.OnAnqpQueryDone(ctx, _arg_bssid, _arg_data, _arg_hs20Data)
 		return nil, _err
 	case TransactionISupplicantStaIfaceCallbackOnAssociationRejected:
 		var _arg_assocRejectData AssociationRejectionData
@@ -2285,7 +2286,8 @@ func (s *SupplicantStaIfaceCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnAssociationRejected(ctx, _arg_assocRejectData)
+		var _err error
+		_err = s.Impl.OnAssociationRejected(ctx, _arg_assocRejectData)
 		return nil, _err
 	case TransactionISupplicantStaIfaceCallbackOnAuthenticationTimeout:
 		var _arg_bssid []byte
@@ -2296,7 +2298,8 @@ func (s *SupplicantStaIfaceCallbackStub) OnTransaction(
 			}
 			_arg_bssid = _bytes
 		}
-		_err := s.Impl.OnAuthenticationTimeout(ctx, _arg_bssid)
+		var _err error
+		_err = s.Impl.OnAuthenticationTimeout(ctx, _arg_bssid)
 		return nil, _err
 	case TransactionISupplicantStaIfaceCallbackOnAuxiliarySupplicantEvent:
 		_raw_eventCode, _err := _data.ReadInt32()
@@ -2331,7 +2334,8 @@ func (s *SupplicantStaIfaceCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnBssTmHandlingDone(ctx, _arg_tmData)
+		var _err error
+		_err = s.Impl.OnBssTmHandlingDone(ctx, _arg_tmData)
 		return nil, _err
 	case TransactionISupplicantStaIfaceCallbackOnBssidChanged:
 		_raw_reason, _err := _data.ReadPaddedByte()
@@ -2462,7 +2466,8 @@ func (s *SupplicantStaIfaceCallbackStub) OnTransaction(
 		_err = s.Impl.OnDppSuccessConfigReceived(ctx, _arg_ssid, _arg_password, _arg_psk, _arg_securityAkm, _arg_dppConnectionKeys)
 		return nil, _err
 	case TransactionISupplicantStaIfaceCallbackOnDppSuccessConfigSent:
-		_err := s.Impl.OnDppSuccessConfigSent(ctx)
+		var _err error
+		_err = s.Impl.OnDppSuccessConfigSent(ctx)
 		return nil, _err
 	case TransactionISupplicantStaIfaceCallbackOnEapFailure:
 		var _arg_bssid []byte
@@ -2590,7 +2595,8 @@ func (s *SupplicantStaIfaceCallbackStub) OnTransaction(
 			}
 			_arg_ssid = _bytes
 		}
-		_err := s.Impl.OnNetworkNotFound(ctx, _arg_ssid)
+		var _err error
+		_err = s.Impl.OnNetworkNotFound(ctx, _arg_ssid)
 		return nil, _err
 	case TransactionISupplicantStaIfaceCallbackOnNetworkRemoved:
 		_arg_id, _err := _data.ReadInt32()
@@ -2668,13 +2674,16 @@ func (s *SupplicantStaIfaceCallbackStub) OnTransaction(
 		_err = s.Impl.OnWpsEventFail(ctx, _arg_bssid, _arg_configError, _arg_errorInd)
 		return nil, _err
 	case TransactionISupplicantStaIfaceCallbackOnWpsEventPbcOverlap:
-		_err := s.Impl.OnWpsEventPbcOverlap(ctx)
+		var _err error
+		_err = s.Impl.OnWpsEventPbcOverlap(ctx)
 		return nil, _err
 	case TransactionISupplicantStaIfaceCallbackOnWpsEventSuccess:
-		_err := s.Impl.OnWpsEventSuccess(ctx)
+		var _err error
+		_err = s.Impl.OnWpsEventSuccess(ctx)
 		return nil, _err
 	case TransactionISupplicantStaIfaceCallbackOnQosPolicyReset:
-		_err := s.Impl.OnQosPolicyReset(ctx)
+		var _err error
+		_err = s.Impl.OnQosPolicyReset(ctx)
 		return nil, _err
 	case TransactionISupplicantStaIfaceCallbackOnQosPolicyRequest:
 		_arg_qosPolicyRequestId, _err := _data.ReadInt32()
@@ -2728,7 +2737,8 @@ func (s *SupplicantStaIfaceCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnDppConfigReceived(ctx, _arg_configData)
+		var _err error
+		_err = s.Impl.OnDppConfigReceived(ctx, _arg_configData)
 		return nil, _err
 	case TransactionISupplicantStaIfaceCallbackOnDppConnectionStatusResultSent:
 		_raw_code, _err := _data.ReadInt32()
@@ -2758,7 +2768,8 @@ func (s *SupplicantStaIfaceCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnSupplicantStateChanged(ctx, _arg_stateChangeData)
+		var _err error
+		_err = s.Impl.OnSupplicantStateChanged(ctx, _arg_stateChangeData)
 		return nil, _err
 	case TransactionISupplicantStaIfaceCallbackOnQosPolicyResponseForScs:
 		var _arg_qosPolicyScsResponseStatus []QosPolicyScsResponseStatus
@@ -2785,7 +2796,8 @@ func (s *SupplicantStaIfaceCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnQosPolicyResponseForScs(ctx, _arg_qosPolicyScsResponseStatus)
+		var _err error
+		_err = s.Impl.OnQosPolicyResponseForScs(ctx, _arg_qosPolicyScsResponseStatus)
 		return nil, _err
 	case TransactionISupplicantStaIfaceCallbackOnPmkSaCacheAdded:
 		var _arg_pmkSaData PmkSaCacheData
@@ -2800,7 +2812,8 @@ func (s *SupplicantStaIfaceCallbackStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnPmkSaCacheAdded(ctx, _arg_pmkSaData)
+		var _err error
+		_err = s.Impl.OnPmkSaCacheAdded(ctx, _arg_pmkSaData)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

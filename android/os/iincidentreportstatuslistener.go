@@ -216,7 +216,8 @@ func (s *IncidentReportStatusListenerStub) OnTransaction(
 
 	switch code {
 	case TransactionIIncidentReportStatusListenerOnReportStarted:
-		_err := s.Impl.OnReportStarted(ctx)
+		var _err error
+		_err = s.Impl.OnReportStarted(ctx)
 		return nil, _err
 	case TransactionIIncidentReportStatusListenerOnReportSectionStatus:
 		_arg_section, _err := _data.ReadInt32()
@@ -230,10 +231,12 @@ func (s *IncidentReportStatusListenerStub) OnTransaction(
 		_err = s.Impl.OnReportSectionStatus(ctx, _arg_section, _arg_status)
 		return nil, _err
 	case TransactionIIncidentReportStatusListenerOnReportFinished:
-		_err := s.Impl.OnReportFinished(ctx)
+		var _err error
+		_err = s.Impl.OnReportFinished(ctx)
 		return nil, _err
 	case TransactionIIncidentReportStatusListenerOnReportFailed:
-		_err := s.Impl.OnReportFailed(ctx)
+		var _err error
+		_err = s.Impl.OnReportFailed(ctx)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

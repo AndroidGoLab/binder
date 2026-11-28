@@ -49,11 +49,11 @@ type IImageService interface {
 	AsBinder() binder.IBinder
 	CreateBackingImage(ctx context.Context, name string, size int64, flags int32, on_progress IProgressCallback) error
 	DeleteBackingImage(ctx context.Context, name string) error
-	MapImageDevice(ctx context.Context, name string, timeout_ms int32, mapping *MappedImage) error
+	MapImageDevice(ctx context.Context, name string, timeout_ms int32) (MappedImage, error)
 	UnmapImageDevice(ctx context.Context, name string) error
 	BackingImageExists(ctx context.Context, name string) (bool, error)
 	IsImageMapped(ctx context.Context, name string) (bool, error)
-	GetAvbPublicKey(ctx context.Context, name string, dst *AvbPublicKey) (int32, error)
+	GetAvbPublicKey(ctx context.Context, name string) (int32, AvbPublicKey, error)
 	GetAllBackingImages(ctx context.Context) ([]string, error)
 	ZeroFillNewImage(ctx context.Context, name string, bytes int64) error
 	RemoveAllImages(ctx context.Context) error
@@ -243,11 +243,7 @@ func (p *ImageServiceProxy) MapImageDevice(
 	ctx context.Context,
 	name string,
 	timeout_ms int32,
-	mapping *MappedImage,
-) (_err error) {
-	if mapping == nil {
-		return fmt.Errorf("%s: nil mapping destination", DescriptorIImageService+"."+MethodIImageServiceMapImageDevice)
-	}
+) (_outMapping MappedImage, _err error) {
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -271,7 +267,7 @@ func (p *ImageServiceProxy) MapImageDevice(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
-					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImageService+"."+MethodIImageServiceMapImageDevice, _di, _err)
+					return _outMapping, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImageService+"."+MethodIImageServiceMapImageDevice, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(name)
@@ -284,7 +280,7 @@ func (p *ImageServiceProxy) MapImageDevice(
 
 	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageService, MethodIImageServiceMapImageDevice)
 	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImageService, MethodIImageServiceMapImageDevice, _err)
+		return _outMapping, fmt.Errorf("resolving %s.%s: %w", DescriptorIImageService, MethodIImageServiceMapImageDevice, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
@@ -297,24 +293,24 @@ func (p *ImageServiceProxy) MapImageDevice(
 		}()
 	}
 	if _err != nil {
-		return _err
+		return _outMapping, _err
 	}
 	if !_replyOwned {
-		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImageService+"."+MethodIImageServiceMapImageDevice)
+		return _outMapping, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImageService+"."+MethodIImageServiceMapImageDevice)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _err
+		return _outMapping, _err
 	}
 	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _err
+				return _outMapping, _err
 			}
 			if _nullInd != 0 {
-				if _err = (*mapping).UnmarshalParcel(_reply); _err != nil {
-					return _err
+				if _err = _outMapping.UnmarshalParcel(_reply); _err != nil {
+					return _outMapping, _err
 				}
 			}
 		}
@@ -325,11 +321,11 @@ func (p *ImageServiceProxy) MapImageDevice(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _err
+						return _outMapping, _err
 					}
 					if _nullInd != 0 {
-						if _err = (*mapping).UnmarshalParcel(_reply); _err != nil {
-							return _err
+						if _err = _outMapping.UnmarshalParcel(_reply); _err != nil {
+							return _outMapping, _err
 						}
 					}
 				}
@@ -337,7 +333,7 @@ func (p *ImageServiceProxy) MapImageDevice(
 		}
 	}
 
-	return nil
+	return _outMapping, nil
 }
 
 func (p *ImageServiceProxy) UnmapImageDevice(
@@ -533,11 +529,7 @@ func (p *ImageServiceProxy) IsImageMapped(
 func (p *ImageServiceProxy) GetAvbPublicKey(
 	ctx context.Context,
 	name string,
-	dst *AvbPublicKey,
-) (_result int32, _err error) {
-	if dst == nil {
-		return _result, fmt.Errorf("%s: nil dst destination", DescriptorIImageService+"."+MethodIImageServiceGetAvbPublicKey)
-	}
+) (_result int32, _outDst AvbPublicKey, _err error) {
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -559,7 +551,7 @@ func (p *ImageServiceProxy) GetAvbPublicKey(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
-					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImageService+"."+MethodIImageServiceGetAvbPublicKey, _di, _err)
+					return _result, _outDst, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImageService+"."+MethodIImageServiceGetAvbPublicKey, _di, _err)
 				}
 			case 0:
 				_data.WriteString16(name)
@@ -570,7 +562,7 @@ func (p *ImageServiceProxy) GetAvbPublicKey(
 
 	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageService, MethodIImageServiceGetAvbPublicKey)
 	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImageService, MethodIImageServiceGetAvbPublicKey, _err)
+		return _result, _outDst, fmt.Errorf("resolving %s.%s: %w", DescriptorIImageService, MethodIImageServiceGetAvbPublicKey, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
@@ -583,29 +575,29 @@ func (p *ImageServiceProxy) GetAvbPublicKey(
 		}()
 	}
 	if _err != nil {
-		return _result, _err
+		return _result, _outDst, _err
 	}
 	if !_replyOwned {
-		return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImageService+"."+MethodIImageServiceGetAvbPublicKey)
+		return _result, _outDst, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIImageService+"."+MethodIImageServiceGetAvbPublicKey)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _result, _err
+		return _result, _outDst, _err
 	}
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
-		return _result, _err
+		return _result, _outDst, _err
 	}
 	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
-				return _result, _err
+				return _result, _outDst, _err
 			}
 			if _nullInd != 0 {
-				if _err = (*dst).UnmarshalParcel(_reply); _err != nil {
-					return _result, _err
+				if _err = _outDst.UnmarshalParcel(_reply); _err != nil {
+					return _result, _outDst, _err
 				}
 			}
 		}
@@ -616,11 +608,11 @@ func (p *ImageServiceProxy) GetAvbPublicKey(
 				{
 					_nullInd, _err := _reply.ReadInt32()
 					if _err != nil {
-						return _result, _err
+						return _result, _outDst, _err
 					}
 					if _nullInd != 0 {
-						if _err = (*dst).UnmarshalParcel(_reply); _err != nil {
-							return _result, _err
+						if _err = _outDst.UnmarshalParcel(_reply); _err != nil {
+							return _result, _outDst, _err
 						}
 					}
 				}
@@ -628,7 +620,7 @@ func (p *ImageServiceProxy) GetAvbPublicKey(
 		}
 	}
 
-	return _result, nil
+	return _result, _outDst, nil
 }
 
 func (p *ImageServiceProxy) GetAllBackingImages(
@@ -1110,7 +1102,7 @@ func (s *ImageServiceStub) OnTransaction(
 			return nil, _err
 		}
 		var _arg_mapping MappedImage
-		_err = s.Impl.MapImageDevice(ctx, _arg_name, _arg_timeout_ms, &_arg_mapping)
+		_arg_mapping, _err = s.Impl.MapImageDevice(ctx, _arg_name, _arg_timeout_ms)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1140,7 +1132,8 @@ func (s *ImageServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.BackingImageExists(ctx, _arg_name)
+		var _result bool
+		_result, _err = s.Impl.BackingImageExists(ctx, _arg_name)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1154,7 +1147,8 @@ func (s *ImageServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsImageMapped(ctx, _arg_name)
+		var _result bool
+		_result, _err = s.Impl.IsImageMapped(ctx, _arg_name)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1168,8 +1162,9 @@ func (s *ImageServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
+		var _result int32
 		var _arg_dst AvbPublicKey
-		_result, _err := s.Impl.GetAvbPublicKey(ctx, _arg_name, &_arg_dst)
+		_result, _arg_dst, _err = s.Impl.GetAvbPublicKey(ctx, _arg_name)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1183,7 +1178,9 @@ func (s *ImageServiceStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionIImageServiceGetAllBackingImages:
-		_result, _err := s.Impl.GetAllBackingImages(ctx)
+		var _result []string
+		var _err error
+		_result, _err = s.Impl.GetAllBackingImages(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1215,7 +1212,8 @@ func (s *ImageServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIImageServiceRemoveAllImages:
-		_err := s.Impl.RemoveAllImages(ctx)
+		var _err error
+		_err = s.Impl.RemoveAllImages(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1237,7 +1235,8 @@ func (s *ImageServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIImageServiceRemoveDisabledImages:
-		_err := s.Impl.RemoveDisabledImages(ctx)
+		var _err error
+		_err = s.Impl.RemoveDisabledImages(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1250,7 +1249,8 @@ func (s *ImageServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsImageDisabled(ctx, _arg_name)
+		var _result bool
+		_result, _err = s.Impl.IsImageDisabled(ctx, _arg_name)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1264,7 +1264,8 @@ func (s *ImageServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetMappedImageDevice(ctx, _arg_name)
+		var _result string
+		_result, _err = s.Impl.GetMappedImageDevice(ctx, _arg_name)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1284,11 +1285,11 @@ func (s *ImageServiceStub) OnTransaction(
 type IImageServiceServer interface {
 	CreateBackingImage(ctx context.Context, name string, size int64, flags int32, on_progress IProgressCallback) error
 	DeleteBackingImage(ctx context.Context, name string) error
-	MapImageDevice(ctx context.Context, name string, timeout_ms int32, mapping *MappedImage) error
+	MapImageDevice(ctx context.Context, name string, timeout_ms int32) (MappedImage, error)
 	UnmapImageDevice(ctx context.Context, name string) error
 	BackingImageExists(ctx context.Context, name string) (bool, error)
 	IsImageMapped(ctx context.Context, name string) (bool, error)
-	GetAvbPublicKey(ctx context.Context, name string, dst *AvbPublicKey) (int32, error)
+	GetAvbPublicKey(ctx context.Context, name string) (int32, AvbPublicKey, error)
 	GetAllBackingImages(ctx context.Context) ([]string, error)
 	ZeroFillNewImage(ctx context.Context, name string, bytes int64) error
 	RemoveAllImages(ctx context.Context) error
@@ -1328,9 +1329,8 @@ func (w *imageServiceStubWrapper) MapImageDevice(
 	ctx context.Context,
 	name string,
 	timeout_ms int32,
-	mapping *MappedImage,
-) error {
-	return w.impl.MapImageDevice(ctx, name, timeout_ms, mapping)
+) (MappedImage, error) {
+	return w.impl.MapImageDevice(ctx, name, timeout_ms)
 }
 
 func (w *imageServiceStubWrapper) UnmapImageDevice(
@@ -1357,9 +1357,8 @@ func (w *imageServiceStubWrapper) IsImageMapped(
 func (w *imageServiceStubWrapper) GetAvbPublicKey(
 	ctx context.Context,
 	name string,
-	dst *AvbPublicKey,
-) (int32, error) {
-	return w.impl.GetAvbPublicKey(ctx, name, dst)
+) (int32, AvbPublicKey, error) {
+	return w.impl.GetAvbPublicKey(ctx, name)
 }
 
 func (w *imageServiceStubWrapper) GetAllBackingImages(

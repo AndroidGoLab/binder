@@ -3,8 +3,8 @@ package face
 import (
 	"context"
 	"fmt"
-	biometricsCommon "github.com/AndroidGoLab/binder/android/hardware/biometrics/common"
-	common "github.com/AndroidGoLab/binder/android/hardware/common"
+	common "github.com/AndroidGoLab/binder/android/hardware/biometrics/common"
+	hardwareCommon "github.com/AndroidGoLab/binder/android/hardware/common"
 	keymaster "github.com/AndroidGoLab/binder/android/hardware/keymaster"
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/parcel"
@@ -63,9 +63,9 @@ type ISession interface {
 	GenerateChallenge(ctx context.Context) error
 	RevokeChallenge(ctx context.Context, challenge int64) error
 	GetEnrollmentConfig(ctx context.Context, enrollmentType EnrollmentType) ([]EnrollmentStageConfig, error)
-	Enroll(ctx context.Context, hat keymaster.HardwareAuthToken, type_ EnrollmentType, features []Feature, previewSurface *common.NativeHandle) (biometricsCommon.ICancellationSignal, error)
-	Authenticate(ctx context.Context, operationId int64) (biometricsCommon.ICancellationSignal, error)
-	DetectInteraction(ctx context.Context) (biometricsCommon.ICancellationSignal, error)
+	Enroll(ctx context.Context, hat keymaster.HardwareAuthToken, type_ EnrollmentType, features []Feature, previewSurface *hardwareCommon.NativeHandle) (common.ICancellationSignal, error)
+	Authenticate(ctx context.Context, operationId int64) (common.ICancellationSignal, error)
+	DetectInteraction(ctx context.Context) (common.ICancellationSignal, error)
 	EnumerateEnrollments(ctx context.Context) error
 	RemoveEnrollments(ctx context.Context, enrollmentIds []int32) error
 	GetFeatures(ctx context.Context) error
@@ -74,11 +74,11 @@ type ISession interface {
 	InvalidateAuthenticatorId(ctx context.Context) error
 	ResetLockout(ctx context.Context, hat keymaster.HardwareAuthToken) error
 	Close(ctx context.Context) error
-	AuthenticateWithContext(ctx context.Context, operationId int64, context_ biometricsCommon.OperationContext) (biometricsCommon.ICancellationSignal, error)
-	EnrollWithContext(ctx context.Context, hat keymaster.HardwareAuthToken, type_ EnrollmentType, features []Feature, previewSurface *common.NativeHandle, context_ biometricsCommon.OperationContext) (biometricsCommon.ICancellationSignal, error)
-	DetectInteractionWithContext(ctx context.Context, context_ biometricsCommon.OperationContext) (biometricsCommon.ICancellationSignal, error)
-	OnContextChanged(ctx context.Context, context_ biometricsCommon.OperationContext) error
-	EnrollWithOptions(ctx context.Context, options FaceEnrollOptions) (biometricsCommon.ICancellationSignal, error)
+	AuthenticateWithContext(ctx context.Context, operationId int64, context_ common.OperationContext) (common.ICancellationSignal, error)
+	EnrollWithContext(ctx context.Context, hat keymaster.HardwareAuthToken, type_ EnrollmentType, features []Feature, previewSurface *hardwareCommon.NativeHandle, context_ common.OperationContext) (common.ICancellationSignal, error)
+	DetectInteractionWithContext(ctx context.Context, context_ common.OperationContext) (common.ICancellationSignal, error)
+	OnContextChanged(ctx context.Context, context_ common.OperationContext) error
+	EnrollWithOptions(ctx context.Context, options FaceEnrollOptions) (common.ICancellationSignal, error)
 }
 
 type SessionProxy struct {
@@ -284,8 +284,8 @@ func (p *SessionProxy) Enroll(
 	hat keymaster.HardwareAuthToken,
 	type_ EnrollmentType,
 	features []Feature,
-	previewSurface *common.NativeHandle,
-) (_result biometricsCommon.ICancellationSignal, _err error) {
+	previewSurface *hardwareCommon.NativeHandle,
+) (_result common.ICancellationSignal, _err error) {
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -399,7 +399,7 @@ func (p *SessionProxy) Enroll(
 		return _result, _err
 	}
 	if _binder != nil {
-		_result = biometricsCommon.NewCancellationSignalProxy(_binder)
+		_result = common.NewCancellationSignalProxy(_binder)
 	}
 
 	return _result, nil
@@ -408,7 +408,7 @@ func (p *SessionProxy) Enroll(
 func (p *SessionProxy) Authenticate(
 	ctx context.Context,
 	operationId int64,
-) (_result biometricsCommon.ICancellationSignal, _err error) {
+) (_result common.ICancellationSignal, _err error) {
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -480,7 +480,7 @@ func (p *SessionProxy) Authenticate(
 		return _result, _err
 	}
 	if _binder != nil {
-		_result = biometricsCommon.NewCancellationSignalProxy(_binder)
+		_result = common.NewCancellationSignalProxy(_binder)
 	}
 
 	return _result, nil
@@ -488,7 +488,7 @@ func (p *SessionProxy) Authenticate(
 
 func (p *SessionProxy) DetectInteraction(
 	ctx context.Context,
-) (_result biometricsCommon.ICancellationSignal, _err error) {
+) (_result common.ICancellationSignal, _err error) {
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -540,7 +540,7 @@ func (p *SessionProxy) DetectInteraction(
 		return _result, _err
 	}
 	if _binder != nil {
-		_result = biometricsCommon.NewCancellationSignalProxy(_binder)
+		_result = common.NewCancellationSignalProxy(_binder)
 	}
 
 	return _result, nil
@@ -956,8 +956,8 @@ func (p *SessionProxy) Close(
 func (p *SessionProxy) AuthenticateWithContext(
 	ctx context.Context,
 	operationId int64,
-	context_ biometricsCommon.OperationContext,
-) (_result biometricsCommon.ICancellationSignal, _err error) {
+	context_ common.OperationContext,
+) (_result common.ICancellationSignal, _err error) {
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1039,7 +1039,7 @@ func (p *SessionProxy) AuthenticateWithContext(
 		return _result, _err
 	}
 	if _binder != nil {
-		_result = biometricsCommon.NewCancellationSignalProxy(_binder)
+		_result = common.NewCancellationSignalProxy(_binder)
 	}
 
 	return _result, nil
@@ -1050,9 +1050,9 @@ func (p *SessionProxy) EnrollWithContext(
 	hat keymaster.HardwareAuthToken,
 	type_ EnrollmentType,
 	features []Feature,
-	previewSurface *common.NativeHandle,
-	context_ biometricsCommon.OperationContext,
-) (_result biometricsCommon.ICancellationSignal, _err error) {
+	previewSurface *hardwareCommon.NativeHandle,
+	context_ common.OperationContext,
+) (_result common.ICancellationSignal, _err error) {
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1176,7 +1176,7 @@ func (p *SessionProxy) EnrollWithContext(
 		return _result, _err
 	}
 	if _binder != nil {
-		_result = biometricsCommon.NewCancellationSignalProxy(_binder)
+		_result = common.NewCancellationSignalProxy(_binder)
 	}
 
 	return _result, nil
@@ -1184,8 +1184,8 @@ func (p *SessionProxy) EnrollWithContext(
 
 func (p *SessionProxy) DetectInteractionWithContext(
 	ctx context.Context,
-	context_ biometricsCommon.OperationContext,
-) (_result biometricsCommon.ICancellationSignal, _err error) {
+	context_ common.OperationContext,
+) (_result common.ICancellationSignal, _err error) {
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1263,7 +1263,7 @@ func (p *SessionProxy) DetectInteractionWithContext(
 		return _result, _err
 	}
 	if _binder != nil {
-		_result = biometricsCommon.NewCancellationSignalProxy(_binder)
+		_result = common.NewCancellationSignalProxy(_binder)
 	}
 
 	return _result, nil
@@ -1271,7 +1271,7 @@ func (p *SessionProxy) DetectInteractionWithContext(
 
 func (p *SessionProxy) OnContextChanged(
 	ctx context.Context,
-	context_ biometricsCommon.OperationContext,
+	context_ common.OperationContext,
 ) (_err error) {
 	_data := parcel.New()
 	defer func() {
@@ -1338,7 +1338,7 @@ func (p *SessionProxy) OnContextChanged(
 func (p *SessionProxy) EnrollWithOptions(
 	ctx context.Context,
 	options FaceEnrollOptions,
-) (_result biometricsCommon.ICancellationSignal, _err error) {
+) (_result common.ICancellationSignal, _err error) {
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1416,7 +1416,7 @@ func (p *SessionProxy) EnrollWithOptions(
 		return _result, _err
 	}
 	if _binder != nil {
-		_result = biometricsCommon.NewCancellationSignalProxy(_binder)
+		_result = common.NewCancellationSignalProxy(_binder)
 	}
 
 	return _result, nil
@@ -1446,7 +1446,8 @@ func (s *SessionStub) OnTransaction(
 
 	switch code {
 	case TransactionISessionGenerateChallenge:
-		_err := s.Impl.GenerateChallenge(ctx)
+		var _err error
+		_err = s.Impl.GenerateChallenge(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1473,7 +1474,8 @@ func (s *SessionStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_enrollmentType := EnrollmentType(_raw_enrollmentType)
-		_result, _err := s.Impl.GetEnrollmentConfig(ctx, _arg_enrollmentType)
+		var _result []EnrollmentStageConfig
+		_result, _err = s.Impl.GetEnrollmentConfig(ctx, _arg_enrollmentType)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1528,20 +1530,21 @@ func (s *SessionStub) OnTransaction(
 				}
 			}
 		}
-		var _arg_previewSurface *common.NativeHandle
+		var _arg_previewSurface *hardwareCommon.NativeHandle
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
 				return nil, _err
 			}
 			if _nullInd != 0 {
-				_arg_previewSurface = new(common.NativeHandle)
+				_arg_previewSurface = new(hardwareCommon.NativeHandle)
 				if _err = _arg_previewSurface.UnmarshalParcel(_data); _err != nil {
 					return nil, _err
 				}
 			}
 		}
-		_result, _err := s.Impl.Enroll(ctx, _arg_hat, _arg_type_, _arg_features, _arg_previewSurface)
+		var _result common.ICancellationSignal
+		_result, _err = s.Impl.Enroll(ctx, _arg_hat, _arg_type_, _arg_features, _arg_previewSurface)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1569,7 +1572,8 @@ func (s *SessionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.Authenticate(ctx, _arg_operationId)
+		var _result common.ICancellationSignal
+		_result, _err = s.Impl.Authenticate(ctx, _arg_operationId)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1593,7 +1597,9 @@ func (s *SessionStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionDetectInteraction:
-		_result, _err := s.Impl.DetectInteraction(ctx)
+		var _result common.ICancellationSignal
+		var _err error
+		_result, _err = s.Impl.DetectInteraction(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1617,7 +1623,8 @@ func (s *SessionStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionEnumerateEnrollments:
-		_err := s.Impl.EnumerateEnrollments(ctx)
+		var _err error
+		_err = s.Impl.EnumerateEnrollments(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1645,7 +1652,8 @@ func (s *SessionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.RemoveEnrollments(ctx, _arg_enrollmentIds)
+		var _err error
+		_err = s.Impl.RemoveEnrollments(ctx, _arg_enrollmentIds)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1654,7 +1662,8 @@ func (s *SessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISessionGetFeatures:
-		_err := s.Impl.GetFeatures(ctx)
+		var _err error
+		_err = s.Impl.GetFeatures(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1693,7 +1702,8 @@ func (s *SessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISessionGetAuthenticatorId:
-		_err := s.Impl.GetAuthenticatorId(ctx)
+		var _err error
+		_err = s.Impl.GetAuthenticatorId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1702,7 +1712,8 @@ func (s *SessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISessionInvalidateAuthenticatorId:
-		_err := s.Impl.InvalidateAuthenticatorId(ctx)
+		var _err error
+		_err = s.Impl.InvalidateAuthenticatorId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1723,7 +1734,8 @@ func (s *SessionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ResetLockout(ctx, _arg_hat)
+		var _err error
+		_err = s.Impl.ResetLockout(ctx, _arg_hat)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1732,7 +1744,8 @@ func (s *SessionStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISessionClose:
-		_err := s.Impl.Close(ctx)
+		var _err error
+		_err = s.Impl.Close(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1745,7 +1758,7 @@ func (s *SessionStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		var _arg_context_ biometricsCommon.OperationContext
+		var _arg_context_ common.OperationContext
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -1757,7 +1770,8 @@ func (s *SessionStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.AuthenticateWithContext(ctx, _arg_operationId, _arg_context_)
+		var _result common.ICancellationSignal
+		_result, _err = s.Impl.AuthenticateWithContext(ctx, _arg_operationId, _arg_context_)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1818,20 +1832,20 @@ func (s *SessionStub) OnTransaction(
 				}
 			}
 		}
-		var _arg_previewSurface *common.NativeHandle
+		var _arg_previewSurface *hardwareCommon.NativeHandle
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
 				return nil, _err
 			}
 			if _nullInd != 0 {
-				_arg_previewSurface = new(common.NativeHandle)
+				_arg_previewSurface = new(hardwareCommon.NativeHandle)
 				if _err = _arg_previewSurface.UnmarshalParcel(_data); _err != nil {
 					return nil, _err
 				}
 			}
 		}
-		var _arg_context_ biometricsCommon.OperationContext
+		var _arg_context_ common.OperationContext
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -1843,7 +1857,8 @@ func (s *SessionStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.EnrollWithContext(ctx, _arg_hat, _arg_type_, _arg_features, _arg_previewSurface, _arg_context_)
+		var _result common.ICancellationSignal
+		_result, _err = s.Impl.EnrollWithContext(ctx, _arg_hat, _arg_type_, _arg_features, _arg_previewSurface, _arg_context_)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1867,7 +1882,7 @@ func (s *SessionStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionDetectInteractionWithContext:
-		var _arg_context_ biometricsCommon.OperationContext
+		var _arg_context_ common.OperationContext
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -1879,7 +1894,9 @@ func (s *SessionStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.DetectInteractionWithContext(ctx, _arg_context_)
+		var _result common.ICancellationSignal
+		var _err error
+		_result, _err = s.Impl.DetectInteractionWithContext(ctx, _arg_context_)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1903,7 +1920,7 @@ func (s *SessionStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionOnContextChanged:
-		var _arg_context_ biometricsCommon.OperationContext
+		var _arg_context_ common.OperationContext
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -1915,7 +1932,8 @@ func (s *SessionStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnContextChanged(ctx, _arg_context_)
+		var _err error
+		_err = s.Impl.OnContextChanged(ctx, _arg_context_)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1936,7 +1954,9 @@ func (s *SessionStub) OnTransaction(
 				}
 			}
 		}
-		_result, _err := s.Impl.EnrollWithOptions(ctx, _arg_options)
+		var _result common.ICancellationSignal
+		var _err error
+		_result, _err = s.Impl.EnrollWithOptions(ctx, _arg_options)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1971,9 +1991,9 @@ type ISessionServer interface {
 	GenerateChallenge(ctx context.Context) error
 	RevokeChallenge(ctx context.Context, challenge int64) error
 	GetEnrollmentConfig(ctx context.Context, enrollmentType EnrollmentType) ([]EnrollmentStageConfig, error)
-	Enroll(ctx context.Context, hat keymaster.HardwareAuthToken, type_ EnrollmentType, features []Feature, previewSurface *common.NativeHandle) (biometricsCommon.ICancellationSignal, error)
-	Authenticate(ctx context.Context, operationId int64) (biometricsCommon.ICancellationSignal, error)
-	DetectInteraction(ctx context.Context) (biometricsCommon.ICancellationSignal, error)
+	Enroll(ctx context.Context, hat keymaster.HardwareAuthToken, type_ EnrollmentType, features []Feature, previewSurface *hardwareCommon.NativeHandle) (common.ICancellationSignal, error)
+	Authenticate(ctx context.Context, operationId int64) (common.ICancellationSignal, error)
+	DetectInteraction(ctx context.Context) (common.ICancellationSignal, error)
 	EnumerateEnrollments(ctx context.Context) error
 	RemoveEnrollments(ctx context.Context, enrollmentIds []int32) error
 	GetFeatures(ctx context.Context) error
@@ -1982,11 +2002,11 @@ type ISessionServer interface {
 	InvalidateAuthenticatorId(ctx context.Context) error
 	ResetLockout(ctx context.Context, hat keymaster.HardwareAuthToken) error
 	Close(ctx context.Context) error
-	AuthenticateWithContext(ctx context.Context, operationId int64, context_ biometricsCommon.OperationContext) (biometricsCommon.ICancellationSignal, error)
-	EnrollWithContext(ctx context.Context, hat keymaster.HardwareAuthToken, type_ EnrollmentType, features []Feature, previewSurface *common.NativeHandle, context_ biometricsCommon.OperationContext) (biometricsCommon.ICancellationSignal, error)
-	DetectInteractionWithContext(ctx context.Context, context_ biometricsCommon.OperationContext) (biometricsCommon.ICancellationSignal, error)
-	OnContextChanged(ctx context.Context, context_ biometricsCommon.OperationContext) error
-	EnrollWithOptions(ctx context.Context, options FaceEnrollOptions) (biometricsCommon.ICancellationSignal, error)
+	AuthenticateWithContext(ctx context.Context, operationId int64, context_ common.OperationContext) (common.ICancellationSignal, error)
+	EnrollWithContext(ctx context.Context, hat keymaster.HardwareAuthToken, type_ EnrollmentType, features []Feature, previewSurface *hardwareCommon.NativeHandle, context_ common.OperationContext) (common.ICancellationSignal, error)
+	DetectInteractionWithContext(ctx context.Context, context_ common.OperationContext) (common.ICancellationSignal, error)
+	OnContextChanged(ctx context.Context, context_ common.OperationContext) error
+	EnrollWithOptions(ctx context.Context, options FaceEnrollOptions) (common.ICancellationSignal, error)
 }
 
 type sessionStubWrapper struct {
@@ -2023,21 +2043,21 @@ func (w *sessionStubWrapper) Enroll(
 	hat keymaster.HardwareAuthToken,
 	type_ EnrollmentType,
 	features []Feature,
-	previewSurface *common.NativeHandle,
-) (biometricsCommon.ICancellationSignal, error) {
+	previewSurface *hardwareCommon.NativeHandle,
+) (common.ICancellationSignal, error) {
 	return w.impl.Enroll(ctx, hat, type_, features, previewSurface)
 }
 
 func (w *sessionStubWrapper) Authenticate(
 	ctx context.Context,
 	operationId int64,
-) (biometricsCommon.ICancellationSignal, error) {
+) (common.ICancellationSignal, error) {
 	return w.impl.Authenticate(ctx, operationId)
 }
 
 func (w *sessionStubWrapper) DetectInteraction(
 	ctx context.Context,
-) (biometricsCommon.ICancellationSignal, error) {
+) (common.ICancellationSignal, error) {
 	return w.impl.DetectInteraction(ctx)
 }
 
@@ -2097,8 +2117,8 @@ func (w *sessionStubWrapper) Close(
 func (w *sessionStubWrapper) AuthenticateWithContext(
 	ctx context.Context,
 	operationId int64,
-	context_ biometricsCommon.OperationContext,
-) (biometricsCommon.ICancellationSignal, error) {
+	context_ common.OperationContext,
+) (common.ICancellationSignal, error) {
 	return w.impl.AuthenticateWithContext(ctx, operationId, context_)
 }
 
@@ -2107,22 +2127,22 @@ func (w *sessionStubWrapper) EnrollWithContext(
 	hat keymaster.HardwareAuthToken,
 	type_ EnrollmentType,
 	features []Feature,
-	previewSurface *common.NativeHandle,
-	context_ biometricsCommon.OperationContext,
-) (biometricsCommon.ICancellationSignal, error) {
+	previewSurface *hardwareCommon.NativeHandle,
+	context_ common.OperationContext,
+) (common.ICancellationSignal, error) {
 	return w.impl.EnrollWithContext(ctx, hat, type_, features, previewSurface, context_)
 }
 
 func (w *sessionStubWrapper) DetectInteractionWithContext(
 	ctx context.Context,
-	context_ biometricsCommon.OperationContext,
-) (biometricsCommon.ICancellationSignal, error) {
+	context_ common.OperationContext,
+) (common.ICancellationSignal, error) {
 	return w.impl.DetectInteractionWithContext(ctx, context_)
 }
 
 func (w *sessionStubWrapper) OnContextChanged(
 	ctx context.Context,
-	context_ biometricsCommon.OperationContext,
+	context_ common.OperationContext,
 ) error {
 	return w.impl.OnContextChanged(ctx, context_)
 }
@@ -2130,7 +2150,7 @@ func (w *sessionStubWrapper) OnContextChanged(
 func (w *sessionStubWrapper) EnrollWithOptions(
 	ctx context.Context,
 	options FaceEnrollOptions,
-) (biometricsCommon.ICancellationSignal, error) {
+) (common.ICancellationSignal, error) {
 	return w.impl.EnrollWithOptions(ctx, options)
 }
 

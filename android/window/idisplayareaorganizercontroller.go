@@ -438,7 +438,8 @@ func (s *DisplayAreaOrganizerControllerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.RegisterOrganizer(ctx, _arg_organizer, _arg_displayAreaFeature)
+		var _result types.ParceledListSlice
+		_result, _err = s.Impl.RegisterOrganizer(ctx, _arg_organizer, _arg_displayAreaFeature)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -473,7 +474,8 @@ func (s *DisplayAreaOrganizerControllerStub) OnTransaction(
 				_arg_organizer = NewDisplayAreaOrganizerProxy(_organizerBinder)
 			}
 		}
-		_err := s.Impl.UnregisterOrganizer(ctx, _arg_organizer)
+		var _err error
+		_err = s.Impl.UnregisterOrganizer(ctx, _arg_organizer)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -516,7 +518,8 @@ func (s *DisplayAreaOrganizerControllerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CreateTaskDisplayArea(ctx, _arg_organizer, _arg_displayId, _arg_parentFeatureId, _arg_name)
+		var _result DisplayAreaAppearedInfo
+		_result, _err = s.Impl.CreateTaskDisplayArea(ctx, _arg_organizer, _arg_displayId, _arg_parentFeatureId, _arg_name)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -553,7 +556,8 @@ func (s *DisplayAreaOrganizerControllerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.DeleteTaskDisplayArea(ctx, _arg_taskDisplayArea)
+		var _err error
+		_err = s.Impl.DeleteTaskDisplayArea(ctx, _arg_taskDisplayArea)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

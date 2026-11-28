@@ -78,7 +78,7 @@ type ISpatializer interface {
 	GetSupportedModes(ctx context.Context) ([]common.SpatializationMode, error)
 	RegisterHeadTrackingCallback(ctx context.Context, callback ISpatializerHeadTrackingCallback) error
 	SetParameter(ctx context.Context, key int32, value []byte) error
-	GetParameter(ctx context.Context, key int32, value *[]byte) error
+	GetParameter(ctx context.Context, key int32, value []byte) ([]byte, error)
 	GetOutput(ctx context.Context) (int32, error)
 }
 
@@ -1127,11 +1127,9 @@ func (p *SpatializerProxy) SetParameter(
 func (p *SpatializerProxy) GetParameter(
 	ctx context.Context,
 	key int32,
-	value *[]byte,
-) (_err error) {
-	if value == nil {
-		return fmt.Errorf("%s: nil value destination", DescriptorISpatializer+"."+MethodISpatializerGetParameter)
-	}
+	value []byte,
+) (_outValue []byte, _err error) {
+	_outValue = value
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1147,10 +1145,10 @@ func (p *SpatializerProxy) GetParameter(
 	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(key)
-		if (*value) == nil {
+		if _outValue == nil {
 			_data.WriteInt32(0)
 		} else {
-			_data.WriteByteArray((*value))
+			_data.WriteByteArray(_outValue)
 		}
 	} else {
 		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
@@ -1158,15 +1156,15 @@ func (p *SpatializerProxy) GetParameter(
 			switch _pi {
 			case -1:
 				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
-					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISpatializer+"."+MethodISpatializerGetParameter, _di, _err)
+					return _outValue, fmt.Errorf("%s: device parameter %d: %w", DescriptorISpatializer+"."+MethodISpatializerGetParameter, _di, _err)
 				}
 			case 0:
 				_data.WriteInt32(key)
 			case 1:
-				if (*value) == nil {
+				if _outValue == nil {
 					_data.WriteInt32(0)
 				} else {
-					_data.WriteByteArray((*value))
+					_data.WriteByteArray(_outValue)
 				}
 			}
 		}
@@ -1174,7 +1172,7 @@ func (p *SpatializerProxy) GetParameter(
 
 	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISpatializer, MethodISpatializerGetParameter)
 	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISpatializer, MethodISpatializerGetParameter, _err)
+		return _outValue, fmt.Errorf("resolving %s.%s: %w", DescriptorISpatializer, MethodISpatializerGetParameter, _err)
 	}
 
 	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
@@ -1187,33 +1185,33 @@ func (p *SpatializerProxy) GetParameter(
 		}()
 	}
 	if _err != nil {
-		return _err
+		return _outValue, _err
 	}
 	if !_replyOwned {
-		return fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISpatializer+"."+MethodISpatializerGetParameter)
+		return _outValue, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorISpatializer+"."+MethodISpatializerGetParameter)
 	}
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
-		return _err
+		return _outValue, _err
 	}
 	if _paramMap == nil {
-		(*value), _err = _reply.ReadByteArray()
+		_outValue, _err = _reply.ReadByteArray()
 		if _err != nil {
-			return _err
+			return _outValue, _err
 		}
 	} else {
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 1:
-				(*value), _err = _reply.ReadByteArray()
+				_outValue, _err = _reply.ReadByteArray()
 				if _err != nil {
-					return _err
+					return _outValue, _err
 				}
 			}
 		}
 	}
 
-	return nil
+	return _outValue, nil
 }
 
 func (p *SpatializerProxy) GetOutput(
@@ -1284,7 +1282,8 @@ func (s *SpatializerStub) OnTransaction(
 
 	switch code {
 	case TransactionISpatializerRelease:
-		_err := s.Impl.Release(ctx)
+		var _err error
+		_err = s.Impl.Release(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1293,7 +1292,9 @@ func (s *SpatializerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISpatializerGetSupportedLevels:
-		_result, _err := s.Impl.GetSupportedLevels(ctx)
+		var _result []common.SpatializationLevel
+		var _err error
+		_result, _err = s.Impl.GetSupportedLevels(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1322,7 +1323,9 @@ func (s *SpatializerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISpatializerGetLevel:
-		_result, _err := s.Impl.GetLevel(ctx)
+		var _result common.SpatializationLevel
+		var _err error
+		_result, _err = s.Impl.GetLevel(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1332,7 +1335,9 @@ func (s *SpatializerStub) OnTransaction(
 		_reply.WritePaddedByte(byte(_result))
 		return _reply, nil
 	case TransactionISpatializerIsHeadTrackingSupported:
-		_result, _err := s.Impl.IsHeadTrackingSupported(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsHeadTrackingSupported(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1342,7 +1347,9 @@ func (s *SpatializerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionISpatializerGetSupportedHeadTrackingModes:
-		_result, _err := s.Impl.GetSupportedHeadTrackingModes(ctx)
+		var _result []common.HeadTrackingMode
+		var _err error
+		_result, _err = s.Impl.GetSupportedHeadTrackingModes(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1371,7 +1378,9 @@ func (s *SpatializerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISpatializerGetActualHeadTrackingMode:
-		_result, _err := s.Impl.GetActualHeadTrackingMode(ctx)
+		var _result common.HeadTrackingMode
+		var _err error
+		_result, _err = s.Impl.GetActualHeadTrackingMode(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1381,7 +1390,8 @@ func (s *SpatializerStub) OnTransaction(
 		_reply.WritePaddedByte(byte(_result))
 		return _reply, nil
 	case TransactionISpatializerRecenterHeadTracker:
-		_err := s.Impl.RecenterHeadTracker(ctx)
+		var _err error
+		_err = s.Impl.RecenterHeadTracker(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1409,7 +1419,8 @@ func (s *SpatializerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SetGlobalTransform(ctx, _arg_screenToStage)
+		var _err error
+		_err = s.Impl.SetGlobalTransform(ctx, _arg_screenToStage)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1483,7 +1494,9 @@ func (s *SpatializerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISpatializerGetSupportedModes:
-		_result, _err := s.Impl.GetSupportedModes(ctx)
+		var _result []common.SpatializationMode
+		var _err error
+		_result, _err = s.Impl.GetSupportedModes(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1508,7 +1521,8 @@ func (s *SpatializerStub) OnTransaction(
 				_arg_callback = NewSpatializerHeadTrackingCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.RegisterHeadTrackingCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.RegisterHeadTrackingCallback(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1562,7 +1576,7 @@ func (s *SpatializerStub) OnTransaction(
 			}
 			_arg_value = _bytes
 		}
-		_err = s.Impl.GetParameter(ctx, _arg_key, &_arg_value)
+		_arg_value, _err = s.Impl.GetParameter(ctx, _arg_key, _arg_value)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1576,7 +1590,9 @@ func (s *SpatializerStub) OnTransaction(
 		}
 		return _reply, nil
 	case TransactionISpatializerGetOutput:
-		_result, _err := s.Impl.GetOutput(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetOutput(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1612,7 +1628,7 @@ type ISpatializerServer interface {
 	GetSupportedModes(ctx context.Context) ([]common.SpatializationMode, error)
 	RegisterHeadTrackingCallback(ctx context.Context, callback ISpatializerHeadTrackingCallback) error
 	SetParameter(ctx context.Context, key int32, value []byte) error
-	GetParameter(ctx context.Context, key int32, value *[]byte) error
+	GetParameter(ctx context.Context, key int32, value []byte) ([]byte, error)
 	GetOutput(ctx context.Context) (int32, error)
 }
 
@@ -1747,8 +1763,8 @@ func (w *spatializerStubWrapper) SetParameter(
 func (w *spatializerStubWrapper) GetParameter(
 	ctx context.Context,
 	key int32,
-	value *[]byte,
-) error {
+	value []byte,
+) ([]byte, error) {
 	return w.impl.GetParameter(ctx, key, value)
 }
 

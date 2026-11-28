@@ -168,7 +168,8 @@ func (s *OnAssociationsChangedListenerStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.OnAssociationsChanged(ctx, _arg_associations)
+		var _err error
+		_err = s.Impl.OnAssociationsChanged(ctx, _arg_associations)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

@@ -1044,7 +1044,9 @@ func (s *BiometricAuthenticatorStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.CreateTestSession(ctx, _arg_callback)
+		var _result ITestSession
+		var _err error
+		_result, _err = s.Impl.CreateTestSession(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1071,7 +1073,9 @@ func (s *BiometricAuthenticatorStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetSensorProperties(ctx)
+		var _result SensorPropertiesInternal
+		var _err error
+		_result, _err = s.Impl.GetSensorProperties(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1088,7 +1092,8 @@ func (s *BiometricAuthenticatorStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.DumpSensorServiceStateProto(ctx, _arg_clearSchedulerBuffer)
+		var _result []byte
+		_result, _err = s.Impl.DumpSensorServiceStateProto(ctx, _arg_clearSchedulerBuffer)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1219,7 +1224,9 @@ func (s *BiometricAuthenticatorStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.IsHardwareDetected(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.IsHardwareDetected(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1235,7 +1242,9 @@ func (s *BiometricAuthenticatorStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.HasEnrolledTemplates(ctx)
+		var _result bool
+		var _err error
+		_result, _err = s.Impl.HasEnrolledTemplates(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1248,7 +1257,9 @@ func (s *BiometricAuthenticatorStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetLockoutModeForUser(ctx)
+		var _result int32
+		var _err error
+		_result, _err = s.Impl.GetLockoutModeForUser(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1271,7 +1282,8 @@ func (s *BiometricAuthenticatorStub) OnTransaction(
 				_arg_callback = NewInvalidationCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.InvalidateAuthenticatorId(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.InvalidateAuthenticatorId(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1295,7 +1307,9 @@ func (s *BiometricAuthenticatorStub) OnTransaction(
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
-		_result, _err := s.Impl.GetAuthenticatorId(ctx)
+		var _result int64
+		var _err error
+		_result, _err = s.Impl.GetAuthenticatorId(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -1327,7 +1341,8 @@ func (s *BiometricAuthenticatorStub) OnTransaction(
 			}
 			_arg_hardwareAuthToken = _bytes
 		}
-		_err := s.Impl.ResetLockout(ctx, _arg_token, _arg_hardwareAuthToken)
+		var _err error
+		_err = s.Impl.ResetLockout(ctx, _arg_token, _arg_hardwareAuthToken)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

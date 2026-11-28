@@ -7989,7 +7989,6 @@ func newCmdComAndroidImsInternalIImsUt() *cobra.Command {
 	cmd.AddCommand(newCmdComAndroidImsInternalIImsUt_QueryCLIP())
 	cmd.AddCommand(newCmdComAndroidImsInternalIImsUt_QueryCOLR())
 	cmd.AddCommand(newCmdComAndroidImsInternalIImsUt_QueryCOLP())
-	cmd.AddCommand(newCmdComAndroidImsInternalIImsUt_Transact())
 	cmd.AddCommand(newCmdComAndroidImsInternalIImsUt_UpdateCallBarring())
 	cmd.AddCommand(newCmdComAndroidImsInternalIImsUt_UpdateCallForward())
 	cmd.AddCommand(newCmdComAndroidImsInternalIImsUt_UpdateCallWaiting())
@@ -8356,51 +8355,6 @@ func newCmdComAndroidImsInternalIImsUt_QueryCOLP() *cobra.Command {
 			result, err := svcProxy.QueryCOLP(ctx)
 			if err != nil {
 				return fmt.Errorf("com.android.ims.internal.IImsUt.QueryCOLP: %w", err)
-			}
-
-			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("result", result)
-			return nil
-		},
-	}
-
-	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
-
-	return cmd
-}
-
-func newCmdComAndroidImsInternalIImsUt_Transact() *cobra.Command {
-	cmd := &cobra.Command{
-		Use:   "transact",
-		Short: "Call Transact(ssInfo Bundle) -> int32",
-		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := cmd.Context()
-
-			conn, err := conn.Open(ctx, cmd)
-			if err != nil {
-				return err
-			}
-			defer conn.Close(ctx)
-
-			serviceName, _ := cmd.Flags().GetString("service-name")
-			var svc binder.IBinder
-			if serviceName != "" {
-				svc, err = conn.GetService(ctx, serviceName)
-			} else {
-				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.ims.internal.IImsUt")
-			}
-			if err != nil {
-				return err
-			}
-
-			svcProxy := internal_.NewImsUtProxy(svc)
-
-			var flagSsInfo types2.Bundle
-
-			result, err := svcProxy.Transact(ctx, flagSsInfo)
-			if err != nil {
-				return fmt.Errorf("com.android.ims.internal.IImsUt.Transact: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
@@ -9095,7 +9049,6 @@ func newCmdComAndroidImsInternalIImsUtListener() *cobra.Command {
 
 	cmd.AddCommand(newCmdComAndroidImsInternalIImsUtListener_UtConfigurationUpdated())
 	cmd.AddCommand(newCmdComAndroidImsInternalIImsUtListener_UtConfigurationUpdateFailed())
-	cmd.AddCommand(newCmdComAndroidImsInternalIImsUtListener_UtConfigurationQueried())
 	cmd.AddCommand(newCmdComAndroidImsInternalIImsUtListener_UtConfigurationQueryFailed())
 	cmd.AddCommand(newCmdComAndroidImsInternalIImsUtListener_LineIdentificationSupplementaryServiceResponse())
 	cmd.AddCommand(newCmdComAndroidImsInternalIImsUtListener_UtConfigurationCallBarringQueried())
@@ -9214,70 +9167,6 @@ func newCmdComAndroidImsInternalIImsUtListener_UtConfigurationUpdateFailed() *co
 			err = svcProxy.UtConfigurationUpdateFailed(ctx, flagUt, flagId, flagError_)
 			if err != nil {
 				return fmt.Errorf("com.android.ims.internal.IImsUtListener.UtConfigurationUpdateFailed: %w", err)
-			}
-
-			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, cmd.OutOrStdout())
-			f.Value("status", "ok")
-			return nil
-		},
-	}
-
-	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
-	cmd.Flags().String("ut", "", "ut (service name for IImsUt)")
-	_ = cmd.MarkFlagRequired("ut")
-	cmd.Flags().Int32("id", 0, "id (int32)")
-	_ = cmd.MarkFlagRequired("id")
-
-	return cmd
-}
-
-func newCmdComAndroidImsInternalIImsUtListener_UtConfigurationQueried() *cobra.Command {
-	cmd := &cobra.Command{
-		Use:   "ut-configuration-queried",
-		Short: "Call UtConfigurationQueried(ut IImsUt, id int32, ssInfo Bundle)",
-		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := cmd.Context()
-
-			conn, err := conn.Open(ctx, cmd)
-			if err != nil {
-				return err
-			}
-			defer conn.Close(ctx)
-
-			serviceName, _ := cmd.Flags().GetString("service-name")
-			var svc binder.IBinder
-			if serviceName != "" {
-				svc, err = conn.GetService(ctx, serviceName)
-			} else {
-				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.ims.internal.IImsUtListener")
-			}
-			if err != nil {
-				return err
-			}
-
-			svcProxy := internal_.NewImsUtListenerProxy(svc)
-
-			flagUtName, err := cmd.Flags().GetString("ut")
-			if err != nil {
-				return fmt.Errorf("reading flag ut: %w", err)
-			}
-			flagUtBinder, err := conn.GetService(ctx, flagUtName)
-			if err != nil {
-				return fmt.Errorf("resolving service %q for ut: %w", flagUtName, err)
-			}
-			var flagUt internal_.IImsUt = internal_.NewImsUtProxy(flagUtBinder)
-
-			flagId, err := cmd.Flags().GetInt32("id")
-			if err != nil {
-				return fmt.Errorf("reading flag id: %w", err)
-			}
-
-			var flagSsInfo types2.Bundle
-
-			err = svcProxy.UtConfigurationQueried(ctx, flagUt, flagId, flagSsInfo)
-			if err != nil {
-				return fmt.Errorf("com.android.ims.internal.IImsUtListener.UtConfigurationQueried: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")

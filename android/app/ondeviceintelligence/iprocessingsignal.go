@@ -132,7 +132,8 @@ func (s *ProcessingSignalStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.SendSignal(ctx, _arg_actionParams)
+		var _err error
+		_err = s.Impl.SendSignal(ctx, _arg_actionParams)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

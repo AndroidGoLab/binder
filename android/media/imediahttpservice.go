@@ -124,7 +124,9 @@ func (s *MediaHTTPServiceStub) OnTransaction(
 
 	switch code {
 	case TransactionIMediaHTTPServiceMakeHTTPConnection:
-		_result, _err := s.Impl.MakeHTTPConnection(ctx)
+		var _result IMediaHTTPConnection
+		var _err error
+		_result, _err = s.Impl.MakeHTTPConnection(ctx)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

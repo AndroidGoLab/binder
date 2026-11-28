@@ -1887,7 +1887,8 @@ func (s *BackupTransportStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.Name(ctx, _arg_result)
+		var _err error
+		_err = s.Impl.Name(ctx, _arg_result)
 		return nil, _err
 	case TransactionIBackupTransportConfigurationIntent:
 		var _arg_resultFuture infra.AndroidFuture
@@ -1902,7 +1903,8 @@ func (s *BackupTransportStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.ConfigurationIntent(ctx, _arg_resultFuture)
+		var _err error
+		_err = s.Impl.ConfigurationIntent(ctx, _arg_resultFuture)
 		return nil, _err
 	case TransactionIBackupTransportCurrentDestinationString:
 		var _arg_resultFuture infra.AndroidFuture
@@ -1917,7 +1919,8 @@ func (s *BackupTransportStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.CurrentDestinationString(ctx, _arg_resultFuture)
+		var _err error
+		_err = s.Impl.CurrentDestinationString(ctx, _arg_resultFuture)
 		return nil, _err
 	case TransactionIBackupTransportDataManagementIntent:
 		var _arg_resultFuture infra.AndroidFuture
@@ -1932,7 +1935,8 @@ func (s *BackupTransportStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.DataManagementIntent(ctx, _arg_resultFuture)
+		var _err error
+		_err = s.Impl.DataManagementIntent(ctx, _arg_resultFuture)
 		return nil, _err
 	case TransactionIBackupTransportDataManagementIntentLabel:
 		var _arg_resultFuture infra.AndroidFuture
@@ -1947,7 +1951,8 @@ func (s *BackupTransportStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.DataManagementIntentLabel(ctx, _arg_resultFuture)
+		var _err error
+		_err = s.Impl.DataManagementIntentLabel(ctx, _arg_resultFuture)
 		return nil, _err
 	case TransactionIBackupTransportTransportDirName:
 		var _arg_resultFuture infra.AndroidFuture
@@ -1962,7 +1967,8 @@ func (s *BackupTransportStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.TransportDirName(ctx, _arg_resultFuture)
+		var _err error
+		_err = s.Impl.TransportDirName(ctx, _arg_resultFuture)
 		return nil, _err
 	case TransactionIBackupTransportRequestBackupTime:
 		var _arg_resultFuture infra.AndroidFuture
@@ -1977,7 +1983,8 @@ func (s *BackupTransportStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.RequestBackupTime(ctx, _arg_resultFuture)
+		var _err error
+		_err = s.Impl.RequestBackupTime(ctx, _arg_resultFuture)
 		return nil, _err
 	case TransactionIBackupTransportInitializeDevice:
 		var _arg_callback ITransportStatusCallback
@@ -1990,7 +1997,8 @@ func (s *BackupTransportStub) OnTransaction(
 				_arg_callback = NewTransportStatusCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.InitializeDevice(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.InitializeDevice(ctx, _arg_callback)
 		return nil, _err
 	case TransactionIBackupTransportPerformBackup:
 		var _arg_packageInfo pm.PackageInfo
@@ -2048,7 +2056,8 @@ func (s *BackupTransportStub) OnTransaction(
 				_arg_callback = NewTransportStatusCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.ClearBackupData(ctx, _arg_packageInfo, _arg_callback)
+		var _err error
+		_err = s.Impl.ClearBackupData(ctx, _arg_packageInfo, _arg_callback)
 		return nil, _err
 	case TransactionIBackupTransportFinishBackup:
 		var _arg_callback ITransportStatusCallback
@@ -2061,7 +2070,8 @@ func (s *BackupTransportStub) OnTransaction(
 				_arg_callback = NewTransportStatusCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.FinishBackup(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.FinishBackup(ctx, _arg_callback)
 		return nil, _err
 	case TransactionIBackupTransportGetAvailableRestoreSets:
 		var _arg_resultFuture infra.AndroidFuture
@@ -2076,7 +2086,8 @@ func (s *BackupTransportStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.GetAvailableRestoreSets(ctx, _arg_resultFuture)
+		var _err error
+		_err = s.Impl.GetAvailableRestoreSets(ctx, _arg_resultFuture)
 		return nil, _err
 	case TransactionIBackupTransportGetCurrentRestoreSet:
 		var _arg_resultFuture infra.AndroidFuture
@@ -2091,7 +2102,8 @@ func (s *BackupTransportStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.GetCurrentRestoreSet(ctx, _arg_resultFuture)
+		var _err error
+		_err = s.Impl.GetCurrentRestoreSet(ctx, _arg_resultFuture)
 		return nil, _err
 	case TransactionIBackupTransportStartRestore:
 		_arg_token, _err := _data.ReadInt64()
@@ -2147,7 +2159,8 @@ func (s *BackupTransportStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.NextRestorePackage(ctx, _arg_resultFuture)
+		var _err error
+		_err = s.Impl.NextRestorePackage(ctx, _arg_resultFuture)
 		return nil, _err
 	case TransactionIBackupTransportGetRestoreData:
 		_arg_outFd, _err := _data.ReadParcelFileDescriptor()
@@ -2177,7 +2190,8 @@ func (s *BackupTransportStub) OnTransaction(
 				_arg_callback = NewTransportStatusCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.FinishRestore(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.FinishRestore(ctx, _arg_callback)
 		return nil, _err
 	case TransactionIBackupTransportRequestFullBackupTime:
 		var _arg_resultFuture infra.AndroidFuture
@@ -2192,7 +2206,8 @@ func (s *BackupTransportStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.RequestFullBackupTime(ctx, _arg_resultFuture)
+		var _err error
+		_err = s.Impl.RequestFullBackupTime(ctx, _arg_resultFuture)
 		return nil, _err
 	case TransactionIBackupTransportPerformFullBackup:
 		var _arg_targetPackage pm.PackageInfo
@@ -2272,7 +2287,8 @@ func (s *BackupTransportStub) OnTransaction(
 				_arg_callback = NewTransportStatusCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.CancelFullBackup(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.CancelFullBackup(ctx, _arg_callback)
 		return nil, _err
 	case TransactionIBackupTransportIsAppEligibleForBackup:
 		var _arg_targetPackage pm.PackageInfo
@@ -2356,7 +2372,8 @@ func (s *BackupTransportStub) OnTransaction(
 				_arg_callback = NewTransportStatusCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.AbortFullRestore(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.AbortFullRestore(ctx, _arg_callback)
 		return nil, _err
 	case TransactionIBackupTransportGetTransportFlags:
 		var _arg_resultFuture infra.AndroidFuture
@@ -2371,7 +2388,8 @@ func (s *BackupTransportStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.GetTransportFlags(ctx, _arg_resultFuture)
+		var _err error
+		_err = s.Impl.GetTransportFlags(ctx, _arg_resultFuture)
 		return nil, _err
 	case TransactionIBackupTransportGetBackupManagerMonitor:
 		var _arg_resultFuture infra.AndroidFuture
@@ -2386,7 +2404,8 @@ func (s *BackupTransportStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.GetBackupManagerMonitor(ctx, _arg_resultFuture)
+		var _err error
+		_err = s.Impl.GetBackupManagerMonitor(ctx, _arg_resultFuture)
 		return nil, _err
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

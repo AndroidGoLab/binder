@@ -644,7 +644,8 @@ func (s *MediaRoute2ProviderServiceStub) OnTransaction(
 				_arg_callback = NewMediaRoute2ProviderServiceCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.SetCallback(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.SetCallback(ctx, _arg_callback)
 		return nil, _err
 	case TransactionIMediaRoute2ProviderServiceUpdateDiscoveryPreference:
 		var _arg_discoveryPreference RouteDiscoveryPreference
@@ -659,7 +660,8 @@ func (s *MediaRoute2ProviderServiceStub) OnTransaction(
 				}
 			}
 		}
-		_err := s.Impl.UpdateDiscoveryPreference(ctx, _arg_discoveryPreference)
+		var _err error
+		_err = s.Impl.UpdateDiscoveryPreference(ctx, _arg_discoveryPreference)
 		return nil, _err
 	case TransactionIMediaRoute2ProviderServiceSetRouteVolume:
 		_arg_requestId, _err := _data.ReadInt64()

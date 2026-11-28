@@ -312,7 +312,8 @@ func (s *ThreadChipStub) OnTransaction(
 				_arg_callback = NewThreadChipCallbackProxy(_callbackBinder)
 			}
 		}
-		_err := s.Impl.Open(ctx, _arg_callback)
+		var _err error
+		_err = s.Impl.Open(ctx, _arg_callback)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -333,7 +334,8 @@ func (s *ThreadChipStub) OnTransaction(
 		_replyOwned = false
 		return _reply, nil
 	case TransactionIThreadChipClose:
-		_err := s.Impl.Close(ctx)
+		var _err error
+		_err = s.Impl.Close(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -342,7 +344,8 @@ func (s *ThreadChipStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIThreadChipHardwareReset:
-		_err := s.Impl.HardwareReset(ctx)
+		var _err error
+		_err = s.Impl.HardwareReset(ctx)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
@@ -359,7 +362,8 @@ func (s *ThreadChipStub) OnTransaction(
 			}
 			_arg_frame = _bytes
 		}
-		_err := s.Impl.SendSpinelFrame(ctx, _arg_frame)
+		var _err error
+		_err = s.Impl.SendSpinelFrame(ctx, _arg_frame)
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)

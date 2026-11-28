@@ -149,7 +149,8 @@ func (s *CmdCallbackStub) OnTransaction(
 			}
 			_arg_receiver = _receiverBinder
 		}
-		_err := s.Impl.OnLaunched(ctx, _arg_receiver)
+		var _err error
+		_err = s.Impl.OnLaunched(ctx, _arg_receiver)
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {

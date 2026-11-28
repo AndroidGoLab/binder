@@ -637,7 +637,8 @@ func (s *SapStub) OnTransaction(
 				_arg_sapCallback = NewSapCallbackProxy(_sapCallbackBinder)
 			}
 		}
-		_err := s.Impl.SetCallback(ctx, _arg_sapCallback)
+		var _err error
+		_err = s.Impl.SetCallback(ctx, _arg_sapCallback)
 		return nil, _err
 	case TransactionISapSetTransferProtocolReq:
 		_arg_serial, _err := _data.ReadInt32()
