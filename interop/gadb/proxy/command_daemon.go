@@ -14,7 +14,6 @@ import (
 	"os"
 	"os/exec"
 	"strconv"
-	"sync"
 	"syscall"
 
 	"github.com/creack/pty"
@@ -67,13 +66,18 @@ var errProtocolViolation = errors.New("protocol violation")
 // until TCP gives up (as does OutputPipe.Close behind it); set
 // TCP_USER_TIMEOUT or keepalive on proxyd connections.
 //
-// Example: handleConnection hands over after reading commandRequestMarker.
+// Example: serveConnection hands over after reading commandRequestMarker.
 func (d *Daemon) serveCommand(
 	ctx context.Context,
 	conn net.Conn,
 ) {
 	defer
 	// Close the session's connection; a double close is expected.
+	//
+	// TODO: closing while host stdin is still unread makes the kernel
+	// reset the connection, which can drop queued output and the exit
+	// frame; shut down the write side after the final frame, then drain
+	// host input until EOF before closing.
 	//
 	// Example: after the exit frame was written.
 	func() {
@@ -211,10 +215,8 @@ func (session commandSession) stderr() commandStreamWriter {
 //
 // Example: pipe, err := session.startStdinPipe(ctx); cmd.Stdin = pipe.R.
 type stdinPipe struct {
-	R             *os.File
-	delivery      *stdinDelivery
-	closeReadOnce sync.Once
-	closeReadErr  error
+	R        *os.File
+	delivery *stdinDelivery
 }
 
 // startStdinPipe creates a piped runner's stdin pipe and starts
@@ -232,21 +234,15 @@ func (session commandSession) startStdinPipe(
 }
 
 // CloseRead closes the daemon's read end once the command has its own
-// copy, so only the command keeps the pipe readable; later calls return
-// the first result.
+// copy, so only the command keeps the pipe readable; a repeated close
+// (os.ErrClosed) is not an error.
 //
 // Example: right after cmd.Start().
 func (p *stdinPipe) CloseRead() error {
-	p.closeReadOnce.Do(
-		// Close the read end exactly once.
-		//
-		// Example: the first of CloseRead and Close.
-		func() {
-			if err := p.R.Close(); err != nil {
-				p.closeReadErr = fmt.Errorf("closing stdin read end: %w", err)
-			}
-		})
-	return p.closeReadErr
+	if err := p.R.Close(); err != nil && !errors.Is(err, os.ErrClosed) {
+		return fmt.Errorf("closing stdin read end: %w", err)
+	}
+	return nil
 }
 
 // Close closes the read end (if CloseRead did not), stops the delivery
@@ -307,17 +303,20 @@ func (session commandSession) runExecPiped(
 	func() { _err = errors.Join(_err, pipe.Close()) }()
 
 	cmd.Stdin, cmd.Stdout, cmd.Stderr = pipe.R, session.stdout(), session.stderr()
-	// The child has its own copy after Start (os/exec does not close a
-	// caller-supplied *os.File); ours would keep the pipe readable.
-	if err := errors.Join(cmd.Start(), pipe.CloseRead()); err != nil {
+	if err := cmd.Start(); err != nil {
 		return 0, fmt.Errorf("starting %q: %w", cmd.Path, err)
 	}
+	// Supervise the child before anything else can fail.
 	stopKill := killProcessSessionOnEnd(ctx, cmd.Process.Pid)
+	// The child has its own copy after Start (os/exec does not close a
+	// caller-supplied *os.File); ours would keep the pipe readable.
+	closeErr := pipe.CloseRead()
 	// Wait also waits for the output copiers, so a leftover job
 	// holding stdout keeps it here until the host disconnects.
 	waitErr := cmd.Wait()
 	stopKill()
-	return waitExitCode(waitErr)
+	code, err := waitExitCode(waitErr)
+	return code, errors.Join(err, closeErr)
 }
 
 // runTerminal runs an exec command on a new pseudo-terminal.
@@ -388,12 +387,10 @@ const (
 //
 // Example: feeding a command's stdin pipe.
 type stdinDelivery struct {
-	dst       io.WriteCloser
+	dst       *os.File
 	eofPolicy stdinEOFPolicy
 	stop      chan struct{}
 	done      chan struct{}
-	closeOnce sync.Once
-	closeErr  error
 	// inputGone is set once the destination no longer takes input; it is
 	// owned by the delivery goroutine.
 	inputGone bool
@@ -405,7 +402,7 @@ type stdinDelivery struct {
 // Example: session.startStdinDelivery(ctx, stdinW, stdinEOFClose).
 func (session commandSession) startStdinDelivery(
 	ctx context.Context,
-	dst io.WriteCloser,
+	dst *os.File,
 	eofPolicy stdinEOFPolicy,
 ) *stdinDelivery {
 	delivery := &stdinDelivery{
@@ -451,21 +448,16 @@ func (delivery *stdinDelivery) closeAtSessionEnd(ctx context.Context) {
 	}
 }
 
-// closeDestination closes the destination exactly once, from whichever
-// comes first: the EOF frame, the session end or Finish.
+// closeDestination closes the destination; it may run from the EOF
+// frame, the session end and Finish, and a repeated close (os.ErrClosed)
+// is not an error, as in binder.OutputPipe.Close.
 //
 // Example: a pipe's write end at the host's EOF.
 func (delivery *stdinDelivery) closeDestination() error {
-	delivery.closeOnce.Do(
-		// Close the destination exactly once.
-		//
-		// Example: the first of EOF, session end and Finish.
-		func() {
-			if err := delivery.dst.Close(); err != nil {
-				delivery.closeErr = fmt.Errorf("closing stdin write end: %w", err)
-			}
-		})
-	return delivery.closeErr
+	if err := delivery.dst.Close(); err != nil && !errors.Is(err, os.ErrClosed) {
+		return fmt.Errorf("closing stdin destination: %w", err)
+	}
+	return nil
 }
 
 // run is the delivery loop: each frame is delivered, then acknowledged.

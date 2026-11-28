@@ -39,7 +39,7 @@ func TestDaemonNegotiatesAndAcceptsLegacyTransactions(t *testing.T) {
 	// Run the daemon peer until the test closes its connection.
 	observability.Go(context.Background(), func(ctx context.Context) {
 		defer close(done)
-		d.handleConnection(ctx, server)
+		d.serveConnection(ctx, server)
 	})
 	defer func() { client.Close(); <-done }()
 	if err := writeCapabilitiesRequest(client); err != nil {
@@ -72,7 +72,7 @@ func TestDaemonAcceptsOldClient(t *testing.T) {
 	// Run the legacy daemon peer until the connection closes.
 	observability.Go(context.Background(), func(ctx context.Context) {
 		defer close(done)
-		d.handleConnection(ctx, server)
+		d.serveConnection(ctx, server)
 	})
 	defer func() { client.Close(); <-done }()
 	if err := WriteRequest(client, "", 0, 0, nil); err != nil {
@@ -103,7 +103,7 @@ func TestRemoteTransportNegotiatesBeforeTransactions(t *testing.T) {
 		if err == nil {
 			err = conn.SetDeadline(time.Now().Add(10 * time.Second))
 			if err == nil {
-				d.handleConnection(ctx, conn)
+				d.serveConnection(ctx, conn)
 			} else {
 				conn.Close()
 			}

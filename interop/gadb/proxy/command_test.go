@@ -21,7 +21,7 @@ import (
 )
 
 // startCommandDaemon serves command sessions on a loopback listener the way
-// Daemon.handleConnection hands them over.
+// Daemon.serveConnection hands them over.
 func startCommandDaemon(t *testing.T) string {
 	t.Helper()
 	ln, err := net.Listen("tcp", "127.0.0.1:0")
@@ -327,24 +327,60 @@ func (r *failingReader) Read(p []byte) (int, error) {
 
 func TestRunCommandReportsStdinFailure(t *testing.T) {
 	t.Parallel()
-	addr := startCommandDaemon(t)
-	stdinErr := errors.New("terminal went away")
-
-	done := make(chan error, 1)
-	go func() {
-		// cat would wait for stdin forever if the failure were dropped.
-		_, err := RunCommand(context.Background(), addr, CommandRequest{
-			Kind: CommandKindExec,
-			Args: []string{"cat"},
-		}, CommandStdio{Stdin: &failingReader{err: stdinErr}})
-		done <- err
-	}()
-	select {
-	case err := <-done:
-		require.ErrorIs(t, err, stdinErr)
-	case <-time.After(10 * time.Second):
-		t.Fatal("RunCommand did not return after its stdin failed")
+	for name, stdinErr := range map[string]error{
+		"plain error": errors.New("terminal went away"),
+		// A read error that wraps context.Canceled is still a stdin
+		// failure, not the session ending.
+		"wraps context.Canceled": fmt.Errorf("tty closed: %w", context.Canceled),
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			addr := startCommandDaemon(t)
+			done := make(chan error, 1)
+			go func() {
+				// cat would wait for stdin forever if the failure were dropped.
+				_, err := RunCommand(context.Background(), addr, CommandRequest{
+					Kind: CommandKindExec,
+					Args: []string{"cat"},
+				}, CommandStdio{Stdin: &failingReader{err: stdinErr}})
+				done <- err
+			}()
+			select {
+			case err := <-done:
+				require.ErrorIs(t, err, stdinErr)
+			case <-time.After(10 * time.Second):
+				t.Fatal("RunCommand did not return after its stdin failed")
+			}
+		})
 	}
+}
+
+// opErrorWriter fails every write the way a reset connection does.
+type opErrorWriter struct{}
+
+func (opErrorWriter) Write([]byte) (int, error) {
+	return 0, &net.OpError{Op: "write", Net: "tcp", Err: syscall.EPIPE}
+}
+
+func TestStdinForwarderFailureClassification(t *testing.T) {
+	t.Parallel()
+
+	// The daemon may already have sent the exit frame and closed: a
+	// failed stdin write must not end the session, or the exit code read
+	// by readCommandOutput would be lost.
+	session, endSession := context.WithCancelCause(context.Background())
+	defer endSession(nil)
+	endOnStdinFailure(session, endSession, forwardStdin(session,
+		&commandFrameWriter{w: opErrorWriter{}}, newStdinWindow(), strings.NewReader("data")))
+	require.NoError(t, session.Err(), "a connection write failure ended the session")
+
+	// A failure to read the host's stdin ends the session with that cause.
+	readErr := errors.New("terminal went away")
+	session, endSession = context.WithCancelCause(context.Background())
+	defer endSession(nil)
+	endOnStdinFailure(session, endSession, forwardStdin(session,
+		&commandFrameWriter{w: io.Discard}, newStdinWindow(), &failingReader{err: readErr}))
+	require.ErrorIs(t, context.Cause(session), readErr)
 }
 
 func TestParseProcStat(t *testing.T) {
@@ -390,8 +426,11 @@ type endlessReader struct{}
 func (endlessReader) Read(p []byte) (int, error) { return len(p), nil }
 
 // killOnCleanup kills the process whose pid pidText holds when the test
-// ends, so a failing run never leaves it behind; only processes the test
-// itself started are ever killed.
+// ends, so a failing run never leaves it behind.
+//
+// TODO: the pid may have been reused by an unrelated process by cleanup
+// time; check that /proc/<pid>/stat's session (parseProcStat) still
+// matches before killing.
 func killOnCleanup(t *testing.T, pidText string) {
 	t.Helper()
 	pid, err := strconv.Atoi(strings.TrimSpace(pidText))

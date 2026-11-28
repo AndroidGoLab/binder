@@ -39,7 +39,7 @@ func remoteOver(t *testing.T, answers deviceAnswers) (*RemoteTransport, *int) {
 	}
 	queries := new(int)
 	done := make(chan struct{})
-	// Serve wire feature queries the way Daemon.handleConnection does after negotiation.
+	// Serve wire feature queries the way Daemon.serveConnection does after negotiation.
 	observability.Go(context.Background(), func(ctx context.Context) {
 		defer close(done)
 		for {

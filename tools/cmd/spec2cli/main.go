@@ -2787,10 +2787,12 @@ func writeMethodCmd(
 // ---- Per-param flag registration ----
 
 // writeParamFlag emits the cobra flag registration for one method
-// parameter, by parameter kind; required JSON parameters are also marked
-// required.
+// parameter by parameter kind, and marks every non-optional, non-nullable
+// parameter's flag required.
 //
-// Example: an int32 parameter `id` emits `cmd.Flags().Int32("id", 0, "id (int32)")`.
+// Example: an int32 parameter `id` emits
+// `cmd.Flags().Int32("id", 0, "id (int32)")` and
+// `_ = cmd.MarkFlagRequired("id")`.
 func writeParamFlag(
 	buf *bytes.Buffer,
 	p paramInfo,

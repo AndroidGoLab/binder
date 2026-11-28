@@ -11,6 +11,7 @@ import (
 	"sync"
 
 	"github.com/facebookincubator/go-belt/tool/logger"
+	"github.com/xaionaro-go/observability"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/binder/versionaware"
@@ -20,11 +21,11 @@ import (
 )
 
 // Daemon is a device-side TCP server that forwards binder transactions
-// from a host-side proxy to the Android binder driver, and serves command
-// sessions (command_daemon.go) on the same listener. When a host
-// disconnects from a `_CMD` session, the service's stdin pipe is closed
-// and its remaining output is drained and discarded, so the service's
-// binder call can finish.
+// from a host-side proxy to the Android binder driver and, on the same
+// listener, runs host-requested programs, an interactive shell and
+// service shell commands (`_CMD`), all as the daemon's own user
+// (RunCommand / CommandRequest; disconnect semantics are in command.go's
+// command-session protocol doc).
 //
 // Example: d, err := NewDaemon(ctx, DaemonOptionListenAddr(":7100")); d.Serve(ctx).
 type Daemon struct {
@@ -108,7 +109,11 @@ func (d *Daemon) Serve(
 		}
 
 		logger.Debugf(ctx, "accepted connection from %s", conn.RemoteAddr())
-		go d.handleConnection(ctx, conn)
+		observability.Go(ctx,
+			// Serve the connection until its client is done.
+			//
+			// Example: one host's binder transactions, or one command session.
+			func(ctx context.Context) { d.serveConnection(ctx, conn) })
 	}
 }
 
@@ -119,12 +124,12 @@ func (d *Daemon) Close(
 	return d.driver.Close(ctx)
 }
 
-// handleConnection processes requests on a single TCP connection: an
+// serveConnection processes requests on a single TCP connection: an
 // optional capability negotiation, then transactions and wire feature
 // queries, or one command session that takes the connection over.
 //
 // Example: Serve runs it per accepted connection.
-func (d *Daemon) handleConnection(
+func (d *Daemon) serveConnection(
 	ctx context.Context,
 	conn net.Conn,
 ) {
