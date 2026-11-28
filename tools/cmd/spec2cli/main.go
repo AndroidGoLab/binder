@@ -2786,9 +2786,6 @@ func writeMethodCmd(
 
 // ---- Per-param flag registration ----
 
-// TODO: the emitted `_ = cmd.MarkFlagRequired(...)` lines blanket-ignore
-// an error that only a programming mistake can cause; emit an assertion
-// (panic on error) instead.
 func writeParamFlag(
 	buf *bytes.Buffer,
 	p paramInfo,
@@ -2797,6 +2794,9 @@ func writeParamFlag(
 	if p.RequiredScannerSettings {
 		flagName := camelToKebab(p.Name)
 		fmt.Fprintf(buf, "\tcmd.Flags().String(%q, \"\", %q)\n", flagName, p.Name+" (required JSON object; byte arrays are base64)")
+		// TODO: this and the other emitted `_ = cmd.MarkFlagRequired(...)`
+		// lines blanket-ignore an error only a programming mistake can
+		// cause; emit an assertion (panic on error) instead.
 		fmt.Fprintf(buf, "\t_ = cmd.MarkFlagRequired(%q)\n", flagName)
 		return
 	}

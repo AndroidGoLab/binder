@@ -23,7 +23,9 @@ type OutputPipe struct {
 }
 
 // NewOutputPipe creates a pipe whose read end is copied into dst until
-// every holder of the write end closes it.
+// every holder of the write end closes it. After dst's first failure the
+// rest is drained and discarded, never left in the pipe: a writer
+// blocked on a full pipe would hold the service's binder thread.
 //
 // Example: p, err := NewOutputPipe(ctx, &buf); defer p.Close().
 func NewOutputPipe(
@@ -36,12 +38,20 @@ func NewOutputPipe(
 	}
 	p := &OutputPipe{r: r, w: w, done: make(chan struct{})}
 	observability.Go(ctx,
-		// Copy until EOF, which arrives once every write-end holder closed it.
+		// Copy until EOF, which arrives once every write-end holder closed
+		// it (or until Close closes r); keep the first error and drain
+		// the remainder after a dst failure.
 		//
 		// Example: a service's dump text lands in dst.
 		func(context.Context) {
 			defer close(p.done)
 			_, p.copyErr = io.Copy(dst, r)
+			if p.copyErr == nil {
+				return
+			}
+			if _, err := io.Copy(io.Discard, r); err != nil && !errors.Is(err, os.ErrClosed) {
+				p.copyErr = errors.Join(p.copyErr, fmt.Errorf("draining: %w", err))
+			}
 		})
 	return p, nil
 }

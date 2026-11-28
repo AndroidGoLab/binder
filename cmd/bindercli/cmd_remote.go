@@ -16,30 +16,32 @@ import (
 
 // proxyFlag names the binder-proxyd address flag shared by the commands
 // that can run through the daemon's command sessions.
+//
+// Example: `--proxy 10.0.0.2:7100`.
 const proxyFlag = "proxy"
 
-// exitStatusError carries a remote or shell command's nonzero exit
-// status out of RunE; main exits with it without printing an error.
+// exitCodeError carries a remote or shell command's nonzero exit code
+// out of RunE; main exits with it without printing an error.
 //
-// Example: return exitStatusError(1) after `false`.
-type exitStatusError int
+// Example: return exitCodeError(1) after `false`.
+type exitCodeError int
 
-// Error describes the exit status.
+// Error describes the exit code.
 //
-// Example: "exit status 3".
-func (e exitStatusError) Error() string {
-	return fmt.Sprintf("exit status %d", int(e))
+// Example: "exit code 3".
+func (e exitCodeError) Error() string {
+	return fmt.Sprintf("exit code %d", int(e))
 }
 
-// exitStatusResult maps a command's exit status to RunE's result: nil
-// for 0, otherwise an exitStatusError.
+// exitCodeResult maps a command's exit code to RunE's result: nil for 0,
+// otherwise an exitCodeError.
 //
-// Example: return exitStatusResult(int(code)).
-func exitStatusResult(status int) error {
-	if status == 0 {
+// Example: return exitCodeResult(int(code)).
+func exitCodeResult(code int) error {
+	if code == 0 {
 		return nil
 	}
-	return exitStatusError(status)
+	return exitCodeError(code)
 }
 
 // addProxyFlag defines --proxy on flags.
@@ -71,7 +73,7 @@ func newRemoteCmd() *cobra.Command {
 // Example: bindercli remote --proxy 10.0.0.2:7100 shell cmd thermalservice reset.
 func newRemoteShellCmd() *cobra.Command {
 	cmd := &cobra.Command{
-		Use:   "shell [command [args...]]",
+		Use:   "shell [flags] [command [args...]]",
 		Short: "Run a command as binder-proxyd's user; without one, a shell (interactive on a terminal)",
 		RunE:
 		// Run the command on pipes, or an interactive shell on a
@@ -105,7 +107,7 @@ func newRemoteShellCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			return exitStatusResult(int(code))
+			return exitCodeResult(int(code))
 		},
 	}
 	// Flags after the command belong to it: `shell ls -l`.
@@ -114,7 +116,7 @@ func newRemoteShellCmd() *cobra.Command {
 }
 
 // runRemote runs req through the daemon at addr with this process's stdio
-// and returns its exit status as RunE's result.
+// and returns its exit code as RunE's result.
 //
 // Example: the non-terminal body of the remote-capable commands.
 func runRemote(
@@ -126,7 +128,7 @@ func runRemote(
 	if err != nil {
 		return err
 	}
-	return exitStatusResult(int(code))
+	return exitCodeResult(int(code))
 }
 
 // commandStdio lends this process's standard streams to a remote command.

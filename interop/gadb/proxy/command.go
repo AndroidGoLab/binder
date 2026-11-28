@@ -25,49 +25,89 @@ import (
 // EOF, keeping at most stdinWindowFrames of them unacknowledged; the
 // daemon answers each with an empty commandStreamStdinAck once it has
 // delivered it. The daemon sends commandStreamStdout/Stderr frames, then
-// exactly one commandStreamExit (int32 big-endian exit status) or
+// exactly one commandStreamExit (int32 big-endian exit code) or
 // commandStreamError (message) frame, and closes the connection. Closing
 // the connection from the host kills every process of the command's
-// session.
+// process session.
 const (
-	// commandRequestMarker cannot be a legal request length (above maxMessageLen).
+	// commandRequestMarker opens a command session; it cannot be a legal
+	// request length (above maxMessageLen).
+	//
+	// Example: the first four bytes RunCommand sends.
 	commandRequestMarker uint32 = 0xfffffffd
 	// maxCommandRequestLen bounds a command request payload.
+	//
+	// Example: a 2 MiB argument list is rejected.
 	maxCommandRequestLen = 1024 * 1024
 	// maxCommandFrameLen bounds one stream frame's data.
+	//
+	// Example: a 4 MiB output write goes out as four frames.
 	maxCommandFrameLen = 1024 * 1024
 	// commandFrameChunk is the read size for forwarding a stream.
+	//
+	// Example: each stdin read fills at most 32 KiB.
 	commandFrameChunk = 32 * 1024
 	// stdinWindowFrames is how many stdin frames the host may have
 	// unacknowledged; the daemon buffers exactly that many.
+	//
+	// Example: the 17th frame waits for an ack.
 	stdinWindowFrames = 16
 
 	// frameStreamOffset is the frame header's stream byte.
+	//
+	// Example: frame[frameStreamOffset] == byte(commandStreamStdout).
 	frameStreamOffset = 0
 	// frameLenOffset is the frame header's big-endian uint32 data length.
+	//
+	// Example: binary.BigEndian.Uint32(frame[frameLenOffset:frameHeaderLen]).
 	frameLenOffset = 1
 	// frameHeaderLen is the frame header's size.
+	//
+	// Example: an ack frame is exactly frameHeaderLen bytes.
 	frameHeaderLen = frameLenOffset + 4
 
 	// requestKindOffset is the request payload's CommandKind byte.
+	//
+	// Example: payload[requestKindOffset] == byte(CommandKindExec).
 	requestKindOffset = 0
 	// requestTTYOffset is the request payload's has-terminal byte.
+	//
+	// Example: 1 for an interactive shell.
 	requestTTYOffset = 1
 	// requestRowsOffset is the request payload's big-endian uint16 rows.
+	//
+	// Example: 24.
 	requestRowsOffset = 2
 	// requestColsOffset is the request payload's big-endian uint16 cols.
+	//
+	// Example: 80.
 	requestColsOffset = 4
 	// requestHeaderLen is the fixed request header before argc.
+	//
+	// Example: kind, tty flag, rows and cols take 6 bytes.
 	requestHeaderLen = requestColsOffset + 2
 	// requestArgcOffset is the request payload's big-endian uint32 argc.
+	//
+	// Example: 1 for `id`.
 	requestArgcOffset = requestHeaderLen
 	// argLenPrefixLen is each argument's big-endian uint32 length prefix.
+	//
+	// Example: "id" is encoded as 00 00 00 02 'i' 'd'.
 	argLenPrefixLen = 4
 	// minCommandRequestLen is a request payload without arguments.
+	//
+	// Example: an interactive shell request is exactly this long.
 	minCommandRequestLen = requestArgcOffset + 4
-	// exitStatusLen is a commandStreamExit frame's data length.
-	exitStatusLen = 4
+	// exitCodeLen is a commandStreamExit frame's data length.
+	//
+	// Example: 00 00 00 03 for exit code 3.
+	exitCodeLen = 4
 )
+
+// errCommandFrameTooLarge marks a frame above maxCommandFrameLen.
+//
+// Example: errors.Is(err, errCommandFrameTooLarge) after readCommandFrame.
+var errCommandFrameTooLarge = errors.New("command frame too large")
 
 // CommandKind selects what a command session runs.
 //
@@ -143,7 +183,7 @@ const (
 	//
 	// Example: "Unknown command: headroom".
 	commandStreamStderr
-	// commandStreamExit carries the int32 exit status; it ends the session.
+	// commandStreamExit carries the int32 exit code; it ends the session.
 	//
 	// Example: 0 after `true`.
 	commandStreamExit
@@ -167,7 +207,7 @@ type CommandStdio struct {
 	Stderr io.Writer
 }
 
-// ExitCode is a remote command's exit status, or a shell command's
+// ExitCode is a remote command's exit code, or a shell command's
 // result code.
 //
 // Example: 0 for success.
@@ -185,7 +225,11 @@ func RunCommand(
 	stdio CommandStdio,
 ) (_ ExitCode, _err error) {
 	logger.Tracef(ctx, "RunCommand(%s, %v)", addr, req.Args)
-	defer func() { logger.Tracef(ctx, "/RunCommand: %v", _err) }()
+	defer
+	// Trace the result.
+	//
+	// Example: "/RunCommand: <nil>".
+	func() { logger.Tracef(ctx, "/RunCommand: %v", _err) }()
 
 	if err := req.validate(); err != nil {
 		return 0, err
@@ -221,7 +265,7 @@ func RunCommand(
 		return 0, err
 	}
 	frames := &commandFrameWriter{w: conn}
-	window := make(chan struct{}, stdinWindowFrames)
+	window := newStdinWindow()
 	observability.Go(session,
 		// Forward host input within the stdin window; the session ends
 		// independently of it.
@@ -234,10 +278,53 @@ func RunCommand(
 		})
 
 	code, err := readCommandOutput(conn, stdio, window)
-	if err != nil && ctx.Err() != nil {
+	switch {
+	case err == nil:
+		return code, nil
+	case ctx.Err() != nil && errors.Is(err, net.ErrClosed):
+		// Our own AfterFunc closed the connection because ctx ended.
 		return 0, ctx.Err()
+	default:
+		return 0, errors.Join(err, ctx.Err())
 	}
-	return code, err
+}
+
+// stdinWindow holds the credits for unacknowledged stdin frames: a
+// frame takes one, an ack gives it back.
+//
+// Example: window := newStdinWindow(); window.take(ctx); …; window.give().
+type stdinWindow chan struct{}
+
+// newStdinWindow returns a window with stdinWindowFrames free credits.
+//
+// Example: one per RunCommand.
+func newStdinWindow() stdinWindow {
+	return make(stdinWindow, stdinWindowFrames)
+}
+
+// take waits for a free credit, or for ctx to end.
+//
+// Example: before each stdin frame, including EOF.
+func (w stdinWindow) take(ctx context.Context) error {
+	select {
+	case w <- struct{}{}:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// give returns a credit for an ack; an ack with no outstanding frame is
+// a protocol error.
+//
+// Example: per commandStreamStdinAck frame.
+func (w stdinWindow) give() error {
+	select {
+	case <-w:
+		return nil
+	default:
+		return fmt.Errorf("stdin ack without an outstanding stdin frame")
+	}
 }
 
 // readCommandOutput copies output frames into stdio, returning a stdin
@@ -247,7 +334,7 @@ func RunCommand(
 func readCommandOutput(
 	r io.Reader,
 	stdio CommandStdio,
-	window chan struct{},
+	window stdinWindow,
 ) (ExitCode, error) {
 	for {
 		stream, data, err := readCommandFrame(r)
@@ -264,13 +351,11 @@ func readCommandOutput(
 				return 0, fmt.Errorf("writing stderr: %w", err)
 			}
 		case commandStreamStdinAck:
-			select {
-			case <-window:
-			default:
-				return 0, fmt.Errorf("stdin ack without an outstanding stdin frame")
+			if err := window.give(); err != nil {
+				return 0, err
 			}
 		case commandStreamExit:
-			if len(data) != exitStatusLen {
+			if len(data) != exitCodeLen {
 				return 0, fmt.Errorf("invalid exit frame length %d", len(data))
 			}
 			return ExitCode(int32(binary.BigEndian.Uint32(data))), nil
@@ -292,47 +377,56 @@ func writerOrDiscard(w io.Writer) io.Writer {
 	return w
 }
 
-// forwardStdin sends r as stdin frames, then an empty EOF frame, taking
-// one window credit per frame so at most stdinWindowFrames are
+// forwardStdin sends r as stdin frames, then an empty EOF frame, each
+// taking a window credit so at most stdinWindowFrames are
 // unacknowledged; it stops when session ends.
 //
 // Example: forwardStdin(session, frames, window, os.Stdin).
 func forwardStdin(
 	session context.Context,
 	frames *commandFrameWriter,
-	window chan struct{},
+	window stdinWindow,
 	r io.Reader,
 ) error {
-	send :=
-		// Send one stdin frame once the window has a free credit.
-		//
-		// Example: send(buf[:n]) per read, send(nil) for EOF.
-		func(data []byte) error {
-			select {
-			case window <- struct{}{}:
-			case <-session.Done():
-				return session.Err()
-			}
-			return frames.writeFrame(commandStreamStdin, data)
-		}
 	if r != nil {
-		buf := make([]byte, commandFrameChunk)
-		for {
-			n, err := r.Read(buf)
-			if n > 0 {
-				if werr := send(buf[:n]); werr != nil {
-					return werr
-				}
-			}
-			if errors.Is(err, io.EOF) {
-				break
-			}
-			if err != nil {
-				return err
-			}
+		if err := forwardStdinData(session, frames, window, r); err != nil {
+			return err
 		}
 	}
-	return send(nil)
+	if err := window.take(session); err != nil {
+		return err
+	}
+	return frames.writeFrame(commandStreamStdin, nil)
+}
+
+// forwardStdinData sends r's data as stdin frames until EOF.
+//
+// Example: forwardStdin's body before the EOF frame.
+func forwardStdinData(
+	session context.Context,
+	frames *commandFrameWriter,
+	window stdinWindow,
+	r io.Reader,
+) error {
+	buf := make([]byte, commandFrameChunk)
+	for {
+		n, err := r.Read(buf)
+		if n > 0 {
+			if werr := window.take(session); werr != nil {
+				return werr
+			}
+			if werr := frames.writeFrame(commandStreamStdin, buf[:n]); werr != nil {
+				return werr
+			}
+		}
+		switch {
+		case err == nil:
+		case errors.Is(err, io.EOF):
+			return nil
+		default:
+			return err
+		}
+	}
 }
 
 // commandFrameWriter serializes frames from concurrent streams.
@@ -387,7 +481,8 @@ func (w commandStreamWriter) Write(p []byte) (int, error) {
 	return written, nil
 }
 
-// readCommandFrame reads one frame.
+// readCommandFrame reads one frame; a frame above maxCommandFrameLen is
+// errCommandFrameTooLarge.
 //
 // Example: the daemon reading stdin frames.
 func readCommandFrame(r io.Reader) (commandStream, []byte, error) {
@@ -397,7 +492,7 @@ func readCommandFrame(r io.Reader) (commandStream, []byte, error) {
 	}
 	length := binary.BigEndian.Uint32(header[frameLenOffset:frameHeaderLen])
 	if length > maxCommandFrameLen {
-		return 0, nil, fmt.Errorf("command frame too large: %d bytes", length)
+		return 0, nil, fmt.Errorf("%w: %d bytes", errCommandFrameTooLarge, length)
 	}
 	data := make([]byte, length)
 	if _, err := io.ReadFull(r, data); err != nil {

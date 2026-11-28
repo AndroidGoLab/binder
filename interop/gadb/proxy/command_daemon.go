@@ -26,16 +26,27 @@ import (
 
 const (
 	// signalExitBase is added to a killing signal's number to form the
-	// exit status, as shells report it.
+	// exit code, as shells report it.
+	//
+	// Example: a SIGKILLed command exits 137.
 	signalExitBase = 128
 	// procStatSessionField is the session ID's index among the
 	// /proc/<pid>/stat fields after the parenthesized command name
 	// (state, ppid, pgrp, session).
+	//
+	// Example: fields[procStatSessionField] of "S 1 40 41 …" is "41".
 	procStatSessionField = 3
-	// procStateZombie is the /proc/<pid>/stat state of a dead, unreaped
-	// process.
-	procStateZombie = 'Z'
 )
+
+// procState is a /proc/<pid>/stat process state letter.
+//
+// Example: 'S' for sleeping.
+type procState byte
+
+// procStateZombie is the state of a dead, unreaped process.
+//
+// Example: a killed job its parent has not waited for yet.
+const procStateZombie procState = 'Z'
 
 // errHostGone marks a session that ended because the host disconnected;
 // there is nobody left to report to.
@@ -43,8 +54,13 @@ const (
 // Example: errors.Is(context.Cause(ctx), errHostGone) after the host closed.
 var errHostGone = errors.New("host disconnected")
 
-// serveCommand runs one command session on conn; the session owns conn
-// until the command finishes.
+// errProtocolViolation marks a session the host broke the protocol of.
+//
+// Example: errors.Is(cause, errProtocolViolation) after an unknown frame.
+var errProtocolViolation = errors.New("protocol violation")
+
+// serveCommand runs one command session on conn. The session owns the
+// connection for good: it closes conn when it returns.
 //
 // TODO: a frame write to a host that vanished without FIN/RST blocks
 // until TCP gives up (as does OutputPipe.Close behind it); set
@@ -55,6 +71,15 @@ func (d *Daemon) serveCommand(
 	ctx context.Context,
 	conn net.Conn,
 ) {
+	defer
+	// Close the session's connection; a double close is expected.
+	//
+	// Example: after the exit frame was written.
+	func() {
+		if err := conn.Close(); err != nil && !errors.Is(err, net.ErrClosed) {
+			logger.Debugf(ctx, "closing command connection: %v", err)
+		}
+	}()
 	ctx, endSession := context.WithCancelCause(ctx)
 	defer endSession(nil)
 	frames := &commandFrameWriter{w: conn}
@@ -63,11 +88,11 @@ func (d *Daemon) serveCommand(
 	cause := context.Cause(ctx)
 	switch {
 	case cause != nil && errors.Is(cause, errHostGone):
-		logger.Debugf(ctx, "command session: %v", cause)
+		logger.Debugf(ctx, "command session: %v (command: %v)", cause, err)
 		return
 	case cause != nil:
 		// The session was ended for a reason of its own: report that
-		// rather than the exit status of the command it killed.
+		// rather than the exit code of the command it killed.
 		err = cause
 	}
 	if err != nil {
@@ -78,12 +103,12 @@ func (d *Daemon) serveCommand(
 		return
 	}
 	if err := frames.writeFrame(commandStreamExit, binary.BigEndian.AppendUint32(nil, uint32(code))); err != nil {
-		logger.Debugf(ctx, "writing command exit status: %v", err)
+		logger.Debugf(ctx, "writing command exit code: %v", err)
 	}
 }
 
 // runCommand reads the request, starts the session's host reader and
-// runs the command until it finishes.
+// dispatches the request to its runner.
 //
 // Example: serveCommand's body.
 func (d *Daemon) runCommand(
@@ -109,11 +134,16 @@ func (d *Daemon) runCommand(
 		})
 
 	session := commandSession{frames: frames, stdin: stdin, endSession: endSession}
-	switch {
-	case req.TTY != nil:
-		return session.runTerminal(ctx, req)
+	switch req.Kind {
+	case CommandKindShellCommand:
+		return session.runShellCommand(ctx, d.sm, req)
+	case CommandKindExec:
+		if req.TTY != nil {
+			return session.runTerminal(ctx, req)
+		}
+		return session.runExecPiped(ctx, req)
 	default:
-		return d.runPiped(ctx, session, req)
+		return 0, fmt.Errorf("unknown command kind %d", req.Kind)
 	}
 }
 
@@ -129,18 +159,23 @@ func readHostFrames(
 ) {
 	for {
 		stream, data, err := readCommandFrame(conn)
-		if err != nil {
+		switch {
+		case err == nil:
+		case errors.Is(err, errCommandFrameTooLarge):
+			endSession(fmt.Errorf("%w: %w", errProtocolViolation, err))
+			return
+		default:
 			endSession(fmt.Errorf("%w: %w", errHostGone, err))
 			return
 		}
 		if stream != commandStreamStdin {
-			endSession(fmt.Errorf("protocol violation: host sent stream %d", stream))
+			endSession(fmt.Errorf("%w: host sent stream %d", errProtocolViolation, stream))
 			return
 		}
 		select {
 		case stdin <- data:
 		default:
-			endSession(fmt.Errorf("protocol violation: host overran its stdin window of %d frames", stdinWindowFrames))
+			endSession(fmt.Errorf("%w: host overran its stdin window of %d frames", errProtocolViolation, stdinWindowFrames))
 			return
 		}
 	}
@@ -156,63 +191,118 @@ type commandSession struct {
 	endSession context.CancelCauseFunc
 }
 
-// runPiped runs an exec command or a shell command with a stdin pipe
-// fed from the host.
+// stdout is the session's stdout stream.
 //
-// Example: `id`, or `thermalservice override-status 0`.
-func (d *Daemon) runPiped(
+// Example: cmd.Stdout = session.stdout().
+func (session commandSession) stdout() commandStreamWriter {
+	return commandStreamWriter{frames: session.frames, stream: commandStreamStdout}
+}
+
+// stderr is the session's stderr stream.
+//
+// Example: cmd.Stderr = session.stderr().
+func (session commandSession) stderr() commandStreamWriter {
+	return commandStreamWriter{frames: session.frames, stream: commandStreamStderr}
+}
+
+// startStdinPipe creates the stdin pipe of a piped runner and starts
+// delivering the host's stdin into its write end; the caller owns the
+// read end and Finishes the delivery.
+//
+// Example: stdinR, delivery, err := session.startStdinPipe(ctx).
+func (session commandSession) startStdinPipe(
 	ctx context.Context,
-	session commandSession,
-	req CommandRequest,
-) (_ ExitCode, _err error) {
+) (*os.File, *stdinDelivery, error) {
 	stdinR, stdinW, err := os.Pipe()
 	if err != nil {
-		return 0, fmt.Errorf("stdin pipe: %w", err)
+		return nil, nil, fmt.Errorf("stdin pipe: %w", err)
+	}
+	return stdinR, session.startStdinDelivery(ctx, stdinW, stdinEOFClose), nil
+}
+
+// runShellCommand sends the request's shell command to its service with
+// a stdin pipe fed from the host.
+//
+// Example: `thermalservice override-status 0`.
+func (session commandSession) runShellCommand(
+	ctx context.Context,
+	sm *servicemanager.ServiceManager,
+	req CommandRequest,
+) (_ ExitCode, _err error) {
+	stdinR, delivery, err := session.startStdinPipe(ctx)
+	if err != nil {
+		return 0, err
 	}
 	defer
-	// Release our read end once the command no longer needs it.
+	// Stop stdin delivery and close the pipe's write end.
 	//
-	// Example: after `id` exits.
-	func() {
-		if err := stdinR.Close(); err != nil {
-			_err = errors.Join(_err, fmt.Errorf("closing stdin: %w", err))
-		}
-	}()
-	delivery := session.startStdinDelivery(ctx, stdinW, true)
+	// Example: after the result code arrived.
+	func() { _err = errors.Join(_err, delivery.Finish()) }()
+
+	code, err := runShellCommandWithStdin(ctx, sm, req, stdinR, session)
+	if cerr := stdinR.Close(); cerr != nil {
+		err = errors.Join(err, fmt.Errorf("closing stdin: %w", cerr))
+	}
+	return code, err
+}
+
+// runShellCommandWithStdin looks the service up and runs its shell
+// command with stdinR as stdin.
+//
+// Example: runShellCommand's body between pipe setup and teardown.
+func runShellCommandWithStdin(
+	ctx context.Context,
+	sm *servicemanager.ServiceManager,
+	req CommandRequest,
+	stdinR *os.File,
+	session commandSession,
+) (ExitCode, error) {
+	svc, err := sm.GetService(ctx, servicemanager.ServiceName(req.Args[0]))
+	if err != nil {
+		return 0, err
+	}
+	code, err := shellcommand.Run(ctx, svc, req.Args[1:], shellcommand.Stdio{Stdin: stdinR, Stdout: session.stdout(), Stderr: session.stderr()})
+	return ExitCode(code), err
+}
+
+// runExecPiped runs an exec command on pipes, with stdin fed from the
+// host.
+//
+// Example: `id`.
+func (session commandSession) runExecPiped(
+	ctx context.Context,
+	req CommandRequest,
+) (_ ExitCode, _err error) {
+	cmd, err := execCommand(req.Args)
+	if err != nil {
+		return 0, err
+	}
+	stdinR, delivery, err := session.startStdinPipe(ctx)
+	if err != nil {
+		return 0, err
+	}
 	defer
 	// Stop stdin delivery and close the pipe's write end.
 	//
 	// Example: after the command exited.
 	func() { _err = errors.Join(_err, delivery.Finish()) }()
 
-	stdout := commandStreamWriter{frames: session.frames, stream: commandStreamStdout}
-	stderr := commandStreamWriter{frames: session.frames, stream: commandStreamStderr}
-	switch req.Kind {
-	case CommandKindShellCommand:
-		svc, err := d.sm.GetService(ctx, servicemanager.ServiceName(req.Args[0]))
-		if err != nil {
-			return 0, err
-		}
-		code, err := shellcommand.Run(ctx, svc, req.Args[1:], shellcommand.Stdio{Stdin: stdinR, Stdout: stdout, Stderr: stderr})
-		return ExitCode(code), err
-	case CommandKindExec:
-		cmd, err := execCommand(req.Args)
-		if err != nil {
-			return 0, err
-		}
-		cmd.Stdin, cmd.Stdout, cmd.Stderr = stdinR, stdout, stderr
-		if err := cmd.Start(); err != nil {
-			return 0, fmt.Errorf("starting %q: %w", cmd.Path, err)
-		}
-		stopKill := killSessionOnEnd(ctx, cmd.Process.Pid)
-		// Wait also waits for the output copiers, so a leftover job
-		// holding stdout keeps it here until the host disconnects.
-		waitErr := cmd.Wait()
-		stopKill()
-		return waitExitCode(waitErr)
-	default:
-		return 0, fmt.Errorf("unknown command kind %d", req.Kind)
+	cmd.Stdin, cmd.Stdout, cmd.Stderr = stdinR, session.stdout(), session.stderr()
+	startErr := cmd.Start()
+	// The child has its own copy now (os/exec does not close a
+	// caller-supplied *os.File); ours would keep the pipe readable.
+	if cerr := stdinR.Close(); cerr != nil {
+		startErr = errors.Join(startErr, fmt.Errorf("closing stdin: %w", cerr))
 	}
+	if startErr != nil {
+		return 0, fmt.Errorf("starting %q: %w", cmd.Path, startErr)
+	}
+	stopKill := killProcessSessionOnEnd(ctx, cmd.Process.Pid)
+	// Wait also waits for the output copiers, so a leftover job
+	// holding stdout keeps it here until the host disconnects.
+	waitErr := cmd.Wait()
+	stopKill()
+	return waitExitCode(waitErr)
 }
 
 // runTerminal runs an exec command on a new pseudo-terminal.
@@ -222,9 +312,6 @@ func (session commandSession) runTerminal(
 	ctx context.Context,
 	req CommandRequest,
 ) (_ ExitCode, _err error) {
-	if req.Kind != CommandKindExec {
-		return 0, fmt.Errorf("command kind %d cannot run on a terminal", req.Kind)
-	}
 	cmd, err := execCommand(req.Args)
 	if err != nil {
 		return 0, err
@@ -236,8 +323,8 @@ func (session commandSession) runTerminal(
 	if err != nil {
 		return 0, fmt.Errorf("starting %q on a terminal: %w", cmd.Path, err)
 	}
-	stopKill := killSessionOnEnd(ctx, cmd.Process.Pid)
-	delivery := session.startStdinDelivery(ctx, master, false)
+	stopKill := killProcessSessionOnEnd(ctx, cmd.Process.Pid)
+	delivery := session.startStdinDelivery(ctx, master, stdinEOFIgnore)
 
 	outputDone := make(chan error, 1)
 	observability.Go(ctx,
@@ -245,11 +332,14 @@ func (session commandSession) runTerminal(
 		//
 		// Example: the shell prompt.
 		func(context.Context) {
-			_, err := io.Copy(commandStreamWriter{frames: session.frames, stream: commandStreamStdout}, master)
+			_, err := io.Copy(session.stdout(), master)
 			outputDone <- err
 		})
 
 	code, err := waitExitCode(cmd.Wait())
+	// TODO: a slave holder the process-session kill cannot signal (another
+	// uid) keeps the master open, so this wait and the session never end;
+	// use a non-blocking master that is closed when the session ends.
 	outErr := <-outputDone
 	stopKill()
 	err = errors.Join(err, delivery.Finish())
@@ -260,95 +350,151 @@ func (session commandSession) runTerminal(
 	return code, err
 }
 
+// stdinEOFPolicy says what a stdin delivery does with the host's EOF.
+//
+// Example: stdinEOFClose for a pipe.
+type stdinEOFPolicy uint8
+
+const (
+	// stdinEOFClose closes the destination on the EOF frame and when the
+	// session ends, so the reader sees EOF.
+	//
+	// Example: a command's stdin pipe.
+	stdinEOFClose stdinEOFPolicy = iota + 1
+	// stdinEOFIgnore ignores the EOF frame: a terminal has no EOF of its
+	// own (Ctrl-D is data).
+	//
+	// Example: a pseudo-terminal master.
+	stdinEOFIgnore
+)
+
 // stdinDelivery writes the session's queued stdin frames into one
 // destination, acknowledging each, until Finish.
 //
 // Example: feeding a command's stdin pipe.
 type stdinDelivery struct {
-	dst  io.WriteCloser
-	stop chan struct{}
-	done chan struct{}
+	dst       io.WriteCloser
+	eofPolicy stdinEOFPolicy
+	stop      chan struct{}
+	done      chan struct{}
+	// stopCloseOnEnd cancels closing dst when the session ends.
+	stopCloseOnEnd func() bool
+	// inputGone is set once the destination no longer takes input; it is
+	// owned by the delivery goroutine.
+	inputGone bool
 }
 
-// startStdinDelivery starts delivering stdin into dst; on the EOF frame
-// it closes dst when closeOnEOF (a pipe) and ignores it otherwise (a
-// terminal).
+// startStdinDelivery starts delivering stdin into dst under eofPolicy.
 //
-// Example: session.startStdinDelivery(ctx, stdinW, true).
+// Example: session.startStdinDelivery(ctx, stdinW, stdinEOFClose).
 func (session commandSession) startStdinDelivery(
 	ctx context.Context,
 	dst io.WriteCloser,
-	closeOnEOF bool,
+	eofPolicy stdinEOFPolicy,
 ) *stdinDelivery {
-	delivery := &stdinDelivery{dst: dst, stop: make(chan struct{}), done: make(chan struct{})}
+	delivery := &stdinDelivery{
+		dst:       dst,
+		eofPolicy: eofPolicy,
+		stop:      make(chan struct{}),
+		done:      make(chan struct{}),
+		stopCloseOnEnd:
+		// No close-on-end to cancel under stdinEOFIgnore.
+		//
+		// Example: a terminal delivery's Finish.
+		func() bool { return false },
+	}
+	if eofPolicy == stdinEOFClose {
+		delivery.stopCloseOnEnd = context.AfterFunc(ctx,
+			// Give a reader still blocked on stdin its EOF once the
+			// session ends, also unblocking a pending write.
+			//
+			// Example: a shell command reading stdin when the host leaves.
+			func() {
+				if err := dst.Close(); err != nil && !errors.Is(err, os.ErrClosed) {
+					logger.Debugf(ctx, "closing stdin at session end: %v", err)
+				}
+			})
+	}
 	observability.Go(ctx,
 		// Deliver and acknowledge stdin frames until Finish.
 		//
 		// Example: keystrokes reaching a shell.
 		func(ctx context.Context) {
 			defer close(delivery.done)
-			delivery.run(ctx, session, closeOnEOF)
+			delivery.run(ctx, session)
 		})
 	return delivery
 }
 
-// run is the delivery loop: each frame is written (or discarded once the
-// input is gone) and then acknowledged.
+// run is the delivery loop: each frame is delivered, then acknowledged.
 //
 // Example: started by startStdinDelivery.
 func (delivery *stdinDelivery) run(
 	ctx context.Context,
 	session commandSession,
-	closeOnEOF bool,
 ) {
-	inputGone := false
 	for {
-		var data []byte
 		select {
-		case data = <-session.stdin:
+		case data := <-session.stdin:
+			if err := delivery.deliver(ctx, data); err != nil {
+				session.endSession(err)
+				return
+			}
+			if err := session.frames.writeFrame(commandStreamStdinAck, nil); err != nil {
+				session.endSession(fmt.Errorf("%w: %w", errHostGone, err))
+				return
+			}
 		case <-delivery.stop:
 			return
-		}
-		switch {
-		case inputGone:
-		case len(data) == 0 && closeOnEOF:
-			inputGone = true
-			if err := delivery.dst.Close(); err != nil {
-				session.endSession(fmt.Errorf("closing stdin: %w", err))
-				return
-			}
-		case len(data) == 0:
-		default:
-			_, err := delivery.dst.Write(data)
-			switch {
-			case err == nil:
-			case errors.Is(err, syscall.EPIPE), errors.Is(err, syscall.EIO):
-				// Nobody reads the pipe (EPIPE) or the terminal's slave
-				// side is gone (EIO): discard further input.
-				logger.Debugf(ctx, "stdin no longer read: %v", err)
-				inputGone = true
-			default:
-				select {
-				case <-delivery.stop:
-					return // Finish closed dst under a blocked write.
-				default:
-				}
-				session.endSession(fmt.Errorf("writing stdin: %w", err))
-				return
-			}
-		}
-		if err := session.frames.writeFrame(commandStreamStdinAck, nil); err != nil {
-			session.endSession(fmt.Errorf("%w: %w", errHostGone, err))
+		case <-ctx.Done():
 			return
 		}
 	}
 }
 
-// Finish stops the delivery, closes its destination (unblocking a
-// pending write) and waits for the loop to end.
+// deliver writes one stdin frame per the EOF policy. Once the destination
+// no longer takes input — closed by Finish or the session end
+// (os.ErrClosed), nobody reading the pipe (EPIPE), or the terminal's
+// slave side gone (EIO) — further input is discarded. Any other failure
+// is returned as the session's end cause.
+//
+// Example: delivery.deliver(ctx, []byte("y\n")).
+func (delivery *stdinDelivery) deliver(
+	ctx context.Context,
+	data []byte,
+) error {
+	switch {
+	case delivery.inputGone:
+		return nil
+	case len(data) == 0 && delivery.eofPolicy == stdinEOFClose:
+		delivery.inputGone = true
+		if err := delivery.dst.Close(); err != nil && !errors.Is(err, os.ErrClosed) {
+			return fmt.Errorf("closing stdin: %w", err)
+		}
+		return nil
+	case len(data) == 0:
+		return nil
+	}
+	_, err := delivery.dst.Write(data)
+	switch {
+	case err == nil:
+		return nil
+	case errors.Is(err, os.ErrClosed), errors.Is(err, syscall.EPIPE), errors.Is(err, syscall.EIO):
+		logger.Debugf(ctx, "stdin no longer read: %v", err)
+		delivery.inputGone = true
+		return nil
+	default:
+		return fmt.Errorf("writing stdin: %w", err)
+	}
+}
+
+// Finish stops the delivery, closes its destination and waits for the
+// loop to end. The close unblocks a pending pipe write; a pending
+// terminal write ends only once the slave side is gone (EIO).
 //
 // Example: deferred by the runner once the command finished.
 func (delivery *stdinDelivery) Finish() error {
+	delivery.stopCloseOnEnd()
 	close(delivery.stop)
 	err := delivery.dst.Close()
 	<-delivery.done
@@ -358,29 +504,30 @@ func (delivery *stdinDelivery) Finish() error {
 	return nil
 }
 
-// killSessionOnEnd kills every process of session sid when ctx ends,
-// until the returned stop is called.
+// killProcessSessionOnEnd kills every process of process session sid
+// when ctx ends, until the returned stop is called.
 //
-// Example: stop := killSessionOnEnd(ctx, cmd.Process.Pid); cmd.Wait(); stop().
-func killSessionOnEnd(
+// Example: stop := killProcessSessionOnEnd(ctx, cmd.Process.Pid); cmd.Wait(); stop().
+func killProcessSessionOnEnd(
 	ctx context.Context,
 	sid int,
 ) (stop func() bool) {
 	return context.AfterFunc(ctx,
-		// Kill the session the host abandoned.
+		// Kill the process session the host abandoned.
 		//
 		// Example: the host disconnects while `sleep 300 &` holds stdout.
 		func() {
-			if err := killSession(sid); err != nil {
-				logger.Warnf(ctx, "killing session %d: %v", sid, err)
+			if err := killProcessSession(sid); err != nil {
+				logger.Warnf(ctx, "killing process session %d: %v", sid, err)
 			}
 		})
 }
 
 // execCommand builds the command for args, or a shell for none (as
 // `adb shell` does: interactive on a terminal, reading stdin otherwise),
-// as the leader of a new session so killSession reaches everything it
-// starts, including job-controlled background jobs in their own groups.
+// as the leader of a new process session so killProcessSession reaches
+// everything it starts, including job-controlled background jobs in
+// their own groups.
 //
 // Example: execCommand([]string{"id"}).
 func execCommand(args []string) (*exec.Cmd, error) {
@@ -396,28 +543,33 @@ func execCommand(args []string) (*exec.Cmd, error) {
 	return cmd, nil
 }
 
-// killSession sends SIGKILL to every live process of session sid,
-// rescanning until a pass finds no member it has not signalled, so a
-// process forked during a pass is caught too. The session ID stays a
-// valid identity while any member lives: Linux keeps a pid reserved
-// while any task uses it as its session ID.
+// killProcessSession sends SIGKILL to every live process of process
+// session sid, rescanning while a pass signals any new member, so a
+// process forked during a pass is caught too; each pass's errors are
+// collected and returned joined. The session ID stays a valid identity
+// while any member lives: Linux keeps a pid reserved while any task uses
+// it as its session ID.
 //
-// Example: killSession(leader.Pid) when the host disconnects.
-func killSession(sid int) error {
+// Example: killProcessSession(leader.Pid) when the host disconnects.
+func killProcessSession(sid int) error {
 	signalled := map[int]struct{}{}
+	var errs []error
 	for {
-		found, err := killSessionPass(sid, signalled)
-		if err != nil || !found {
-			return err
+		found, err := killProcessSessionPass(sid, signalled)
+		if err != nil {
+			errs = append(errs, err)
+		}
+		if !found {
+			return errors.Join(errs...)
 		}
 	}
 }
 
-// killSessionPass scans /proc once, signalling members of sid not yet in
-// signalled; it reports whether it signalled any.
+// killProcessSessionPass scans /proc once, signalling members of process
+// session sid not yet in signalled; it reports whether it signalled any.
 //
-// Example: one iteration of killSession.
-func killSessionPass(
+// Example: one iteration of killProcessSession.
+func killProcessSessionPass(
 	sid int,
 	signalled map[int]struct{},
 ) (bool, error) {
@@ -435,18 +587,13 @@ func killSessionPass(
 		if _, ok := signalled[pid]; ok {
 			continue
 		}
-		stat, err := os.ReadFile("/proc/" + entry.Name() + "/stat")
+		st, err := readProcStat(pid)
 		switch {
 		case err == nil:
 		case errors.Is(err, fs.ErrNotExist), errors.Is(err, syscall.ESRCH):
 			continue // exited meanwhile
 		default:
-			errs = append(errs, fmt.Errorf("reading process %d: %w", pid, err))
-			continue
-		}
-		st, err := parseProcStat(stat)
-		if err != nil {
-			errs = append(errs, fmt.Errorf("process %d: %w", pid, err))
+			errs = append(errs, err)
 			continue
 		}
 		if st.Session != sid || st.State == procStateZombie {
@@ -461,12 +608,27 @@ func killSessionPass(
 	return found, errors.Join(errs...)
 }
 
-// procStat is the part of /proc/<pid>/stat killSession needs.
+// procStat is the part of /proc/<pid>/stat killProcessSession needs.
 //
 // Example: procStat{State: 'S', Session: 42}.
 type procStat struct {
-	State   byte
+	State   procState
 	Session int
+}
+
+// readProcStat reads and parses /proc/<pid>/stat.
+//
+// Example: readProcStat(os.Getpid()).
+func readProcStat(pid int) (procStat, error) {
+	stat, err := os.ReadFile("/proc/" + strconv.Itoa(pid) + "/stat")
+	if err != nil {
+		return procStat{}, fmt.Errorf("reading process %d: %w", pid, err)
+	}
+	st, err := parseProcStat(stat)
+	if err != nil {
+		return procStat{}, fmt.Errorf("process %d: %w", pid, err)
+	}
+	return st, nil
 }
 
 // parseProcStat parses a /proc/<pid>/stat line. Fields after the
@@ -487,7 +649,7 @@ func parseProcStat(stat []byte) (procStat, error) {
 	if err != nil {
 		return procStat{}, fmt.Errorf("malformed stat %q: session: %w", stat, err)
 	}
-	return procStat{State: fields[0][0], Session: sid}, nil
+	return procStat{State: procState(fields[0][0]), Session: sid}, nil
 }
 
 // findShell returns the first existing shell: Android's, then a generic
@@ -509,8 +671,8 @@ func findShell() (string, error) {
 	return "", fmt.Errorf("no shell found among %q", shells)
 }
 
-// waitExitCode turns a process wait result into its exit status; a
-// signal death maps to signalExitBase+signal as shells report it.
+// waitExitCode turns a process wait result into its exit code; a signal
+// death maps to signalExitBase+signal as shells report it.
 //
 // Example: waitExitCode(cmd.Wait()).
 func waitExitCode(err error) (ExitCode, error) {

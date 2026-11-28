@@ -5,6 +5,7 @@ package proxy
 import (
 	"context"
 	"encoding/binary"
+	"errors"
 	"fmt"
 	"net"
 	"sync"
@@ -112,12 +113,24 @@ func (d *Daemon) Close(
 	return d.driver.Close(ctx)
 }
 
-// handleConnection processes requests on a single TCP connection.
+// handleConnection processes requests on a single TCP connection: an
+// optional capability negotiation, then transactions and wire feature
+// queries, or one command session that takes the connection over.
+//
+// Example: Serve runs it per accepted connection.
 func (d *Daemon) handleConnection(
 	ctx context.Context,
 	conn net.Conn,
 ) {
-	defer conn.Close()
+	defer
+	// Close the connection; a command session may have closed it already.
+	//
+	// Example: after the client hung up.
+	func() {
+		if err := conn.Close(); err != nil && !errors.Is(err, net.ErrClosed) {
+			logger.Debugf(ctx, "closing connection: %v", err)
+		}
+	}()
 	first := true
 
 	for {

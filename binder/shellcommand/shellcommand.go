@@ -18,7 +18,7 @@ import (
 )
 
 // ResultCode is the value the service passes to its ResultReceiver,
-// the exit status `cmd` reports.
+// the exit code `cmd` reports.
 //
 // Example: 0 for success, -1 for an unknown command in most services.
 type ResultCode int32
@@ -147,7 +147,7 @@ func transactShellCommand(
 	data.WriteFileDescriptor(int32(stdin.Fd()))
 	data.WriteFileDescriptor(stdout.FD())
 	data.WriteFileDescriptor(stderr.FD())
-	binder.WriteTransactionArgs(data, args)
+	binder.WriteCommandLineArgs(data, args)
 	if err := binder.WriteBinderToParcel(ctx, data, nil, b.Transport()); err != nil {
 		return fmt.Errorf("writing shell callback: %w", err)
 	}

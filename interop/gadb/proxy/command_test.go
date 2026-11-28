@@ -200,6 +200,8 @@ func TestRunCommandDisconnectKillsSession(t *testing.T) {
 			require.NoError(t, syscall.Kill(pid, 0), "the process runs before the disconnect")
 			if name != "piped leader waiting" {
 				// Let the leader exit, or stdin back up.
+				// TODO: wait for the precondition itself (leader reaped, or
+				// stdin blocked on window credit) instead of sleeping.
 				time.Sleep(200 * time.Millisecond)
 			}
 
@@ -221,6 +223,15 @@ func TestDaemonRejectsHostProtocolViolations(t *testing.T) {
 		"unknown stream": {
 			frames:  func(w *commandFrameWriter) error { return w.writeFrame(99, nil) },
 			wantErr: "protocol violation: host sent stream 99",
+		},
+		"oversized frame": {
+			frames: func(w *commandFrameWriter) error {
+				header := []byte{byte(commandStreamStdin), 0, 0, 0, 0}
+				binary.BigEndian.PutUint32(header[frameLenOffset:], maxCommandFrameLen+1)
+				_, err := w.w.Write(header)
+				return err
+			},
+			wantErr: "protocol violation: command frame too large",
 		},
 		"window overrun": {
 			// sleep never reads: the first frame fills the pipe and the
@@ -263,6 +274,35 @@ func TestDaemonRejectsHostProtocolViolations(t *testing.T) {
 			}
 		})
 	}
+}
+
+func TestPipeStdinDeliveryClosesAtSessionEnd(t *testing.T) {
+	t.Parallel()
+	ctx, endSession := context.WithCancelCause(context.Background())
+	session := commandSession{
+		frames:     &commandFrameWriter{w: io.Discard},
+		stdin:      make(chan []byte),
+		endSession: endSession,
+	}
+	stdinR, delivery, err := session.startStdinPipe(ctx)
+	require.NoError(t, err)
+	defer stdinR.Close()
+
+	// The host leaves without an EOF frame: a reader blocked on stdin
+	// must still see EOF.
+	endSession(errHostGone)
+	read := make(chan error, 1)
+	go func() {
+		_, err := stdinR.Read(make([]byte, 1))
+		read <- err
+	}()
+	select {
+	case err := <-read:
+		require.ErrorIs(t, err, io.EOF)
+	case <-time.After(10 * time.Second):
+		t.Fatal("stdin reader never saw EOF after the session ended")
+	}
+	require.NoError(t, delivery.Finish())
 }
 
 func TestParseProcStat(t *testing.T) {

@@ -21,6 +21,10 @@ const (
 
 var cpuProfileFile *os.File
 
+// newRootCmd builds the bindercli root command with its global flags and
+// built-in subcommands.
+//
+// Example: newRootCmd().Execute().
 func newRootCmd() *cobra.Command {
 	logLevel := logger.LevelWarning
 
@@ -127,11 +131,17 @@ func isUnknownCommandError(err error) bool {
 	return err != nil && strings.HasPrefix(err.Error(), "unknown command ")
 }
 
+// main runs bindercli: the built-in commands first, then, for an unknown
+// command, again with the generated AIDL commands registered; a command's
+// own exit code becomes the process's.
+//
+// Example: `bindercli service list`.
 func main() {
 	// Phase 1: try executing with only the lightweight built-in commands
-	// (service, aidl, camera). Suppress cobra's error output so that an
-	// "unknown command" failure for a generated proxy command is invisible.
-	// Stdout is left alone so --help and normal command output still work.
+	// (service, aidl, camera, remote). Suppress cobra's error output so
+	// that an "unknown command" failure for a generated proxy command is
+	// invisible. Stdout is left alone so --help and normal command output
+	// still work.
 	cmd := newRootCmd()
 	cmd.SilenceErrors = true
 	cmd.SilenceUsage = true
@@ -150,12 +160,12 @@ func main() {
 		cobraPrinted = true
 	}
 
-	var status exitStatusError
+	var code exitCodeError
 	switch {
 	case err == nil:
-	case errors.As(err, &status):
-		// A remote or shell command's own exit status, not a failure of ours.
-		os.Exit(int(status))
+	case errors.As(err, &code):
+		// A remote or shell command's own exit code, not a failure of ours.
+		os.Exit(int(code))
 	case cobraPrinted:
 		os.Exit(1)
 	default:

@@ -44,7 +44,7 @@ func Dump(
 	// Example: after the transaction.
 	func() { ReportParcelRecycleError(ctx, &_err, "dump", "request", data.Recycle()) }()
 	data.WriteFileDescriptor(pipe.FD())
-	WriteTransactionArgs(data, args)
+	WriteCommandLineArgs(data, args)
 	reply, err := b.Transact(ctx, DumpTransaction, 0, data)
 	if reply != nil && reply != data {
 		defer
@@ -63,13 +63,13 @@ func Dump(
 	return out.Bytes(), nil
 }
 
-// WriteTransactionArgs writes args as the non-null String16 array that
+// WriteCommandLineArgs writes args as the non-null String16 array that
 // Binder.java's DUMP and SHELL_COMMAND handlers read with readStringArray
 // (BBinder's dump reads the same count-prefixed form); nil writes an
 // empty array, never null.
 //
-// Example: WriteTransactionArgs(data, []string{"override-status", "0"}).
-func WriteTransactionArgs(
+// Example: WriteCommandLineArgs(data, []string{"override-status", "0"}).
+func WriteCommandLineArgs(
 	data *parcel.Parcel,
 	args []string,
 ) {

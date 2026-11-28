@@ -1558,12 +1558,12 @@ Core subcommands:
 | `bindercli service methods <name>`               | List all methods with their transaction codes              |
 | `bindercli service transact <name> <code-or-method> [hex]` | Send a raw binder transaction (code or method name) |
 | `bindercli service resolve <name> <method-or-code>` | Resolve between method names and transaction codes      |
-| `bindercli service shell-command <name> [args…] [--proxy host:port]` | Run a service's shell command (`SHELL_COMMAND_TRANSACTION`, what `cmd` does) locally or through binder-proxyd; exits with its result code |
+| `bindercli service shell-command [--proxy host:port] <name> [args…]` | Run a service's shell command (`SHELL_COMMAND_TRANSACTION`, what `cmd` does) locally or through binder-proxyd; exits with its result code |
 | `bindercli aidl compile [-I path] <files>`       | Compile `.aidl` files to Go                                |
 | `bindercli aidl parse <file>`                    | Dump parsed AIDL AST as JSON                               |
 | `bindercli aidl check <files>`                   | Validate AIDL files without generating                     |
 | `bindercli <descriptor> <method> [--flags]`      | Call any AIDL method with typed parameters                 |
-| `bindercli remote --proxy host:port shell [command…]` | Run a command as binder-proxyd's user (an interactive shell from a terminal when no command is given); exits with its status |
+| `bindercli remote --proxy host:port shell [command…]` | Run a command as binder-proxyd's user (an interactive shell from a terminal when no command is given); exits with its exit code |
 
 Global flags: `--format json|text|auto`, `--binder-device`, `--map-size`.
 

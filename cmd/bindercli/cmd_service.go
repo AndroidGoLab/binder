@@ -22,6 +22,10 @@ import (
 	"github.com/AndroidGoLab/binder/servicemanager"
 )
 
+// newServiceCmd groups the commands that list, inspect and call binder
+// services.
+//
+// Example: bindercli service list.
 func newServiceCmd() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "service",
@@ -441,7 +445,7 @@ camelCase or kebab-case) and resolved to a transaction code.`,
 // Example: bindercli service shell-command thermalservice override-status 0.
 func newServiceShellCommandCmd() *cobra.Command {
 	cmd := &cobra.Command{
-		Use:   "shell-command <name> [args...]",
+		Use:   "shell-command [flags] <name> [args...]",
 		Short: "Run a service's shell command (SHELL_COMMAND_TRANSACTION, as `cmd` does)",
 		Args:  cobra.MinimumNArgs(1),
 		RunE:
@@ -477,7 +481,7 @@ func newServiceShellCommandCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			return exitStatusResult(int(code))
+			return exitCodeResult(int(code))
 		},
 	}
 	addProxyFlag(cmd.Flags())
