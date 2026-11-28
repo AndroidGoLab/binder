@@ -33998,6 +33998,7 @@ func newCmdAndroidAppINotificationManager() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidAppINotificationManager_CanUseFullScreenIntent())
 	cmd.AddCommand(newCmdAndroidAppINotificationManager_SetPrivateNotificationsAllowed())
 	cmd.AddCommand(newCmdAndroidAppINotificationManager_GetPrivateNotificationsAllowed())
+	cmd.AddCommand(newCmdAndroidAppINotificationManager_PullStats())
 	cmd.AddCommand(newCmdAndroidAppINotificationManager_GetListenerFilter())
 	cmd.AddCommand(newCmdAndroidAppINotificationManager_SetListenerFilter())
 	cmd.AddCommand(newCmdAndroidAppINotificationManager_MigrateNotificationFilter())
@@ -42327,6 +42328,74 @@ func newCmdAndroidAppINotificationManager_GetPrivateNotificationsAllowed() *cobr
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidAppINotificationManager_PullStats() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "pull-stats",
+		Short: "Call PullStats(startNs int64, report int32, doAgg bool, stats []int32) -> int64",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := cmd.Context()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.INotificationManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewNotificationManagerProxy(svc)
+
+			flagStartNs, err := cmd.Flags().GetInt64("startNs")
+			if err != nil {
+				return fmt.Errorf("reading flag startNs: %w", err)
+			}
+
+			flagReport, err := cmd.Flags().GetInt32("report")
+			if err != nil {
+				return fmt.Errorf("reading flag report: %w", err)
+			}
+
+			flagDoAgg, err := cmd.Flags().GetBool("doAgg")
+			if err != nil {
+				return fmt.Errorf("reading flag doAgg: %w", err)
+			}
+
+			var flagStats []int32
+			result, flagStats, err := svcProxy.PullStats(ctx, flagStartNs, flagReport, flagDoAgg)
+			if err != nil {
+				return fmt.Errorf("android.app.INotificationManager.PullStats: %w", err)
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
+			f.Result(map[string]any{
+				"result": result,
+				"stats":  flagStats,
+			})
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int64("startNs", 0, "startNs (int64)")
+	_ = cmd.MarkFlagRequired("startNs")
+	cmd.Flags().Int32("report", 0, "report (int32)")
+	_ = cmd.MarkFlagRequired("report")
+	cmd.Flags().Bool("doAgg", false, "doAgg (bool)")
+	_ = cmd.MarkFlagRequired("doAgg")
 
 	return cmd
 }

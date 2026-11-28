@@ -8664,6 +8664,7 @@ func newCmdAndroidContentPmIPackageManager() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidContentPmIPackageManager_AddPreferredActivity())
 	cmd.AddCommand(newCmdAndroidContentPmIPackageManager_ReplacePreferredActivity())
 	cmd.AddCommand(newCmdAndroidContentPmIPackageManager_ClearPackagePreferredActivities())
+	cmd.AddCommand(newCmdAndroidContentPmIPackageManager_GetPreferredActivities())
 	cmd.AddCommand(newCmdAndroidContentPmIPackageManager_AddPersistentPreferredActivity())
 	cmd.AddCommand(newCmdAndroidContentPmIPackageManager_ClearPackagePersistentPreferredActivities())
 	cmd.AddCommand(newCmdAndroidContentPmIPackageManager_ClearPersistentPreferredActivity())
@@ -8684,6 +8685,7 @@ func newCmdAndroidContentPmIPackageManager() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidContentPmIPackageManager_RestoreDefaultApps())
 	cmd.AddCommand(newCmdAndroidContentPmIPackageManager_GetDomainVerificationBackup())
 	cmd.AddCommand(newCmdAndroidContentPmIPackageManager_RestoreDomainVerification())
+	cmd.AddCommand(newCmdAndroidContentPmIPackageManager_GetHomeActivities())
 	cmd.AddCommand(newCmdAndroidContentPmIPackageManager_SetHomeActivity())
 	cmd.AddCommand(newCmdAndroidContentPmIPackageManager_OverrideLabelAndIcon())
 	cmd.AddCommand(newCmdAndroidContentPmIPackageManager_RestoreLabelAndIcon())
@@ -12199,6 +12201,62 @@ func newCmdAndroidContentPmIPackageManager_ClearPackagePreferredActivities() *co
 	return cmd
 }
 
+func newCmdAndroidContentPmIPackageManager_GetPreferredActivities() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-preferred-activities",
+		Short: "Call GetPreferredActivities(outFilters []IntentFilter, outActivities []ComponentName, packageName string) -> int32",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := cmd.Context()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.content.pm.IPackageManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := pm.NewPackageManagerProxy(svc)
+
+			flagPackageName, err := cmd.Flags().GetString("packageName")
+			if err != nil {
+				return fmt.Errorf("reading flag packageName: %w", err)
+			}
+
+			var flagOutFilters []content.IntentFilter
+			var flagOutActivities []content.ComponentName
+			result, flagOutFilters, flagOutActivities, err := svcProxy.GetPreferredActivities(ctx, flagPackageName)
+			if err != nil {
+				return fmt.Errorf("android.content.pm.IPackageManager.GetPreferredActivities: %w", err)
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
+			f.Result(map[string]any{
+				"result":        result,
+				"outFilters":    flagOutFilters,
+				"outActivities": flagOutActivities,
+			})
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("packageName", "", "packageName (string)")
+	_ = cmd.MarkFlagRequired("packageName")
+
+	return cmd
+}
+
 func newCmdAndroidContentPmIPackageManager_AddPersistentPreferredActivity() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "add-persistent-preferred-activity",
@@ -13291,6 +13349,53 @@ func newCmdAndroidContentPmIPackageManager_RestoreDomainVerification() *cobra.Co
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().String("backup", "", "backup (hex bytes)")
 	_ = cmd.MarkFlagRequired("backup")
+
+	return cmd
+}
+
+func newCmdAndroidContentPmIPackageManager_GetHomeActivities() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-home-activities",
+		Short: "Call GetHomeActivities(outHomeCandidates []ResolveInfo) -> ComponentName",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := cmd.Context()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.content.pm.IPackageManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := pm.NewPackageManagerProxy(svc)
+
+			var flagOutHomeCandidates []pm.ResolveInfo
+			result, flagOutHomeCandidates, err := svcProxy.GetHomeActivities(ctx)
+			if err != nil {
+				return fmt.Errorf("android.content.pm.IPackageManager.GetHomeActivities: %w", err)
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
+			f.Result(map[string]any{
+				"result":            result,
+				"outHomeCandidates": flagOutHomeCandidates,
+			})
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 
 	return cmd
 }

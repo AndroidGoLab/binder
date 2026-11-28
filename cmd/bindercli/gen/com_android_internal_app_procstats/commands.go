@@ -27,9 +27,59 @@ func newCmdComAndroidInternalAppProcstatsIProcessStats() *cobra.Command {
 		Short: "com.android.internal.app.procstats.IProcessStats methods",
 	}
 
+	cmd.AddCommand(newCmdComAndroidInternalAppProcstatsIProcessStats_GetCurrentStats())
 	cmd.AddCommand(newCmdComAndroidInternalAppProcstatsIProcessStats_GetStatsOverTime())
 	cmd.AddCommand(newCmdComAndroidInternalAppProcstatsIProcessStats_GetCurrentMemoryState())
+	cmd.AddCommand(newCmdComAndroidInternalAppProcstatsIProcessStats_GetCommittedStats())
+	cmd.AddCommand(newCmdComAndroidInternalAppProcstatsIProcessStats_GetCommittedStatsMerged())
 	cmd.AddCommand(newCmdComAndroidInternalAppProcstatsIProcessStats_GetMinAssociationDumpDuration())
+
+	return cmd
+}
+
+func newCmdComAndroidInternalAppProcstatsIProcessStats_GetCurrentStats() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-current-stats",
+		Short: "Call GetCurrentStats(historic []int32) -> []byte",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := cmd.Context()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.app.procstats.IProcessStats")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := procstats.NewProcessStatsProxy(svc)
+
+			var flagHistoric []int32
+			result, flagHistoric, err := svcProxy.GetCurrentStats(ctx)
+			if err != nil {
+				return fmt.Errorf("com.android.internal.app.procstats.IProcessStats.GetCurrentStats: %w", err)
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
+			f.Result(map[string]any{
+				"result":   result,
+				"historic": flagHistoric,
+			})
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 
 	return cmd
 }
@@ -123,6 +173,144 @@ func newCmdComAndroidInternalAppProcstatsIProcessStats_GetCurrentMemoryState() *
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalAppProcstatsIProcessStats_GetCommittedStats() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-committed-stats",
+		Short: "Call GetCommittedStats(highWaterMarkMs int64, section int32, doAggregate bool, committedStats []int32) -> int64",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := cmd.Context()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.app.procstats.IProcessStats")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := procstats.NewProcessStatsProxy(svc)
+
+			flagHighWaterMarkMs, err := cmd.Flags().GetInt64("highWaterMarkMs")
+			if err != nil {
+				return fmt.Errorf("reading flag highWaterMarkMs: %w", err)
+			}
+
+			flagSection, err := cmd.Flags().GetInt32("section")
+			if err != nil {
+				return fmt.Errorf("reading flag section: %w", err)
+			}
+
+			flagDoAggregate, err := cmd.Flags().GetBool("doAggregate")
+			if err != nil {
+				return fmt.Errorf("reading flag doAggregate: %w", err)
+			}
+
+			var flagCommittedStats []int32
+			result, flagCommittedStats, err := svcProxy.GetCommittedStats(ctx, flagHighWaterMarkMs, flagSection, flagDoAggregate)
+			if err != nil {
+				return fmt.Errorf("com.android.internal.app.procstats.IProcessStats.GetCommittedStats: %w", err)
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
+			f.Result(map[string]any{
+				"result":         result,
+				"committedStats": flagCommittedStats,
+			})
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int64("highWaterMarkMs", 0, "highWaterMarkMs (int64)")
+	_ = cmd.MarkFlagRequired("highWaterMarkMs")
+	cmd.Flags().Int32("section", 0, "section (int32)")
+	_ = cmd.MarkFlagRequired("section")
+	cmd.Flags().Bool("doAggregate", false, "doAggregate (bool)")
+	_ = cmd.MarkFlagRequired("doAggregate")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalAppProcstatsIProcessStats_GetCommittedStatsMerged() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-committed-stats-merged",
+		Short: "Call GetCommittedStatsMerged(highWaterMarkMs int64, section int32, doAggregate bool, committedStats []int32, mergedStats ProcessStats) -> int64",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := cmd.Context()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.app.procstats.IProcessStats")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := procstats.NewProcessStatsProxy(svc)
+
+			flagHighWaterMarkMs, err := cmd.Flags().GetInt64("highWaterMarkMs")
+			if err != nil {
+				return fmt.Errorf("reading flag highWaterMarkMs: %w", err)
+			}
+
+			flagSection, err := cmd.Flags().GetInt32("section")
+			if err != nil {
+				return fmt.Errorf("reading flag section: %w", err)
+			}
+
+			flagDoAggregate, err := cmd.Flags().GetBool("doAggregate")
+			if err != nil {
+				return fmt.Errorf("reading flag doAggregate: %w", err)
+			}
+
+			var flagCommittedStats []int32
+			var flagMergedStats procstats.ProcessStats
+			result, flagCommittedStats, flagMergedStats, err := svcProxy.GetCommittedStatsMerged(ctx, flagHighWaterMarkMs, flagSection, flagDoAggregate)
+			if err != nil {
+				return fmt.Errorf("com.android.internal.app.procstats.IProcessStats.GetCommittedStatsMerged: %w", err)
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
+			f.Result(map[string]any{
+				"result":         result,
+				"committedStats": flagCommittedStats,
+				"mergedStats":    flagMergedStats,
+			})
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int64("highWaterMarkMs", 0, "highWaterMarkMs (int64)")
+	_ = cmd.MarkFlagRequired("highWaterMarkMs")
+	cmd.Flags().Int32("section", 0, "section (int32)")
+	_ = cmd.MarkFlagRequired("section")
+	cmd.Flags().Bool("doAggregate", false, "doAggregate (bool)")
+	_ = cmd.MarkFlagRequired("doAggregate")
 
 	return cmd
 }

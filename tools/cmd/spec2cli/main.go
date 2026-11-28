@@ -2687,7 +2687,7 @@ func writeMethodCmd(
 		if p.IsOut {
 			// Out params carry no input value. An out array sends its length as
 			// the requested element count, sized by a --<name>-length flag.
-			if strings.HasPrefix(gc.resolveGoType(p.Type, p.Ref), "[]") {
+			if p.takesOutLength() {
 				fmt.Fprintf(buf, "\t\t\t%sLen, _ := cmd.Flags().GetInt32(%q)\n", paramVarName(p), outArrayLengthFlag(p))
 			}
 			continue
@@ -2718,7 +2718,7 @@ func writeMethodCmd(
 	fmt.Fprintf(buf, "\t\t\t%s %s svcProxy.%s(ctx", strings.Join(lhs, ", "), assign, m.Name)
 	for _, p := range m.Params {
 		switch {
-		case p.IsOut && strings.HasPrefix(gc.resolveGoType(p.Type, p.Ref), "[]"):
+		case p.takesOutLength():
 			fmt.Fprintf(buf, ", int(%sLen)", paramVarName(p))
 		case p.IsOut:
 		default:
@@ -2772,7 +2772,7 @@ func writeMethodCmd(
 
 	for _, p := range m.Params {
 		if p.IsOut {
-			if strings.HasPrefix(gc.resolveGoType(p.Type, p.Ref), "[]") {
+			if p.takesOutLength() {
 				fmt.Fprintf(buf, "\tcmd.Flags().Int32(%q, 0, %q)\n", outArrayLengthFlag(p), "number of "+p.Name+" elements to request (out array)")
 			}
 			continue
@@ -3448,6 +3448,14 @@ func writeJSONExtraction(
 // outArrayLengthFlag names the flag that sizes an out array parameter.
 func outArrayLengthFlag(p paramInfo) string {
 	return camelToKebab(p.Name) + "-length"
+}
+
+// takesOutLength reports whether p is an AIDL out array (T[]), whose proxy
+// takes the requested length as an input; an out List carries no length.
+//
+// Example: out int[] states takes --states-length; out List<T> does not.
+func (p paramInfo) takesOutLength() bool {
+	return p.IsOut && p.Ref != nil && p.Ref.IsArray
 }
 
 func paramVarName(
