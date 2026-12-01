@@ -204,8 +204,15 @@ func (rt *RemoteTransport) ResolveMethod(
 //
 // Example: stop all later requests after a short frame write.
 func (rt *RemoteTransport) retire(cause error) error {
-	rt.retired = errors.Join(cause, rt.conn.Close())
+	rt.recordStreamFailure(cause)
 	return rt.retired
+}
+
+// recordStreamFailure closes the stream and retains both errors under mu.
+//
+// Example: record failed feature I/O for the next operation that returns an error.
+func (rt *RemoteTransport) recordStreamFailure(cause error) {
+	rt.retired = errors.Join(cause, rt.conn.Close())
 }
 
 // ProtocolCapabilities returns the daemon's negotiated target snapshot.

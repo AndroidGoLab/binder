@@ -159,3 +159,26 @@ func TestWireFeatureFraming(t *testing.T) {
 		t.Fatalf("daemon without features: %v, %v; want unknown", state, err)
 	}
 }
+
+type featureDeadlineFailure struct {
+	net.Conn
+	deadlineErr error
+	closeErr    error
+}
+
+func (c featureDeadlineFailure) SetDeadline(time.Time) error { return c.deadlineErr }
+
+func (c featureDeadlineFailure) Close() error { return c.closeErr }
+
+func TestWireFeatureFailureRetainsStreamCause(t *testing.T) {
+	deadlineErr := errors.New("setting feature deadline")
+	closeErr := errors.New("closing failed feature connection")
+	rt := &RemoteTransport{conn: featureDeadlineFailure{deadlineErr: deadlineErr, closeErr: closeErr}}
+	if enabled, known := (remoteWireFeatures{transport: rt}).Feature(creatorTokenGate); enabled || known {
+		t.Fatal("failed feature exchange returned a known answer")
+	}
+	_, err := rt.Transact(t.Context(), "test.IService", 1, 0, nil)
+	if !errors.Is(err, deadlineErr) || !errors.Is(err, closeErr) {
+		t.Fatalf("later operation lost the original stream errors: %v", err)
+	}
+}

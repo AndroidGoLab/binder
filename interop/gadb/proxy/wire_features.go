@@ -156,20 +156,20 @@ func (f remoteWireFeatures) Feature(name string) (enabled, known bool) {
 		return state.answer()
 	}
 	if err := rt.conn.SetDeadline(time.Now().Add(methodMetadataTimeout)); err != nil {
-		rt.retire(err)
+		rt.recordStreamFailure(err)
 		return false, false
 	}
 	if err := writeWireFeatureQuery(rt.conn, name); err != nil {
-		rt.retire(err)
+		rt.recordStreamFailure(err)
 		return false, false
 	}
 	state, err := readWireFeatureAnswer(rt.conn)
 	if err != nil {
-		rt.retire(err)
+		rt.recordStreamFailure(err)
 		return false, false
 	}
 	if err := rt.conn.SetDeadline(time.Time{}); err != nil {
-		rt.retire(err)
+		rt.recordStreamFailure(err)
 		return false, false
 	}
 	rt.featureAnswers[name] = state
