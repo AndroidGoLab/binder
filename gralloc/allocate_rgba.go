@@ -10,6 +10,7 @@ import (
 // AllocateRGBA allocates buffers for a verified platform-specific capture ABI.
 // The native backend supports API 29+ on Android arm64 without CGo and on
 // Android arm with CGo, the Android NDK, and the binder_ahb_ndk build tag.
+// Native import separately requires the system clone symbol to be visible.
 //
 // Example: allocate CPU-readable buffers for a virtual display.
 func AllocateRGBA(

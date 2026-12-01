@@ -3,7 +3,50 @@ package gralloc
 import (
 	"encoding/binary"
 	"errors"
+	"fmt"
 )
+
+const (
+	// ahbCloneHandle selects AHardwareBuffer_createFromHandle's clone method.
+	//
+	// Example: the imported buffer must not take ownership of the supplied FDs.
+	ahbCloneHandle int32 = 3
+	// nativeHandleHeaderBytes is native_handle_t's version field, the header size.
+	//
+	// Example: submit a header followed by descriptor and integer words.
+	nativeHandleHeaderBytes int32 = 12
+)
+
+// clonedAHB describes the ownership operations on an acquired native reference.
+//
+// Example: validate a clone before the buffer owner takes responsibility for it.
+type clonedAHB interface {
+	// describe reports the geometry and usage assigned by the native mapper.
+	//
+	// Example: compare the imported stride with the original metadata.
+	describe() (ahbMetadata, error)
+	// release discards the native reference on a failed local validation.
+	//
+	// Example: return a clone whose stride does not match the wire metadata.
+	release() error
+}
+
+// validateClonedAHB checks the imported description and releases on failure.
+//
+// Example: retain caller ownership of the original descriptor on mapper mismatch.
+func validateClonedAHB(
+	h clonedAHB,
+	want ahbMetadata,
+) error {
+	got, err := h.describe()
+	if err != nil {
+		return errors.Join(err, h.release())
+	}
+	if got != want {
+		return errors.Join(fmt.Errorf("native AHardwareBuffer import description %+v disagrees with flattened metadata %+v", got, want), h.release())
+	}
+	return nil
+}
 
 // ahbMetadataHeaderSize is the flattened header size preceding handle integers.
 //
@@ -59,4 +102,21 @@ func decodeAHBMetadata(
 		width: u(raw[4:]), height: u(raw[8:]), stride: u(raw[12:]), format: u(raw[16:]),
 		layers: u(raw[20:]), usage: uint64(u(raw[24:])) | uint64(u(raw[48:]))<<32,
 	}, nil
+}
+
+// ahbCloneWords assembles a temporary native_handle_t borrowing the originals.
+//
+// Example: pass a scoped handle to the clone method while Go retains every FD.
+func ahbCloneWords(
+	raw []byte,
+	fds []int32,
+) []int32 {
+	intCount := (len(raw) - ahbMetadataHeaderSize) / 4
+	handle := make([]int32, 3+len(fds)+intCount)
+	handle[0], handle[1], handle[2] = nativeHandleHeaderBytes, int32(len(fds)), int32(intCount)
+	copy(handle[3:], fds)
+	for i := range intCount {
+		handle[3+len(fds)+i] = int32(binary.LittleEndian.Uint32(raw[ahbMetadataHeaderSize+i*4:]))
+	}
+	return handle
 }

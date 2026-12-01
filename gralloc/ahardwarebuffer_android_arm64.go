@@ -3,7 +3,6 @@
 package gralloc
 
 import (
-	"encoding/binary"
 	"fmt"
 	"runtime"
 	"sync"
@@ -11,17 +10,6 @@ import (
 
 	"github.com/go-webgpu/goffi/ffi"
 	"github.com/go-webgpu/goffi/types"
-)
-
-const (
-	// ahbCloneHandle selects AHardwareBuffer_createFromHandle's clone method.
-	//
-	// Example: the imported buffer must not take ownership of the supplied FDs.
-	ahbCloneHandle int32 = 3
-	// nativeHandleHeaderBytes is native_handle_t's version field, the header size.
-	//
-	// Example: submit a header followed by descriptor and integer words.
-	nativeHandleHeaderBytes int32 = 12
 )
 
 // ahbDesc mirrors the Android AHardwareBuffer_Desc ABI.
@@ -162,13 +150,7 @@ func importAHB(
 	}
 
 	desc := ffiAHBDesc(d)
-	intCount := (len(raw) - ahbMetadataHeaderSize) / 4
-	handle := make([]int32, 3+len(fds)+intCount)
-	handle[0], handle[1], handle[2] = nativeHandleHeaderBytes, int32(len(fds)), int32(intCount)
-	copy(handle[3:], fds)
-	for i := range intCount {
-		handle[3+len(fds)+i] = int32(binary.LittleEndian.Uint32(raw[ahbMetadataHeaderSize+i*4:]))
-	}
+	handle := ahbCloneWords(raw, fds)
 
 	var ptr unsafe.Pointer
 	var status int32

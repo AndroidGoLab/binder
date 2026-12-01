@@ -3,13 +3,27 @@
 package gralloc
 
 /*
-#cgo LDFLAGS: -lnativewindow
+#cgo LDFLAGS: -lnativewindow -ldl
+#include <dlfcn.h>
 #include <android/hardware_buffer.h>
+
+struct native_handle;
+typedef int (*ahb_clone_fn)(const AHardwareBuffer_Desc *, const struct native_handle *, int32_t, AHardwareBuffer **);
+
+static void *resolve_ahb_clone(void) {
+    return dlsym(RTLD_DEFAULT, "AHardwareBuffer_createFromHandle");
+}
+
+static int clone_ahb(void *fn, const AHardwareBuffer_Desc *desc,
+                     const void *handle, int32_t method, AHardwareBuffer **out) {
+    return ((ahb_clone_fn)fn)(desc, handle, method, out);
+}
 */
 import "C"
 
 import (
 	"errors"
+	"sync"
 	"unsafe"
 )
 
@@ -39,19 +53,47 @@ func allocateAHB(d ahbMetadata) (ahbHandle, error) {
 	return ahbHandle{ptr: ptr}, nil
 }
 
-// receiveAHB imports a buffer using the public NDK socket receive entry point.
+// arm32CloneSymbol caches optional native import capability independently of allocation.
 //
-// Example: import a received GraphicBuffer without the private VNDK clone function.
-func receiveAHB(fd int) (ahbHandle, error) {
+// Example: report a missing system symbol without disabling AllocateRGBA.
+var arm32CloneSymbol = sync.OnceValue(
+	// Resolve through the linker namespace that loaded the public Android library.
+	//
+	// Example: leave import unavailable when the system symbol is not exported here.
+	func() unsafe.Pointer { return C.resolve_ahb_clone() },
+)
+
+// importAHB clones the borrowed native handle without transferring Go-owned descriptors.
+//
+// Example: import a structured capture without re-sending descriptors over a socket.
+func importAHB(
+	want ahbMetadata,
+	raw []byte,
+	fds []int32,
+) (ahbHandle, error) {
+	symbol := arm32CloneSymbol()
+	if symbol == nil {
+		return ahbHandle{}, errors.New("AHardwareBuffer import unavailable: AHardwareBuffer_createFromHandle is not visible in the linker namespace")
+	}
+
+	desc := C.AHardwareBuffer_Desc{
+		width: C.uint32_t(want.width), height: C.uint32_t(want.height), layers: C.uint32_t(want.layers),
+		format: C.uint32_t(want.format), usage: C.uint64_t(want.usage), stride: C.uint32_t(want.stride),
+	}
+	words := ahbCloneWords(raw, fds)
 	var ptr *C.AHardwareBuffer
-	status := C.AHardwareBuffer_recvHandleFromUnixSocket(C.int(fd), &ptr)
-	if err := ahbCallError("AHardwareBuffer_recvHandleFromUnixSocket", int32(status), nil); err != nil {
+	status := C.clone_ahb(symbol, &desc, unsafe.Pointer(&words[0]), C.int32_t(ahbCloneHandle), &ptr)
+	if err := ahbCallError("AHardwareBuffer_createFromHandle", int32(status), nil); err != nil {
 		return ahbHandle{}, err
 	}
 	if ptr == nil {
-		return ahbHandle{}, errors.New("AHardwareBuffer_recvHandleFromUnixSocket returned no buffer")
+		return ahbHandle{}, errors.New("AHardwareBuffer_createFromHandle returned no buffer")
 	}
-	return ahbHandle{ptr: ptr}, nil
+	h := ahbHandle{ptr: ptr}
+	if err := validateClonedAHB(&h, want); err != nil {
+		return ahbHandle{}, err
+	}
+	return h, nil
 }
 
 // describe returns the imported or allocated buffer's actual geometry and usage.
