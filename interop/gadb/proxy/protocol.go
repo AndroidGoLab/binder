@@ -23,9 +23,8 @@ const (
 	maxMessageLen = 16 * 1024 * 1024 // 16 MiB
 	// capabilitiesMarker cannot be a legal legacy request length.
 	capabilitiesMarker uint32 = 0xffffffff
-	// capabilitiesVersion separately negotiates device method metadata.
-	// Older daemons cannot resolve methods by name for the host.
-	capabilitiesVersion uint32 = 3
+	// capabilitiesVersion separately negotiates device method metadata and service discovery.
+	capabilitiesVersion uint32 = 4
 	// capabilitiesRequestLen is the exact control request body size.
 	capabilitiesRequestLen = 8
 	// capabilitiesResponseLen is the exact control response payload size.

@@ -171,6 +171,7 @@ func (d *Daemon) serveConnection(
 		}
 	}()
 	first := true
+	negotiated := false
 
 	for ctx.Err() == nil {
 		var length uint32
@@ -182,14 +183,17 @@ func (d *Daemon) serveConnection(
 		switch length {
 		case capabilitiesMarker:
 			err = d.answerCapabilities(conn, first)
+			negotiated = err == nil
 		case commandRequestMarker:
 			// A command session owns the rest of the connection.
 			d.serveCommand(ctx, conn)
 			return
 		case wireFeatureQueryMarker:
-			err = d.answerWireFeatureQuery(conn, first)
+			err = d.answerWireFeatureQuery(conn, !negotiated)
 		case methodQueryMarker:
-			err = d.answerMethodQuery(ctx, conn, first)
+			err = d.answerMethodQuery(ctx, conn, !negotiated)
+		case serviceQueryMarker:
+			err = d.answerServiceQuery(ctx, conn, negotiated)
 		default:
 			err = d.answerTransaction(ctx, conn, length)
 		}

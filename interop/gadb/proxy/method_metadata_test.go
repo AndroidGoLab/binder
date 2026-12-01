@@ -11,6 +11,7 @@ import (
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/parcel"
+	"github.com/AndroidGoLab/binder/servicemanager"
 	"github.com/stretchr/testify/require"
 )
 
@@ -145,4 +146,62 @@ func expectMethodMetadataFixtureQuery(conn net.Conn, method string) error {
 		return fmt.Errorf("unexpected method query %+v: %v", name, err)
 	}
 	return nil
+}
+
+func TestRemoteServiceDiscoverySeparatesPresenceAndFailure(t *testing.T) {
+	client, target := net.Pipe()
+	t.Cleanup(func() { _ = client.Close(); _ = target.Close() })
+	require.NoError(t, target.SetDeadline(time.Now().Add(5*time.Second)))
+	done := make(chan error, 1)
+	go func() {
+		defer target.Close()
+		exchanges := []struct {
+			name   string
+			status uint32
+			body   []byte
+		}{
+			{"", 0, []byte{0, 2, 0, 3, 'o', 'n', 'e', 0, 3, 't', 'w', 'o'}},
+			{"one", 0, []byte{1}},
+			{"missing", 0, []byte{0}},
+			{"denied", 1, []byte("permission denied")},
+			{"", 0, []byte{0, 1, 0, 9, 'x'}},
+		}
+		for _, x := range exchanges {
+			frame := make([]byte, 6+len(x.name))
+			if _, err := io.ReadFull(target, frame); err != nil {
+				done <- err
+				return
+			}
+			if binary.BigEndian.Uint32(frame) != serviceQueryMarker ||
+				int(binary.BigEndian.Uint16(frame[4:])) != len(x.name) || string(frame[6:]) != x.name {
+				done <- fmt.Errorf("unexpected discovery request %x", frame)
+				return
+			}
+			if err := WriteResponse(target, x.status, x.body); err != nil {
+				done <- err
+				return
+			}
+		}
+		var scratch [1]byte
+		if _, err := target.Read(scratch[:]); err != io.EOF {
+			done <- fmt.Errorf("malformed frame did not retire stream: %v", err)
+			return
+		}
+		done <- nil
+	}()
+	rt := &RemoteTransport{conn: client}
+	names, err := rt.ListServices(t.Context())
+	require.NoError(t, err)
+	require.Equal(t, []servicemanager.ServiceName{"one", "two"}, names)
+	found, err := rt.HasService(t.Context(), "one")
+	require.NoError(t, err)
+	require.True(t, found)
+	found, err = rt.HasService(t.Context(), "missing")
+	require.NoError(t, err)
+	require.False(t, found)
+	_, err = rt.HasService(t.Context(), "denied")
+	require.ErrorContains(t, err, "permission denied")
+	_, err = rt.ListServices(t.Context())
+	require.ErrorContains(t, err, "invalid service name length")
+	require.NoError(t, <-done)
 }

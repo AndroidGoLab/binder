@@ -121,17 +121,6 @@ func discoverDeviceSerial() (string, error) {
 	return devices[0].Serial(), nil
 }
 
-const (
-	serviceManagerDescriptor = "android.os.IServiceManager"
-
-	// dumpFlagPriorityAll combines all priority flags, matching the
-	// device-mode ServiceManager constant.
-	dumpFlagPriorityAll = int32(1 | 2 | 4 | 8)
-
-	// maxRemoteServiceCount guards against corrupted reply parcels.
-	maxRemoteServiceCount = int32(10000)
-)
-
 // remoteServiceManager implements ServiceLookup by sending binder
 // transactions through a RemoteTransport to the device-side daemon.
 //
@@ -163,50 +152,7 @@ func (rsm *remoteServiceManager) ListServices(
 	logger.Tracef(ctx, "remoteServiceManager.ListServices")
 	defer func() { logger.Tracef(ctx, "/remoteServiceManager.ListServices: %v", _err) }()
 
-	method, err := rsm.rt.ResolveMethod(ctx, serviceManagerDescriptor, "listServices")
-	if err != nil {
-		return nil, fmt.Errorf("resolve listServices: %w", err)
-	}
-
-	data := parcel.New()
-	defer recycleToolParcel(ctx, data, "listServices", "request", &_err)
-	data.WriteInterfaceToken(serviceManagerDescriptor)
-	data.WriteInt32(dumpFlagPriorityAll)
-
-	reply, err := rsm.rt.Transact(ctx, serviceManagerDescriptor, uint32(method.Code), 0, data)
-	switch {
-	case reply != nil && reply != data:
-		defer recycleToolParcel(ctx, reply, "listServices", "reply", &_err)
-	case err == nil:
-		err = errMissingToolReply
-	}
-	if err != nil {
-		return nil, fmt.Errorf("listServices: %w", err)
-	}
-
-	if err := binder.ReadStatus(reply); err != nil {
-		return nil, fmt.Errorf("listServices: %w", err)
-	}
-
-	count, err := reply.ReadInt32()
-	if err != nil {
-		return nil, fmt.Errorf("listServices: reading count: %w", err)
-	}
-
-	if count < 0 || count > maxRemoteServiceCount {
-		return nil, fmt.Errorf("listServices: invalid service count: %d", count)
-	}
-
-	services := make([]servicemanager.ServiceName, 0, count)
-	for i := int32(0); i < count; i++ {
-		name, err := reply.ReadString16()
-		if err != nil {
-			return nil, fmt.Errorf("listServices: reading service %d: %w", i, err)
-		}
-		services = append(services, servicemanager.ServiceName(name))
-	}
-
-	return services, nil
+	return rsm.rt.ListServices(ctx)
 }
 
 func (rsm *remoteServiceManager) CheckService(
@@ -217,7 +163,7 @@ func (rsm *remoteServiceManager) CheckService(
 	defer func() { logger.Tracef(ctx, "/remoteServiceManager.CheckService(%q): %v", name, _err) }()
 
 	// Verify the service is registered via CheckService RPC.
-	registered, err := rsm.isServiceRegistered(ctx, name)
+	registered, err := rsm.rt.HasService(ctx, name)
 	if err != nil {
 		return nil, err
 	}
@@ -234,45 +180,6 @@ func (rsm *remoteServiceManager) CheckService(
 		rsm:         rsm,
 		serviceName: name,
 	}, nil
-}
-
-// isServiceRegistered calls CheckService on the remote ServiceManager and
-// returns true if a non-null binder handle was returned.
-func (rsm *remoteServiceManager) isServiceRegistered(
-	ctx context.Context,
-	name servicemanager.ServiceName,
-) (_ bool, _err error) {
-	method, err := rsm.rt.ResolveMethod(ctx, serviceManagerDescriptor, "checkService")
-	if err != nil {
-		return false, fmt.Errorf("resolve checkService: %w", err)
-	}
-
-	data := parcel.New()
-	defer recycleToolParcel(ctx, data, "checkService", "request", &_err)
-	data.WriteInterfaceToken(serviceManagerDescriptor)
-	data.WriteString16(string(name))
-
-	reply, err := rsm.rt.Transact(ctx, serviceManagerDescriptor, uint32(method.Code), 0, data)
-	switch {
-	case reply != nil && reply != data:
-		defer recycleToolParcel(ctx, reply, "checkService", "reply", &_err)
-	case err == nil:
-		err = errMissingToolReply
-	}
-	if err != nil {
-		return false, fmt.Errorf("checkService(%q): %w", name, err)
-	}
-
-	if err := binder.ReadStatus(reply); err != nil {
-		return false, fmt.Errorf("checkService(%q): %w", name, err)
-	}
-
-	_, ok, err := reply.ReadNullableStrongBinder()
-	if err != nil {
-		return false, fmt.Errorf("checkService(%q): reading binder: %w", name, err)
-	}
-
-	return ok, nil
 }
 
 // resolveDescriptor returns the cached AIDL descriptor for a service name,
@@ -400,7 +307,7 @@ var wellKnownDescriptors = map[string]string{
 	"device_policy":       "android.app.admin.IDevicePolicyManager",
 	"display":             "android.hardware.display.IDisplayManager",
 	"dreams":              "android.service.dreams.IDreamManager",
-	"dropbox":             "com.android.internal.os.IDropBoxManagerService",
+	"dropbox":             "com.android.internal.app.IDropBoxManagerService",
 	"input":               "android.hardware.input.IInputManager",
 	"input_method":        "com.android.internal.view.IInputMethodManager",
 	"iphonesubinfo":       "com.android.internal.telephony.IPhoneSubInfo",
