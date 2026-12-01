@@ -109,6 +109,9 @@ func (t *listTransport) ResolveMethod(context.Context, binder.Descriptor, binder
 }
 
 func (t *listTransport) APILevel() int { return t.api }
+func (t *listTransport) ProtocolCapabilities() binder.ProtocolCapabilities {
+	return binder.ProtocolCapabilities{APILevel: t.api}
+}
 
 func (t *listTransport) Transact(_ context.Context, _ uint32, _ binder.TransactionCode, _ binder.TransactionFlags, data *parcel.Parcel) (*parcel.Parcel, error) {
 	t.request = append([]byte(nil), data.Data()...)
