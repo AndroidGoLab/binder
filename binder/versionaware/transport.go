@@ -53,6 +53,9 @@ type Transport struct {
 	surfaceComposerDiagnostic string
 	version                   string
 	cachePath                 string
+	sourceDirectories         []string
+	supplemental              VersionTable
+	sourceMethods             map[string]sourceInterface
 	// Revision is the detected AOSP firmware revision (e.g. "36.r4").
 	// Set during NewTransport when libbinder.so symbol inspection
 	// narrows the candidates to exactly one. Empty if ambiguous.
@@ -320,6 +323,19 @@ func (t *Transport) MergeTable(
 ) {
 	t.mu.Lock()
 	defer t.mu.Unlock()
+	if t.supplemental == nil {
+		t.supplemental = VersionTable{}
+	}
+	for descriptor, methods := range extra {
+		if t.supplemental[descriptor] == nil {
+			t.supplemental[descriptor] = make(map[string]binder.TransactionCode)
+		}
+		for method, code := range methods {
+			if _, exists := t.supplemental[descriptor][method]; !exists {
+				t.supplemental[descriptor][method] = code
+			}
+		}
+	}
 
 	for descriptor, methods := range extra {
 		if t.table[descriptor] == nil {

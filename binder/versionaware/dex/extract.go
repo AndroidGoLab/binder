@@ -677,22 +677,26 @@ func ExtractAllFromJAR(path string) (*JARContents, error) {
 			continue
 		}
 
+		if zf.UncompressedSize64 >= uint64(int(^uint(0)>>1)) {
+			return nil, fmt.Errorf("DEX entry %q too large: %d bytes", zf.Name, zf.UncompressedSize64)
+		}
 		rc, err := zf.Open()
 		if err != nil {
 			return nil, fmt.Errorf("opening %q in JAR: %w", zf.Name, err)
 		}
-
 		needed := int(zf.UncompressedSize64)
-		if needed > len(buf) {
-			buf = make([]byte, needed)
+		// Read one byte beyond the expected size so ZIP verifies the CRC at EOF.
+		if needed >= len(buf) {
+			buf = make([]byte, needed+1)
 		}
-		data := buf[:needed]
-		n, err := readFull(rc, data)
-		rc.Close()
-		if err != nil {
+		n, readErr := readFull(rc, buf[:needed+1])
+		if err := errors.Join(readErr, rc.Close()); err != nil {
 			return nil, fmt.Errorf("reading %q from JAR: %w", zf.Name, err)
 		}
-		data = data[:n]
+		if n != needed {
+			return nil, fmt.Errorf("DEX entry %q size: got %d, want %d", zf.Name, n, needed)
+		}
+		data := buf[:needed]
 
 		codes, sigs, err := extractAllFromDEX(data)
 		if err != nil {
@@ -700,25 +704,17 @@ func ExtractAllFromJAR(path string) (*JARContents, error) {
 		}
 
 		for iface, c := range codes {
-			existing, ok := result.Codes[iface]
-			if !ok {
-				result.Codes[iface] = c
-			} else {
-				for method, code := range c {
-					existing[method] = code
-				}
+			if _, duplicate := result.Codes[iface]; duplicate {
+				return nil, fmt.Errorf("JAR %q has duplicate Stub for %s", path, iface)
 			}
+			result.Codes[iface] = c
 		}
 
 		for iface, s := range sigs {
-			existing, ok := result.Signatures[iface]
-			if !ok {
-				result.Signatures[iface] = s
-			} else {
-				for method, params := range s {
-					existing[method] = params
-				}
+			if _, duplicate := result.Signatures[iface]; duplicate {
+				return nil, fmt.Errorf("JAR %q has duplicate Proxy for %s", path, iface)
 			}
+			result.Signatures[iface] = s
 		}
 	}
 
@@ -783,16 +779,16 @@ func extractAllFromDEX(
 			descBytes, _ := f.readTypeDescriptorBytes(classIdx)
 			return nil, nil, fmt.Errorf("class %s: %w", descBytes, err)
 		}
-		if len(txnCodes) > 0 {
-			descBytes, err := f.readTypeDescriptorBytes(classIdx)
-			if err != nil {
-				return nil, nil, fmt.Errorf("class_def[%d]: reading descriptor: %w", ci, err)
-			}
-			ifaceName := stubDescriptorBytesToInterface(descBytes)
-			codes[ifaceName] = txnCodes
+		descBytes, err := f.readTypeDescriptorBytes(classIdx)
+		if err != nil {
+			return nil, nil, fmt.Errorf("class_def[%d]: reading descriptor: %w", ci, err)
 		}
+		ifaceName := stubDescriptorBytesToInterface(descBytes)
+		if _, duplicate := codes[ifaceName]; duplicate {
+			return nil, nil, fmt.Errorf("duplicate Stub for %s", ifaceName)
+		}
+		codes[ifaceName] = txnCodes
 	}
 
 	return codes, sigs, nil
 }
-
