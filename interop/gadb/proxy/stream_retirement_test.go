@@ -24,6 +24,7 @@ func TestMalformedRawOrFeatureRetiresStream(t *testing.T) {
 			rt := &RemoteTransport{conn: client, featureAnswers: map[string]wireFeatureState{}}
 			done := make(chan error, 1)
 			go func() {
+				defer target.Close()
 				if feature {
 					var marker uint32
 					if err := binary.Read(target, binary.BigEndian, &marker); err != nil {
@@ -73,6 +74,7 @@ func TestRawDomainFailureKeepsConnectionUsable(t *testing.T) {
 	rt := &RemoteTransport{conn: client}
 	done := make(chan error, 1)
 	go func() {
+		defer target.Close()
 		for i, status := range []uint32{statusTransactFailed, 0} {
 			_, _, _, _, err := ReadRequest(target)
 			if err == nil {
