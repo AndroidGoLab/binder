@@ -490,6 +490,49 @@ func TestAddServiceTruncatedStatusDoesNotReportRejection(t *testing.T) {
 	require.NotNil(t, mt.lastReceiver)
 }
 
+func TestAddServiceStatusExtentMustFitReply(t *testing.T) {
+	t.Parallel()
+	for _, exception := range []aidlerrors.ExceptionCode{aidlerrors.ExceptionServiceSpecific, aidlerrors.ExceptionParcelable} {
+		for _, complete := range []bool{false, true} {
+			t.Run(fmt.Sprintf("%d/complete=%t", exception, complete), func(t *testing.T) {
+				mt := &mockTransport{replyFunc: func() *parcel.Parcel {
+					p := parcel.New()
+					p.WriteInt32(int32(exception))
+					p.WriteString16("refused")
+					if exception == aidlerrors.ExceptionParcelable {
+						p.WriteInt32(0)
+					}
+					p.WriteInt32(12)
+					if complete {
+						p.WriteInt64(0)
+					}
+					if exception == aidlerrors.ExceptionServiceSpecific {
+						p.WriteInt32(42)
+					}
+					p.SetPosition(0)
+					return p
+				}}
+				stub := binder.NewStubBinder(&mockReceiver{})
+				err := New(mt).AddService(t.Context(), ServiceName("extent.service"), stub, false, 0)
+				var status *aidlerrors.StatusError
+				if complete {
+					require.NotErrorIs(t, err, ErrPublicationUnknown)
+					require.ErrorAs(t, err, &status)
+					require.Equal(t, exception, status.Exception)
+					if exception == aidlerrors.ExceptionServiceSpecific {
+						require.EqualValues(t, 42, status.ServiceSpecificCode)
+					}
+				} else {
+					require.ErrorIs(t, err, ErrPublicationUnknown)
+					require.False(t, errors.As(err, &status))
+				}
+				require.NotNil(t, mt.lastReceiver)
+				require.NoError(t, stub.Release(t.Context()))
+			})
+		}
+	}
+}
+
 func TestAddServiceDoesNotRegisterBeforeResolvingMethod(t *testing.T) {
 	t.Parallel()
 

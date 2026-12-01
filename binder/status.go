@@ -29,6 +29,33 @@ func skipFatReplyHeader(p *parcel.Parcel) error {
 	return nil
 }
 
+// skipStatusExtent consumes a size-inclusive exception field without clamping.
+//
+// Example: reject a truncated stack before reporting a service refusal.
+func skipStatusExtent(
+	p *parcel.Parcel,
+	field string,
+	allowZero bool,
+) error {
+	size, err := p.ReadInt32()
+	if err != nil {
+		return fmt.Errorf("binder: reading %s size: %w", field, err)
+	}
+	if size == 0 && allowZero {
+		return nil
+	}
+	// sizeWidth is the byte width of the inclusive int32 extent.
+	//
+	// Example: a size of four represents an empty payload.
+	const sizeWidth = 4
+	pos := p.Position()
+	if size < sizeWidth || int(size)-sizeWidth > p.Len()-pos || size%sizeWidth != 0 {
+		return fmt.Errorf("binder: invalid %s size %d with %d payload bytes remaining", field, size, p.Len()-pos)
+	}
+	p.SetPosition(pos + (int(size) - sizeWidth))
+	return nil
+}
+
 // ReadStatus reads an AIDL Status from a reply parcel.
 // Returns nil if the status indicates success (ExceptionNone).
 // Returns a *aidlerrors.StatusError if an exception is present.
@@ -82,19 +109,8 @@ func ReadStatus(p *parcel.Parcel) error {
 		return fmt.Errorf("binder: reading status message: %w", err)
 	}
 
-	// Skip the remote stack trace. AOSP uses a self-describing header:
-	// int32(headerSize) where headerSize includes the int32 itself.
-	// We read the size and skip headerSize-4 additional bytes.
-	traceSize, err := p.ReadInt32()
-	if err != nil {
-		return fmt.Errorf("binder: reading status trace size: %w", err)
-	}
-
-	if traceSize >= 4 {
-		skip := int(traceSize) - 4
-		if skip > 0 && p.Position()+skip <= p.Len() {
-			p.SetPosition(p.Position() + skip)
-		}
+	if err := skipStatusExtent(p, "status trace", true); err != nil {
+		return err
 	}
 
 	statusErr := &aidlerrors.StatusError{
@@ -112,17 +128,9 @@ func ReadStatus(p *parcel.Parcel) error {
 		statusErr.ServiceSpecificCode = errCode
 	}
 
-	// For parcelable exceptions, skip the blob so the parcel position
-	// is left at the right place for subsequent reads.
-	// blobSize is a self-describing header: the int32 itself is included
-	// in the size, so we skip blobSize-4 additional bytes.
 	if exception == aidlerrors.ExceptionParcelable {
-		blobSize, err := p.ReadInt32()
-		if err != nil {
-			return fmt.Errorf("binder: reading parcelable exception blob size: %w", err)
-		}
-		if blobSize > 4 {
-			p.SetPosition(p.Position() + int(blobSize) - 4)
+		if err := skipStatusExtent(p, "parcelable exception", false); err != nil {
+			return err
 		}
 	}
 

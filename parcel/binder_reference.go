@@ -7,11 +7,22 @@ import (
 )
 
 // BinderReferenceKind identifies the representation of a strong Binder reference.
+//
+// Example: distinguish a non-null kernel handle zero from a null reference.
 type BinderReferenceKind uint8
 
 const (
+	// BinderReferenceNull is an absent strong Binder.
+	//
+	// Example: serialize an omitted callback.
 	BinderReferenceNull BinderReferenceKind = iota
+	// BinderReferenceRemote is a kernel handle in the current namespace.
+	//
+	// Example: serialize a proxy to an existing service.
 	BinderReferenceRemote
+	// BinderReferenceLocal identifies a registered node by pointer and cookie.
+	//
+	// Example: serialize a stub for its publication transaction.
 	BinderReferenceLocal
 )
 
@@ -19,6 +30,8 @@ const (
 // Local writes require a registered owner and a serialization context; the
 // parcel retains its registration lease until Recycle. A zero stability on a
 // new non-null reference selects system stability on API 34.
+//
+// Example: retain the level on a decoded remote Binder before reserializing it.
 type BinderReference struct {
 	Kind       BinderReferenceKind
 	Handle     uint32
@@ -28,6 +41,9 @@ type BinderReference struct {
 	LocalOwner RegisteredLocalBinder
 }
 
+// validate checks whether a reference can be serialized in the selected format.
+//
+// Example: reject a local write without an owner to supply a parcel lease.
 func (r BinderReference) validate(api int) error {
 	if api == 29 && r.Stability != 0 {
 		return fmt.Errorf("parcel: legacy Binder has stability")
@@ -57,7 +73,12 @@ func (r BinderReference) validate(api int) error {
 // WriteBinderReference writes a strong Binder using the parcel's target API.
 // API 29 uses the legacy format; all other and unknown APIs retain the
 // historical modern encoding, not a guarantee of compatibility.
-func (p *Parcel) WriteBinderReference(ctx context.Context, r BinderReference) error {
+//
+// Example: write a nullable strong reference using Android 10 framing.
+func (p *Parcel) WriteBinderReference(
+	ctx context.Context,
+	r BinderReference,
+) error {
 	api := p.TargetAPILevel()
 	if err := r.validate(api); err != nil {
 		return err
@@ -118,6 +139,8 @@ func (p *Parcel) WriteBinderReference(ctx context.Context, r BinderReference) er
 }
 
 // ReadBinderReference reads a strong Binder without truncating local identities.
+//
+// Example: reject an object whose offset is missing from the kernel object table.
 func (p *Parcel) ReadBinderReference() (BinderReference, error) {
 	var r BinderReference
 	api := p.TargetAPILevel()

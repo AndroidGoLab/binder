@@ -65,15 +65,14 @@ func WriteBinderToParcel(
 		ref.LocalOwner = endpoint.StubBinder
 		ref.Stability = endpoint.stability
 	case *ProxyBinder:
-		if transport != nil && endpoint.transport != nil && !sameBinderTransport(transport, endpoint.transport) {
-			return fmt.Errorf("binder: remote handle belongs to another transport")
+		if !sameBinderTransport(transport, endpoint.transport) {
+			return fmt.Errorf("binder: remote handle requires its owning destination namespace")
 		}
 		ref.Kind = parcel.BinderReferenceRemote
 		ref.Handle = endpoint.Handle()
 		ref.Stability = endpoint.stability
 	default:
-		ref.Kind = parcel.BinderReferenceRemote
-		ref.Handle = endpoint.Handle()
+		return fmt.Errorf("binder: endpoint %T does not expose a kernel Binder reference", endpoint)
 	}
 	return p.WriteBinderReference(ctx, ref)
 }

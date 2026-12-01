@@ -22,3 +22,26 @@ type TransactionReceiver interface {
 		data *parcel.Parcel,
 	) (*parcel.Parcel, error)
 }
+
+// DispatchTransaction answers Binder-level reserved codes before invoking AIDL.
+//
+// Example: query the descriptor with an empty parcel through either dispatch path.
+func DispatchTransaction(
+	ctx context.Context,
+	receiver TransactionReceiver,
+	code TransactionCode,
+	flags TransactionFlags,
+	data *parcel.Parcel,
+) (*parcel.Parcel, error) {
+	if code <= LastCallTransaction {
+		return receiver.OnTransaction(ctx, code, data)
+	}
+	if flags&FlagOneway != 0 {
+		return nil, nil
+	}
+	reply := parcel.New()
+	if code == InterfaceTransaction {
+		reply.WriteString16(receiver.Descriptor())
+	}
+	return reply, nil
+}

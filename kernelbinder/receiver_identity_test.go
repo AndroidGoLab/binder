@@ -7,8 +7,10 @@ import (
 	"runtime"
 	"sync"
 	"testing"
+	"time"
 
 	"github.com/AndroidGoLab/binder/binder"
+	"github.com/AndroidGoLab/binder/com/example"
 	"github.com/AndroidGoLab/binder/parcel"
 	"github.com/stretchr/testify/require"
 )
@@ -226,8 +228,10 @@ type localReleasingReceiver struct {
 
 func (*localReleasingReceiver) Descriptor() string { return "test.IReleasingReceiver" }
 
-func (r *localReleasingReceiver) OnTransaction(ctx context.Context, _ binder.TransactionCode, _ *parcel.Parcel) (*parcel.Parcel, error) {
+func (r *localReleasingReceiver) OnTransaction(_ context.Context, _ binder.TransactionCode, _ *parcel.Parcel) (*parcel.Parcel, error) {
 	r.calls++
+	ctx, cancel := context.WithTimeout(context.Background(), time.Second)
+	defer cancel()
 	r.releaseErr = r.stub.Release(ctx)
 	reply := parcel.New()
 	reply.WriteInt32(42)
@@ -256,4 +260,47 @@ func TestLocalBinderOnewaySelfReleaseCanBeRetried(t *testing.T) {
 	require.Same(t, stub, d.LookupLocalBinder(id).Stub)
 	require.NoError(t, stub.Release(ctx))
 	require.Nil(t, d.LookupLocalBinder(id).Stub)
+}
+
+type generatedPing struct{}
+
+func (generatedPing) Ping(context.Context) (string, error)                   { return "local pong", nil }
+func (generatedPing) Echo(_ context.Context, message string) (string, error) { return message, nil }
+
+func TestRediscoveredGeneratedBinderReservedAndAIDLTransactions(t *testing.T) {
+	t.Parallel()
+	ctx := t.Context()
+	d := &localReferenceTransport{Driver: &Driver{receivers: make(map[uintptr]binder.LocalBinderRegistration)}}
+	d.readLoopOnce.Do(func() {})
+	stub := example.NewPingServiceStub(generatedPing{}).AsBinder().(*binder.StubBinder)
+	p := parcel.New()
+	require.NoError(t, binder.WriteBinderToParcel(ctx, p, stub, d))
+	p.SetPosition(0)
+	endpoint, err := binder.ReadBinderFromParcel(p, d, binder.DefaultCallerIdentity())
+	require.NoError(t, err)
+	require.NoError(t, p.Recycle())
+	require.True(t, endpoint.IsAlive(ctx))
+
+	p = parcel.New()
+	defer func() { require.NoError(t, p.Recycle()) }()
+	descReply, err := endpoint.Transact(ctx, binder.InterfaceTransaction, 0, p)
+	require.NoError(t, err)
+	desc, err := descReply.ReadString16()
+	require.NoError(t, err)
+	require.Equal(t, string(example.DescriptorIPingService), desc)
+	require.NoError(t, descReply.Recycle())
+
+	pingReply, err := endpoint.Transact(ctx, binder.PingTransaction, 0, p)
+	require.NoError(t, err)
+	require.Empty(t, pingReply.Data())
+	require.NoError(t, pingReply.Recycle())
+
+	got, err := example.NewPingServiceProxy(endpoint).Ping(ctx)
+	require.NoError(t, err)
+	require.Equal(t, "local pong", got)
+
+	require.NoError(t, stub.Release(ctx))
+	require.False(t, endpoint.IsAlive(ctx))
+	_, err = endpoint.Transact(ctx, binder.PingTransaction, 0, p)
+	require.Error(t, err)
 }

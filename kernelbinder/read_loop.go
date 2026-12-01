@@ -419,37 +419,6 @@ func (d *Driver) handleRefCommand(
 	}
 }
 
-// handleSystemTransaction handles system transaction codes (those above
-// LastCallTransaction) such as INTERFACE_TRANSACTION and PING_TRANSACTION.
-func (d *Driver) handleSystemTransaction(
-	ctx context.Context,
-	code binder.TransactionCode,
-	receiver binder.TransactionReceiver,
-	isOneway bool,
-) {
-	switch code {
-	case binder.InterfaceTransaction:
-		desc := receiver.Descriptor()
-		logger.Tracef(ctx, "INTERFACE_TRANSACTION: returning descriptor %q", desc)
-		if !isOneway {
-			reply := parcel.New()
-			reply.WriteString16(desc)
-			d.sendReply(ctx, reply)
-		}
-
-	case binder.PingTransaction:
-		if !isOneway {
-			d.sendReply(ctx, parcel.New())
-		}
-
-	default:
-		logger.Tracef(ctx, "ignoring system transaction code 0x%x", uint32(code))
-		if !isOneway {
-			d.sendReply(ctx, parcel.New())
-		}
-	}
-}
-
 // handleIncomingTransaction processes a BR_TRANSACTION by looking up the
 // registered receiver, calling OnTransaction, sending BC_REPLY, and
 // freeing the transaction buffer.
@@ -523,14 +492,7 @@ func (d *Driver) handleIncomingTransaction(
 		return
 	}
 
-	// System transaction codes (above LastCallTransaction) are handled
-	// separately from user call codes to keep the switch value-based.
-	if code > binder.LastCallTransaction {
-		d.handleSystemTransaction(ctx, code, receiver, isOneway)
-		return
-	}
-
-	replyParcel, err := receiver.OnTransaction(ctx, code, dataParcel)
+	replyParcel, err := binder.DispatchTransaction(ctx, receiver, code, binder.TransactionFlags(txn.flags), dataParcel)
 	if replyParcel != nil && (err != nil || isOneway) {
 		if recycleErr := replyParcel.Recycle(); recycleErr != nil {
 			logger.Warnf(ctx, "failed to recycle discarded callback reply: %v", recycleErr)

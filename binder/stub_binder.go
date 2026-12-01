@@ -28,6 +28,7 @@ type StubBinder struct {
 	released        bool
 	releaseErr      error
 	leases          int
+	localCalls      int
 	drained         chan struct{}
 	unregistering   bool
 	unregisterDone  chan struct{}
@@ -42,71 +43,30 @@ type StubBinder struct {
 // Example: retry Release from the owner after the callback returns.
 var ErrReleaseDuringDispatch = errors.New("binder: release during local dispatch")
 
-// localDispatchKey identifies a local call chain without setting caller credentials.
-//
-// Example: detect a receiver releasing its own registration.
-type localDispatchKey struct{}
-
-// localDispatch describes an active local call and its enclosing call, if any.
-//
-// Example: detect A -> B -> Release(A) as well as direct self-release.
-type localDispatch struct {
-	stub   *StubBinder
-	parent *localDispatch
-	active atomic.Bool
-}
-
-// localDispatchFromContext finds the current local call, if any.
-//
-// Example: preserve active pins across a nested Binder call.
-func localDispatchFromContext(ctx context.Context) *localDispatch {
-	dispatch, _ := ctx.Value(localDispatchKey{}).(*localDispatch)
-	return dispatch
-}
-
-// Release prevents new leases and waits for existing leases before unregistering.
-// Cancellation leaves the registration closed to new leases and permits retry.
+// Release prevents new parcel leases and waits for existing leases before
+// unregistering. During local dispatch it returns ErrReleaseDuringDispatch
+// without closing the registration. Cancellation while draining ordinary
+// leases leaves the registration closed to new leases and permits retry.
 //
 // Example: release a callback after its request finishes.
 func (s *StubBinder) Release(ctx context.Context) error {
-	for dispatch := localDispatchFromContext(ctx); dispatch != nil; dispatch = dispatch.parent {
-		if dispatch.stub == s && dispatch.active.Load() {
-			return ErrReleaseDuringDispatch
-		}
-	}
-
 	for {
-		s.mu.Lock()
-		s.released = true
-		if s.releaseComplete {
-			err := s.releaseErr
-			s.mu.Unlock()
+		t, cookie, wait, err := s.beginRelease()
+		switch {
+		case err != nil:
 			return err
-		}
-		if s.leases != 0 || s.unregistering {
-			wait := s.drained
-			if s.unregistering {
-				wait = s.unregisterDone
-			}
-			s.mu.Unlock()
+		case wait != nil:
 			select {
 			case <-wait:
 				continue
 			case <-ctx.Done():
 				return ctx.Err()
 			}
-		}
-		if s.cookie == 0 {
-			s.releaseComplete = true
-			s.mu.Unlock()
+		case cookie == 0:
 			return nil
 		}
-		s.unregistering = true
-		s.unregisterDone = make(chan struct{})
-		transport, cookie := s.transport, s.cookie
-		s.mu.Unlock()
-		var err error
-		switch unregister := transport.(type) {
+
+		switch unregister := t.(type) {
 		case ReceiverUnregisterer:
 			err = unregister.UnregisterReceiver(ctx, cookie)
 		case ReceiverUnregistererNoError:
@@ -114,16 +74,49 @@ func (s *StubBinder) Release(ctx context.Context) error {
 		default:
 			err = fmt.Errorf("binder: transport cannot unregister receiver")
 		}
-		s.mu.Lock()
-		s.unregistering = false
-		if !errors.Is(err, context.Canceled) && !errors.Is(err, context.DeadlineExceeded) {
-			s.releaseComplete = true
-			s.releaseErr = err
-		}
-		close(s.unregisterDone)
-		s.mu.Unlock()
+		s.finishRelease(err)
 		return err
 	}
+}
+
+// beginRelease decides whether to wait, unregister, or return without I/O.
+//
+// Example: refuse to wait on local dispatch even with an unrelated context.
+func (s *StubBinder) beginRelease() (Transport, uintptr, <-chan struct{}, error) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	if s.localCalls != 0 {
+		return nil, 0, nil, ErrReleaseDuringDispatch
+	}
+	s.released = true
+	switch {
+	case s.releaseComplete:
+		return nil, 0, nil, s.releaseErr
+	case s.unregistering:
+		return nil, 0, s.unregisterDone, nil
+	case s.leases != 0:
+		return nil, 0, s.drained, nil
+	case s.cookie == 0:
+		s.releaseComplete = true
+		return nil, 0, nil, nil
+	}
+	s.unregistering = true
+	s.unregisterDone = make(chan struct{})
+	return s.transport, s.cookie, nil, nil
+}
+
+// finishRelease publishes the result and wakes concurrent release attempts.
+//
+// Example: allow another owner call to retry a canceled unregister.
+func (s *StubBinder) finishRelease(err error) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	s.unregistering = false
+	if !errors.Is(err, context.Canceled) && !errors.Is(err, context.DeadlineExceeded) {
+		s.releaseComplete = true
+		s.releaseErr = err
+	}
+	close(s.unregisterDone)
 }
 
 // serializationLease pins a registration until its idempotent release.
@@ -203,9 +196,16 @@ func sameBinderTransport(a, b Transport) bool {
 			if t == nil {
 				return nil
 			}
+			value := reflect.ValueOf(t)
+			switch value.Kind() {
+			case reflect.Chan, reflect.Func, reflect.Map, reflect.Pointer, reflect.Slice:
+				if value.IsNil() {
+					return nil
+				}
+			}
 			wrapper, ok := t.(BinderTransportUnwrapper)
 			if !ok {
-				if !reflect.ValueOf(t).Comparable() {
+				if !value.Comparable() {
 					return nil
 				}
 				return t
@@ -261,20 +261,17 @@ func (s *StubBinder) Transact(
 	if err := ctx.Err(); err != nil {
 		return nil, err
 	}
-	receiver, lease, err := s.acquireLocalDispatch()
+	receiver, err := s.beginLocalCall()
 	if err != nil {
 		return nil, err
 	}
-	defer lease.Release()
+	defer s.endLocalCall()
 
 	if err := ctx.Err(); err != nil {
 		return nil, err
 	}
-	dispatch := &localDispatch{stub: s, parent: localDispatchFromContext(ctx)}
-	dispatch.active.Store(true)
-	defer dispatch.active.Store(false)
 	data.SetPosition(0)
-	reply, err := receiver.OnTransaction(context.WithValue(ctx, localDispatchKey{}, dispatch), code, data)
+	reply, err := DispatchTransaction(ctx, receiver, code, flags, data)
 	if flags&FlagOneway != 0 {
 		if reply != nil && reply != data {
 			ReportParcelRecycleError(ctx, &err, "local Transact", "one-way reply", reply.Recycle())
@@ -287,21 +284,27 @@ func (s *StubBinder) Transact(
 	return reply, err
 }
 
-// acquireLocalDispatch pins a live registration and returns its profiled receiver.
+// beginLocalCall pins a live registration and returns its profiled receiver.
 //
 // Example: release the registry lock before invoking a callback.
-func (s *StubBinder) acquireLocalDispatch() (TransactionReceiver, *serializationLease, error) {
+func (s *StubBinder) beginLocalCall() (TransactionReceiver, error) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	receiver := s.registeredReceiverLocked()
 	if receiver == nil {
-		return nil, nil, fmt.Errorf("binder: local stub is not available")
+		return nil, fmt.Errorf("binder: local stub is not available")
 	}
-	if s.leases == 0 {
-		s.drained = make(chan struct{})
-	}
-	s.leases++
-	return receiver, &serializationLease{stub: s}, nil
+	s.localCalls++
+	return receiver, nil
+}
+
+// endLocalCall drops a local dispatch pin independently of parcel leases.
+//
+// Example: permit Release to unregister once the last local call has returned.
+func (s *StubBinder) endLocalCall() {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	s.localCalls--
 }
 
 // registeredReceiverLocked resolves the scoped identity with the stub lock held.
@@ -388,9 +391,11 @@ func (s *StubBinder) UnlinkToDeath(
 	return nil
 }
 
-// IsAlive always returns true for local stubs.
+// IsAlive reports whether the local node still has a registered receiver.
+//
+// Example: detect a released node without issuing a transaction.
 func (s *StubBinder) IsAlive(_ context.Context) bool {
-	return true
+	return s.registeredReceiver() != nil
 }
 
 // Handle returns 0 for local stubs. This is intentional: stubs are
