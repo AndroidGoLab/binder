@@ -127,23 +127,6 @@ func (b *Buffer) FinishCPUAccess() error {
 //
 // Example: take and close a capture in a non-RGBA format without touching a mapper.
 func (b *Buffer) nativeForRGBA() (nativeBuffer, error) {
-	return b.captureNativeForRGBA(importNativeGraphicBuffer)
-}
-
-// captureNativeImporter acquires a native owner without changing caller-owned state.
-// On success the returned owner takes responsibility for the supplied descriptor slots.
-//
-// Example: clone an Android capture while retaining the original frame on error.
-type captureNativeImporter func(
-	raw []byte,
-	fds []int32,
-	view []int32,
-) (nativeBuffer, error)
-
-// captureNativeForRGBA commits a native owner only after acquisition succeeds.
-//
-// Example: a failed import leaves the original capture available for Close or retry.
-func (b *Buffer) captureNativeForRGBA(importCapture captureNativeImporter) (nativeBuffer, error) {
 	if b == nil {
 		return nil, nil
 	}
@@ -168,7 +151,7 @@ func (b *Buffer) captureNativeForRGBA(importCapture captureNativeImporter) (nati
 	if err := validateNativeRGBAReadback(&view, layers); err != nil {
 		return nil, err
 	}
-	native, err := importCapture(o.captureRaw, o.fds, o.captureView)
+	native, err := importNativeGraphicBuffer(o.captureRaw, o.fds, o.captureView)
 	if err != nil {
 		return nil, fmt.Errorf("import capture for RGBA readback: %w", err)
 	}
